@@ -65,7 +65,7 @@
     <template id="empty-tpl"><div class="empty"><p>Nothing here yet. Tasks you add appear in this list.</p><button class="btn primary" data-act="focus-new">Add your first task</button></div></template>
     <template id="empty-open-tpl"><div class="empty"><p>Every open task is done. New tasks you add appear here.</p><button class="btn primary" data-act="focus-new">Add a task</button></div></template>
     <template id="empty-done-tpl"><div class="empty"><p>No finished tasks yet. Tasks you tick off appear here.</p><button class="btn" data-act="show-all">Show all tasks</button></div></template>
-    <template id="no-match-tpl"><div class="empty"><p></p><button class="btn" data-act="clear-search">Clear search</button><button class="btn" data-act="show-all">Search all tasks</button></div></template>
+    <template id="no-match-tpl"><div class="empty"><p></p><button class="btn primary" data-act="add-query"></button><button class="btn" data-act="clear-search">Clear search</button><button class="btn" data-act="show-all">Search all tasks</button></div></template>
   </main>
 </div>
 <dialog id="keys" aria-labelledby="keys-title" closedby="any"><h2 id="keys-title">Keyboard shortcuts</h2><p><kbd>N</kbd> New task · <kbd>/</kbd> Search · <kbd>?</kbd> This list</p><p class="status">Single-key shortcuts can be turned off in <a href="/settings.html#keys-pref">Settings</a>.</p><form method="dialog"><button class="btn">Close</button></form></dialog>

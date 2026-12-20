@@ -24,6 +24,7 @@ test("packets carry evidence, not the reviewer's because", () => {
   const r = refute(dir);
   assert.match(r.text, /p1 · undo.instead-of-confirm/);
   assert.match(r.text, /s1.confirm/);
+  assert.match(r.text, /Avoid: /, "the block's Avoid line is there to refute against");
   assert.doesNotMatch(r.text, /SECRET-REASONING/);
 });
 

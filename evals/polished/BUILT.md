@@ -214,3 +214,12 @@ id · form · file
 
 - `feedback.press-scale`: removed from the repeated Delete buttons in task rows, which its Avoid excludes (repeated row controls).
 - `load.skeleton-layout-true`: the shimmer became a static fill; the block keeps shimmer for expressive products and tally is balanced.
+
+## Corrected after gate2, by the rule fixed in the PLAN log
+
+Each of these was named on the same surface by at least two of the three polished runs before the correction (burnish-2, burnish-3, baseline-2). Checked in Chromium after the change.
+
+- `list.no-dead-zones`: the checkbox and title of a task row sit in one label, so clicking the title ticks the task.
+- `status.recoverable-error`: a failed `/api/settings` load shows an alert with Try again instead of an empty form.
+- `search.zero-results`: a search with no match offers "Add “…” as a task".
+- `type.proximity-grouping`: Phone and the authenticator code reserve the same error line as Name and Email, so the fields sit at one gap.

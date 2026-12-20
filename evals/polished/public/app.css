@@ -52,6 +52,7 @@ a.btn { display: inline-block; text-decoration: none; }
 .list li:first-child { border-top: 0; }
 .list li.leaving { height: 0; opacity: 0; padding-block: 0; }
 .list .title { flex: 1; }
+.list .hit { flex: 1; display: flex; align-items: center; gap: 0.75rem; align-self: stretch; cursor: pointer; }
 .list .done .title { text-decoration: line-through; color: var(--muted); }
 .list li > .num { color: var(--muted); }
 .list li.pending { opacity: 0.6; }

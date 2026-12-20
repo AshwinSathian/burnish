@@ -58,7 +58,7 @@ function row(t) {
   li.dataset.id = t.id;
   if (t.done) li.className = "done";
   if (t.pending) { li.classList.add("pending"); li.inert = true; }
-  li.innerHTML = `<input type="checkbox"><span class="title"></span><span class="num">${fmt(t.hours)} h</span><button class="btn" data-act="delete">Delete</button>`;
+  li.innerHTML = `<label class="hit"><input type="checkbox"><span class="title"></span></label><span class="num">${fmt(t.hours)} h</span><button class="btn" data-act="delete">Delete</button>`;
   li.querySelector("input").checked = t.done;
   li.querySelector("input").setAttribute("aria-label", `Done: ${t.title}`);
   li.querySelector("button").setAttribute("aria-label", `Delete ${t.title}`);
@@ -73,6 +73,7 @@ function emptyState() {
   if (query) {
     const el = document.querySelector("#no-match-tpl").content.cloneNode(true);
     el.querySelector("p").textContent = filter === "all" ? `No tasks match “${query}”.` : `No ${filter} tasks match “${query}”.`;
+    el.querySelector('[data-act="add-query"]').textContent = `Add “${query}” as a task`;
     if (filter === "all") el.querySelector('[data-act="show-all"]').remove();
     return el;
   }
@@ -199,6 +200,7 @@ list.addEventListener("click", (e) => {
   if (b?.dataset.act === "delete") remove(b.closest("li"));
   if (b?.dataset.act === "focus-new") document.querySelector("#new-title").focus();
   if (b?.dataset.act === "show-all") { setFilter("all"); list.querySelector("input, .empty .btn")?.focus(); }
+  if (b?.dataset.act === "add-query") { const title = query; search.value = ""; search.dispatchEvent(new Event("input")); add(title); }
   if (b?.dataset.act === "clear-search") { search.value = ""; search.dispatchEvent(new Event("input")); search.focus(); }
 });
 function burst(box) {

@@ -22,11 +22,12 @@
   </nav>
   <main>
     <h1>Your account</h1>
+    <div id="load-err"></div>
     <form id="account" novalidate>
       <div class="field"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-err"><span class="err" id="name-err"></span></div>
       <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" spellcheck="false" autocapitalize="off" required aria-describedby="email-err"><span class="err" id="email-err"></span></div>
-      <div class="field"><label for="phone">Phone <span>(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
-      <div class="field"><label for="code">Code from your authenticator app</label><input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" spellcheck="false"></div>
+      <div class="field"><label for="phone">Phone <span>(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel"><span class="err"></span></div>
+      <div class="field"><label for="code">Code from your authenticator app</label><input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" spellcheck="false"><span class="err"></span></div>
       <fieldset id="keys-pref"><legend>Keyboard</legend>
         <div class="check"><input type="checkbox" id="char-keys" name="charKeys" aria-describedby="char-keys-hint"><label for="char-keys">Single-key shortcuts <span id="char-keys-hint">(N for a new task, / for search, ? for the list). Turn them off if you use speech input or they fire by accident.</span></label></div>
       </fieldset>

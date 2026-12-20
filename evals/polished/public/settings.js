@@ -20,10 +20,18 @@ for (const input of form.querySelectorAll("input[required]")) {
 }
 
 charKeys.checked = localStorage.getItem("tally.charKeys") !== "off";
-api("/api/settings").then((s) => {
-  for (const k of ["name", "email", "phone"]) if (s[k] && !form.elements[k].value) form.elements[k].value = s[k];
-  if (typeof s.charKeys === "boolean") charKeys.checked = s.charKeys;
-}).catch(() => {});
+const loadErr = document.querySelector("#load-err");
+function load() {
+  loadErr.replaceChildren();
+  api("/api/settings").then((s) => {
+    for (const k of ["name", "email", "phone"]) if (s[k] && !form.elements[k].value) form.elements[k].value = s[k];
+    if (typeof s.charKeys === "boolean") charKeys.checked = s.charKeys;
+  }).catch(() => {
+    loadErr.innerHTML = `<div class="alert" role="alert"><span>Couldn't load your settings, so the fields may be out of date. Saving now could overwrite them.</span><button class="btn" type="button">Try again</button></div>`;
+    loadErr.querySelector("button").addEventListener("click", load);
+  });
+}
+load();
 
 let reset;
 form.addEventListener("submit", async (e) => {
