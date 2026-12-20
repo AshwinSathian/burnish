@@ -1,0 +1,1 @@
+list-1 is heldout2-baseline-1/findings.json; list-2 is heldout2-burnish-1/roadmap.json rows and off-catalogue items rewritten as {where, change} with pattern ids replaced by names and surface ids by page paths. The judge saw neither mapping.

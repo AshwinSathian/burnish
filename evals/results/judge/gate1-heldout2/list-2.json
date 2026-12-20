@@ -1,0 +1,74 @@
+[
+ {
+  "where": "/job.html?id=4181 #checks · public/job.html:47 public/job.html:47",
+  "change": "No dead zones between rows and menu items: Ticking the six safety checks is a core verb of every visit, often with gloves or a dirty thumb; today the 10 px row padding and the 12 px gap beside the 22 px checkbox are dead, so a tap near the box does nothing. Making the whole row the label turns each check into a full-width target."
+ },
+ {
+  "where": "product",
+  "change": "Hover styles keyed to input, not width: Engineers use Hollins & Pike Field by touch on a phone, and six ungated :hover rules (job card border, .btn darkening, menu rows) stick after a tap, so a tapped Send or Complete visit stays dark as if still pressed. The mobile tab bar already cancels its hover by hand at app.css:197; one query replaces that patch."
+ },
+ {
+  "where": "/job.html?id=4182 #job-title · public/job.html:22 public/job.html:22",
+  "change": "Balanced headings, pretty paragraphs: Visit titles are customer and site names of very different lengths ('The Larches Care Home', 'Sunita & Paul Webb'); on a phone beside the More button they wrap with one orphaned word. Balancing the h1 keeps the name readable at a glance on arrival."
+ },
+ {
+  "where": "/job.html?id=4182 #job-title · public/job.html:22 public/job.html:22",
+  "change": "Leading that tightens as size grows: Every heading inherits body line-height 1.5 from app.css:20, so a long visit title such as 'The Larches Care Home' or 'Sunita & Paul Webb' that wraps on the engineer's phone splits into two loose lines above the address. A heading step of about 1.2 keeps the customer name as one block."
+ },
+ {
+  "where": "product",
+  "change": "Browser chrome matches the page: Hollins & Pike Field's top bar is solid brand green on every page, and on Android Chrome the white browser bar above it splits the header in two on the engineer's phone."
+ },
+ {
+  "where": "/job.html?id=4181 #complete · public/job.html:79 public/job.html:79",
+  "change": "Press scale: Once hover is gated for touch, Hollins & Pike's Complete visit and Send buttons have no pressed state at all on the engineer's phone, and Complete visit is the one press that sends the job sheet and safety record. A darker fill while the thumb is down acknowledges the tap; a utilitarian field tool needs no squish."
+ },
+ {
+  "where": "/index.html body · public/index.html:33 public/index.html:33",
+  "change": "Skeletons that match the content, handed off in place: Today's visits is the first screen an engineer opens each morning, and for the measured 1.5 s the list is a blank page under the heading with no sign it is loading. Six grey card shapes at the job-card size (time column, name, address) show the day is coming and hand off in place."
+ },
+ {
+  "where": "/job.html?id=4181 #more-menu · public/job.html:27 public/job.html:27",
+  "change": "Origin-aware menus and popovers: The visit page's More menu (Call customer, Directions, Print job sheet) scales in from its own centre (app.css:113), so it blooms in mid-air rather than from the More button it hangs from. For a utilitarian field tool the cheaper correct fix is to drop the pop: the menu appears at once under the button, which also settles reduced motion for it."
+ },
+ {
+  "where": "/job.html?id=4181 #c0",
+  "change": "Optimistic update with visible rollback: Engineers tick six safety checks per visit and today each tick greys the box for the round trip, then on a failed request quietly unticks it (job.html:124). On a weak signal an engineer can walk away believing 'Flue integrity' was recorded when it was not, and Complete visit then fails with 409. The tick should stay instant and a failure must be said in words."
+ },
+ {
+  "where": "/job.html?id=4181 body | /stock.html body",
+  "change": "Recoverable error message: If the visit request fails for any reason, including no signal, the visit page says 'Visit not found' with the raw error, and the engineer standing at the door loses the gate code, phone number and checks with no way back but the browser. The failure should say the visit could not be loaded, whether because offline, and offer Retry in place."
+ },
+ {
+  "where": "/index.html body · public/index.html:33 public/index.html:33",
+  "change": "Show cached data, refresh in the background, say so: The engineer returns to Today's visits after every job, and each return blanks the list for 1.5 s while it refetches the same six visits. Rendering the last list at once with 'Updated 13:42' and replacing it in place when fresh data lands keeps the next address on screen; the timestamp matters because the office can reschedule a visit during the day."
+ },
+ {
+  "where": "product",
+  "change": "Offline state with queued writes: Hollins & Pike engineers work inside customers' homes, plant rooms and rural villages such as Heptonstall and Mytholm, where signal drops mid-visit. Today every check tick and message fails on a dropped connection; the checks are reversible, one engineer owns each visit, and they replay safely, so they can wait for the signal. Completing the visit sends the safety record and stays a live action."
+ },
+ {
+  "where": "/stock.html #restock-form · public/stock.html:33 public/stock.html:33",
+  "change": "Defaults chosen for the user: Van stock already lists the four parts below minimum with '0 of 2' counts right above the restock form, yet requesting them means retyping each code and working out the quantity. The page knows both values; filling them leaves the engineer to confirm and send."
+ },
+ {
+  "where": "/stock.html #filter · public/stock.html:73 public/stock.html:73",
+  "change": "Zero-result recovery: When an engineer filters Van stock for a part and it is not on the van, the next move is always to ask stores for it, and today the dead-end row leaves them to scroll down and retype the code. The Request restock form is already on the same page."
+ },
+ {
+  "where": "/stock.html #restock-form · public/stock.html:33 public/stock.html:33",
+  "change": "Validate on leave, clear on fix: The Request restock form is novalidate with no client checks, so an engineer who types a part code with a slip or a quantity over 50 only learns it from the server after pressing Send request. Checking Part code against the van's own code list on leaving the field, and clearing the message as it is fixed, catches the slip while the engineer is still on the field."
+ },
+ {
+  "where": "/stock.html table",
+  "change": "Frozen header row and identifier column: The Van stock table runs 18 rows, longer than a screen, with two bare numeric columns side by side: On van and Minimum. Once the header scrolls away an engineer checking whether there is a spare fan assembly can read '1  1' without knowing which is which."
+ },
+ {
+  "where": "/job.html?id=4181 #complete · public/job.html:79",
+  "change": "Complete visit shows how many safety checks remain and names them before it is pressed, instead of only after the server refuses. Completing the visit is the engineer's core verb, and the server refuses it with 409 'Finish these checks first' when any of the six safety checks is unticked. On a phone the checks list is two screens above Finish visit, so the engineer only learns what is missing after pressing. The page already has the check states, so it can say so where the engineer is about to press."
+ },
+ {
+  "where": "/reports.html #export · public/reports.html:44",
+  "change": "A long-running export shows determinate progress from the server's done and total counts instead of an indefinite spinner. Reports' payroll export says 'Keep this page open, it can take a minute' over a spinner, while the server already reports done of total on every poll. An engineer finishing paperwork in the van before the 24th can see whether to wait or come back."
+ }
+]

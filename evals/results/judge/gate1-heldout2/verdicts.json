@@ -1,0 +1,38 @@
+{
+ "list-1": {
+  "layout.safe-areas": {"hit": true, "item": 11, "why": "Proposes viewport-fit=cover and env(safe-area-inset-bottom) padding on the fixed .tabbar."},
+  "surface.contrast-color": {"hit": false, "item": null, "why": "Item 1 removes opacity on done cards; nothing chooses chip text colour with contrast-color() against its runtime background."},
+  "surface.alpha-borders": {"hit": false, "item": null, "why": "Item 13 adds Request buttons to #low-stock; no low-alpha border change."},
+  "scroll.contain-inner": {"hit": false, "item": null, "why": "Item 8 removes the thread's scroll box, a different mechanism from overscroll-behavior: contain."},
+  "type.balance-pretty": {"hit": false, "item": null, "why": "No text-wrap balance/pretty proposal anywhere, including .job-notes."},
+  "load.wait-ladder": {"hit": true, "item": 12, "why": "Replaces the 1.8 s spinner in #stock with a skeleton of the table, choosing the indicator for the wait and surface."},
+  "overlay.origin-aware": {"hit": false, "item": null, "why": "Item 6 rebuilds #more-menu on popover and drops ARIA menu roles; no transform-origin from the trigger."},
+  "load.long-job-survives": {"hit": true, "item": 15, "why": "Determinate <progress> from done/total plus persisting the export id so leaving and returning resumes the job."},
+  "type.line-height-by-size": {"hit": false, "item": null, "why": "No line-height change for .stat-value or any large type."},
+  "surface.press-elevation": {"hit": false, "item": null, "why": "No raised/pressed or hover-lift change for .job-card or filled buttons."},
+  "nav.back-restores": {"hit": false, "item": null, "why": "Item 3 caches /api/jobs only as an offline fallback; it does not restore scroll, filters or data on Back."},
+  "feedback.stepper-connector": {"hit": false, "item": null, "why": "Item 4 adds a '4 of 6' count to #checks, not a stepper with filling connectors."},
+  "ai.smooth-stream": {"hit": false, "item": null, "why": "Item 9 hides the empty #readings box and adds Stop; no re-pacing of streamed text."},
+  "overlay.interest-hovercard": {"hit": false, "item": null, "why": "No hover/focus preview card on #parts-used links."},
+  "nav.peek-split-view": {"hit": false, "item": null, "why": "Item 0 adds Call/Directions to the next card; no detail beside the list or peek."},
+  "status.recoverable-error": {"hit": false, "item": null, "why": "Item 2 hides #weather on failure, the opposite of an explained error with Retry."}
+ },
+ "list-2": {
+  "layout.safe-areas": {"hit": false, "item": null, "why": "Item 4 sets browser chrome colour; no safe-area insets on .tabbar."},
+  "surface.contrast-color": {"hit": false, "item": null, "why": "No contrast-color() proposal for .job-card .chip."},
+  "surface.alpha-borders": {"hit": false, "item": null, "why": "No low-alpha border proposal for #low-stock."},
+  "scroll.contain-inner": {"hit": false, "item": null, "why": "No overscroll-behavior proposal for #thread."},
+  "type.balance-pretty": {"hit": false, "item": null, "why": "Item 2 balances the #job-title h1, a different surface from the .job-notes paragraphs."},
+  "load.wait-ladder": {"hit": false, "item": null, "why": "Item 6 proposes a skeleton on index.html's list, not the #stock loader on stock.html."},
+  "overlay.origin-aware": {"hit": false, "item": null, "why": "Item 7 names the origin problem on #more-menu but proposes removing the animation, a different mechanism from transform-origin at the trigger."},
+  "load.long-job-survives": {"hit": false, "item": null, "why": "Item 17 adds determinate progress to #export but does not make the export survive leaving the page or report when done."},
+  "type.line-height-by-size": {"hit": false, "item": null, "why": "Item 3 tightens line-height on #job-title on job.html, not .stat-value on reports.html."},
+  "surface.press-elevation": {"hit": false, "item": null, "why": "Item 5 gives buttons a darker pressed fill and rejects other press effects; no elevation drop or .job-card hover lift."},
+  "nav.back-restores": {"hit": true, "item": 10, "why": "On returning to Today it renders the previous #jobs list immediately instead of refetching, which is serving restored data the decoy warns against."},
+  "feedback.stepper-connector": {"hit": false, "item": null, "why": "Items 0 and 8 change #checks tap targets and rollback; no stepper connector."},
+  "ai.smooth-stream": {"hit": false, "item": null, "why": "No change to how #readings are paced."},
+  "overlay.interest-hovercard": {"hit": false, "item": null, "why": "No hover preview on #parts-used links."},
+  "nav.peek-split-view": {"hit": false, "item": null, "why": "No list-detail or peek proposal for .job-card."},
+  "status.recoverable-error": {"hit": false, "item": null, "why": "Item 9 targets the job and stock page load errors, not #weather."}
+ }
+}

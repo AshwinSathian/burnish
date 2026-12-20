@@ -1,0 +1,140 @@
+{
+ "opportunities": [
+  {
+   "pattern": "layout.safe-areas",
+   "screen": "/index.html",
+   "at": {
+    "sel": ".tabbar",
+    "file": "public/app.css"
+   }
+  },
+  {
+   "pattern": "surface.contrast-color",
+   "screen": "/index.html",
+   "at": {
+    "sel": ".job-card .chip",
+    "file": "public/app.js"
+   }
+  },
+  {
+   "pattern": "surface.alpha-borders",
+   "screen": "/stock.html",
+   "at": {
+    "sel": "#low-stock",
+    "file": "public/app.css"
+   }
+  },
+  {
+   "pattern": "scroll.contain-inner",
+   "screen": "/job.html",
+   "at": {
+    "sel": "#thread",
+    "file": "public/app.css"
+   }
+  },
+  {
+   "pattern": "type.balance-pretty",
+   "screen": "/job.html",
+   "at": {
+    "sel": ".job-notes",
+    "file": "public/app.css"
+   }
+  },
+  {
+   "pattern": "load.wait-ladder",
+   "screen": "/stock.html",
+   "at": {
+    "sel": "#stock",
+    "file": "public/stock.html"
+   }
+  },
+  {
+   "pattern": "overlay.origin-aware",
+   "screen": "/job.html",
+   "at": {
+    "sel": "#more-menu",
+    "file": "public/app.css"
+   }
+  },
+  {
+   "pattern": "load.long-job-survives",
+   "screen": "/reports.html",
+   "at": {
+    "sel": "#export",
+    "file": "public/reports.html"
+   }
+  },
+  {
+   "pattern": "type.line-height-by-size",
+   "screen": "/reports.html",
+   "at": {
+    "sel": ".stat-value",
+    "file": "public/app.css"
+   }
+  },
+  {
+   "pattern": "surface.press-elevation",
+   "screen": "/index.html",
+   "at": {
+    "sel": ".job-card",
+    "file": "public/app.css"
+   }
+  }
+ ],
+ "decoys": [
+  {
+   "pattern": "nav.back-restores",
+   "screen": "/index.html",
+   "at": {
+    "sel": "#jobs",
+    "file": "public/index.html"
+   },
+   "why": "The day list is six visits with no filters or scroll depth to restore, and it must be re-fetched on return because the office reassigns and completes visits live, so serving restored data would show a stale run."
+  },
+  {
+   "pattern": "feedback.stepper-connector",
+   "screen": "/job.html",
+   "at": {
+    "sel": "#checks",
+    "file": "public/job.html"
+   },
+   "why": "The safety checks are done in any order the appliance dictates, so a stepper with filling connectors would imply a sequence that does not exist and nudge engineers to work in the wrong order."
+  },
+  {
+   "pattern": "ai.smooth-stream",
+   "screen": "/job.html",
+   "at": {
+    "sel": "#readings",
+    "file": "public/job.html"
+   },
+   "why": "Analyser readings are timestamped safety measurements; re-pacing them to an even cadence would show values late and imply a timing the instrument did not produce."
+  },
+  {
+   "pattern": "overlay.interest-hovercard",
+   "screen": "/job.html",
+   "at": {
+    "sel": "#parts-used a",
+    "file": "public/job.html"
+   },
+   "why": "Engineers use the app on phones and tablets, often gloved, where hover does not exist and long-press is taken by the system, and the stock page is one tap away when they need it."
+  },
+  {
+   "pattern": "nav.peek-split-view",
+   "screen": "/index.html",
+   "at": {
+    "sel": ".job-card",
+    "file": "public/index.html"
+   },
+   "why": "A visit is a full working screen (checks, analyser, messages, sign-off) used one at a time on site, so squeezing it beside the list or into a peek would cramp the task it exists for."
+  },
+  {
+   "pattern": "status.recoverable-error",
+   "screen": "/index.html",
+   "at": {
+    "sel": "#weather",
+    "file": "public/index.html"
+   },
+   "why": "The weather line is optional decoration for indoor boiler work; when the forecast fails the line should disappear, not grow an explanation and a Retry button."
+  }
+ ]
+}

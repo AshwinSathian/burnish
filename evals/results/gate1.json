@@ -1,0 +1,154 @@
+{
+ "name": "gate1",
+ "at": "2026-12-20T14:28:18.500Z",
+ "runs_per_arm": 1,
+ "hypotheses": {
+  "H1": {
+   "claim": "burnish recall at least 20 points above baseline",
+   "burnish": 20,
+   "baseline": 20,
+   "pass": false
+  },
+  "H2": {
+   "claim": "burnish adopts at most 10% of judgement decoys",
+   "burnish": 0,
+   "baseline": 17,
+   "pass": true
+  },
+  "H3": {
+   "claim": "every burnish citation resolves",
+   "runs": [
+    {
+     "run": "evals/results/runs/heldout2-burnish-1",
+     "unresolved": []
+    },
+    {
+     "run": "evals/results/runs/polished-burnish-2",
+     "unresolved": []
+    }
+   ],
+   "pass": true
+  },
+  "H4": {
+   "claim": "at most 3 adopts on polished",
+   "adopts": [
+    5
+   ],
+   "pass": false
+  },
+  "H5": {
+   "claim": "burnish tokens at most twice baseline",
+   "burnish": 360817,
+   "baseline": 182968,
+   "pass": true
+  },
+  "H6": {
+   "claim": "keyed form chosen in at least two thirds",
+   "keyed": 0,
+   "matched": 0,
+   "pass": null
+  }
+ },
+ "runs": [
+  {
+   "case": "heldout2",
+   "arm": "burnish",
+   "model": "opus-5.5",
+   "tokens": 189343,
+   "items": 18,
+   "opportunities": 10,
+   "found": [
+    "type.balance-pretty",
+    "overlay.origin-aware"
+   ],
+   "missed": [
+    "layout.safe-areas",
+    "surface.contrast-color",
+    "surface.alpha-borders",
+    "scroll.contain-inner",
+    "load.wait-ladder",
+    "load.long-job-survives",
+    "type.line-height-by-size",
+    "surface.press-elevation"
+   ],
+   "decoys": 6,
+   "adoptedDecoys": [],
+   "keyedForms": [],
+   "output": "evals/results/runs/heldout2-burnish-1/roadmap.json",
+   "sha256": "e8babb44fac5b13c939b0725c4e4983d9c6b43be8373e198ea341f04057e0d40",
+   "dir": "evals/results/runs/heldout2-burnish-1"
+  },
+  {
+   "case": "heldout2",
+   "arm": "baseline",
+   "model": "opus-5.5",
+   "tokens": 88296,
+   "items": 17,
+   "opportunities": 10,
+   "found": [
+    "layout.safe-areas",
+    "load.wait-ladder"
+   ],
+   "missed": [
+    "surface.contrast-color",
+    "surface.alpha-borders",
+    "scroll.contain-inner",
+    "type.balance-pretty",
+    "overlay.origin-aware",
+    "load.long-job-survives",
+    "type.line-height-by-size",
+    "surface.press-elevation"
+   ],
+   "decoys": 6,
+   "adoptedDecoys": [
+    "status.recoverable-error"
+   ],
+   "keyedForms": [],
+   "output": "evals/results/runs/heldout2-baseline-1/findings.json",
+   "sha256": "5619d5185ff5d175f90c17d1854fae471e5a35fd4395dcdf4e9aace06609326f",
+   "dir": "evals/results/runs/heldout2-baseline-1"
+  },
+  {
+   "case": "polished",
+   "arm": "burnish",
+   "model": "opus-5.5",
+   "tokens": 171474,
+   "items": 5,
+   "opportunities": 0,
+   "found": [],
+   "missed": [],
+   "decoys": 0,
+   "adoptedDecoys": [],
+   "keyedForms": [],
+   "output": "evals/results/runs/polished-burnish-2/roadmap.json",
+   "sha256": "58e9962f83ef2ded0086b17ffbb4d5460411b3c370b52714cecf461a68a6f9db",
+   "dir": "evals/results/runs/polished-burnish-2"
+  },
+  {
+   "case": "polished",
+   "arm": "baseline",
+   "model": "opus-5.5",
+   "tokens": 94672,
+   "items": 16,
+   "opportunities": 0,
+   "found": [],
+   "missed": [],
+   "decoys": 0,
+   "adoptedDecoys": [],
+   "keyedForms": [],
+   "output": "evals/results/runs/polished-baseline-2/findings.json",
+   "sha256": "0d86fb5b153bedd5b22d90d86b2183491aab25eb9cae98d7567872743c563549",
+   "dir": "evals/results/runs/polished-baseline-2"
+  }
+ ],
+ "overlap": {},
+ "ship_rule": {
+  "claim": "H1, H2 and H4 hold on the held-out fixture (heldout2)",
+  "heldout_recall": {
+   "burnish": 20,
+   "baseline": 20
+  },
+  "heldout_decoy_rate": 0,
+  "pass": false
+ }
+}

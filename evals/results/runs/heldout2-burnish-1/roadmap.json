@@ -1,0 +1,1304 @@
+{
+ "generated": "2026-12-20T14:27:55.310Z",
+ "profile": {
+  "purpose": "Field app for Hollins & Pike gas engineers: see today's visits, work each visit (safety checks, flue gas readings, messages with the office, parts), complete it, check van stock and request restock, and export the monthly timesheet for payroll.",
+  "audience": "Gas/heating engineers on the road (e.g. Dan Fletcher, van VN21 KHT), using a phone at the customer's property several times a day; office staff sit on the other end of messages.",
+  "frequency": "daily",
+  "register": "utilitarian",
+  "platforms": [
+   "web"
+  ],
+  "input": [
+   "pointer",
+   "touch"
+  ],
+  "traits": [
+   "mutations",
+   "records"
+  ],
+  "core_verbs": [
+   {
+    "verb": "complete a visit (sends job sheet and safety record)",
+    "surface": "s92"
+   },
+   {
+    "verb": "tick safety checks during a visit",
+    "surface": "s113"
+   }
+  ],
+  "motion_character": null,
+  "declined": []
+ },
+ "house_rules": [
+  {
+   "topic": "motion",
+   "rule": "Hollins & Pike Field is a utilitarian field tool: no motion on controls, menus or navigation. The only motion is a spinner where it is the sole sign of work in progress.",
+   "from": [
+    "p8",
+    "r6",
+    "r15",
+    "r16"
+   ]
+  },
+  {
+   "topic": "feedback and messages",
+   "rule": "Every write that fails says what was not saved, in words beside the thing that failed, with Retry; nothing reverts silently. Messages to the office and restock requests show as sent only after the server confirms.",
+   "from": [
+    "p14",
+    "p16",
+    "p17",
+    "r40",
+    "r41",
+    "a7"
+   ]
+  },
+  {
+   "topic": "forms",
+   "rule": "Prefill from what the page already knows (shortfalls, codes, check states) and check part codes on leaving the field; keep submit buttons enabled and let the server's message stand as the last word.",
+   "from": [
+    "p12",
+    "p13",
+    "p10",
+    "p19",
+    "a4",
+    "r34"
+   ]
+  },
+  {
+   "topic": "lists and data",
+   "rule": "Van stock and the day's visits are small sets: filter in place by exact substring, show every column, keep the header in view; no saved views, density toggles, paging or fuzzy matching on part codes.",
+   "from": [
+    "p11",
+    "r23",
+    "r26",
+    "r27",
+    "r29",
+    "r31",
+    "r32"
+   ]
+  },
+  {
+   "topic": "navigation and state",
+   "rule": "Three real-link tabs on every screen, current tab marked without a weight change; deep links carry ?q= into Van stock and nothing more.",
+   "from": [
+    "a6",
+    "a2",
+    "r37",
+    "r38"
+   ]
+  },
+  {
+   "topic": "loading",
+   "rule": "Assume a weak mobile signal: show the last known list at once with its age, a static matched skeleton on the first load, live data for stock levels, and queue reversible visit writes when offline; Complete visit stays an online action.",
+   "from": [
+    "p9",
+    "p15",
+    "p18",
+    "r42",
+    "r12"
+   ]
+  },
+  {
+   "topic": "keyboard",
+   "rule": "Touch is primary; keyboard paths stay native (Escape closes More and returns focus) and there are no shortcuts or command palette to learn.",
+   "from": [
+    "p3",
+    "p7",
+    "r9"
+   ]
+  },
+  {
+   "topic": "emphasis",
+   "rule": "Emphasis budget is zero: the brand green marks the primary action and the current tab only; the safety checks and Complete visit get emphasis through larger targets and plain status lines, not decoration.",
+   "from": [
+    "p5",
+    "p7",
+    "p19",
+    "r3",
+    "r4"
+   ]
+  }
+ ],
+ "summary": "Hollins & Pike Field is a plain, sound phone tool for gas engineers, and most catalogue patterns do not fit it: 42 were rejected, mainly because its lists are small and its register is utilitarian. What it lacks sits around the visit itself, under a weak signal. The safety-check rows have dead tap zones and a failed tick reverts silently, a dropped connection shows 'Visit not found', and Complete visit only names the missing checks after the server refuses. The roadmap starts there (p5, p14, p16, p19), then fixes touch feedback (p3, p7), the blank Today load and refetch (p9, p15) and offline queueing for visit writes (p18, effort L). Smaller Van stock helpers follow. One motion change is a removal (p8). Nothing here was tested on engineers or real devices; the verify steps are the checks to run.",
+ "rows": [
+  {
+   "pattern": "list.no-dead-zones",
+   "verdict": "adopt",
+   "surface": "s113",
+   "form": "label-hit",
+   "because": "Ticking the six safety checks is a core verb of every visit, often with gloves or a dirty thumb; today the 10 px row padding and the 12 px gap beside the 22 px checkbox are dead, so a tap near the box does nothing. Making the whole row the label turns each check into a full-width target.",
+   "why_here": [
+    "s113.count_in_container",
+    "p.input",
+    "p.core_verbs"
+   ],
+   "cost": {
+    "a11y": "2.5.8 met with room to spare; rows must not overlap",
+    "effort": "S",
+    "risk": "the row's disabled state while saving must also cover the label"
+   },
+   "depends_on": [],
+   "verify": "On job.html?id=4181 at 390 px, tap the left padding and the gap beside each checkbox; each toggles its check and posts once.",
+   "tier": "foundation",
+   "grade": "C",
+   "motion": "none",
+   "asserted": false,
+   "id": "p5",
+   "step": "foundation",
+   "redteam": {
+    "proposal": "p5",
+    "any_product": "Specific to the six safety-check rows, a core verb, with their 10 px padding and 12 px gap.",
+    "subtraction": "Moving padding from li into label removes dead space rather than adding anything.",
+    "cost": "2.5.8 improves; upkeep is none.",
+    "conflict": "p14 changes the same checkboxes' behaviour, not their layout; compatible.",
+    "native": "A label for the checkbox is native; the change only widens it.",
+    "kit_trend": "No motion.",
+    "outcome": "keep"
+   },
+   "kind": "list",
+   "ids": [
+    "p5"
+   ],
+   "locations": [
+    {
+     "surface": "s113",
+     "where": "u5 #checks · public/job.html:47",
+     "file": "public/job.html:47"
+    }
+   ],
+   "build": "Measure: hover from the middle of one item to the next and watch for a frame with no hover; `document.elementFromPoint` on the gap should return an item, not the container. Convert `gap: 4px` on the list to `padding-block: 2px` on each item, or keep the gap and add `.item::after { content: \"\"; position: absolute; inset: 100% 0 auto; height: <gap>; }`. Keep the visual inset with an inner element or background-clip. Use the app's spacing tokens.",
+   "support": null
+  },
+  {
+   "pattern": "layout.input-capability-queries",
+   "verdict": "adopt",
+   "surface": "s0",
+   "form": "gated-hover",
+   "because": "Engineers use Hollins & Pike Field by touch on a phone, and six ungated :hover rules (job card border, .btn darkening, menu rows) stick after a tap, so a tapped Send or Complete visit stays dark as if still pressed. The mobile tab bar already cancels its hover by hand at app.css:197; one query replaces that patch.",
+   "why_here": [
+    "s0.hover_rules",
+    "s0.hover_gated",
+    "p.input"
+   ],
+   "cost": {
+    "a11y": "none; focus styles stay outside the query",
+    "effort": "S",
+    "risk": "touch laptops lose hover tint, which is acceptable"
+   },
+   "depends_on": [],
+   "verify": "In device emulation with touch, tap Send and a job card; no darkened or bordered hover state remains after release. With a mouse, hover still shows.",
+   "tier": "foundation",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p3",
+   "step": "foundation",
+   "redteam": {
+    "proposal": "p3",
+    "any_product": "Rests on this app's six ungated hover rules and its touch-first engineers; it also deletes the hand-written mobile hover cancel at app.css:197.",
+    "subtraction": "It is partly a subtraction: the tab bar override goes away.",
+    "cost": "No a11y criterion at risk; focus-visible stays outside the query.",
+    "conflict": "p7 depends on it, no fight.",
+    "native": "The media query is the native mechanism.",
+    "kit_trend": "No motion.",
+    "outcome": "keep"
+   },
+   "kind": "product",
+   "ids": [
+    "p3"
+   ],
+   "locations": [
+    {
+     "surface": "s0",
+     "where": "product",
+     "file": null
+    }
+   ],
+   "build": "Move hover rules into the query. Replace the default tap highlight (`-webkit-tap-highlight-color: transparent`) only together with a designed `:active` state (Rauno).",
+   "support": null
+  },
+  {
+   "pattern": "type.balance-pretty",
+   "verdict": "adopt",
+   "surface": "s138",
+   "form": "headings-balance",
+   "because": "Visit titles are customer and site names of very different lengths ('The Larches Care Home', 'Sunita & Paul Webb'); on a phone beside the More button they wrap with one orphaned word. Balancing the h1 keeps the name readable at a glance on arrival.",
+   "why_here": [
+    "s138.balanced",
+    "p.purpose"
+   ],
+   "cost": {
+    "a11y": "none",
+    "effort": "S",
+    "risk": "none; falls back to normal wrapping"
+   },
+   "depends_on": [],
+   "verify": "At 390 px open job.html?id=4182 and 4184; the h1 breaks into two even lines, not one line plus a single word.",
+   "tier": "foundation",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p2",
+   "step": "foundation",
+   "redteam": {
+    "pattern_note": "",
+    "proposal": "p2",
+    "any_product": "Seen on u6 mobile: 'Home' alone on the second line beside More.",
+    "subtraction": "None better; one declaration.",
+    "cost": "None; falls back to normal wrapping.",
+    "conflict": "Works with p1.",
+    "native": "text-wrap: balance is the native feature.",
+    "kit_trend": "Static; not a trend.",
+    "outcome": "keep"
+   },
+   "kind": "heading",
+   "ids": [
+    "p2"
+   ],
+   "locations": [
+    {
+     "surface": "s138",
+     "where": "u6 #job-title · public/job.html:22",
+     "file": "public/job.html:22"
+    }
+   ],
+   "build": "`h1, h2, h3, figcaption, blockquote { text-wrap: balance }` and `p, li { text-wrap: pretty }`, scoped away from editors and streaming regions.",
+   "support": "text-wrap: pretty limited (Chrome 117, Safari 26, no Firefox); balance widely available; checked 2026-12-20 on webstatus.dev; fallback: normal wrapping, no code needed."
+  },
+  {
+   "pattern": "type.line-height-by-size",
+   "verdict": "adopt",
+   "surface": "s138",
+   "form": "stepped",
+   "because": "Every heading inherits body line-height 1.5 from app.css:20, so a long visit title such as 'The Larches Care Home' or 'Sunita & Paul Webb' that wraps on the engineer's phone splits into two loose lines above the address. A heading step of about 1.2 keeps the customer name as one block.",
+   "why_here": [
+    "p.purpose",
+    "p.platforms",
+    "s138.balanced"
+   ],
+   "cost": {
+    "a11y": "1.4.12: no fixed heights on headings, so user spacing still fits",
+    "effort": "S",
+    "risk": "none; one rule on h1-h3"
+   },
+   "depends_on": [],
+   "verify": "At 390 px wide open job.html?id=4182; the two-line h1 lines sit about 1.2 apart and nothing clips with a user line-height of 1.5.",
+   "tier": "foundation",
+   "grade": "C",
+   "motion": "none",
+   "asserted": false,
+   "id": "p1",
+   "step": "foundation",
+   "redteam": {
+    "proposal": "p1",
+    "any_product": "Tied to visit titles that are customer and site names; the u6 mobile screenshot shows 'The Larches Care / Home' split by 1.5 leading.",
+    "subtraction": "Removing the inherited leading is the change itself; one rule on h1-h3.",
+    "cost": "1.4.12 holds since headings have no fixed height; no upkeep.",
+    "conflict": "Same surface as p2 but complementary: p2 sets where the line breaks, p1 sets the gap.",
+    "native": "No platform default sets heading leading.",
+    "kit_trend": "Static, no motion; not on the trend list.",
+    "outcome": "keep"
+   },
+   "kind": "heading",
+   "ids": [
+    "p1"
+   ],
+   "locations": [
+    {
+     "surface": "s138",
+     "where": "u6 #job-title · public/job.html:22",
+     "file": "public/job.html:22"
+    }
+   ],
+   "build": "Unitless values (Butterick: \"preferably without units\") on each type token so nested sizes recompute. Replace `height` on text containers with `min-height`. Use the app's own tokens where they exist.",
+   "support": null
+  },
+  {
+   "pattern": "surface.theme-color-chrome",
+   "verdict": "adapt",
+   "surface": "s0",
+   "form": "per-scheme",
+   "adapted": "One tag only, since there is no dark theme: <meta name=\"theme-color\" content=\"#0e5a4a\"> matching --brand.",
+   "because": "Hollins & Pike Field's top bar is solid brand green on every page, and on Android Chrome the white browser bar above it splits the header in two on the engineer's phone.",
+   "why_here": [
+    "s0.theme_color",
+    "s0.dark_theme"
+   ],
+   "values_from": [
+    "--brand"
+   ],
+   "cost": {
+    "a11y": "none",
+    "effort": "S",
+    "risk": "ignored by Firefox and possibly iOS Safari"
+   },
+   "depends_on": [],
+   "verify": "Open index.html in Chrome on Android (or devtools mobile); the browser bar is #0e5a4a and meets the top bar with no seam.",
+   "tier": "foundation",
+   "grade": "C",
+   "motion": "none",
+   "asserted": false,
+   "id": "p6",
+   "step": "foundation",
+   "redteam": {
+    "proposal": "p6",
+    "any_product": "Rests on the solid --brand top bar of this app on Android phones.",
+    "subtraction": "None; one meta tag.",
+    "cost": "None; ignored by Firefox and possibly iOS Safari.",
+    "conflict": "None.",
+    "native": "It is the native mechanism.",
+    "kit_trend": "No motion.",
+    "outcome": "keep"
+   },
+   "kind": "product",
+   "ids": [
+    "p6"
+   ],
+   "locations": [
+    {
+     "surface": "s0",
+     "where": "product",
+     "file": null
+    }
+   ],
+   "build": "Match the web manifest's `theme_color`, since the meta tag overrides it (Ben Frain). Use the header's colour token, not a literal.",
+   "support": "meta theme-color limited (Chrome Android 92, Safari 15; no Firefox), checked 2026-12-20 on webstatus.dev; fallback: the browser's default chrome, and on iOS 26 Safari the body background colour."
+  },
+  {
+   "pattern": "feedback.press-scale",
+   "verdict": "adapt",
+   "surface": "s92",
+   "form": "tint-only",
+   "adapted": "No transform: an :active fill of --brand-dark on .btn and #e8eef0 on .btn.quiet, applied outside the hover query so it shows on touch.",
+   "because": "Once hover is gated for touch, Hollins & Pike's Complete visit and Send buttons have no pressed state at all on the engineer's phone, and Complete visit is the one press that sends the job sheet and safety record. A darker fill while the thumb is down acknowledges the tap; a utilitarian field tool needs no squish.",
+   "why_here": [
+    "s92.press_feedback",
+    "s92.transition",
+    "p.input",
+    "p.register"
+   ],
+   "values_from": [
+    "--brand-dark"
+   ],
+   "cost": {
+    "a11y": "2.3.3 not engaged (no motion)",
+    "effort": "S",
+    "risk": "none"
+   },
+   "depends_on": [
+    "layout.input-capability-queries"
+   ],
+   "verify": "In touch emulation hold Complete visit on job.html?id=4181; the fill turns --brand-dark while held and returns on release.",
+   "tier": "feel",
+   "grade": "C",
+   "motion": "none",
+   "asserted": false,
+   "id": "p7",
+   "step": "feel",
+   "redteam": {
+    "proposal": "p7",
+    "any_product": "Rests on Complete visit, which sends the safety record, losing its only pressed cue once p3 gates hover.",
+    "subtraction": "Tint-only is the subtractive form: no transform.",
+    "cost": "No motion so 2.3.3 is not engaged.",
+    "conflict": "Depends on p3.",
+    "native": "Native buttons have a pressed state; these are styled .btn with background overridden, so they lost it.",
+    "kit_trend": "Not a squish kit; colour only.",
+    "outcome": "keep"
+   },
+   "kind": "button",
+   "ids": [
+    "p7"
+   ],
+   "locations": [
+    {
+     "surface": "s92",
+     "where": "u5 #complete · public/job.html:79",
+     "file": "public/job.html:79"
+    }
+   ],
+   "build": "Scale 0.96 (Rauno) to 0.98 (owner list), Emil's 0.97 between; never below 0.9 (Rauno: \"Don't scale buttons on press from 1 → 0.8\"). Press-in with no transition, so the acknowledgement lands on the pointer-down frame (owner: keep it fast); release 100 ms (NN/g: simple feedback about 100 ms) to 200 ms (Rauno: interactions no more than 200 ms). Animate `transform` only, so the hit area and layout never move. Use the app's own duration and easing tokens where they exist; put the scale in one custom property.",
+   "support": null
+  },
+  {
+   "pattern": "load.skeleton-layout-true",
+   "verdict": "adopt",
+   "surface": "s15",
+   "form": "static-matched",
+   "because": "Today's visits is the first screen an engineer opens each morning, and for the measured 1.5 s the list is a blank page under the heading with no sign it is loading. Six grey card shapes at the job-card size (time column, name, address) show the day is coming and hand off in place.",
+   "why_here": [
+    "s15.skeleton",
+    "s15.load_ms",
+    "p.frequency"
+   ],
+   "cost": {
+    "a11y": "4.1.3: aria-busy on #jobs, cleared when cards render",
+    "effort": "S",
+    "risk": "the skeleton must follow .job-card if its grid changes"
+   },
+   "depends_on": [],
+   "verify": "Throttle to Slow 3G and load index.html; six static placeholders at card size show, then cards replace them with no layout shift (CLS 0 in the performance panel).",
+   "tier": "feel",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p9",
+   "step": "feel",
+   "redteam": {
+    "proposal": "p9",
+    "any_product": "Rests on the measured 1.5 s blank Today list, the first screen of the engineer's day.",
+    "subtraction": "A plain 'Loading today's visits…' line would do much of it; the matched skeleton also prevents the shift when cards land, so keep it static.",
+    "cost": "aria-busy on #jobs; the skeleton follows .job-card.",
+    "conflict": "p15 shows cached data on return, so the skeleton covers only the first load of the day.",
+    "native": "No native equivalent.",
+    "kit_trend": "Static, no shimmer.",
+    "outcome": "keep"
+   },
+   "kind": "async",
+   "ids": [
+    "p9"
+   ],
+   "locations": [
+    {
+     "surface": "s15",
+     "where": "u1 body · public/index.html:33",
+     "file": "public/index.html:33"
+    }
+   ],
+   "build": "Build the skeleton from the real component with data stubbed (same grid, same line heights, text lines at realistic widths, image boxes with the real `aspect-ratio`), not a generic `<Skeleton/>`. Hide it from assistive tech (`aria-hidden`) and set `aria-busy=\"true\"` on the container. Show only after a short delay and keep it at least a minimum time (Vercel: show-delay 150 to 300 ms, minimum 300 to 500 ms) so it never flashes. Handoff crossfade 100 ms (NN/g simple feedback) to 200 ms (Rauno's interaction ceiling). Pulse or shimmer inside `prefers-reduced-motion: no-preference`. Use the app's own surface and radius tokens.",
+   "support": null
+  },
+  {
+   "pattern": "overlay.origin-aware",
+   "verdict": "adopt",
+   "surface": "s117",
+   "form": "instant",
+   "because": "The visit page's More menu (Call customer, Directions, Print job sheet) scales in from its own centre (app.css:113), so it blooms in mid-air rather than from the More button it hangs from. For a utilitarian field tool the cheaper correct fix is to drop the pop: the menu appears at once under the button, which also settles reduced motion for it.",
+   "why_here": [
+    "s117.origin",
+    "p.input",
+    "p.frequency"
+   ],
+   "cost": {
+    "a11y": "2.3.3 met by removing the motion; focus already moves into the menu on open",
+    "effort": "S",
+    "risk": "none"
+   },
+   "depends_on": [],
+   "verify": "Open More on job.html?id=4181; the menu is fully visible on the first frame with no scale, and focus is on Call customer.",
+   "tier": "feel",
+   "grade": "C",
+   "motion": "none",
+   "asserted": false,
+   "id": "p8",
+   "step": "feel",
+   "redteam": {
+    "proposal": "p8",
+    "any_product": "Rests on this menu's centre-origin pop at app.css:113.",
+    "subtraction": "It is a subtraction: delete the animation.",
+    "cost": "Settles 2.3.3 for the menu.",
+    "conflict": "Replaces p4.",
+    "native": "n/a",
+    "kit_trend": "Removes motion.",
+    "outcome": "keep"
+   },
+   "kind": "menu",
+   "ids": [
+    "p8"
+   ],
+   "locations": [
+    {
+     "surface": "s117",
+     "where": "u5 #more-menu · public/job.html:27",
+     "file": "public/job.html:27"
+    }
+   ],
+   "build": "Read the resolved placement from the positioner (Radix `--radix-popover-content-transform-origin`, Radix `data-side`, Floating UI `placement`) and map it to `transform-origin` on the edge facing the trigger. Enter with opacity and `scale()` starting at 0.9 (Emil's floor) to 0.97 (Emil's tooltip value), never 0. Duration 100 ms (NN/g simple feedback, research/02) to 180 ms (Emil: a 180 ms select \"feels more responsive\" than 400 ms), ease-out; exit shorter or fade-only. Use the app's own duration and easing tokens where they exist. Use CSS transitions with `@starting-style` so a fast close retargets mid-open.",
+   "support": "popover is Baseline newly available (2025-01-27) and @starting-style newly available (2024-08-06), checked 2026-12-20 on webstatus.dev; fallback: without @starting-style the popover opens instantly, which is an acceptable resting state."
+  },
+  {
+   "pattern": "load.optimistic",
+   "verdict": "adapt",
+   "surface": "s121",
+   "form": "local-optimistic",
+   "adapted": "The safety-check box already shows its new state natively; stop disabling it during the POST, and on failure revert it with an inline 'Not saved: <check>. Retry' line under the checks list instead of the silent flip back at job.html:124.",
+   "because": "Engineers tick six safety checks per visit and today each tick greys the box for the round trip, then on a failed request quietly unticks it (job.html:124). On a weak signal an engineer can walk away believing 'Flue integrity' was recorded when it was not, and Complete visit then fails with 409. The tick should stay instant and a failure must be said in words.",
+   "why_here": [
+    "s121.optimistic",
+    "s121.pending_state",
+    "p.core_verbs",
+    "p.audience"
+   ],
+   "cost": {
+    "a11y": "4.1.3: failure announced in a polite status region; 1.4.1: message in text",
+    "effort": "S",
+    "risk": "two quick toggles of one check can race; send the latest state per check"
+   },
+   "depends_on": [],
+   "verify": "Block /api/jobs/*/checks in devtools, tick Burner pressure on job.html?id=4181; it stays enabled, reverts, and 'Not saved: Burner pressure. Retry' appears; Retry with the block removed saves it.",
+   "tier": "flow",
+   "grade": "C",
+   "motion": "none",
+   "asserted": false,
+   "id": "p14",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p14",
+    "any_product": "Rests on job.html:124's silent rollback of a safety record tick.",
+    "subtraction": "Removing the disable during POST is part of it.",
+    "cost": "4.1.3 polite status; race per check handled by sending latest state.",
+    "conflict": "p18 builds on it.",
+    "native": "The checkbox's own state is native; the failure message is the addition.",
+    "kit_trend": "No motion.",
+    "outcome": "keep"
+   },
+   "kind": "async",
+   "ids": [
+    "p14"
+   ],
+   "locations": [
+    {
+     "surface": "s121",
+     "where": "u5 #c0",
+     "file": null
+    }
+   ],
+   "build": "React: `const [optimistic, addOptimistic] = useOptimistic(value, reducer)` called inside `startTransition` or an Action prop, with a `try/catch` that sets an error message. TanStack Query: in `onMutate` cancel in-flight queries, snapshot, write the cache; restore in `onError`; invalidate in `onSettled` (\"Always refetch after error or success\"). Use reducers or updaters, not fixed values, so rapid repeats compute from the latest state (React docs). Keep the server mutation under 500 ms where you can (Vercel). Rollback message near the control, not only a toast.",
+   "support": null
+  },
+  {
+   "pattern": "status.recoverable-error",
+   "verdict": "adopt",
+   "surface": "s120",
+   "form": "request-failure",
+   "because": "If the visit request fails for any reason, including no signal, the visit page says 'Visit not found' with the raw error, and the engineer standing at the door loses the gate code, phone number and checks with no way back but the browser. The failure should say the visit could not be loaded, whether because offline, and offer Retry in place.",
+   "why_here": [
+    "s120.error_generic",
+    "s120.error_retry",
+    "p.audience"
+   ],
+   "cost": {
+    "a11y": "4.1.3: role=alert on the failure; 3.3.3",
+    "effort": "S",
+    "risk": "a real 404 must still read as not found"
+   },
+   "depends_on": [],
+   "verify": "Set devtools offline and load job.html?id=4181; the page says it could not load the visit because there is no connection and shows Retry; going online and pressing Retry loads it.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p16",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p16",
+    "any_product": "Rests on 'Visit not found' showing for any failure, including no signal at a customer's door.",
+    "subtraction": "None.",
+    "cost": "role=alert; real 404 still reads not found.",
+    "conflict": "p18 depends on it for the offline wording.",
+    "native": "n/a",
+    "kit_trend": "No motion.",
+    "outcome": "keep"
+   },
+   "kind": "message",
+   "ids": [
+    "p16",
+    "p17"
+   ],
+   "locations": [
+    {
+     "surface": "s120",
+     "where": "u5 body",
+     "file": null
+    },
+    {
+     "surface": "s32",
+     "where": "u2 body",
+     "file": null
+    }
+   ],
+   "build": "Map error classes to messages: validation goes to the field; a 4xx with a known fix names the fix; 5xx and network say \"Couldn't save your changes. Your text is still here.\" with Retry. Retries reuse an idempotency key. On submit, move focus to the error summary (GOV.UK). Write messages as what to do next, in the product's voice.",
+   "support": null
+  },
+  {
+   "pattern": "load.stale-while-revalidate",
+   "verdict": "adopt",
+   "surface": "s15",
+   "form": "timestamp",
+   "because": "The engineer returns to Today's visits after every job, and each return blanks the list for 1.5 s while it refetches the same six visits. Rendering the last list at once with 'Updated 13:42' and replacing it in place when fresh data lands keeps the next address on screen; the timestamp matters because the office can reschedule a visit during the day.",
+   "why_here": [
+    "s15.load_ms",
+    "s15.skeleton",
+    "p.frequency",
+    "p.audience"
+   ],
+   "cost": {
+    "a11y": "4.1.3: announce only when the list changed",
+    "effort": "S",
+    "risk": "a completed visit must show as done on return, so the cache updates after Complete visit"
+   },
+   "depends_on": [
+    "load.skeleton-layout-true"
+   ],
+   "verify": "Open Today, open a visit, go back with Slow 3G throttling; the previous list shows immediately with an Updated time, and swaps in place when the request finishes.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p15",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p15",
+    "any_product": "Rests on the engineer returning to Today after each of six visits.",
+    "subtraction": "HTTP stale-while-revalidate alone would not show the Updated time the office reschedules need.",
+    "cost": "Cache must reflect Complete visit.",
+    "conflict": "Works with p9.",
+    "native": "bfcache would restore the page on Back in many cases; the explicit cache covers tab-bar navigation too.",
+    "kit_trend": "No motion.",
+    "outcome": "keep"
+   },
+   "kind": "async",
+   "ids": [
+    "p15"
+   ],
+   "locations": [
+    {
+     "surface": "s15",
+     "where": "u1 body · public/index.html:33",
+     "file": "public/index.html:33"
+    }
+   ],
+   "build": "With a query library, set `staleTime` per resource and render data whenever present; show `isFetching` as a small header indicator, never a skeleton. Over HTTP: `Cache-Control: max-age=1, stale-while-revalidate=59` serves the cache for 60 s while revalidating after the first (web.dev example); add `stale-if-error` to serve cache on 500 to 504 (RFC 5861). New rows from a refresh arrive without moving the row under the pointer (insert above the fold with an indicator, or hold behind a \"New items\" control).",
+   "support": null
+  },
+  {
+   "pattern": "status.offline-queue",
+   "verdict": "adapt",
+   "surface": "s0",
+   "form": "banner-and-queue",
+   "adapted": "Scoped to the visit page: cache each of today's visits for reading offline (notes, phone, checks), queue safety-check ticks and office messages in an outbox with a pending mark, flush on the online event, and keep Complete visit online-only with a line saying it will be available when back online.",
+   "because": "Hollins & Pike engineers work inside customers' homes, plant rooms and rural villages such as Heptonstall and Mytholm, where signal drops mid-visit. Today every check tick and message fails on a dropped connection; the checks are reversible, one engineer owns each visit, and they replay safely, so they can wait for the signal. Completing the visit sends the safety record and stays a live action.",
+   "why_here": [
+    "p.platforms",
+    "p.traits",
+    "p.audience",
+    "p.frequency"
+   ],
+   "cost": {
+    "a11y": "4.1.3: announce offline and back online; pending marks in text, not colour",
+    "effort": "L",
+    "risk": "replay must be idempotent per check; a check changed by the office while offline needs last-write-wins"
+   },
+   "depends_on": [
+    "load.optimistic",
+    "status.recoverable-error"
+   ],
+   "verify": "Open job.html?id=4181, go offline in devtools, tick two checks and send a message; a banner says offline, each item is marked pending; go online and both checks and the message reach the server once.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p18",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p18",
+    "any_product": "Rests on gas engineers inside plant rooms and rural villages and on one-owner visits.",
+    "subtraction": "The read-only cache of today's visits alone would carry much of the value; queuing checks and messages adds the rest. Kept scoped to the visit page.",
+    "cost": "Effort L; idempotent replay; 4.1.3 for offline/online.",
+    "conflict": "Depends on p14 and p16.",
+    "native": "No native offline for this app; a service worker is needed.",
+    "kit_trend": "No motion.",
+    "outcome": "keep"
+   },
+   "kind": "product",
+   "ids": [
+    "p18"
+   ],
+   "locations": [
+    {
+     "surface": "s0",
+     "where": "product",
+     "file": null
+    }
+   ],
+   "build": "Outbox in IndexedDB with an idempotency key per write; replay in order; mark items pending until acknowledged. Treat `navigator.onLine` as a hint (true means a network interface exists, not that the server is reachable) and confirm with the failed request itself.",
+   "support": "background-sync limited (Chromium only), checked 2026-12-20 on webstatus.dev; fallback: flush the outbox on the `online` event and on next app load"
+  },
+  {
+   "pattern": "form.smart-defaults",
+   "verdict": "adapt",
+   "surface": "s22",
+   "form": "typical-value",
+   "adapted": "Each line in the Below minimum box gets a 'Request' action that fills Request restock with that part's code and the shortfall (minimum minus on van) as Quantity.",
+   "because": "Van stock already lists the four parts below minimum with '0 of 2' counts right above the restock form, yet requesting them means retyping each code and working out the quantity. The page knows both values; filling them leaves the engineer to confirm and send.",
+   "why_here": [
+    "p.purpose",
+    "p.frequency",
+    "p.audience"
+   ],
+   "cost": {
+    "a11y": "3.3.2: prefilled fields keep their labels; focus moves to Quantity after filling",
+    "effort": "S",
+    "risk": "none; the engineer still presses Send request"
+   },
+   "depends_on": [],
+   "verify": "On stock.html press Request on Flame sensing electrode (0 of 2); Part code reads BX-5114068 and Quantity 2, with focus in Quantity.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p13",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p13",
+    "any_product": "Rests on the Below minimum box with exact shortfalls on the same page as the form.",
+    "subtraction": "None better.",
+    "cost": "Labels stay; focus moves to Quantity.",
+    "conflict": "None.",
+    "native": "n/a",
+    "kit_trend": "No motion.",
+    "outcome": "keep"
+   },
+   "kind": "form",
+   "ids": [
+    "p13"
+   ],
+   "locations": [
+    {
+     "surface": "s22",
+     "where": "u2 #restock-form · public/stock.html:33",
+     "file": "public/stock.html:33"
+    }
+   ],
+   "build": "Set `defaultValue` from locale (`Intl` and the Accept-Language header), the account record or a per-user last-used store; never default a checkbox that gives consent or adds cost; make every default visible and editable, not hidden in a collapsed section.",
+   "support": null
+  },
+  {
+   "pattern": "search.zero-results",
+   "verdict": "adapt",
+   "surface": "s18",
+   "form": "create-it",
+   "adapted": "The no-match row ('No parts match …') gains one action, 'Request from stores', which scrolls to Request restock with the typed text in Part code when it matches a known code from the datalist.",
+   "because": "When an engineer filters Van stock for a part and it is not on the van, the next move is always to ask stores for it, and today the dead-end row leaves them to scroll down and retype the code. The Request restock form is already on the same page.",
+   "why_here": [
+    "p.purpose",
+    "p.audience"
+   ],
+   "cost": {
+    "a11y": "4.1.3: the no-match row is announced as status; the action is a real button",
+    "effort": "S",
+    "risk": "a free-text name must not be pasted into Part code as if it were a code"
+   },
+   "depends_on": [],
+   "verify": "On stock.html type 'GW-9999'; the row says no parts match and offers Request from stores; activating it focuses Part code with GW-9999 filled.",
+   "tier": "flow",
+   "grade": "R",
+   "motion": "none",
+   "asserted": false,
+   "id": "p10",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p10",
+    "any_product": "Ties a no-match in this van's stock to this page's own restock form.",
+    "subtraction": "Could just say 'Request it below'; the prefill saves retyping a code like BX-5114068 on a phone.",
+    "cost": "4.1.3 status; a name must not be pasted as a code.",
+    "conflict": "Shares the restock form with p12 and p13; all fill or check the same fields, no fight.",
+    "native": "datalist already offers codes but not from the filter.",
+    "kit_trend": "No motion.",
+    "outcome": "keep"
+   },
+   "kind": "search",
+   "ids": [
+    "p10"
+   ],
+   "locations": [
+    {
+     "surface": "s18",
+     "where": "u2 #filter · public/stock.html:73",
+     "file": "public/stock.html:73"
+    }
+   ],
+   "build": "Keep the query in the field. Distinguish loading, zero and error states in code. Ask the backend for a spelling suggestion and for counts with each filter removed; show only suggestions that return results. Log zero-result queries; they feed search.typo-tolerance aliases.",
+   "support": null
+  },
+  {
+   "pattern": "form.validation-timing",
+   "verdict": "adopt",
+   "surface": "s22",
+   "form": "blur-then-live",
+   "because": "The Request restock form is novalidate with no client checks, so an engineer who types a part code with a slip or a quantity over 50 only learns it from the server after pressing Send request. Checking Part code against the van's own code list on leaving the field, and clearing the message as it is fixed, catches the slip while the engineer is still on the field.",
+   "why_here": [
+    "s22.validates_on",
+    "s22.required",
+    "p.audience"
+   ],
+   "cost": {
+    "a11y": "3.3.1 and 3.3.3 with aria-describedby on each field; no focus moves on blur",
+    "effort": "S",
+    "risk": "codes not on the van but valid at stores must still be allowed, so an unknown code warns rather than blocks"
+   },
+   "depends_on": [],
+   "verify": "On stock.html type 'BX-511' in Part code and tab out; a message under the field says it is not a known code; completing it to BX-5114068 clears the message on that keystroke.",
+   "tier": "flow",
+   "grade": "R",
+   "motion": "none",
+   "asserted": false,
+   "id": "p12",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p12",
+    "any_product": "Rests on this restock form being novalidate with a known code list.",
+    "subtraction": "Removing novalidate would get native required and min/max messages; narrower but generic. Blur check against the code list is the specific value.",
+    "cost": "3.3.1, aria-describedby; unknown codes warn only.",
+    "conflict": "p13 fills fields that then validate, fine.",
+    "native": "Native constraint validation covers qty range; the code check is not native.",
+    "kit_trend": "No motion.",
+    "outcome": "keep"
+   },
+   "kind": "form",
+   "ids": [
+    "p12"
+   ],
+   "locations": [
+    {
+     "surface": "s22",
+     "where": "u2 #restock-form · public/stock.html:33",
+     "file": "public/stock.html:33"
+    }
+   ],
+   "build": "Track touched per field; on blur of a touched, non-empty field run the check and set `aria-invalid=\"true\"` plus an `aria-describedby` message next to the field; once a field is invalid, run the check on `input` and clear as soon as it passes. In react-hook-form the nearest mode is `mode: 'onTouched'` (first check on blur, then on every change); it also flags an empty required field on blur, so in long forms leave the required rule to submit. Elsewhere use the library's equivalent. Server checks (username taken) debounce and show nothing until the reply. Keep the submit-time pass (form.focus-first-error) for the fields never visited.",
+   "support": null
+  },
+  {
+   "pattern": "table.frozen-header-id",
+   "verdict": "adopt",
+   "surface": "s30",
+   "form": "sticky-header",
+   "because": "The Van stock table runs 18 rows, longer than a screen, with two bare numeric columns side by side: On van and Minimum. Once the header scrolls away an engineer checking whether there is a spare fan assembly can read '1  1' without knowing which is which.",
+   "why_here": [
+    "s30.rows",
+    "s30.frozen_header",
+    "p.audience"
+   ],
+   "cost": {
+    "a11y": "2.4.11: scroll-padding so focused rows are not hidden under the header; real th with scope",
+    "effort": "S",
+    "risk": "the sticky header must sit below nothing on mobile, since the top bar does not stick"
+   },
+   "depends_on": [],
+   "verify": "On stock.html at 1440 and 390 px, scroll to Compression olives; the Part / On van / Minimum header stays visible at the top.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p11",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p11",
+    "any_product": "Rests on two bare numeric columns On van and Minimum over 18 rows.",
+    "subtraction": "Could hide Minimum on desktop too, but the minimum is what tells the engineer what to restock.",
+    "cost": "2.4.11 scroll-padding.",
+    "conflict": "None.",
+    "native": "position: sticky is native.",
+    "kit_trend": "No motion.",
+    "outcome": "keep"
+   },
+   "kind": "table",
+   "ids": [
+    "p11"
+   ],
+   "locations": [
+    {
+     "surface": "s30",
+     "where": "u2 table",
+     "file": null
+    }
+   ],
+   "build": "Give the table a scroll container (`overflow: auto` with a max height) so sticky resolves against it, not the page; sticky resolves against the nearest ancestor with a scrolling mechanism, so a stray `overflow: hidden` on a wrapper silently breaks it (MDN). Opaque background on sticky cells, `z-index` above body cells, the corner cell above both. Set `scroll-padding-top` to the header height and `scroll-padding-inline-start` to the frozen column width (WCAG technique C43). Logical properties so the ID column pins to the right in RTL.",
+   "support": null
+  }
+ ],
+ "off_catalogue": [
+  {
+   "pattern": "off-catalogue",
+   "verdict": "adapt",
+   "surface": "s92",
+   "is": "Complete visit shows how many safety checks remain and names them before it is pressed, instead of only after the server refuses.",
+   "avoid": "Disabling the button with no reason given; blocking completion on checks that the server does not require.",
+   "form": "readiness-line",
+   "motion": "none",
+   "adapted": "Under 'Finish visit', a live line '2 checks left: Flue integrity, Safety devices' that updates on each tick and reads 'All checks done' at six of six; the button stays enabled and still shows the server's 409 message if pressed early.",
+   "because": "Completing the visit is the engineer's core verb, and the server refuses it with 409 'Finish these checks first' when any of the six safety checks is unticked. On a phone the checks list is two screens above Finish visit, so the engineer only learns what is missing after pressing. The page already has the check states, so it can say so where the engineer is about to press.",
+   "why_here": [
+    "p.core_verbs",
+    "s92.press_feedback",
+    "p.audience"
+   ],
+   "cost": {
+    "a11y": "4.1.3: the line is a polite status; 1.4.1 text not colour",
+    "effort": "S",
+    "risk": "the client list of required checks must match the server's"
+   },
+   "depends_on": [],
+   "verify": "On job.html?id=4181 with 4 of 6 ticked, Finish visit reads '2 checks left: …'; tick both and it reads 'All checks done'; Complete visit then succeeds.",
+   "tier": "flow",
+   "grade": "J",
+   "asserted": false,
+   "id": "p19",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p19",
+    "any_product": "Rests on the server's 409 'Finish these checks first' for this app's six checks.",
+    "subtraction": "Disabling the button would be shorter but silent; the line says why.",
+    "cost": "Polite status.",
+    "conflict": "None.",
+    "native": "n/a",
+    "kit_trend": "Off-catalogue, no motion.",
+    "outcome": "keep"
+   }
+  },
+  {
+   "pattern": "off-catalogue",
+   "verdict": "adapt",
+   "surface": "s53",
+   "is": "A long-running export shows determinate progress from the server's done and total counts instead of an indefinite spinner.",
+   "avoid": "Inventing an estimate the server does not give; a progress bar that jumps backwards.",
+   "form": "percent-done",
+   "motion": "micro",
+   "adapted": "The export status shows 'Building export: 23 of 63 job sheets' with a native <progress> element, updated on each 2 s poll from /api/exports/:id, which already returns done and total.",
+   "because": "Reports' payroll export says 'Keep this page open, it can take a minute' over a spinner, while the server already reports done of total on every poll. An engineer finishing paperwork in the van before the 24th can see whether to wait or come back.",
+   "why_here": [
+    "s53.pending_state",
+    "s53.optimistic",
+    "p.audience"
+   ],
+   "values_from": [
+    "--brand"
+   ],
+   "cost": {
+    "a11y": "4.1.3: progress has an accessible name; announce completion once",
+    "effort": "S",
+    "risk": "none"
+   },
+   "depends_on": [],
+   "verify": "On reports.html press Build export; the status shows a progress bar and 'n of 63' rising on each poll, then Download export.",
+   "tier": "flow",
+   "grade": "J",
+   "asserted": false,
+   "id": "p20",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p20",
+    "any_product": "Rests on /api/exports already returning done and total for the payroll export.",
+    "subtraction": "Could just print 'n of 63' without a bar; the native progress element is no more code.",
+    "cost": "Accessible name on progress.",
+    "conflict": "None.",
+    "native": "<progress> is native.",
+    "kit_trend": "Off-catalogue; micro only from the native bar filling; rare surface.",
+    "outcome": "keep"
+   }
+  }
+ ],
+ "rejected": [
+  {
+   "id": "r1",
+   "pattern": "type.hierarchy-roles",
+   "surface": "s10",
+   "reason": "evidence-thin",
+   "because": "Hollins & Pike Field already runs a short scale (h1 1.65rem, h2 1.15rem, body 1rem, stat values 2.5rem) and the Today, Van stock and visit screenshots read in a clear order: customer name, card heading, body. Nothing competes."
+  },
+  {
+   "id": "r2",
+   "pattern": "type.tracking-by-size",
+   "surface": "s10",
+   "reason": "native-does-it",
+   "because": "The app sets system-ui, whose SF and Segoe faces already track by size; the largest heading is 26 px and there are no uppercase labels in Hollins & Pike Field to open up."
+  },
+  {
+   "id": "r3",
+   "pattern": "type.three-text-levels",
+   "surface": "s75",
+   "reason": "evidence-thin",
+   "because": "The office notes on a visit (gate codes, dogs, sign-in rules) are primary content the engineer must read, so they rightly take --ink; secondary text already uses --ink-2. A third level would only fade information the engineer needs on the doorstep."
+  },
+  {
+   "id": "r4",
+   "pattern": "type.text-box-trim",
+   "surface": "s57",
+   "reason": "evidence-thin",
+   "because": "Hollins & Pike buttons are 44 px flex-centred with system-ui, whose vertical metrics are even; the Complete visit and Send labels sit centred in the screenshots."
+  },
+  {
+   "id": "r5",
+   "pattern": "layout.optical-alignment",
+   "surface": "s110",
+   "reason": "evidence-thin",
+   "because": "The three tab icons are symmetric stroke glyphs (calendar, box, bar chart) and sit centred over their labels in the mobile screenshots of Hollins & Pike Field; there is no play or arrow glyph to correct."
+  },
+  {
+   "id": "r6",
+   "pattern": "motion.tokens",
+   "surface": "s0",
+   "reason": "cost-exceeds-gain",
+   "because": "The whole app has two animations (the More menu pop and the loading spinner); a token file for a utilitarian field tool with two values is ceremony."
+  },
+  {
+   "id": "r7",
+   "pattern": "i18n.locale-format",
+   "surface": "s44",
+   "reason": "evidence-thin",
+   "because": "Hours, visits and miles on Reports are small integers (113, 63, 537) for one UK firm, and fmtDate already formats with en-GB; there is no second locale to serve."
+  },
+  {
+   "id": "r8",
+   "pattern": "list.no-dead-zones",
+   "surface": "s13",
+   "reason": "conflict",
+   "because": "The Today visit cards are deliberately separate bordered cards 12 px apart, each a 44 px+ touch target; the gap is what separates one customer from the next."
+  },
+  {
+   "id": "r9",
+   "pattern": "overlay.anchor-positioning",
+   "surface": "s117",
+   "reason": "cost-exceeds-gain",
+   "because": "The visit's More menu is placed by plain CSS (absolute, right 0, below the button) with no JS measuring, and the button always sits at the top right of the visit header, so there is no edge to flip from."
+  },
+  {
+   "id": "r10",
+   "pattern": "scroll.contain-inner",
+   "surface": "s116",
+   "reason": "cost-exceeds-gain",
+   "because": "On the engineer's phone the 280 px message thread fills much of the screen in a long visit page; with contain, a swipe that starts on the thread stops dead at its end instead of carrying on down to Parts and Finish visit. Chaining is the right behaviour here."
+  },
+  {
+   "id": "r11",
+   "pattern": "scroll.contain-inner",
+   "surface": "s115",
+   "reason": "cost-exceeds-gain",
+   "because": "Same as the thread: the 220 px analyser log sits mid-page on the visit screen, and the engineer expects a swipe there to keep scrolling toward Messages and Finish visit."
+  },
+  {
+   "id": "r12",
+   "pattern": "feedback.anti-flicker-guard",
+   "surface": "s15",
+   "reason": "cost-exceeds-gain",
+   "because": "Every Hollins & Pike data load measured 1.5 s, and on a van's mobile signal they will be slower still; a show-delay would only add dead time before the engineer sees anything."
+  },
+  {
+   "id": "r13",
+   "pattern": "feedback.confirm-on-control",
+   "surface": "s16",
+   "reason": "evidence-thin",
+   "because": "After a restock request the Van stock form already prints 'Requested 2 × Pressure sensor.' directly under Send request and resets, so the confirmation is beside the control already."
+  },
+  {
+   "id": "r14",
+   "pattern": "feedback.confirm-on-control",
+   "surface": "s91",
+   "reason": "conflict",
+   "because": "Sending a message to the office appends the engineer's own bubble to the thread and clears the field; the new message is the confirmation, and a 'Sent' label on the button would say it twice."
+  },
+  {
+   "id": "r15",
+   "pattern": "feedback.selection-glide",
+   "surface": "s100",
+   "reason": "frequency",
+   "because": "The Today, Van stock and Reports tab bar is on every screen and each tab is a separate HTML page load, so there is no persisting indicator to slide and a constant surface takes no motion."
+  },
+  {
+   "id": "r16",
+   "pattern": "feedback.number-roll",
+   "surface": "s11",
+   "reason": "no-surface",
+   "because": "The 08:00-style visit times on Today are appointment slots from the server; they never change while the engineer watches."
+  },
+  {
+   "id": "r17",
+   "pattern": "overlay.search-expand",
+   "surface": "s18",
+   "reason": "conflict",
+   "because": "On Van stock, finding a part by name or code is the main task, and the filter is rightly an always-visible field; collapsing it behind a button would add a tap every time an engineer checks for a part."
+  },
+  {
+   "id": "r18",
+   "pattern": "list.partial-update",
+   "surface": "s30",
+   "reason": "evidence-thin",
+   "because": "The Van stock filter runs in memory over 18 parts and repaints the table on each keystroke with no fetch, so there is no pending period to show."
+  },
+  {
+   "id": "r19",
+   "pattern": "load.skeleton-layout-true",
+   "surface": "s51",
+   "reason": "frequency",
+   "because": "Reports is opened about once a month for payroll and already shows '–' in each stat card while loading; a matched skeleton is a second layout to maintain for a rare screen."
+  },
+  {
+   "id": "r20",
+   "pattern": "surface.scrollability-hints",
+   "surface": "s116",
+   "reason": "evidence-thin",
+   "because": "The visit message thread holds a few messages per job and scrolls to the latest on load, and the analyser log fills top-down as readings arrive; neither hides content an engineer would miss."
+  },
+  {
+   "id": "r21",
+   "pattern": "start.sample-data",
+   "surface": "s0",
+   "reason": "no-surface",
+   "because": "Hollins & Pike Field opens on visits the office has already dispatched to the engineer; there is no blank workspace, and a sample visit or part could be mistaken for a real job or safety record."
+  },
+  {
+   "id": "r22",
+   "pattern": "start.contextual-tips",
+   "surface": "s0",
+   "reason": "frequency",
+   "because": "Engineers work these same three screens every day; a tip on the visit page would interrupt a person standing in a customer's kitchen. Unclear controls should be relabelled instead."
+  },
+  {
+   "id": "r23",
+   "pattern": "search.autocomplete",
+   "surface": "s18",
+   "reason": "evidence-thin",
+   "because": "Van stock holds 18 lines and the filter already narrows the table on each keystroke; a suggestion list over 18 parts adds a layer for nothing."
+  },
+  {
+   "id": "r24",
+   "pattern": "search.recents",
+   "surface": "s18",
+   "reason": "evidence-thin",
+   "because": "The Van stock filter is a filter over a visible 18-row table, so the table itself is the memory."
+  },
+  {
+   "id": "r25",
+   "pattern": "search.scope",
+   "surface": "s18",
+   "reason": "evidence-thin",
+   "because": "The filter searches one thing, this van's parts, and its placeholder already says 'Filter by name or code'."
+  },
+  {
+   "id": "r26",
+   "pattern": "search.typo-tolerance",
+   "surface": "s18",
+   "reason": "conflict",
+   "because": "Half of what engineers type into the Van stock filter is part codes such as BX-5114068, where a one-edit match is a different part; with 18 lines exact substring matching is the safe choice."
+  },
+  {
+   "id": "r27",
+   "pattern": "table.saved-views",
+   "surface": "s30",
+   "reason": "evidence-thin",
+   "because": "Van stock is one 18-row table with a single text filter; there is no combination of filters worth naming."
+  },
+  {
+   "id": "r28",
+   "pattern": "table.frozen-header-id",
+   "surface": "s49",
+   "reason": "frequency",
+   "because": "The Reports By day table is read once a month at payroll time and its four columns are labelled clearly enough; pinning adds nothing for a rare screen."
+  },
+  {
+   "id": "r29",
+   "pattern": "table.columns-persisted",
+   "surface": "s30",
+   "reason": "evidence-thin",
+   "because": "Van stock has three columns and every engineer needs all three; there is nothing to hide."
+  },
+  {
+   "id": "r30",
+   "pattern": "table.inline-edit",
+   "surface": "s30",
+   "reason": "evidence-thin",
+   "because": "Van stock counts come from the stores system and change when parts are allocated to visits; the engineer's way to change them is the restock request, not editing a cell."
+  },
+  {
+   "id": "r31",
+   "pattern": "table.density-toggle",
+   "surface": "s30",
+   "reason": "register",
+   "because": "A utilitarian touch tool used on phones by engineers; compact rows would shrink touch targets and nobody spends hours in this table."
+  },
+  {
+   "id": "r32",
+   "pattern": "table.paging-model",
+   "surface": "s30",
+   "reason": "evidence-thin",
+   "because": "One van carries about 18 lines; the whole list fits on one page."
+  },
+  {
+   "id": "r33",
+   "pattern": "table.mobile-labels",
+   "surface": "s30",
+   "reason": "evidence-thin",
+   "because": "On a phone Van stock already drops the Minimum column (hide-sm) and keeps Part and On van, which read fine at 390 px in the mobile screenshot."
+  },
+  {
+   "id": "r34",
+   "pattern": "form.focus-first-error",
+   "surface": "s22",
+   "reason": "cost-exceeds-gain",
+   "because": "Request restock has two required fields, both on screen with the Send button; once errors show beside the fields there is no off-screen first error to jump to."
+  },
+  {
+   "id": "r35",
+   "pattern": "form.paste-friendly",
+   "surface": "s19",
+   "reason": "evidence-thin",
+   "because": "Nothing in Hollins & Pike Field blocks paste, and part codes keep their dash and case, so there is nothing to normalise safely."
+  },
+  {
+   "id": "r36",
+   "pattern": "form.otp",
+   "surface": "s19",
+   "reason": "no-surface",
+   "because": "#r-code is a stores part code (VA-0020135), not a one-time code; the app has no sign-in step."
+  },
+  {
+   "id": "r37",
+   "pattern": "nav.url-as-state",
+   "surface": "s30",
+   "reason": "evidence-thin",
+   "because": "Van stock already reads ?q= so a part link from a visit opens filtered; writing every keystroke back serves a single engineer who can retype a filter over 18 rows in a second."
+  },
+  {
+   "id": "r38",
+   "pattern": "nav.recents-pins",
+   "surface": "s0",
+   "reason": "evidence-thin",
+   "because": "An engineer's day is six visits, all listed on Today; recents would duplicate the home screen."
+  },
+  {
+   "id": "r39",
+   "pattern": "load.wait-ladder",
+   "surface": "s31",
+   "reason": "evidence-thin",
+   "because": "Van stock already shows a module spinner with 'Loading van stock…' for its 1.5 s load, which is the ladder's looped-module rung; the Today screen's blank wait is handled by the skeleton adopted in feel."
+  },
+  {
+   "id": "r40",
+   "pattern": "load.optimistic",
+   "surface": "s122",
+   "reason": "conflict",
+   "because": "A message to the office is seen by another person; showing it as sent before the server confirms would let an engineer believe the office knows about a no-access visit when it does not. The current wait-then-append is right."
+  },
+  {
+   "id": "r41",
+   "pattern": "load.optimistic",
+   "surface": "s33",
+   "reason": "conflict",
+   "because": "A restock request goes to the stores team for packing; a false 'Requested' would leave the engineer without the part next morning."
+  },
+  {
+   "id": "r42",
+   "pattern": "load.stale-while-revalidate",
+   "surface": "s31",
+   "reason": "conflict",
+   "because": "Van stock levels change as parts are allocated; a stale 'On van 1' could send an engineer to a job expecting a part that is gone. Stock should load fresh."
+  },
+  {
+   "id": "r43",
+   "pattern": "motion.reduced-motion-complete",
+   "surface": "s0",
+   "reason": "withdrawn",
+   "because": "It named this app's menu pop."
+  }
+ ]
+}
