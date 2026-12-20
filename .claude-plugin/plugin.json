@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "burnish",
+  "description": "Finds the UI and UX upgrades that fit a product, judged one by one. Inventories an app's surfaces from pages and code, measures which of 218 catalogued patterns are present, and walks the model through checked verdicts (adopt, adapt, present, reject, defer) under a motion frequency gate and an emphasis budget. Writes house rules, a roadmap and the list of rejections with reasons. CLI, MCP server and skill.",
+  "author": {
+    "name": "Ashwin Sathian",
+    "url": "https://ashwinsathian.com/"
+  },
+  "repository": "https://github.com/AshwinSathian/burnish",
+  "license": "MIT",
+  "keywords": [
+    "ui",
+    "ux",
+    "design-review",
+    "upgrades",
+    "patterns",
+    "motion",
+    "accessibility",
+    "playwright",
+    "mcp",
+    "roadmap"
+  ],
+  "homepage": "https://github.com/AshwinSathian/burnish#readme",
+  "displayName": "burnish",
+  "version": "0.1.0"
+}

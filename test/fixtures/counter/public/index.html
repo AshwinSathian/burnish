@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blotter · Counter</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="bar">
+  <span class="brand">Counter</span>
+  <nav aria-label="Pages">
+    <a href="/index.html" aria-keyshortcuts="Alt+1">Blotter</a>
+    <a href="/ticket.html" aria-keyshortcuts="Alt+2">Ticket</a>
+    <a href="/positions.html" aria-keyshortcuts="Alt+3">Positions</a>
+  </nav>
+  <div class="acct">Net liq <output id="net-liq" class="figure">–</output> Day P&amp;L <output id="day-pnl" class="figure">–</output></div>
+</header>
+<main>
+  <section class="panel" aria-labelledby="blotter-title">
+    <div class="toolbar">
+      <h1 id="blotter-title">Blotter</h1>
+      <div role="tablist" aria-label="Rows">
+        <button role="tab" id="tab-all" aria-selected="true" aria-keyshortcuts="1" data-view="all">All</button>
+        <button role="tab" id="tab-watched" aria-selected="false" aria-keyshortcuts="2" data-view="watched">Watched</button>
+        <button role="tab" id="tab-movers" aria-selected="false" aria-keyshortcuts="3" data-view="movers">Movers</button>
+      </div>
+      <span class="spacer"></span>
+      <input id="filter" type="search" placeholder="Filter symbol or name" aria-label="Filter symbol or name" aria-keyshortcuts="/">
+      <span id="count" class="muted"></span>
+    </div>
+    <div id="feed-status" class="feed-alert" role="alert"></div>
+    <div class="scroll" id="blotter-scroll">
+      <table id="blotter" aria-label="Quotes" aria-keyshortcuts="J K Enter B S W">
+        <thead>
+          <tr><th scope="col">Symbol</th><th scope="col">Name</th><th scope="col">Venue</th><th scope="col" class="num">Bid</th><th scope="col" class="num">Ask</th><th scope="col" class="num">Last</th><th scope="col" class="num">Chg %</th><th scope="col" class="num">Volume</th><th scope="col"><span class="visually-hidden">Watch</span></th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+  <section class="panel" aria-labelledby="fills-title">
+    <div class="toolbar"><h2 id="fills-title">Recent fills</h2></div>
+    <table id="fills">
+      <thead><tr><th scope="col">Time</th><th scope="col">Symbol</th><th scope="col">Side</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Price</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+</main>
+<script type="module" src="/blotter.js"></script>
+</body>
+</html>

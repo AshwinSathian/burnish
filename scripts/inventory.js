@@ -166,7 +166,7 @@
     add("number", el, live ? ["live"] : [], { tabular: tnum(el), live });
   }
   let icons = 0;
-  for (const el of document.querySelectorAll("svg, img, [class*=icon]")) { const r = el.getBoundingClientRect(); if (r.width && r.width <= 32 && r.height <= 32 && icons++ < 1) add("icon", el, [], { count_in_container: 1 }); }
+  for (const el of document.querySelectorAll("svg, img, [class*=icon]")) { const r = el.getBoundingClientRect(); if (r.width >= 8 && r.height >= 8 && r.width <= 32 && r.height <= 32 && icons++ < 1) add("icon", el, [], { count_in_container: 1 }); }
   for (const el of document.querySelectorAll("img, picture > img, video, iframe")) {
     const r = el.getBoundingClientRect(); if (r.width < 48 && el.complete !== false) continue;
     const ar = cs(el).aspectRatio;
@@ -215,7 +215,7 @@
   for (const el of document.querySelectorAll('[aria-current=step], .stepper, [class*=steps]')) { add("stepper", el, [], {}); break; }
   for (const el of document.querySelectorAll("progress, meter, [role=progressbar], [role=meter]")) if (shown(el)) add("progress", el, [], {});
   for (const el of document.querySelectorAll("[role=menu], [popover][role=menu]")) add("menu", el, [], { trigger: (document.querySelector(`[popovertarget="${el.id}"], [aria-controls="${el.id}"]`) && selOf(document.querySelector(`[popovertarget="${el.id}"], [aria-controls="${el.id}"]`))) || null });
-  for (const el of document.querySelectorAll("[popover]:not([role=menu]):not([role=tooltip])")) add("popover", el, [], { trigger: document.querySelector(`[popovertarget="${el.id}"]`) ? selOf(document.querySelector(`[popovertarget="${el.id}"]`)) : null });
+  for (const el of document.querySelectorAll("[popover]:not([role=menu]):not([role=tooltip]):not([popover=hint])")) add("popover", el, [], { trigger: document.querySelector(`[popovertarget="${el.id}"]`) ? selOf(document.querySelector(`[popovertarget="${el.id}"]`)) : null });
   for (const el of document.querySelectorAll("[role=tooltip], [popover=hint]")) { add("tooltip", el, [], {}); break; }
   for (const el of document.querySelectorAll("dialog, [role=dialog], [role=alertdialog]")) {
     const s = cs(el), sheet = /drawer|sheet/i.test(el.className) || (s.position === "fixed" && (s.bottom === "0px" || s.right === "0px") && s.top !== "0px");

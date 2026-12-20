@@ -9,7 +9,7 @@ const VERSION = JSON.parse(readFileSync(new URL("../package.json", import.meta.u
 const HELP = `burnish ${VERSION}: find the UI upgrades that fit this product, judged one by one.
 
 Usage:
-  burnish review start <url>... [--source <repo>] [--crawl <n>] [--out <dir>] [--no-states] [--offline] [--compact]
+  burnish review start <url>... [--source <repo>] [--crawl <n>] [--out <dir>] [--no-states] [--offline]
   burnish review start --source <repo>
   burnish review step <dir> --findings <file.json>
   burnish review refute <dir> [--verdicts <file.json>]
@@ -28,9 +28,9 @@ const argv = process.argv.slice(2);
 const { values: o, positionals: pos } = parseArgs({ args: argv, allowPositionals: true, strict: false, options: {
   help: { type: "boolean", short: "h" }, version: { type: "boolean" }, json: { type: "boolean" },
   source: { type: "string" }, crawl: { type: "string" }, out: { type: "string" }, "no-states": { type: "boolean" },
-  offline: { type: "boolean" }, compact: { type: "boolean" }, findings: { type: "string" }, verdicts: { type: "string" },
+  offline: { type: "boolean" }, findings: { type: "string" }, verdicts: { type: "string" },
   files: { type: "string" }, "require-seed": { type: "string" }, "max-unverified": { type: "string" }, "max-packet": { type: "string" },
-  project: { type: "boolean" }, tiers: { type: "string" },
+  project: { type: "boolean" },
 } });
 if (o.version) { console.log(VERSION); process.exit(0); }
 const [cmd, sub, ...rest] = pos;
@@ -73,10 +73,10 @@ try {
     if (sub === "start") {
       const urls = rest.filter((x) => /^(https?|file):/.test(x));
       if (!urls.length && !o.source) die("review start needs a url or --source <repo>");
-      out((await rv.start({ urls, source: o.source, crawl: o.crawl !== undefined ? Number(o.crawl) : undefined, out: o.out, states: !o["no-states"], offline: o.offline, compact: o.compact })).text);
+      out((await rv.start({ urls, source: o.source, crawl: o.crawl !== undefined ? Number(o.crawl) : undefined, out: o.out, states: !o["no-states"], offline: o.offline })).text);
     } else if (sub === "step") {
       if (!rest[0] || !o.findings) die("review step needs <dir> --findings <file.json>");
-      const r = rv.step(rest[0], readFileSync(o.findings, "utf8"));
+      const r = await rv.step(rest[0], readFileSync(o.findings, "utf8"));
       out(r.text); process.exit(r.ok ? 0 : 1);
     } else if (sub === "refute") {
       if (!rest[0]) die("review refute needs <dir>");
