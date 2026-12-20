@@ -1,6 +1,9 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { buildCase, keyOf } from "./build-case.mjs";
 // Checks every entry of an answer key against a fresh scan: the pattern exists, its form exists,
 // `at` names a scanned instance, and a P1 opportunity reads absent. node evals/check-keys.mjs counter cabin
 const R = fileURLToPath(new URL("..", import.meta.url));
@@ -9,9 +12,10 @@ const { loadCatalogue } = await import(join(R, "lib/patterns.mjs"));
 const { scan } = await import(join(R, "lib/scan.mjs"));
 const { byId } = loadCatalogue({});
 for (const fx of process.argv.slice(2)) {
-  const key = JSON.parse(readFileSync(join(R, "evals/keys", `${fx}.json`), "utf8"));
-  const { makeServer } = await import(join(R, "test/fixtures", fx, "server.mjs"));
-  const srv = makeServer(); await new Promise((d) => srv.listen(0, "127.0.0.1", d));
+  const key = keyOf(fx);
+  const dir = buildCase(fx, join(mkdtempSync(join(tmpdir(), "burnish-key-")), fx));
+  const { makeServer } = await import(join(dir, "server.mjs"));
+  const srv = makeServer(dir); await new Promise((d) => srv.listen(0, "127.0.0.1", d));
   const base = `http://127.0.0.1:${srv.address().port}`;
   const evs = new Map();
   const scanOf = (screen) => scan({ urls: [base + screen], catalogue: byId, shots: false });

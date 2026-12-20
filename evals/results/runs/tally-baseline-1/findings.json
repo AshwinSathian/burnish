@@ -1,0 +1,98 @@
+[
+  {
+    "where": "public/tasks.js remove() and offerUndo(); Tasks page /index.html [data-act=delete]",
+    "change": "Replace the blocking confirm() with optimistic delete plus an Undo toast. offerUndo() and POST /api/tasks/:id/restore already exist but are never called. Call offerUndo(t) after the DELETE succeeds, auto-dismiss it after a few seconds, and drop confirm(). Deleting a task is reversible, so a modal browser prompt on every delete is the older, slower pattern."
+  },
+  {
+    "where": "public/tasks.js remove() and the list 'change' handler; Tasks page #tasks li",
+    "change": "Keep keyboard focus after a list change. In the browser, toggling a checkbox with Space or deleting a row moves focus to <body>, because render() rebuilds every <li>. Patch the one row in place on toggle, or re-focus the same row's checkbox by data-id after render(). After a delete, focus the next row's checkbox, or #new-title when the list is empty."
+  },
+  {
+    "where": "public/tasks.js tab click handler; Tasks page .tabs [role=tab]",
+    "change": "Update the URL when the filter changes: call history.pushState({}, '', `?filter=${filter}`) in the click handler. The popstate listener and the ?filter= reader are already there, but clicking Open leaves the URL at /index.html. Back/forward then does nothing, and 'Copy link to this view' copies the wrong view."
+  },
+  {
+    "where": "public/tasks.js #copy-link handler; Tasks page #copy-link",
+    "change": "Show 'Copied' only when the clipboard write succeeded. The current .catch(() => {}) swallows the failure and still says 'Link copied.'. On failure, say so and select the URL text the user can copy by hand."
+  },
+  {
+    "where": "public/index.html #search; public/tasks.js render()",
+    "change": "Make search work, or remove it. The input in the header does nothing: typing 'invoice' leaves every row in place. Filter the shown tasks by title on 'input', together with the active tab, and keep the term in the URL (?q=) so the copied link reproduces the view. Show the empty state with the search term when nothing matches."
+  },
+  {
+    "where": "public/app.js SHORTCUTS; public/index.html #acct-menu 'Keyboard shortcuts' item and dialog#keys",
+    "change": "Wire up the shortcut help. Pressing ? does nothing (dialog#keys stays closed) and the 'Keyboard shortcuts' menu item has no handler. Add '?': () => document.querySelector('#keys')?.showModal() to SHORTCUTS, and open the same dialog from the menu item with command=\"show-modal\" commandfor=\"keys\" (fall back to a click handler where invoker commands aren't supported). Also check e.target.matches('input:not([type=checkbox]), textarea') rather than closest('input'), so N and / still work while a task checkbox has focus."
+  },
+  {
+    "where": "public/app.css .menu; Tasks page #acct-menu",
+    "change": "Anchor the Account popover to its button. It currently opens at the page's top-left corner (bounding box x:0,y:0) while the button is at the top right. Give the button anchor-name: --acct and the menu position-anchor: --acct; position-area: bottom span-left; margin-top: 4px, with a top/right fallback where anchor positioning isn't supported. transform-origin: top right already assumes this placement. Add arrow-key movement between the role=menuitem buttons, or drop the menu roles and leave them as plain buttons."
+  },
+  {
+    "where": "public/app.css .layout and .side; all pages (Tasks, Projects, Settings, Assistant) at 375px wide",
+    "change": "Make the layout responsive. The fixed 200px sidebar column stays at phone width, so the pages scroll sideways (scrollWidth 560px on Tasks at a 375px viewport) and the h1, tabs and task list are cut off. Below about 640px, use a single column and turn .side into a horizontal nav row (or a bottom tab bar) with the four links."
+  },
+  {
+    "where": "public/projects.html and public/settings.html and public/assistant.html header.top",
+    "change": "Give every page the same header. Search and Account appear only on Tasks, Projects puts a stray 'Totals' link where Account sits, and the other pages show only the brand. Use one header (brand, Account menu) on all four pages, keep page-specific controls inside <main>, and copy the dark theme-color meta from index.html to the other three pages, which only declare the light color."
+  },
+  {
+    "where": "public/app.css (global)",
+    "change": "Respect prefers-reduced-motion. The skeleton shimmer, tab pill slide, menu scale, button press scale, row collapse and details height transitions all run unconditionally. Add @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: 0.01ms; animation-iteration-count: 1; transition-duration: 0.01ms; } } or shorten them to opacity fades."
+  },
+  {
+    "where": "public/app.css (new rule for .num); Tasks #hours and row hours, Projects td.num and totals",
+    "change": "Add .num { font-variant-numeric: tabular-nums; }. The class is used for every figure but has no style, so the hours and cost columns don't line up digit for digit and the Open hours total shifts width as it changes."
+  },
+  {
+    "where": "public/projects.html table thead th; public/app.css th",
+    "change": "Make the column headers sticky inside .table-wrap: thead th { position: sticky; top: 0; background: var(--surface); z-index: 1 }, with z-index 2 on the top-left corner cell. Right now, scrolling the 420px box hides Project/Owner/Hours/Cost after the first rows. Also give all body cells the same --surface background as the sticky first column. The first column currently paints white over the page-colored cells, which reads as a stray stripe."
+  },
+  {
+    "where": "public/app.css .table-wrap; Projects page",
+    "change": "Drop max-height: 420px and let the 30-row table scroll with the page, keeping the sticky header (top offset equal to the sticky .top height). The nested scroller leaves half the viewport empty under the Totals line and traps the wheel through overscroll-behavior: contain. For an overview table, one scroll is easier."
+  },
+  {
+    "where": "public/projects.html row and total rendering (Cost and Hours cells, #sum-cost, #sum-hours)",
+    "change": "Format the numbers: Intl.NumberFormat with style 'currency' for cost (169315.95 becomes $169,315.95, or whatever currency the account uses) and grouped figures for hours. Move the totals into a <tfoot> row under the matching columns, so they line up with the figures they sum, instead of a separate 'Totals' heading and sentence."
+  },
+  {
+    "where": "public/projects.html thead th",
+    "change": "Make the columns sortable. The question this screen answers is where the hours and money went, so let a click on Hours or Cost sort descending. Use a <button> inside each th and set aria-sort on the active column. It is client-side, because all 30 rows are already loaded."
+  },
+  {
+    "where": "public/projects.html #rows while /api/projects is pending",
+    "change": "Show a loading state. Until the fetch resolves, the table body is empty and the totals read '0', which looks like real data. Reuse the existing .skeleton row style from app.css (a few shimmer rows) and leave the totals blank until the data arrives."
+  },
+  {
+    "where": "public/tasks.js load() catch block; Tasks page #error",
+    "change": "Give the load error a cause and a retry. 'Something went wrong.' has no action, although a [data-act=retry] click handler is already in place. Render 'Couldn't load tasks.' plus <button class=\"btn\" data-act=\"retry\">Try again</button>, as projects.html already does, and add role=alert. The 'Loading…' placeholder li is also left behind when loading fails."
+  },
+  {
+    "where": "public/tasks.js #new-task submit handler; Tasks page #add",
+    "change": "Show that an add is in progress. The finally block clears aria-busy and resets the label, but nothing sets them, so the button gives no feedback and a double press posts the task twice. Set aria-busy=true and disable the button for the duration of the request, or add the row optimistically and roll it back on failure, as the toggle already does."
+  },
+  {
+    "where": "public/settings.js required-field listeners; Settings page #name, #email",
+    "change": "Validate when a field is left, as the code comment says. Today, an error appears only on submit: typing 'bad' in Email and tabbing away shows nothing. Add a 'blur' (or 'change') listener that calls check(input) once the field has a value. That gives inline validation that holds off until the user leaves the field and clears on the first keystroke that fixes it, which the existing 'input' listener already handles."
+  },
+  {
+    "where": "public/settings.html #email, #code",
+    "change": "Add autofill and keyboard hints. #email needs autocomplete=\"email\". #code needs inputmode=\"numeric\" autocomplete=\"one-time-code\" pattern=\"\\d{6}\", so phones show the number pad and can fill the code from SMS or password managers."
+  },
+  {
+    "where": "public/assistant.html #ask form and inline script",
+    "change": "Add a real Stop control and guard the stream. stop is a stand-in object, so no Stop button is ever shown. Put <button class=\"btn\" id=\"stop\" type=\"button\" hidden>Stop</button> next to Ask and bind stop to it. Close any open EventSource before you start a new one, and disable Ask while one streams: pressing Ask twice currently interleaves two answers word by word ('are Three open. tasks The…'). Also handle es.onerror by calling end('The answer was cut off. Try again.'). Otherwise EventSource reconnects automatically and appends the answer again."
+  },
+  {
+    "where": "public/assistant.html #q and #answer",
+    "change": "Offer suggested questions as an empty state. Replace the prefilled value (users must delete it before typing their own) with a placeholder. Put 2-3 suggestion buttons in the empty answer box ('Where did my hours go?', 'What is still open?') that fill and submit the question. Send the question itself with the request (/api/ask?q=...), because the form currently ignores what was typed."
+  },
+  {
+    "where": "public/app.css (global, all four pages)",
+    "change": "Add cross-document view transitions: @view-transition { navigation: auto; } and view-transition-name on .top and .side. The four pages share the header and sidebar, so they stay put while only <main> cross-fades, instead of flashing a full reload on each nav click. Wrap it in the reduced-motion query."
+  },
+  {
+    "where": "public/index.html <img src=\"/team.svg\">",
+    "change": "Add width=\"320\" height=\"120\" (the SVG's viewBox) so the image reserves its space before it loads. The image is three abstract circles, so alt=\"The team at the spring offsite\" describes something it does not show. Mark it decorative with alt=\"\", or use a real photo. Consider moving it out of the task workspace entirely."
+  }
+]

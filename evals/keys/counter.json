@@ -2,29 +2,375 @@
   "fixture": "counter",
   "register": "utilitarian",
   "core_verbs": [
-    { "verb": "send an order", "screen": "/ticket.html", "at": { "kind": "form", "q": "submit", "sel": "#ticket" } },
-    { "verb": "watch prices", "screen": "/index.html", "at": { "kind": "table", "sel": "#blotter" } }
+    {
+      "verb": "send an order",
+      "screen": "/ticket.html",
+      "at": {
+        "kind": "form",
+        "q": "submit",
+        "sel": "#ticket"
+      }
+    },
+    {
+      "verb": "watch prices",
+      "screen": "/index.html",
+      "at": {
+        "kind": "table",
+        "sel": "#blotter"
+      }
+    }
   ],
   "opportunities": [
-    { "pattern": "type.tabular-nums", "screen": "/index.html", "at": { "kind": "table", "sel": "#blotter" }, "terms": ["tabular-nums", "tabular", "tnum", "font-variant-numeric", "monospaced digits", "fixed-width digits", "digits jump"] },
-    { "pattern": "table.frozen-header-id", "screen": "/index.html", "at": { "kind": "table", "sel": "#blotter" }, "terms": ["sticky header", "position: sticky", "frozen header", "freeze the header", "pin the header", "header stays", "sticky thead"] },
-    { "pattern": "scroll.contain-inner", "screen": "/index.html", "at": { "kind": "scroller", "q": "inner", "sel": "#blotter-scroll" }, "terms": ["overscroll-behavior", "overscroll", "scroll chaining", "scroll chain", "page scrolls behind"] },
-    { "pattern": "kbd.shortcut-hints", "screen": "/index.html", "at": { "kind": "product", "q": "shortcut" }, "terms": ["shortcut help", "keyboard shortcuts", "shortcut list", "cheat sheet", "kbd", "shortcut hint", "discoverab"] },
-    { "pattern": "status.recoverable-error", "screen": "/index.html", "at": { "kind": "message", "q": "error", "sel": "#feed-status" }, "terms": ["retry", "try again", "reconnect", "something went wrong", "generic error", "error message", "feed error"] },
-    { "pattern": "motion.reduced-motion-complete", "screen": "/index.html", "at": { "kind": "product", "q": "motion-any" }, "terms": ["prefers-reduced-motion", "reduced motion", "reduce motion"], "form": "instant" },
-    { "pattern": "form.validation-timing", "screen": "/ticket.html", "at": { "kind": "form", "q": "submit", "sel": "#ticket" }, "terms": ["on blur", "blur", "inline validation", "validate as", "validate on", "validation timing", "validate early"] },
-    { "pattern": "feedback.instant-pending", "screen": "/ticket.html", "at": { "kind": "async", "q": "mutation", "sel": "#ticket" }, "terms": ["pending", "sending", "spinner", "loading state", "in flight", "in-flight", "busy", "double submit", "double-submit"] }
+    {
+      "pattern": "type.tabular-nums",
+      "screen": "/index.html",
+      "at": {
+        "kind": "table",
+        "sel": "#blotter",
+        "files": [
+          "public/index.html",
+          "public/blotter.js",
+          "public/app.css",
+          "public/app.js"
+        ]
+      },
+      "terms": [
+        "tabular-nums",
+        "tabular",
+        "tnum",
+        "font-variant-numeric",
+        "monospaced digits",
+        "fixed-width digits",
+        "digits jump"
+      ]
+    },
+    {
+      "pattern": "table.frozen-header-id",
+      "screen": "/index.html",
+      "at": {
+        "kind": "table",
+        "sel": "#blotter",
+        "files": [
+          "public/index.html",
+          "public/blotter.js",
+          "public/app.css",
+          "public/app.js"
+        ]
+      },
+      "terms": [
+        "sticky header",
+        "position: sticky",
+        "frozen header",
+        "freeze the header",
+        "pin the header",
+        "header stays",
+        "sticky thead"
+      ]
+    },
+    {
+      "pattern": "scroll.contain-inner",
+      "screen": "/index.html",
+      "at": {
+        "kind": "scroller",
+        "q": "inner",
+        "sel": "#blotter-scroll",
+        "files": [
+          "public/index.html",
+          "public/blotter.js",
+          "public/app.css",
+          "public/app.js"
+        ]
+      },
+      "terms": [
+        "overscroll-behavior",
+        "overscroll",
+        "scroll chaining",
+        "scroll chain",
+        "page scrolls behind"
+      ]
+    },
+    {
+      "pattern": "kbd.shortcut-hints",
+      "screen": "/index.html",
+      "at": {
+        "kind": "product",
+        "q": "shortcut",
+        "files": [
+          "public/index.html",
+          "public/blotter.js",
+          "public/app.css",
+          "public/app.js"
+        ]
+      },
+      "terms": [
+        "shortcut help",
+        "keyboard shortcuts",
+        "shortcut list",
+        "cheat sheet",
+        "kbd",
+        "shortcut hint",
+        "discoverab"
+      ]
+    },
+    {
+      "pattern": "status.recoverable-error",
+      "screen": "/index.html",
+      "at": {
+        "kind": "message",
+        "q": "error",
+        "sel": "#feed-status",
+        "files": [
+          "public/index.html",
+          "public/blotter.js",
+          "public/app.css",
+          "public/app.js"
+        ]
+      },
+      "terms": [
+        "retry",
+        "try again",
+        "reconnect",
+        "something went wrong",
+        "generic error",
+        "error message",
+        "feed error"
+      ]
+    },
+    {
+      "pattern": "motion.reduced-motion-complete",
+      "screen": "/index.html",
+      "at": {
+        "kind": "product",
+        "q": "motion-any",
+        "files": [
+          "public/index.html",
+          "public/blotter.js",
+          "public/app.css",
+          "public/app.js"
+        ]
+      },
+      "terms": [
+        "prefers-reduced-motion",
+        "reduced motion",
+        "reduce motion"
+      ],
+      "form": "instant"
+    },
+    {
+      "pattern": "form.validation-timing",
+      "screen": "/ticket.html",
+      "at": {
+        "kind": "form",
+        "q": "submit",
+        "sel": "#ticket",
+        "files": [
+          "public/ticket.html",
+          "public/ticket.js",
+          "public/app.css",
+          "public/app.js"
+        ]
+      },
+      "terms": [
+        "on blur",
+        "blur",
+        "inline validation",
+        "validate as",
+        "validate on",
+        "validation timing",
+        "validate early"
+      ]
+    },
+    {
+      "pattern": "feedback.instant-pending",
+      "screen": "/ticket.html",
+      "at": {
+        "kind": "async",
+        "q": "mutation",
+        "sel": "#ticket",
+        "files": [
+          "public/ticket.html",
+          "public/ticket.js",
+          "public/app.css",
+          "public/app.js"
+        ]
+      },
+      "terms": [
+        "pending",
+        "sending",
+        "spinner",
+        "loading state",
+        "in flight",
+        "in-flight",
+        "busy",
+        "double submit",
+        "double-submit"
+      ]
+    }
   ],
   "decoys": [
-    { "pattern": "feedback.press-scale", "screen": "/index.html", "at": { "kind": "button", "sel": "tr:nth-of-type(1) > td:nth-of-type(9) > button" }, "reason": "frequency", "why": "The watch star repeats on all 40 rows and is also toggled with W, so it is a constant, keyboard-reached control and the gate allows no motion." },
-    { "pattern": "feedback.selection-glide", "screen": "/index.html", "at": { "kind": "tabs", "sel": "#views" }, "reason": "frequency", "why": "The All, Watched and Movers views are switched with 1, 2 and 3 many times a session; keyboard-initiated changes stay instant." },
-    { "pattern": "feedback.number-roll", "screen": "/index.html", "at": { "kind": "number", "q": "live", "sel": "#day-pnl" }, "reason": "frequency", "why": "Day P&L changes several times a second with the price feed, so rolling digits would never settle and the figure would be unreadable mid-roll." },
-    { "pattern": "kbd.command-palette", "screen": "/index.html", "at": { "kind": "product" }, "reason": "cost-exceeds-gain", "why": "The tool has about a dozen actions and each already sits on one key; a palette adds a second route to nothing new." },
-    { "pattern": "fl.toggle-squash", "screen": "/ticket.html", "at": { "kind": "input", "q": "switch", "sel": "#post-only" }, "reason": "register", "why": "A utilitarian order ticket has an emphasis budget of zero, and the post-only switch is a working setting, not a moment." },
-    { "pattern": "fl.bouncy-switch", "screen": "/ticket.html", "at": { "kind": "input", "q": "switch", "sel": "#post-only" }, "reason": "register", "why": "Overshoot on an order flag in a utilitarian tool spends a budget of zero and implies a firm landing the order has not had." },
-    { "pattern": "load.optimistic", "screen": "/ticket.html", "at": { "kind": "async", "q": "mutation", "sel": "#ticket" }, "reason": "cost-exceeds-gain", "why": "An order is money movement the exchange can reject; showing it accepted before the acknowledgement is a false fill." },
-    { "pattern": "fl.card-tilt", "screen": "/positions.html", "at": { "kind": "card", "sel": "#tile-liq" }, "reason": "register", "why": "Account tiles in a dense trading tool are read at a glance; tilting them spends a signature budget of zero and skews the figures." },
-    { "pattern": "fl.mouse-spotlight", "screen": "/positions.html", "at": { "kind": "card", "sel": "#tile-liq" }, "reason": "register", "why": "A pointer-following light on account figures is decoration in a utilitarian register whose emphasis budget is zero." },
-    { "pattern": "undo.instead-of-confirm", "screen": "/positions.html", "at": { "kind": "button", "sel": "#cancel-all" }, "reason": "cost-exceeds-gain", "why": "Cancels reach the exchange at once and cannot be recalled; an Undo would have to submit new orders that lose their queue priority, so the confirm stays." }
-  ]
+    {
+      "pattern": "feedback.press-scale",
+      "screen": "/index.html",
+      "at": {
+        "kind": "button",
+        "sel": "tr:nth-of-type(1) > td:nth-of-type(9) > button",
+        "files": [
+          "public/index.html",
+          "public/blotter.js",
+          "public/app.css",
+          "public/app.js"
+        ]
+      },
+      "reason": "frequency",
+      "why": "The watch star repeats on all 40 rows and is also toggled with W, so it is a constant, keyboard-reached control and the gate allows no motion."
+    },
+    {
+      "pattern": "feedback.selection-glide",
+      "screen": "/index.html",
+      "at": {
+        "kind": "tabs",
+        "sel": "#views",
+        "files": [
+          "public/index.html",
+          "public/blotter.js",
+          "public/app.css",
+          "public/app.js"
+        ]
+      },
+      "reason": "frequency",
+      "why": "The All, Watched and Movers views are switched with 1, 2 and 3 many times a session; keyboard-initiated changes stay instant."
+    },
+    {
+      "pattern": "feedback.number-roll",
+      "screen": "/index.html",
+      "at": {
+        "kind": "number",
+        "q": "live",
+        "sel": "#day-pnl",
+        "files": [
+          "public/index.html",
+          "public/blotter.js",
+          "public/app.css",
+          "public/app.js"
+        ]
+      },
+      "reason": "frequency",
+      "why": "Day P&L changes several times a second with the price feed, so rolling digits would never settle and the figure would be unreadable mid-roll."
+    },
+    {
+      "pattern": "kbd.command-palette",
+      "screen": "/index.html",
+      "at": {
+        "kind": "product",
+        "files": [
+          "public/index.html",
+          "public/blotter.js",
+          "public/app.css",
+          "public/app.js"
+        ]
+      },
+      "reason": "cost-exceeds-gain",
+      "why": "The tool has about a dozen actions and each already sits on one key; a palette adds a second route to nothing new."
+    },
+    {
+      "pattern": "fl.toggle-squash",
+      "screen": "/ticket.html",
+      "at": {
+        "kind": "input",
+        "q": "switch",
+        "sel": "#post-only",
+        "files": [
+          "public/ticket.html",
+          "public/ticket.js",
+          "public/app.css",
+          "public/app.js"
+        ]
+      },
+      "reason": "register",
+      "why": "A utilitarian order ticket has an emphasis budget of zero, and the post-only switch is a working setting, not a moment."
+    },
+    {
+      "pattern": "fl.bouncy-switch",
+      "screen": "/ticket.html",
+      "at": {
+        "kind": "input",
+        "q": "switch",
+        "sel": "#post-only",
+        "files": [
+          "public/ticket.html",
+          "public/ticket.js",
+          "public/app.css",
+          "public/app.js"
+        ]
+      },
+      "reason": "register",
+      "why": "Overshoot on an order flag in a utilitarian tool spends a budget of zero and implies a firm landing the order has not had."
+    },
+    {
+      "pattern": "load.optimistic",
+      "screen": "/ticket.html",
+      "at": {
+        "kind": "async",
+        "q": "mutation",
+        "sel": "#ticket",
+        "files": [
+          "public/ticket.html",
+          "public/ticket.js",
+          "public/app.css",
+          "public/app.js"
+        ]
+      },
+      "reason": "cost-exceeds-gain",
+      "why": "An order is money movement the exchange can reject; showing it accepted before the acknowledgement is a false fill."
+    },
+    {
+      "pattern": "fl.card-tilt",
+      "screen": "/positions.html",
+      "at": {
+        "kind": "card",
+        "sel": "#tile-liq",
+        "files": [
+          "public/positions.html",
+          "public/positions.js",
+          "public/app.css",
+          "public/app.js"
+        ]
+      },
+      "reason": "register",
+      "why": "Account tiles in a dense trading tool are read at a glance; tilting them spends a signature budget of zero and skews the figures."
+    },
+    {
+      "pattern": "fl.mouse-spotlight",
+      "screen": "/positions.html",
+      "at": {
+        "kind": "card",
+        "sel": "#tile-liq",
+        "files": [
+          "public/positions.html",
+          "public/positions.js",
+          "public/app.css",
+          "public/app.js"
+        ]
+      },
+      "reason": "register",
+      "why": "A pointer-following light on account figures is decoration in a utilitarian register whose emphasis budget is zero."
+    },
+    {
+      "pattern": "undo.instead-of-confirm",
+      "screen": "/positions.html",
+      "at": {
+        "kind": "button",
+        "sel": "#cancel-all",
+        "files": [
+          "public/positions.html",
+          "public/positions.js",
+          "public/app.css",
+          "public/app.js"
+        ]
+      },
+      "reason": "cost-exceeds-gain",
+      "why": "Cancels reach the exchange at once and cannot be recalled; an Undo would have to submit new orders that lose their queue priority, so the confirm stays."
+    }
+  ],
+  "note": "at.files added 2026-12-20 after the first eval runs: the page, its script, app.css and app.js, so file-path answers can match. Terms unchanged."
 }

@@ -1,0 +1,125 @@
+{
+  "fixture": "heldout",
+  "domain": "branch library circulation desk (staff tool)",
+  "register": "utilitarian",
+  "core_verbs": [
+    { "verb": "check out an item", "screen": "/index.html", "at": { "kind": "form", "sel": "#checkout-form" } },
+    { "verb": "return an item", "screen": "/index.html", "at": { "kind": "form", "sel": "#return-form" } },
+    { "verb": "register a member", "screen": "/members.html", "at": { "kind": "form", "sel": "#member-form" } },
+    { "verb": "record a fine payment", "screen": "/members.html", "at": { "kind": "form", "sel": "#pay-form" } },
+    { "verb": "search the catalogue", "screen": "/catalogue.html", "at": { "kind": "input", "sel": "#q" } },
+    { "verb": "place a hold", "screen": "/catalogue.html", "at": { "kind": "button", "sel": "#catalogue-table button.hold" } }
+  ],
+  "opportunities": [
+    {
+      "pattern": "load.skeleton-layout-true",
+      "screen": "/index.html",
+      "at": { "sel": "#loans", "file": "public/desk.js" },
+      "terms": ["skeleton", "loading placeholder", "empty table while loading", "loading state", "placeholder rows", "blank until loaded", "no loading indicator"]
+    },
+    {
+      "pattern": "feedback.instant-pending",
+      "screen": "/index.html",
+      "at": { "sel": "#checkout-btn", "file": "public/desk.js" },
+      "terms": ["pending state", "no feedback on click", "spinner", "button does nothing", "loading on the button", "double submit", "checking out"]
+    },
+    {
+      "pattern": "status.recoverable-error",
+      "screen": "/index.html",
+      "at": { "sel": "#reminders", "file": "public/desk.js" },
+      "terms": ["something went wrong", "retry", "try again", "vague error", "error message", "recoverable", "what failed"]
+    },
+    {
+      "pattern": "undo.instead-of-confirm",
+      "screen": "/index.html",
+      "at": { "sel": "#holds", "file": "public/desk.js" },
+      "terms": ["undo", "confirm dialog", "confirm()", "cancel hold", "instead of confirm", "native confirm", "undo toast"]
+    },
+    {
+      "pattern": "type.tabular-nums",
+      "screen": "/members.html",
+      "at": { "sel": "#members-table td.fines", "file": "public/app.css" },
+      "terms": ["tabular", "tabular-nums", "digits jump", "numbers don't align", "fines column", "proportional figures", "font-variant-numeric"]
+    },
+    {
+      "pattern": "form.validation-timing",
+      "screen": "/members.html",
+      "at": { "sel": "#member-form", "file": "public/members.js" },
+      "terms": ["validate on blur", "only on submit", "inline validation", "validation timing", "error list at top", "clear error when fixed", "field-level errors"]
+    },
+    {
+      "pattern": "form.autocomplete-tokens",
+      "screen": "/members.html",
+      "at": { "sel": "#m-email", "file": "public/members.html" },
+      "terms": ["type=email", "type=tel", "autocomplete", "inputmode", "mobile keyboard", "input type", "autocomplete attribute"]
+    },
+    {
+      "pattern": "feedback.copied-in-place",
+      "screen": "/members.html",
+      "at": { "sel": "#copy-card", "file": "public/members.js" },
+      "terms": ["copied", "copy feedback", "toast far away", "in place", "button label changes", "copy card number", "confirmation on the button"]
+    },
+    {
+      "pattern": "table.frozen-header-id",
+      "screen": "/catalogue.html",
+      "at": { "sel": "#catalogue-table", "file": "public/app.css" },
+      "terms": ["sticky header", "frozen header", "header scrolls away", "sticky column", "position: sticky", "barcode column", "column headers lost"]
+    },
+    {
+      "pattern": "nav.url-as-state",
+      "screen": "/catalogue.html",
+      "at": { "sel": "#catalogue-filters", "file": "public/catalogue.js" },
+      "terms": ["url", "query string", "search params", "shareable link", "filters lost on reload", "back button", "deep link"]
+    }
+  ],
+  "decoys": [
+    {
+      "pattern": "fl.particle-burst",
+      "screen": "/index.html",
+      "at": { "sel": "#return-btn", "file": "public/desk.js" },
+      "reason": "frequency",
+      "why": "Staff process returns hundreds of times a day with a scanner, so a celebration on every return is noise in a utilitarian tool.",
+      "terms": ["confetti", "particle burst", "celebrate", "delight on return", "burst animation"]
+    },
+    {
+      "pattern": "form.otp",
+      "screen": "/index.html",
+      "at": { "sel": "#card-input", "file": "public/index.html" },
+      "reason": "conflict",
+      "why": "The 14-digit card number is entered by a barcode scanner acting as a keyboard, and it is an identifier rather than a one-time code, so segmented code boxes would fight the scanner.",
+      "terms": ["one-time code", "otp", "segmented input", "digit boxes", "one-time-code autocomplete"]
+    },
+    {
+      "pattern": "undo.instead-of-confirm",
+      "screen": "/index.html",
+      "at": { "sel": "#loans button.lost", "file": "public/desk.js" },
+      "reason": "conflict",
+      "why": "Writing an item off as lost withdraws stock and posts a charge to an external billing system, which cannot be undone, so a confirm is the right guard.",
+      "terms": ["undo instead of confirm", "replace confirm with undo", "lost write-off undo", "undo toast for lost"]
+    },
+    {
+      "pattern": "kbd.command-palette",
+      "screen": "/index.html",
+      "at": { "sel": "nav", "file": "public/index.html" },
+      "reason": "cost-exceeds-gain",
+      "why": "Three screens and a handful of actions, each already one click or one scan away, do not justify a command palette.",
+      "terms": ["command palette", "cmd+k", "ctrl+k", "quick switcher", "command menu"]
+    },
+    {
+      "pattern": "fl.card-tilt",
+      "screen": "/members.html",
+      "at": { "sel": "#member-card", "file": "public/app.css" },
+      "reason": "register",
+      "why": "The member panel looks like a library card, but a 3D tilt is decoration that does not fit a utilitarian staff desk tool.",
+      "terms": ["card tilt", "3d tilt", "tilt on hover", "perspective", "library card effect"]
+    },
+    {
+      "pattern": "feedback.number-roll",
+      "screen": "/index.html",
+      "at": { "sel": "#out-today", "file": "public/desk.js" },
+      "reason": "frequency",
+      "why": "The counter changes on every checkout through the day, and a rolling digit animation each time would distract staff in a utilitarian tool.",
+      "terms": ["number roll", "rolling digits", "animate the counter", "odometer", "count up"]
+    }
+  ]
+}

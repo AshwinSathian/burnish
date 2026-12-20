@@ -1,0 +1,74 @@
+[
+  {
+    "where": "members.html #member-card (app.css line 52)",
+    "change": "The card panel shows with empty name, card and fines next to 'Pick a member from the list.' before anyone is selected, because `#member-card { display: grid }` overrides the `hidden` attribute. Add `[hidden] { display: none !important; }` to app.css so the empty state is the only thing shown until a member is picked. This also protects #catalogue-table and #empty, which rely on `hidden` too."
+  },
+  {
+    "where": "members.html #members-table tbody tr (members.js render)",
+    "change": "Rows can only be selected with a mouse click on the <tr> (inline cursor:pointer). Keyboard users never reach them: Tab goes from the nav straight to the register form. Put a real <button> (or a link to ?member=id) in the Name cell to select the member, mark the selected row with aria-current=\"true\", and move focus to the Selected member panel heading after selection."
+  },
+  {
+    "where": "members.html #members-table (section 'Members')",
+    "change": "No way to find a member except scanning the list. A branch has thousands of members, so add a search field above the table that filters by name, card number or email, like the catalogue search does. A pasted or scanned card number should jump straight to that member."
+  },
+  {
+    "where": "members.html #pay-form (members.js pay-form submit)",
+    "change": "Recording a payment has no pending state, no success message and no error handling: a failed request throws silently and the amount stays. Disable the button while saving, catch errors into a .msg line, confirm with 'Paid £X. £Y still owed.', and set the input's max to the current fines so staff cannot overpay. Members with no fines should not see the form at all."
+  },
+  {
+    "where": "members.html #copy-card (members.js)",
+    "change": "The toast says 'Copied to clipboard' even when navigator.clipboard.writeText fails, because the catch is empty. Show the success toast only after the write succeeds; on failure say copying failed and select the card number text so staff can copy it by hand."
+  },
+  {
+    "where": "members.html #member-form, #member-errors, #m-email, #m-phone",
+    "change": "Validation errors appear as a list above the form that is not tied to the fields, and focus does not move. Set aria-invalid and aria-describedby on each failing input, show each message under its own field, and focus the first invalid field on submit. Also use type=\"email\" autocomplete=\"email\" for Email and type=\"tel\" autocomplete=\"tel\" for Phone, so mobile keyboards and autofill suit the field."
+  },
+  {
+    "where": "index.html #checkout-form #checkout-btn (desk.js checkout submit)",
+    "change": "Checkout takes about a second and gives no feedback in the meantime, so a second scan or Enter can submit twice. Reuse the pattern members.js already uses for Register: disable the button and show 'Checking out…' while the request runs. Put the member name in the success line ('<title> lent to <member>, due <date>') so staff can confirm the right card was used."
+  },
+  {
+    "where": "index.html #card-input, #item-input, #return-input",
+    "change": "These fields take scanned card and item barcodes. Add autocomplete=\"off\" so browser autofill suggestions do not cover the next field, inputmode=\"numeric\" for touch devices, and enterkeyhint=\"go\". Put autofocus on #item-input, or on #card-input when it is empty, so a scan works as soon as the Desk page opens."
+  },
+  {
+    "where": "index.html #loans tbody and #out-today (desk.js loadLoans)",
+    "change": "For about 1.2 s after load, Current loans is an empty table with headers and the stat shows '–', which looks like 'no loans'. Show a 'Loading loans…' row (or skeleton rows) with aria-busy on the table until the data arrives, and an error row with Retry if the request fails. loadLoans currently has no catch at all."
+  },
+  {
+    "where": "index.html #loans td.overdue",
+    "change": "Overdue is shown by red text on the date only, which fails WCAG 1.4.1 (use of colour) and is easy to miss in a list. Add a visible 'Overdue' label or 'n days late' after the date, and sort or group overdue loans first, since those are the ones the desk acts on."
+  },
+  {
+    "where": "index.html #loans button.lost (desk.js confirm dialog)",
+    "change": "Writing an item off charges the member £18 and cannot be undone, yet it sits behind a native confirm() whose default button is OK. Replace it with a <dialog> that names the title, barcode and member, and states the £18 charge. Give the destructive button a warn style and the label 'Write off and charge £18', and put initial focus on Cancel. The 'Lost…' button should also be visually set apart from the row data."
+  },
+  {
+    "where": "index.html #holds button.cancel-hold (desk.js)",
+    "change": "Cancelling a hold uses confirm() and then ignores errors: an exception is unhandled and the row stays as if nothing happened. Drop the confirm, remove the row at once, and show a toast with an Undo button for about 5 seconds before sending the DELETE. Restore the row and report the error if the request fails."
+  },
+  {
+    "where": "index.html #reminders (desk.js loadReminders)",
+    "change": "When the reminders service is down, the panel just says 'Something went wrong.'. The API returns 'upstream mail service unavailable'. Say what failed ('Reminder emails can't be sent: the mail service is unavailable'), say whether anything is lost, and add a Retry button."
+  },
+  {
+    "where": "catalogue.html #catalogue-table thead th (inside #catalogue-scroll)",
+    "change": "#catalogue-scroll is a 440px scroll box, and the column headers scroll away with the rows, leaving unlabeled columns of numbers (barcode, shelf, year). Add `position: sticky; top: 0;` to the th; they already have a panel background."
+  },
+  {
+    "where": "catalogue.html #hold-card and button.hold (catalogue.js)",
+    "change": "'Hold for card' is a free-standing field at the top while 'Place hold' sits on every row. Staff can't see whose card is in it, and a typo only shows up as a 2-second toast ('Unknown card or item.'). Look up the card as it is typed and show the member name beside the field, or open a small popover or <dialog> from Place hold that asks for the card and shows the member before confirming. Errors should stay on screen until dismissed, not time out."
+  },
+  {
+    "where": "catalogue.html #q, #formats, #branch (catalogue.js state)",
+    "change": "Search and filter state lives only in memory, so a reload, the back button or a shared link loses it. Mirror state.q, format and branch into URL search params with history.replaceState and read them on load, so 'Back to catalogue' and bookmarks restore the view."
+  },
+  {
+    "where": "app.css td (barcode, card, due, fines and year columns on all pages)",
+    "change": "Barcodes, card numbers, dates and money appear in columns that staff compare digit by digit, but they use proportional figures. Add `font-variant-numeric: tabular-nums;` to td, so the digits line up and £ amounts in the right-aligned Fines column align."
+  },
+  {
+    "where": "index.html #loans, members.html #members-table, app.css th/td white-space: nowrap",
+    "change": "At 390px width the Desk page is 553px wide and scrolls sideways as a whole, because nowrap tables push past the viewport. Wrap each table in a div with `overflow-x: auto` (like #catalogue-scroll), so only the table scrolls and the header and forms stay in view on a tablet or phone at the desk."
+  }
+]

@@ -1,0 +1,1198 @@
+{
+ "generated": "2026-12-20T12:41:42.426Z",
+ "profile": {
+  "purpose": "Mill Lane Library's staff circulation desk: check items out and in by card number and barcode, look up members and record fine payments, search the catalogue and place holds.",
+  "audience": "Library desk staff working a shift, scanning cards and item barcodes (scanner types into the focused input and presses Enter) many times an hour; not the public.",
+  "frequency": "daily",
+  "register": "utilitarian",
+  "platforms": [
+   "web"
+  ],
+  "input": [
+   "pointer",
+   "keyboard"
+  ],
+  "traits": [
+   "records",
+   "mutations"
+  ],
+  "core_verbs": [
+   {
+    "verb": "check out an item to a member card",
+    "surface": "s8"
+   },
+   {
+    "verb": "return an item by barcode",
+    "surface": "s9"
+   }
+  ],
+  "motion_character": null,
+  "declined": []
+ },
+ "house_rules": [
+  {
+   "topic": "motion",
+   "rule": "Mill Lane is utilitarian: no motion on the scan loop or any desk control; the toast's opacity fade is the only animation and stays that way.",
+   "from": [
+    "r15",
+    "r16",
+    "r8",
+    "r9",
+    "r24",
+    "r20"
+   ]
+  },
+  {
+   "topic": "feedback and messages",
+   "rule": "Errors sit beside the form, row or panel that failed, in the server's own words, and stay until the next action; toasts carry only success that is already visible. Never report success before the write resolves.",
+   "from": [
+    "p6",
+    "p19",
+    "p20",
+    "p21",
+    "p22",
+    "r21",
+    "r18"
+   ]
+  },
+  {
+   "topic": "forms",
+   "rule": "Scan fields (card, barcode) take no blur validation and no autofill; they strip spaces, block repeat submits while in flight, and on failure select the field named so the next scan replaces it. Member forms validate on leave and focus the first error.",
+   "from": [
+    "p4",
+    "p5",
+    "p12",
+    "p14",
+    "p15",
+    "p11",
+    "p13",
+    "p16",
+    "r42",
+    "a2"
+   ]
+  },
+  {
+   "topic": "lists and data",
+   "rule": "Numeric columns (barcodes, cards, fines, dates) use tabular figures; long tables keep their header in view; empty lists say they are empty in one muted line. No samples, saved views or column menus.",
+   "from": [
+    "p1",
+    "p2",
+    "p3",
+    "p10",
+    "p8",
+    "r26",
+    "r34",
+    "r37",
+    "r39"
+   ]
+  },
+  {
+   "topic": "navigation and state",
+   "rule": "Navigation stays three real links; no recents or pins on a shared desk terminal.",
+   "from": [
+    "a3",
+    "r47",
+    "r29"
+   ]
+  },
+  {
+   "topic": "loading",
+   "rule": "Loads over a second show a plain 'Loading…' line in the region, never a skeleton or a delayed spinner; no optimistic loans or cached loan status.",
+   "from": [
+    "p17",
+    "p18",
+    "r17",
+    "r23",
+    "r45",
+    "r46"
+   ]
+  },
+  {
+   "topic": "keyboard",
+   "rule": "The scanner is the keyboard: Enter submits, focus returns to the barcode field, and nothing animates or confirms on that path. No command palette or list cursor for so few actions.",
+   "from": [
+    "p4",
+    "p12",
+    "r49",
+    "r32"
+   ]
+  },
+  {
+   "topic": "emphasis",
+   "rule": "Emphasis budget is zero: weight-led headings at one size, accent only for the current page and primary submit, --warn only for overdue and errors.",
+   "from": [
+    "r1",
+    "r2",
+    "r3",
+    "r6"
+   ]
+  }
+ ],
+ "summary": "Mill Lane's circulation desk is a utilitarian staff tool built around a scan-and-Enter loop for checkout and return. The strongest upgrades are all about that loop and about honest feedback: block repeat submits while POST /api/loans is in flight (p4, p5), select the failing field so the next scan overwrites it (p12), strip spaces from card numbers (p14), and put errors beside their cause instead of in a 2 s toast or a generic 'Something went wrong.' (p19-p22, p6). Smaller wins: sticky catalogue header (p10), tabular figures (p1-p3), clear-search fixed in No matches (p9), plain loading and empty lines (p8, p17, p18). All motion, flourish, sample-data, palette and saved-view patterns were rejected for this register. Fix first (defects for loupe, not reviewed here): on Members, #member-card's display:grid overrides the hidden attribute, so an empty card with 'Fines owed:' shows beside 'Pick a member from the list.'; Copy card number toasts success even when the clipboard write fails; cancelling a hold has no error handling; member table rows are clickable but not keyboard-reachable.",
+ "rows": [
+  {
+   "pattern": "type.tabular-nums",
+   "verdict": "adopt",
+   "surface": "s48",
+   "form": "table-figures",
+   "because": "The Members table's right-aligned Fines column (£0.00 to £12.40) and 14-digit card numbers are compared down the column by desk staff settling fines; equal-width figures make the decimals line up.",
+   "why_here": [
+    "s48.tabular",
+    "s48.rows",
+    "p.purpose"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "none",
+    "effort": "S",
+    "risk": "system-ui must carry tnum; check on the desk terminals' OS"
+   },
+   "depends_on": [],
+   "verify": "On members.html the £ decimal points in the Fines column sit in one vertical line; computed font-variant-numeric on td is tabular-nums.",
+   "tier": "foundation",
+   "grade": "C",
+   "motion": "none",
+   "asserted": false,
+   "id": "p1",
+   "step": "foundation",
+   "redteam": {
+    "proposal": "p1",
+    "any_product": "Names the Members Fines column and 14-digit cards; specific.",
+    "subtraction": "No removal helps; the column is needed for settling fines.",
+    "cost": "None for a11y; one CSS rule on td.",
+    "conflict": "None.",
+    "native": "system-ui figures are proportional by default, so the browser does not do it.",
+    "kit_trend": "Not motion, not a trend.",
+    "outcome": "keep"
+   },
+   "kind": "table",
+   "ids": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "locations": [
+    {
+     "surface": "s48",
+     "where": "u2 #members-table · public/members.html:23",
+     "file": "public/members.html:23"
+    },
+    {
+     "surface": "s23",
+     "where": "u1 #loans · public/desk.js:4",
+     "file": "public/desk.js:4"
+    },
+    {
+     "surface": "s63",
+     "where": "u3 #catalogue-table · public/catalogue.html:38",
+     "file": "public/catalogue.html:38"
+    }
+   ],
+   "build": "Use `font-variant-numeric`, not `font-feature-settings: \"tnum\"`, which overrides every other feature (loupe craft). Fix decimals with `Intl.NumberFormat` `minimumFractionDigits` so alignment does not depend on the data.",
+   "support": null
+  },
+  {
+   "pattern": "feedback.instant-pending",
+   "verdict": "adopt",
+   "surface": "s29",
+   "form": "busy-in-place",
+   "because": "POST /api/loans takes about 0.9 s and Check out shows nothing until it answers, so a second scanner Enter or click re-sends the same barcode and the desk sees '<title> is already on loan.' instead of the loan it just made. Marking #checkout-btn busy in the submit handler ignores the repeat.",
+   "why_here": [
+    "s29.pending_state",
+    "s29.optimistic",
+    "p.frequency",
+    "p.core_verbs"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "4.1.3: the existing #checkout-msg status announces the outcome once; button keeps its label and width",
+    "effort": "S",
+    "risk": "a fast next scan during the 0.9 s is ignored rather than queued; staff must wait for the message"
+   },
+   "depends_on": [],
+   "verify": "On index.html submit a valid card and barcode and press Enter twice quickly: one POST /api/loans is sent, #checkout-btn has aria-busy=true until the reply, and the message reads '<title> due <date>' with no 'already on loan' error.",
+   "tier": "feel",
+   "grade": "C",
+   "motion": "none",
+   "asserted": false,
+   "id": "p4",
+   "step": "feel",
+   "redteam": {
+    "proposal": "p4",
+    "any_product": "Tied to the 0.9 s POST /api/loans and the scanner's Enter producing 'already on loan'.",
+    "subtraction": "Cannot be removed; the repeat must be blocked. Server-side idempotency would also help and is noted.",
+    "cost": "4.1.3 via existing #checkout-msg; aria-busy on the button; a scan during the wait is ignored, not queued.",
+    "conflict": "Fits p12 (field selection on error) in the same handler; rejects load.optimistic (r45).",
+    "native": "The form does not block resubmits natively.",
+    "kit_trend": "No motion; form none.",
+    "outcome": "keep"
+   },
+   "kind": "async",
+   "ids": [
+    "p4",
+    "p5"
+   ],
+   "locations": [
+    {
+     "surface": "s29",
+     "where": "u1 #checkout-form · public/index.html:23",
+     "file": "public/index.html:23"
+    },
+    {
+     "surface": "s30",
+     "where": "u1 #return-form · public/index.html:38",
+     "file": "public/index.html:38"
+    }
+   ],
+   "build": "Set the pending flag synchronously before awaiting the request. Lock width with a `min-inline-size` measured at rest. Spinner show-delay 150 to 300 ms and minimum visible 300 to 500 ms (Vercel, both ranges). Re-enable on settle; on failure restore the control and show the error by its cause (status.recoverable-error). Use the app's own disabled and busy tokens.",
+   "support": null
+  },
+  {
+   "pattern": "feedback.copied-in-place",
+   "verdict": "adopt",
+   "surface": "s31",
+   "form": "label-text",
+   "because": "Members' 'Copy card number' reports success through a corner toast and shows 'Copied to clipboard' even when writeText rejects (members.js swallows the error), so desk staff can paste nothing into the council system. The label should become 'Copied' only after the promise resolves, and 'Couldn't copy' otherwise.",
+   "why_here": [
+    "s31.copied_feedback",
+    "p.frequency"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "4.1.3: route the result through a polite status near the button; accessible name stays 'Copy card number'",
+    "effort": "S",
+    "risk": "low"
+   },
+   "depends_on": [],
+   "verify": "Select a member, click Copy card number: the button reads 'Copied' for about 2 s with unchanged width and the clipboard holds the 14-digit card; with clipboard permission denied it reads 'Couldn't copy'.",
+   "tier": "feel",
+   "grade": "S",
+   "motion": "none",
+   "asserted": false,
+   "id": "p6",
+   "step": "feel",
+   "redteam": {
+    "proposal": "p6",
+    "any_product": "Names the swallowed writeText rejection in members.js and the corner toast.",
+    "subtraction": "Subtracts the misleading toast for copy.",
+    "cost": "4.1.3 status near the button; label width locked.",
+    "conflict": "Agrees with p22 (errors not in toasts).",
+    "native": "Clipboard has no visible confirmation.",
+    "kit_trend": "Label text only, no motion.",
+    "outcome": "keep"
+   },
+   "kind": "button",
+   "ids": [
+    "p6"
+   ],
+   "locations": [
+    {
+     "surface": "s31",
+     "where": "u2 #copy-card · public/members.html:33",
+     "file": "public/members.html:33"
+    }
+   ],
+   "build": "`await navigator.clipboard.writeText(text)` (Baseline widely available, secure contexts only), then set the copied state; on rejection show \"Couldn't copy\" and, for keys, select the text so the person can copy by hand. Revert after about 2 s (owner list) and restart the timer on a repeat click. Use the app's icon set for the check.",
+   "support": null
+  },
+  {
+   "pattern": "status.recoverable-error",
+   "verdict": "adopt",
+   "surface": "s52",
+   "form": "request-failure",
+   "because": "On Members, a failed /api/members load leaves an empty table, and Record payment has no catch at all, so a refused payment does nothing visible while the member stands at the desk with cash. The failure belongs in the selected-member panel, with the amount kept in the field.",
+   "why_here": [
+    "s52.error_silent",
+    "s52.error_retry",
+    "s52.error_generic"
+   ],
+   "values_from": [
+    "--warn"
+   ],
+   "cost": {
+    "a11y": "4.1.3, 3.3.1",
+    "effort": "S",
+    "risk": "low"
+   },
+   "depends_on": [],
+   "verify": "Block POST /api/members/*/payments: an error line appears under Payment, the amount stays in the field, and fines are unchanged.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p20",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p20",
+    "any_product": "Names Record payment with no catch and the member waiting with cash.",
+    "subtraction": "None.",
+    "cost": "4.1.3, 3.3.1; keep the amount in the field.",
+    "conflict": "None.",
+    "native": "No.",
+    "kit_trend": "No.",
+    "outcome": "keep"
+   },
+   "kind": "message",
+   "ids": [
+    "p20",
+    "p19",
+    "p21"
+   ],
+   "locations": [
+    {
+     "surface": "s52",
+     "where": "u2 body",
+     "file": null
+    },
+    {
+     "surface": "s28",
+     "where": "u1 body",
+     "file": null
+    },
+    {
+     "surface": "s67",
+     "where": "u3 body",
+     "file": null
+    }
+   ],
+   "build": "Map error classes to messages: validation goes to the field; a 4xx with a known fix names the fix; 5xx and network say \"Couldn't save your changes. Your text is still here.\" with Retry. Retries reuse an idempotency key. On submit, move focus to the error summary (GOV.UK). Write messages as what to do next, in the product's voice.",
+   "support": null
+  },
+  {
+   "pattern": "form.focus-first-error",
+   "verdict": "adapt",
+   "surface": "s8",
+   "form": "focus-field",
+   "adapted": "On a server error, select the field the error names: 'No member with that card number.' selects #card-input, 'No item with that barcode.' or '…already on loan.' selects #item-input, so the next scan overwrites it.",
+   "because": "When a checkout fails at the Mill Lane desk, focus stays wherever the scanner left it and the bad value remains, so the next scan appends digits to it. Selecting the named field makes the rescan replace the bad number.",
+   "why_here": [
+    "p.input",
+    "p.core_verbs",
+    "s8.required"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "2.4.3 focus moves only on submit failure; #checkout-msg still announces",
+    "effort": "S",
+    "risk": "relies on server error wording; better to return a field key"
+   },
+   "depends_on": [],
+   "verify": "Submit an unknown card: #card-input is focused with its text selected; scanning a valid card replaces it.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p12",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p12",
+    "any_product": "Specific to the scanner appending to a bad value at checkout.",
+    "subtraction": "None.",
+    "cost": "2.4.3 focus moves only on failure; better if the API returns a field key than parsing messages.",
+    "conflict": "Same handler as p4.",
+    "native": "No.",
+    "kit_trend": "No motion.",
+    "outcome": "keep"
+   },
+   "kind": "form",
+   "ids": [
+    "p12",
+    "p13"
+   ],
+   "locations": [
+    {
+     "surface": "s8",
+     "where": "u1 #checkout-form · public/index.html:23",
+     "file": "public/index.html:23"
+    },
+    {
+     "surface": "s39",
+     "where": "u2 #member-form · public/members.html:46",
+     "file": "public/members.html:46"
+    }
+   ],
+   "build": "On failed submit, collect invalid fields in DOM order and call `.focus()` on the first (or on the summary with `tabindex=\"-1\"`); rely on `scroll-margin-top` from the app's sticky-header height so the field is not hidden (layout.anchor-offset). For server round trips, render the summary and set `document.title = \"Error: \" + title`.",
+   "support": null
+  },
+  {
+   "pattern": "form.paste-friendly",
+   "verdict": "adopt",
+   "surface": "s5",
+   "form": "normalise-on-paste",
+   "because": "The Members page shows card numbers grouped in fours ('2148 3000 1234 00'), but the checkout card field sends whatever is typed and the server only trims, so a card keyed or pasted from that display fails with 'No member with that card number.'. Stripping spaces from card and barcode fields before submit removes that failure.",
+   "why_here": [
+    "s5.autocomplete_missing",
+    "p.audience"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "none",
+    "effort": "S",
+    "risk": "low; strip only spaces and dashes from digit-only identifiers"
+   },
+   "depends_on": [],
+   "verify": "Type '2148 3000 1234 00' in Card number and a valid barcode: checkout succeeds.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p14",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p14",
+    "any_product": "Names the four-digit grouping on Members and the trim-only server match.",
+    "subtraction": "Alternative is to stop grouping card numbers on Members; grouping aids reading aloud, so normalise instead.",
+    "cost": "None; strip only spaces and dashes.",
+    "conflict": "None.",
+    "native": "No.",
+    "kit_trend": "No.",
+    "outcome": "keep"
+   },
+   "kind": "input",
+   "ids": [
+    "p14"
+   ],
+   "locations": [
+    {
+     "surface": "s5",
+     "where": "u1 #card-input · public/index.html:24",
+     "file": "public/index.html:24"
+    }
+   ],
+   "build": "Grep for `onPaste`/`paste` handlers calling `preventDefault` and delete them; for normalisation read `event.clipboardData.getData('text')`, clean it, set the value and dispatch `input` so validation and frameworks see it; leave password and secret fields untouched.",
+   "support": null
+  },
+  {
+   "pattern": "overlay.message-routing",
+   "verdict": "adapt",
+   "surface": "s65",
+   "form": "inline-errors-only",
+   "adapted": "Keep the success toasts ('Hold placed for <name>', 'Item written off'); move the failures ('Enter a card number first', 'Unknown card or item.', write-off errors) to an inline message beside the Hold for card field or in the failed row.",
+   "because": "The Catalogue and Desk send errors to a corner toast that vanishes after 2 s: a failed hold or a failed £18 write-off is gone before staff look up from the member. Errors belong where the action was taken.",
+   "why_here": [
+    "s0.toast_count",
+    "p.traits"
+   ],
+   "values_from": [
+    "--warn"
+   ],
+   "cost": {
+    "a11y": "3.3.1, 4.1.3; 2.2.1 no timed dismissal for errors",
+    "effort": "S",
+    "risk": "low; seven toast calls in three files"
+   },
+   "depends_on": [],
+   "verify": "Place hold with an unknown card: the error stays beside Hold for card until the next action; with a valid card the success toast still shows.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p22",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p22",
+    "any_product": "Names the 2 s toast carrying hold and £18 write-off failures.",
+    "subtraction": "Subtractive: errors leave the toast; success toasts stay.",
+    "cost": "3.3.1, 4.1.3, 2.2.1; seven call sites.",
+    "conflict": "Agrees with p6 and r21.",
+    "native": "No.",
+    "kit_trend": "No.",
+    "outcome": "keep"
+   },
+   "kind": "message",
+   "ids": [
+    "p22"
+   ],
+   "locations": [
+    {
+     "surface": "s65",
+     "where": "u3 #toast · public/catalogue.html:50",
+     "file": "public/catalogue.html:50"
+    }
+   ],
+   "build": "One `notify(kind, message, options)` module; a lint rule against `toast.error(` and against toasts with actions plus a duration; inline errors with `aria-describedby` on the field and `role=\"alert\"` on submit failure; a page-top banner that scrolls with content (Carbon) for product-wide state; a modal only for a decision that blocks work. Reuse the app's existing components.",
+   "support": null
+  },
+  {
+   "pattern": "search.zero-results",
+   "verdict": "adapt",
+   "surface": "s58",
+   "form": "relax-filters",
+   "adapted": "Keep the existing #empty copy; name the active filters ('Format: DVDs · Branch: Eastgate') and make the button clear the search text too, or add a separate 'Clear search'.",
+   "because": "The catalogue's No matches panel offers 'Clear filters', but catalogue.js resets only format and branch and leaves state.q, so when the search text is the cause the button changes nothing and the panel stays.",
+   "why_here": [
+    "p.purpose"
+   ],
+   "values_from": [
+    "--muted"
+   ],
+   "cost": {
+    "a11y": "4.1.3: #count already reports 'N of 64 items'; make it role=status",
+    "effort": "S",
+    "risk": "low"
+   },
+   "depends_on": [],
+   "verify": "Type 'zzz' with DVDs selected: the panel names 'Format: DVDs'; pressing the clear action empties #q, resets filters and shows 64 of 64 items.",
+   "tier": "flow",
+   "grade": "R",
+   "motion": "none",
+   "asserted": false,
+   "id": "p9",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p9",
+    "any_product": "Names the catalogue.js Clear filters bug that leaves state.q.",
+    "subtraction": "Could narrow to just clearing #q in the existing handler; naming active filters is the optional half.",
+    "cost": "#count as role=status.",
+    "conflict": "None.",
+    "native": "No.",
+    "kit_trend": "Not a trend.",
+    "outcome": "narrow",
+    "surface": [
+     "s58"
+    ]
+   },
+   "surfaces": [
+    "s58"
+   ],
+   "kind": "search",
+   "ids": [
+    "p9"
+   ],
+   "locations": [
+    {
+     "surface": "s58",
+     "where": "u3 #q · public/catalogue.html:22",
+     "file": "public/catalogue.html:22"
+    }
+   ],
+   "build": "Keep the query in the field. Distinguish loading, zero and error states in code. Ask the backend for a spelling suggestion and for counts with each filter removed; show only suggestions that return results. Log zero-result queries; they feed search.typo-tolerance aliases.",
+   "support": null
+  },
+  {
+   "pattern": "table.frozen-header-id",
+   "verdict": "adopt",
+   "surface": "s63",
+   "form": "sticky-header",
+   "because": "The 64-row catalogue scrolls inside a 440 px box, so after a few rows staff lose which column is Shelf, Year or Branch; th already has a --panel background, so a sticky thead inside #catalogue-scroll is one rule.",
+   "why_here": [
+    "s63.frozen_header",
+    "s63.rows"
+   ],
+   "values_from": [
+    "--panel",
+    "--line"
+   ],
+   "cost": {
+    "a11y": "2.4.11: focused Place hold buttons scroll clear of the header (scroll-padding-top on #catalogue-scroll)",
+    "effort": "S",
+    "risk": "low"
+   },
+   "depends_on": [],
+   "verify": "On catalogue.html scroll the table to row 40: the Barcode…Status header row stays at the top of the box, opaque, with its bottom border.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p10",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p10",
+    "any_product": "Names the 440 px #catalogue-scroll and the nine columns.",
+    "subtraction": "Alternative is removing the inner scroller so the page scrolls; but the filter bar would then scroll away. Sticky header is smaller.",
+    "cost": "2.4.11 scroll-padding-top; one CSS rule.",
+    "conflict": "None; r14 kept scroll chaining.",
+    "native": "CSS sticky is the native feature.",
+    "kit_trend": "Not a trend.",
+    "outcome": "keep"
+   },
+   "kind": "table",
+   "ids": [
+    "p10"
+   ],
+   "locations": [
+    {
+     "surface": "s63",
+     "where": "u3 #catalogue-table · public/catalogue.html:38",
+     "file": "public/catalogue.html:38"
+    }
+   ],
+   "build": "Give the table a scroll container (`overflow: auto` with a max height) so sticky resolves against it, not the page; sticky resolves against the nearest ancestor with a scrolling mechanism, so a stray `overflow: hidden` on a wrapper silently breaks it (MDN). Opaque background on sticky cells, `z-index` above body cells, the corner cell above both. Set `scroll-padding-top` to the header height and `scroll-padding-inline-start` to the frozen column width (WCAG technique C43). Logical properties so the ID column pins to the right in RTL.",
+   "support": null
+  },
+  {
+   "pattern": "start.teaching-empty",
+   "verdict": "adopt",
+   "surface": "s22",
+   "form": "text-only",
+   "because": "Holds waiting on the Desk renders nothing when empty. Holds are placed from the Catalogue, so one line, 'No holds waiting. Holds placed in the Catalogue appear here.', tells desk staff the queue is clear and where it fills from.",
+   "why_here": [
+    "s22.empty_state",
+    "s22.count_in_container",
+    "p.audience"
+   ],
+   "values_from": [
+    "--muted"
+   ],
+   "cost": {
+    "a11y": "none beyond plain text; shown only after /api/holds settles",
+    "effort": "S",
+    "risk": "low"
+   },
+   "depends_on": [],
+   "verify": "With no holds (cancel all three), #holds shows the line in --muted after the request settles, never during load.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p8",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p8",
+    "any_product": "Names Holds waiting and that holds come from the Catalogue.",
+    "subtraction": "Adds one line of text; nothing to remove.",
+    "cost": "Plain text; shown only after /api/holds settles.",
+    "conflict": "Absorbs p7.",
+    "native": "No.",
+    "kit_trend": "No motion.",
+    "outcome": "keep"
+   },
+   "kind": "list",
+   "ids": [
+    "p8"
+   ],
+   "locations": [
+    {
+     "surface": "s22",
+     "where": "u1 #holds · public/index.html:59",
+     "file": "public/index.html:59"
+    }
+   ],
+   "build": "Branch on \"loaded and zero items\", never on length alone. The empty state replaces the list chrome (Carbon: a table's headers and footer do not show). Copy names the object the product uses (\"No invoices yet\"), not \"data\". Reuse the app's existing create action and button styles; no new illustration set unless the product already has one.",
+   "support": null
+  },
+  {
+   "pattern": "load.wait-ladder",
+   "verdict": "adapt",
+   "surface": "s27",
+   "form": "looped-module",
+   "adapted": "No spinner: a single 'Loading loans…' row in the loans tbody and '–' kept in Items out today, as Overdue reminders already does, replaced when /api/loans settles.",
+   "because": "The Desk's Current loans table shows only its header for about 1.2 s at load while Holds has already filled, which reads as no loans; a text row says it is loading in the register the page already uses.",
+   "why_here": [
+    "s27.load_ms",
+    "s27.skeleton",
+    "p.frequency"
+   ],
+   "values_from": [
+    "--muted"
+   ],
+   "cost": {
+    "a11y": "4.1.3: aria-busy on the table until loaded",
+    "effort": "S",
+    "risk": "low"
+   },
+   "depends_on": [],
+   "verify": "Reload index.html: 'Loading loans…' shows in the table until rows arrive; no empty table frame.",
+   "tier": "flow",
+   "grade": "R",
+   "motion": "micro",
+   "asserted": false,
+   "id": "p17",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p17",
+    "any_product": "Names the Current loans table at 1.2 s while Holds is filled.",
+    "subtraction": "Text row only, no spinner.",
+    "cost": "aria-busy on the table.",
+    "conflict": "r23 skeleton rejected; this is the cheaper form.",
+    "native": "No.",
+    "kit_trend": "Form is listed as micro but adapted to static text: no motion.",
+    "outcome": "narrow",
+    "surface": [
+     "s27"
+    ]
+   },
+   "surfaces": [
+    "s27"
+   ],
+   "kind": "async",
+   "ids": [
+    "p17",
+    "p18"
+   ],
+   "locations": [
+    {
+     "surface": "s27",
+     "where": "u1 body · public/desk.js:16",
+     "file": "public/desk.js:16"
+    },
+    {
+     "surface": "s66",
+     "where": "u3 body · public/catalogue.js:3",
+     "file": "public/catalogue.js:3"
+    }
+   ],
+   "build": "Measure each async surface's p75 latency (field data, or DevTools throttled to the slowest common device). Map: under 1 s nothing, add a show-delay so fast loads never flash an indicator (Vercel: show-delay about 150 to 300 ms, minimum visible about 300 to 500 ms); 1 to 10 s looped for one module, skeleton for a full screen; over 10 s determinate with an estimate. Set `aria-busy=\"true\"` on the loading region and announce completion in a status region. Use the app's own spinner and progress components.",
+   "support": null
+  },
+  {
+   "pattern": "form.autocomplete-tokens",
+   "verdict": "adapt",
+   "surface": "s5",
+   "form": "keyboard",
+   "adapted": "autocomplete=\"off\" and inputmode=\"numeric\" on #card-input, matching #hold-card; no personal token.",
+   "because": "Checkout's card field has no autocomplete attribute, so the browser offers earlier members' card numbers under the field on a shared desk terminal; the Catalogue's hold-card field already sets it off.",
+   "why_here": [
+    "s5.autocomplete_missing",
+    "p.platforms"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "1.3.5 does not apply: the card belongs to the member, not the user",
+    "effort": "S",
+    "risk": "low"
+   },
+   "depends_on": [],
+   "verify": "Focus Card number after several checkouts: no history dropdown appears.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p15",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p15",
+    "any_product": "Names the shared desk terminal and #hold-card already set to off.",
+    "subtraction": "It is an attribute change.",
+    "cost": "None.",
+    "conflict": "None.",
+    "native": "This is the native control.",
+    "kit_trend": "No.",
+    "outcome": "keep"
+   },
+   "kind": "input",
+   "ids": [
+    "p15",
+    "p16"
+   ],
+   "locations": [
+    {
+     "surface": "s5",
+     "where": "u1 #card-input · public/index.html:24",
+     "file": "public/index.html:24"
+    },
+    {
+     "surface": "s36",
+     "where": "u2 #m-email · public/members.html:50",
+     "file": "public/members.html:50"
+    }
+   ],
+   "build": "Audit each input against the HTML autofill token list; prefer `new-password` on sign-up and change-password so managers generate and save; keep font-size at or above 16px on mobile inputs so iOS Safari does not zoom (Vercel, Rauno); give each field a stable `name`.",
+   "support": null
+  },
+  {
+   "pattern": "form.validation-timing",
+   "verdict": "adopt",
+   "surface": "s39",
+   "form": "blur-then-live",
+   "because": "Register a member checks email and phone only on submit and lists errors above the row; checking each on leave and clearing on fix lets desk staff correct a mistyped email while the member is still at the counter.",
+   "why_here": [
+    "p.frequency",
+    "p.input",
+    "s39.required"
+   ],
+   "values_from": [
+    "--warn"
+   ],
+   "cost": {
+    "a11y": "3.3.1 errors in text next to the field via aria-describedby; never move focus on blur",
+    "effort": "S",
+    "risk": "low"
+   },
+   "depends_on": [],
+   "verify": "Type 'priya@' in Email and Tab away: 'Enter a valid email address.' appears by the field; typing '.org' to complete it clears the message on that keystroke.",
+   "tier": "flow",
+   "grade": "R",
+   "motion": "none",
+   "asserted": false,
+   "id": "p11",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p11",
+    "any_product": "Names Register a member and the member at the counter.",
+    "subtraction": "None.",
+    "cost": "3.3.1 messages by field via aria-describedby; never move focus on blur.",
+    "conflict": "Pairs with p13 and p16.",
+    "native": "novalidate is set on purpose; native validation would duplicate messages.",
+    "kit_trend": "No motion.",
+    "outcome": "keep"
+   },
+   "kind": "form",
+   "ids": [
+    "p11"
+   ],
+   "locations": [
+    {
+     "surface": "s39",
+     "where": "u2 #member-form · public/members.html:46",
+     "file": "public/members.html:46"
+    }
+   ],
+   "build": "Track touched per field; on blur of a touched, non-empty field run the check and set `aria-invalid=\"true\"` plus an `aria-describedby` message next to the field; once a field is invalid, run the check on `input` and clear as soon as it passes. In react-hook-form the nearest mode is `mode: 'onTouched'` (first check on blur, then on every change); it also flags an empty required field on blur, so in long forms leave the required rule to submit. Elsewhere use the library's equivalent. Server checks (username taken) debounce and show nothing until the reply. Keep the submit-time pass (form.focus-first-error) for the fields never visited.",
+   "support": null
+  }
+ ],
+ "off_catalogue": [],
+ "rejected": [
+  {
+   "id": "r1",
+   "pattern": "type.hierarchy-roles",
+   "surface": "s12",
+   "reason": "cost-exceeds-gain",
+   "because": "Mill Lane's desk is a dense staff tool and already splits roles by weight at one size: section h2 at 14/600, body 14/400, field labels 12 muted (app.css). A bigger heading scale would cost loan-table rows on the Desk screen."
+  },
+  {
+   "id": "r2",
+   "pattern": "type.line-height-by-size",
+   "surface": "s12",
+   "reason": "evidence-thin",
+   "because": "Every heading on the circulation pages is a one-line 14 px label ('Check out', 'Holds waiting'); there is no large or multi-line heading whose leading could be tightened."
+  },
+  {
+   "id": "r3",
+   "pattern": "type.tracking-by-size",
+   "surface": "s12",
+   "reason": "no-surface",
+   "because": "The Mill Lane pages have no display headings near 32 px and no uppercase labels; only the 28 px 'Items out today' figure is large, and it is digits."
+  },
+  {
+   "id": "r4",
+   "pattern": "type.balance-pretty",
+   "surface": "s12",
+   "reason": "evidence-thin",
+   "because": "Section headings on the Desk, Members and Catalogue pages are one to three words and never wrap, so balancing changes nothing."
+  },
+  {
+   "id": "r5",
+   "pattern": "type.text-box-trim",
+   "surface": "s1",
+   "reason": "evidence-thin",
+   "because": "The Check out and Return buttons use system-ui, and in the Desk screenshot their labels sit centred; there is no uneven brand-face metric to correct."
+  },
+  {
+   "id": "r6",
+   "pattern": "type.stable-weight",
+   "surface": "s10",
+   "reason": "no-surface",
+   "because": "The Desk/Members/Catalogue nav already marks the current page with an accent background via aria-current and keeps the weight constant (app.css nav a[aria-current]); the format segmented control does the same. Nothing to change."
+  },
+  {
+   "id": "r7",
+   "pattern": "layout.input-capability-queries",
+   "surface": "s0",
+   "reason": "cost-exceeds-gain",
+   "because": "The circulation app has a single hover rule (nav link background) and no hover-revealed actions; desk terminals are mouse-and-scanner, so gating that one rule buys nothing."
+  },
+  {
+   "id": "r8",
+   "pattern": "motion.tokens",
+   "surface": "s0",
+   "reason": "cost-exceeds-gain",
+   "because": "The whole Mill Lane app has one transition (the toast's 0.2 s opacity); a token file for one value is ceremony in a utilitarian staff tool."
+  },
+  {
+   "id": "r9",
+   "pattern": "motion.reduced-motion-complete",
+   "surface": "s0",
+   "reason": "cost-exceeds-gain",
+   "because": "The app's only motion is the toast's opacity fade, which is already the reduced form; there is no travel, scale or parallax to remove."
+  },
+  {
+   "id": "r10",
+   "pattern": "surface.theme-color-chrome",
+   "surface": "s0",
+   "reason": "no-surface",
+   "because": "The circulation desk runs on desktop terminals in a browser tab, not as a mobile page or installed PWA, so there is no tinted browser chrome to match."
+  },
+  {
+   "id": "r11",
+   "pattern": "i18n.locale-format",
+   "surface": "s18",
+   "reason": "evidence-thin",
+   "because": "'Items out today' is a bare integer at a single UK branch; there is no second locale and nothing to format."
+  },
+  {
+   "id": "r12",
+   "pattern": "list.no-dead-zones",
+   "surface": "s22",
+   "reason": "no-surface",
+   "because": "Rows in the Holds waiting list are not clickable; only their Cancel buttons are, so gaps between rows are not dead zones."
+  },
+  {
+   "id": "r13",
+   "pattern": "list.no-dead-zones",
+   "surface": "s47",
+   "reason": "no-surface",
+   "because": "The member registration error list is static text, not interactive."
+  },
+  {
+   "id": "r14",
+   "pattern": "scroll.contain-inner",
+   "surface": "s64",
+   "reason": "cost-exceeds-gain",
+   "because": "On the catalogue page the 440 px table scroller sits above empty page space (see u3 screenshot), so there is almost no page behind it to chain into; the page scroll after the table end is the expected behaviour."
+  },
+  {
+   "id": "r15",
+   "pattern": "feedback.press-scale",
+   "surface": "s1",
+   "reason": "frequency",
+   "because": "Check out is submitted by the barcode scanner's Enter dozens of times an hour at the Mill Lane desk; a keyboard-reached constant control takes no motion."
+  },
+  {
+   "id": "r16",
+   "pattern": "feedback.press-scale",
+   "surface": "s33",
+   "reason": "register",
+   "because": "Register and the other pointer buttons in this utilitarian staff tool have no flourish budget; their existing colour states are enough."
+  },
+  {
+   "id": "r17",
+   "pattern": "feedback.anti-flicker-guard",
+   "surface": "s27",
+   "reason": "cost-exceeds-gain",
+   "because": "The Desk's loans load takes over a second every time (load_ms 1500), so a show-delay would only add dead time; the block says to show status at once for loads over 1 s."
+  },
+  {
+   "id": "r18",
+   "pattern": "feedback.confirm-on-control",
+   "surface": "s1",
+   "reason": "frequency",
+   "because": "Check out already confirms beside the form in #checkout-msg ('<title> due <date>', role=status) and runs many times a shift; a button label swap on top would be repeated noise."
+  },
+  {
+   "id": "r19",
+   "pattern": "feedback.confirm-on-control",
+   "surface": "s33",
+   "reason": "cost-exceeds-gain",
+   "because": "Register already swaps to 'Registering…' and #member-msg states '<name> registered. Card <n>.', which carries the new card number the button could not."
+  },
+  {
+   "id": "r20",
+   "pattern": "feedback.selection-glide",
+   "surface": "s10",
+   "reason": "no-surface",
+   "because": "Desk/Members/Catalogue are separate page loads, so there is no persistent indicator to glide; the catalogue format group is a utilitarian filter with no flourish budget."
+  },
+  {
+   "id": "r21",
+   "pattern": "overlay.toast-stack",
+   "surface": "s26",
+   "reason": "cost-exceeds-gain",
+   "because": "The circulation pages show one toast at a time and it carries errors (failed write-off, failed hold); a prettier pile solves nothing, and errors belong beside the row that failed."
+  },
+  {
+   "id": "r22",
+   "pattern": "overlay.search-expand",
+   "surface": "s58",
+   "reason": "conflict",
+   "because": "Catalogue search is the main task on that page when a member asks for a title; it must stay a visible type-in field, which it already is."
+  },
+  {
+   "id": "r23",
+   "pattern": "load.skeleton-layout-true",
+   "surface": "s27",
+   "reason": "cost-exceeds-gain",
+   "because": "The Desk loads once at the start of a shift and stays open; a matched skeleton for the loans table is a second layout to maintain where a single 'Loading loans…' row, as Overdue reminders already does, says the same."
+  },
+  {
+   "id": "r24",
+   "pattern": "motion.softer-exits",
+   "surface": "s26",
+   "reason": "register",
+   "because": "The toast's only motion is a 0.2 s opacity fade in both directions; in this utilitarian desk tool there is no travel to shorten."
+  },
+  {
+   "id": "r25",
+   "pattern": "surface.scrollability-hints",
+   "surface": "s64",
+   "reason": "evidence-thin",
+   "because": "The catalogue scroller runs on desktop terminals with visible scrollbars, and the u3 screenshot shows the next row cut at the bottom edge, which already signals more rows."
+  },
+  {
+   "id": "r26",
+   "pattern": "start.sample-data",
+   "surface": "s0",
+   "reason": "conflict",
+   "because": "Mill Lane's loans, fines and write-offs feed the council billing system; a sample row could be billed or reported as real."
+  },
+  {
+   "id": "r27",
+   "pattern": "start.contextual-tips",
+   "surface": "s0",
+   "reason": "frequency",
+   "because": "Desk staff use the circulation screens all shift; tips would interrupt experts, and the labels ('Card number', 'Item barcode') already say what to do."
+  },
+  {
+   "id": "r28",
+   "pattern": "search.autocomplete",
+   "surface": "s58",
+   "reason": "cost-exceeds-gain",
+   "because": "The catalogue search already filters the table on every keystroke; with the table updating in place, a suggestion list would duplicate it."
+  },
+  {
+   "id": "r29",
+   "pattern": "search.recents",
+   "surface": "s58",
+   "reason": "evidence-thin",
+   "because": "Catalogue search filters the visible table and the desk terminal is shared between staff and member queries; stored recents would show one member's lookups to the next."
+  },
+  {
+   "id": "r30",
+   "pattern": "search.scope",
+   "surface": "s58",
+   "reason": "cost-exceeds-gain",
+   "because": "The catalogue field's label already names its scope ('Search title, author or barcode') and format and branch filters sit beside it; a scope bar adds nothing."
+  },
+  {
+   "id": "r31",
+   "pattern": "search.typo-tolerance",
+   "surface": "s58",
+   "reason": "conflict",
+   "because": "The same catalogue field takes 8-digit item barcodes, where a one-edit match is a different item; staff placing holds must hit the exact copy."
+  },
+  {
+   "id": "r32",
+   "pattern": "list.keyboard-navigation",
+   "surface": "s22",
+   "reason": "cost-exceeds-gain",
+   "because": "Holds waiting shows a handful of rows with one Cancel each; Tab already reaches them and a composite widget adds a mode for three items."
+  },
+  {
+   "id": "r33",
+   "pattern": "list.keyboard-navigation",
+   "surface": "s47",
+   "reason": "no-surface",
+   "because": "The member error list is static text."
+  },
+  {
+   "id": "r34",
+   "pattern": "table.saved-views",
+   "surface": "s63",
+   "reason": "cost-exceeds-gain",
+   "because": "The catalogue has three filters and no sort; a saved views model is heavy for queries staff make once per member request."
+  },
+  {
+   "id": "r35",
+   "pattern": "table.frozen-header-id",
+   "surface": "s23",
+   "reason": "evidence-thin",
+   "because": "Current loans on the Desk is 12 rows on the page scroll and fits one desktop screen (u1 screenshot)."
+  },
+  {
+   "id": "r36",
+   "pattern": "table.frozen-header-id",
+   "surface": "s48",
+   "reason": "evidence-thin",
+   "because": "The members table is 8 rows and fits the screen."
+  },
+  {
+   "id": "r37",
+   "pattern": "table.columns-persisted",
+   "surface": "s63",
+   "reason": "cost-exceeds-gain",
+   "because": "The catalogue's nine columns serve one role, desk staff, who need barcode, shelf and status together; a columns menu adds settings for no second audience."
+  },
+  {
+   "id": "r38",
+   "pattern": "table.inline-edit",
+   "surface": "s23",
+   "reason": "no-surface",
+   "because": "Loans, members and catalogue rows are not edited field by field at the desk; changes go through checkout, return, payment and write-off actions."
+  },
+  {
+   "id": "r39",
+   "pattern": "table.density-toggle",
+   "surface": "s63",
+   "reason": "cost-exceeds-gain",
+   "because": "Mill Lane has no spacing tokens and one staff role; rows are already compact (6 px padding), so a toggle would be a rewrite for little."
+  },
+  {
+   "id": "r40",
+   "pattern": "table.paging-model",
+   "surface": "s63",
+   "reason": "evidence-thin",
+   "because": "The catalogue serves 64 titles and shows '64 of 64 items'; paging is only worth deciding once the real branch catalogue size is known."
+  },
+  {
+   "id": "r41",
+   "pattern": "table.mobile-labels",
+   "surface": "s63",
+   "reason": "evidence-thin",
+   "because": "The circulation desk runs on desktop terminals with scanners; no phone use is evidenced."
+  },
+  {
+   "id": "r42",
+   "pattern": "form.validation-timing",
+   "surface": "s8",
+   "reason": "frequency",
+   "because": "Checkout fields are filled by the scanner and submitted by its Enter in one burst; there is no blur moment to validate on."
+  },
+  {
+   "id": "r43",
+   "pattern": "form.smart-defaults",
+   "surface": "s8",
+   "reason": "cost-exceeds-gain",
+   "because": "desk.js already keeps the card number after each checkout and clears only the barcode, which is the last-used default this loop needs."
+  },
+  {
+   "id": "r44",
+   "pattern": "form.smart-defaults",
+   "surface": "s38",
+   "reason": "conflict",
+   "because": "Record payment is money taken from a member; prefilling the full fine would let an unexamined default record a payment that was not made."
+  },
+  {
+   "id": "r45",
+   "pattern": "load.optimistic",
+   "surface": "s29",
+   "reason": "conflict",
+   "because": "Checkouts are rejected often (unknown card, wrong barcode, already on loan) and a loan is a record the member is held to; showing it before the server agrees would mislead the desk."
+  },
+  {
+   "id": "r46",
+   "pattern": "load.stale-while-revalidate",
+   "surface": "s27",
+   "reason": "cost-exceeds-gain",
+   "because": "The Desk is opened once per shift and stays open; a cache would show loan status that other desks may have changed, where a stale 'on loan' misleads."
+  },
+  {
+   "id": "r47",
+   "pattern": "nav.recents-pins",
+   "surface": "s0",
+   "reason": "cost-exceeds-gain",
+   "because": "Mill Lane has three destinations that already fit the header, and the desk terminal is shared, so recent members would expose one patron's lookups to the next."
+  },
+  {
+   "id": "r48",
+   "pattern": "status.offline-queue",
+   "surface": "s0",
+   "reason": "conflict",
+   "because": "Loans, holds and write-offs are contested between desks and branches; queuing a checkout offline could lend an item another desk already issued."
+  },
+  {
+   "id": "r49",
+   "pattern": "kbd.command-palette",
+   "surface": "s0",
+   "reason": "evidence-thin",
+   "because": "The circulation app has well under fifteen actions, each with its own visible form; staff work through the scanner, not a palette."
+  },
+  {
+   "id": "r50",
+   "pattern": "list.empty-transition",
+   "surface": "s22",
+   "reason": "withdrawn",
+   "because": "Specific, but it is the same change as p8 on the same list."
+  }
+ ]
+}

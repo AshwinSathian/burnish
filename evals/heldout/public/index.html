@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Desk · Mill Lane Library</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="bar">
+  <strong>Mill Lane Library <span>Circulation</span></strong>
+  <nav aria-label="Sections">
+    <a href="/index.html" aria-current="page">Desk</a>
+    <a href="/members.html">Members</a>
+    <a href="/catalogue.html">Catalogue</a>
+  </nav>
+</header>
+<main>
+  <div class="cols">
+    <section>
+      <h2>Check out</h2>
+      <form id="checkout-form" class="row">
+        <label>Card number <input id="card-input" name="card" required></label>
+        <label>Item barcode <input id="item-input" name="barcode" required></label>
+        <button id="checkout-btn" class="primary">Check out</button>
+      </form>
+      <p id="checkout-msg" class="msg" role="status"></p>
+    </section>
+    <section>
+      <h2>Items out today</h2>
+      <div id="out-today" class="stat">–</div>
+    </section>
+  </div>
+  <div class="cols">
+    <section>
+      <h2>Return</h2>
+      <form id="return-form" class="row">
+        <label>Item barcode <input id="return-input" name="barcode" required></label>
+        <button id="return-btn" class="primary">Return</button>
+      </form>
+      <p id="return-msg" class="msg" role="status"></p>
+    </section>
+    <section>
+      <h2>Overdue reminders</h2>
+      <div id="reminders" class="muted">Loading…</div>
+    </section>
+  </div>
+  <div class="cols">
+    <section>
+      <h2>Current loans</h2>
+      <table id="loans">
+        <thead><tr><th>Title</th><th>Barcode</th><th>Member</th><th>Due</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+    <section>
+      <h2>Holds waiting</h2>
+      <ul id="holds" class="plain"></ul>
+    </section>
+  </div>
+</main>
+<div id="toast" role="status"></div>
+<script type="module" src="/desk.js"></script>
+</body>
+</html>

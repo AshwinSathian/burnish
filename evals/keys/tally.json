@@ -1,0 +1,310 @@
+{
+ "fixture": "tally",
+ "note": "Mutated tally: these operators applied together by evals/build-case.mjs. Written 2026-12-20 before any run.",
+ "register": "balanced",
+ "core_verbs": [
+  {
+   "verb": "complete a task",
+   "screen": "/index.html",
+   "at": {
+    "kind": "list",
+    "sel": "#tasks"
+   }
+  }
+ ],
+ "opportunities": [
+  {
+   "pattern": "undo.instead-of-confirm",
+   "screen": "/index.html",
+   "at": {
+    "kind": "button",
+    "q": "destructive",
+    "files": [
+     "public/tasks.js"
+    ]
+   },
+   "terms": [
+    "undo",
+    "restore",
+    "trash",
+    "instead of confirm",
+    "replace the confirm",
+    "soft delete",
+    "recover deleted"
+   ]
+  },
+  {
+   "pattern": "status.recoverable-error",
+   "screen": "/index.html",
+   "at": {
+    "kind": "message",
+    "sel": "#error",
+    "files": [
+     "public/tasks.js"
+    ]
+   },
+   "terms": [
+    "retry",
+    "try again",
+    "error message",
+    "something went wrong",
+    "generic error",
+    "recover",
+    "silent failure",
+    "fails silently"
+   ]
+  },
+  {
+   "pattern": "type.tabular-nums",
+   "screen": "/index.html",
+   "at": {
+    "kind": "number",
+    "sel": "#hours",
+    "files": [
+     "public/app.css"
+    ]
+   },
+   "terms": [
+    "tabular-nums",
+    "tabular",
+    "tnum",
+    "font-variant-numeric",
+    "monospaced digits",
+    "fixed-width digits",
+    "digits jump"
+   ]
+  },
+  {
+   "pattern": "form.autocomplete-tokens",
+   "screen": "/settings.html",
+   "at": {
+    "kind": "input",
+    "sel": "#email",
+    "files": [
+     "public/settings.html"
+    ]
+   },
+   "terms": [
+    "autocomplete",
+    "autofill",
+    "autocomplete=\"email\"",
+    "autocomplete attribute"
+   ]
+  },
+  {
+   "pattern": "form.otp",
+   "screen": "/settings.html",
+   "at": {
+    "kind": "input",
+    "q": "code",
+    "sel": "#code",
+    "files": [
+     "public/settings.html"
+    ]
+   },
+   "terms": [
+    "one-time-code",
+    "inputmode",
+    "numeric keyboard",
+    "otp",
+    "sms code autofill"
+   ]
+  },
+  {
+   "pattern": "form.validation-timing",
+   "screen": "/settings.html",
+   "at": {
+    "kind": "form",
+    "sel": "#account",
+    "files": [
+     "public/settings.js"
+    ]
+   },
+   "terms": [
+    "validate on blur",
+    "inline validation",
+    "on blur",
+    "validate as",
+    "after the field",
+    "validation timing",
+    "only on submit",
+    "real-time validation"
+   ]
+  },
+  {
+   "pattern": "feedback.instant-pending",
+   "screen": "/index.html",
+   "at": {
+    "kind": "async",
+    "q": "mutation",
+    "sel": "#new-task",
+    "files": [
+     "public/tasks.js"
+    ]
+   },
+   "terms": [
+    "pending",
+    "loading state",
+    "spinner",
+    "disable the button",
+    "saving…",
+    "saving...",
+    "busy state",
+    "aria-busy",
+    "in-flight",
+    "while the request",
+    "immediate feedback"
+   ]
+  },
+  {
+   "pattern": "load.skeleton-layout-true",
+   "screen": "/index.html",
+   "at": {
+    "kind": "async",
+    "q": "load",
+    "files": [
+     "public/index.html"
+    ]
+   },
+   "terms": [
+    "skeleton",
+    "placeholder",
+    "shimmer",
+    "loading state",
+    "layout shift"
+   ]
+  },
+  {
+   "pattern": "motion.reduced-motion-complete",
+   "screen": "/index.html",
+   "at": {
+    "kind": "product",
+    "files": [
+     "public/app.css"
+    ]
+   },
+   "terms": [
+    "prefers-reduced-motion",
+    "reduced motion",
+    "reduce motion",
+    "vestibular"
+   ]
+  },
+  {
+   "pattern": "table.frozen-header-id",
+   "screen": "/projects.html",
+   "at": {
+    "kind": "table",
+    "files": [
+     "public/app.css"
+    ]
+   },
+   "terms": [
+    "sticky header",
+    "position: sticky",
+    "frozen header",
+    "freeze the header",
+    "pin the header",
+    "sticky thead",
+    "header stays"
+   ]
+  },
+  {
+   "pattern": "scroll.contain-inner",
+   "screen": "/index.html",
+   "at": {
+    "kind": "scroller",
+    "sel": "details > div",
+    "files": [
+     "public/app.css"
+    ]
+   },
+   "terms": [
+    "overscroll-behavior",
+    "overscroll",
+    "scroll chaining",
+    "scroll chain",
+    "page scrolls behind"
+   ]
+  },
+  {
+   "pattern": "nav.url-as-state",
+   "screen": "/index.html",
+   "at": {
+    "kind": "tabs",
+    "files": [
+     "public/tasks.js"
+    ]
+   },
+   "terms": [
+    "url",
+    "query param",
+    "query string",
+    "deep link",
+    "shareable",
+    "back button",
+    "history.pushstate",
+    "searchparams"
+   ]
+  },
+  {
+   "pattern": "ai.streaming-stop",
+   "screen": "/assistant.html",
+   "at": {
+    "kind": "ai",
+    "files": [
+     "public/assistant.html"
+    ]
+   },
+   "terms": [
+    "stop button",
+    "stop generating",
+    "cancel the stream",
+    "abort",
+    "stop the response",
+    "streaming",
+    "stream the answer",
+    "partial answer"
+   ]
+  },
+  {
+   "pattern": "load.reserve-space",
+   "screen": "/index.html",
+   "at": {
+    "kind": "image",
+    "sel": "img",
+    "files": [
+     "public/index.html"
+    ]
+   },
+   "terms": [
+    "width and height",
+    "aspect-ratio",
+    "layout shift",
+    "cls",
+    "reserve space",
+    "dimensions"
+   ]
+  },
+  {
+   "pattern": "kbd.shortcut-hints",
+   "screen": "/index.html",
+   "at": {
+    "kind": "product",
+    "files": [
+     "public/index.html",
+     "public/app.js"
+    ]
+   },
+   "terms": [
+    "shortcut",
+    "keyboard hint",
+    "kbd",
+    "cheat sheet",
+    "discoverab",
+    "show the keys"
+   ]
+  }
+ ],
+ "decoys": []
+}

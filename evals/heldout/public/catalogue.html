@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Catalogue · Mill Lane Library</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="bar">
+  <strong>Mill Lane Library <span>Circulation</span></strong>
+  <nav aria-label="Sections">
+    <a href="/index.html">Desk</a>
+    <a href="/members.html">Members</a>
+    <a href="/catalogue.html" aria-current="page">Catalogue</a>
+  </nav>
+</header>
+<main>
+  <section>
+    <div id="catalogue-filters" class="row">
+      <label>Search title, author or barcode <input id="q" type="search"></label>
+      <div class="seg" id="formats" role="group" aria-label="Format">
+        <button type="button" data-f="" aria-pressed="true">All</button>
+        <button type="button" data-f="Book" aria-pressed="false">Books</button>
+        <button type="button" data-f="DVD" aria-pressed="false">DVDs</button>
+        <button type="button" data-f="Audio" aria-pressed="false">Audio</button>
+      </div>
+      <label>Branch
+        <select id="branch"><option value="">All branches</option><option>Central</option><option>Eastgate</option><option>Mill Lane</option></select>
+      </label>
+      <label>Hold for card <input id="hold-card" inputmode="numeric" autocomplete="off"></label>
+    </div>
+  </section>
+  <section>
+    <p id="count" class="muted"></p>
+    <div id="catalogue-scroll">
+      <table id="catalogue-table">
+        <thead><tr><th>Barcode</th><th>Title</th><th>Author</th><th>Format</th><th>Shelf</th><th>Year</th><th>Branch</th><th>Status</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div id="empty" class="empty" hidden>
+        <p><b>No matches.</b></p>
+        <p>Search covers title, author surname and barcode. Try a surname alone, or clear the format and branch filters.</p>
+        <p><button type="button" id="clear-filters" class="small">Clear filters</button></p>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+<script type="module" src="/catalogue.js"></script>
+</body>
+</html>

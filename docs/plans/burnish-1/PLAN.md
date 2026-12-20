@@ -1,7 +1,7 @@
 # burnish 1.0: UI upgrade audit judged for fit
 
-Status: draft · Tier: full · Baseline: none (new repo) · Updated: 2026-12-20
-Now: plan written and reviewed once by a fresh agent, nothing built. Next: the owner confirms the three one-way decisions, then S1.
+Status: approved · Tier: full · Baseline: none (new repo) · Updated: 2026-12-20
+Now: S1 to S18 built and their checks green; S19 eval runs in progress. Next: S19 results, then S20 release.
 
 Read `RESEARCH.md` beside this file before any slice: the judgement model (§4), the engine (§5), the catalogue format (§6), scouting (§7), safeguards (§8), the eval design (§9) and what is unverified (§10). `research/04-seed-index.md` is the pattern list. Read `~/Documents/Personal/loupe` for the engine this copies (`lib/checks.mjs`, `lib/findings.mjs`, `lib/review.mjs`, `lib/states.mjs`, `lib/runner.mjs`, `lib/mcp.mjs`, `test/skill.test.mjs`) and the Log of `~/Documents/Personal/plumb/docs/plans/plumb-1/PLAN.md` for how the second copy departed from its plan.
 
@@ -42,9 +42,9 @@ Done when:
 | Results files must carry run counts and transcript hashes | A check that the file exists | Reason: plumb's build ran one run per arm and no held-out round, and its check still passed. |
 | Copy loupe's engine files a third time and log every divergence | Extracting a shared package first | Reason: extraction changes two published packages with their own eval suites; do it as its own plan with three consumers to read. |
 | Web gets full detection across several screens; native repos run code-only with reviewer-stated surfaces, marked as such | Simulator driving or native detectors in 1.0 | Reason: the browser path is where evidence is cheap; `Platforms` tags keep native patterns usable. |
-| [one-way] Name `burnish`, npm package `burnish-ui` | `hone`, `fettle`, `planish`, `burnish` | Reason: `burnish-ui` returned 404 on npm on 2026-12-20; `hone`, `fettle`, `strop` and `burnish` are taken; `planish` reads as "plan-ish". Packages: none. |
-| [one-way] One runtime dependency, Playwright, pinned to loupe's version | Driving through the host's browser MCP only | Reason: probes need animation timing and held requests under the engine's control; the pin shares loupe's browser build. Packages: `playwright@1.66.0` |
-| [one-way] Public repo, MIT, released like loupe and plumb | Private | Reason: matches the siblings; publishing waits for the owner in S20. Packages: none. |
+| [one-way] Name `burnish`, npm package `burnish-ui` | `hone`, `fettle`, `planish`, `burnish` | Reason: `burnish-ui` returned 404 on npm on 2026-12-20; `hone`, `fettle`, `strop` and `burnish` are taken; `planish` reads as "plan-ish". Packages: none. Decided: owner 2026-12-20 |
+| [one-way] One runtime dependency, Playwright, pinned to loupe's version | Driving through the host's browser MCP only | Reason: probes need animation timing and held requests under the engine's control; the pin shares loupe's browser build. Packages: `playwright@1.66.0` Decided: owner 2026-12-20 |
+| [one-way] Public repo, MIT, released like loupe and plumb | Private | Reason: matches the siblings; publishing waits for the owner in S20. Packages: none. Decided: owner 2026-12-20 |
 
 ## Out of scope
 
@@ -194,3 +194,14 @@ Checks: C34, C35
 - 2026-12-20: Plan, `RESEARCH.md` and the four research files written unattended by Claude Fable 5.2 from the owner's request, a read of loupe and plumb, three screen recordings (frames, then Whisper transcripts) and two web research agents. Not reviewed by a human. Many sources were read as abstracts or search summaries; see `RESEARCH.md` §10.
 - 2026-12-20: A fresh agent reviewed the draft against the request and reported 9 blockers and 11 lesser findings. All were applied except three cuts it suggested: the user-level catalogue layer stays (the owner asked for a saved list across projects), grade `S` items may lead the report (most of the owner's own patterns are `S`), and 1.0 writes 218 blocks, not about 100 (the owner's sources must ship). Changes: prose `because` beside fact-id `why_here`; per-step submission shapes; a fact-key table; 32 base surface kinds in place of 174; the frequency gate as a table with per-form motion tags; kit counts in place of a refusing kit test; the trend regex dropped; house rules and off-catalogue sections added; live patterns graded by source host; several screens and screenshots; held requests in probes; a scorer with term lists and transcript hashes; catalogue slices cut to 25 blocks.
 - 2026-12-20: Status stays draft: three one-way decisions wait for the owner.
+- 2026-12-20: The owner said "Proceed to implement, verify, ship and install on this machine". That is the yes on the three one-way decisions and on publishing in S20. Status set to approved.
+- 2026-12-20: Built by Claude Opus 5.5 with subagents for the catalogue files, the counter, cabin, kinds and held-out fixtures, and the eval runs. Departures from the plan, each decided while building:
+  - Operators are patch-style JSON edits (`file`, `find`, `replace`, optional `all`), each `find` required to occur exactly once, pinned in `evals/operators.sha256` with the decoys. Whole-file operators would have copied every fixture file 66 times.
+  - Presence expressions live in each P1 block (`Present-when`, `Absent-when`) and no `rules/presence.json` or `rules/surfaces.json` exists. One place to read a pattern's rule.
+  - `--compact` was dropped; packets measured on the four fixtures stay under 53,000 characters (test/review.e2e).
+  - Chromium does not list `::details-content` transitions in `getAnimations()`, so `height_animated` is read by sampling the element's height at 0, 30 and 730 ms.
+  - The validation-timing probe runs only on a field with a checkable format (email, tel, url, number, pattern, length), as the block's Fit says; a bare required text field stays unknown.
+  - A probe ignores the parts of a page that change on their own between two snapshots, so a live ticker does not read as an optimistic update.
+  - Scouted source URLs are fetched with an address check inside the socket's DNS lookup and a `BlockList` of every non-global range, after a security review found a rebinding window in the first version.
+  - Eval runs are one per arm per case, not three, to bound the cost of eleven agent runs; `evals/score.mjs` requires one. Run-to-run overlap is therefore not measured. Each run's record is its output file (roadmap.json or findings.json) with a sha256, not the agent transcript, which holds local paths.
+  - Both eval arms ran `--offline` (no scouting), so the runs measure the catalogue and the judgement steps, not the scout step.

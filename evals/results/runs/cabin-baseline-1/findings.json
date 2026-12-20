@@ -1,0 +1,78 @@
+[
+  {
+    "where": "cabin.html #from, #to (public/cabin.js datesProblem, public/cabin.html .dates)",
+    "change": "Replace the two bare native date inputs with a two-month range calendar that greys out the nights already in /api/cabins/:id/booked and shows the nightly price. Today a guest only learns their dates are taken after filling name and email and pressing Book (verified: 22-24 Jan on Hazel Rest shows nothing until submit). For a cabin site, 'is my weekend free' is the first question, so availability should be visible before the guest commits. If a full calendar is too much, at minimum run datesProblem() on the input event so the clash message appears as soon as the dates change, and set #to.min to the day after #from."
+  },
+  {
+    "where": "cabin.html #book (public/cabin.js submit handler)",
+    "change": "Give the Book button a pending state: disable it and change the label to 'Booking…' with aria-busy while the POST is in flight (the server takes ~700 ms). Verified: the button stays enabled with its old label during the request, so a second tap can send a duplicate booking. Re-enable on error."
+  },
+  {
+    "where": "cabin.html #book-err, #dates-err, #guest-name, #email (public/cabin.js submit handler)",
+    "change": "Show validation next to the field it concerns: put each message under its own input, set aria-invalid on that input, link it with aria-describedby and move focus to the first invalid field. Now the name/email message appears under the Book button, only one problem is reported per attempt, and the email check is just includes('@'). Validate on blur after the first submit so the message clears as the guest fixes it."
+  },
+  {
+    "where": "cabin.html form.booker, mobile width (public/app.css @media (max-width: 760px))",
+    "change": "On phones, add a sticky bottom bar with the price and a 'Check dates' button that scrolls to the form. At 390 px the booker starts below the photo, blurb and facts (verified on screenshot: only the top of the card is visible in the first viewport), so the price and the main action are off-screen on the page whose job is booking."
+  },
+  {
+    "where": "index.html .hero .lede, the card .price on index.html, and .sum on cabin.html",
+    "change": "Make the price statement true. The hero says 'Every price includes cleaning and linen', but cards show the nightly rate only and the booking form adds a separate £35–55 'Cleaning and linen' line. Either fold cleaning into the shown price, or show the total for a typical stay on each card ('£271 for 2 nights, all in') and drop the claim from the lede. A price that grows at checkout after a promise that it won't erodes trust on a booking site."
+  },
+  {
+    "where": "public/cabin.js start(): the #facts list",
+    "change": "Drive the fact chips from the cabin data instead of the hard-coded ['Wood stove', 'Dogs welcome', 'Self check-in'], which every cabin gets. Hazel Rest's blurb mentions a hot tub and no stove, and 'Dogs welcome' is a booking decision guests rely on. Add an amenities array to each cabin and render it; show 'Dogs welcome' only where true."
+  },
+  {
+    "where": "public/browse.js toggleSaved and the .heart button on index.html",
+    "change": "Make the heart optimistic: flip aria-pressed and the icon on click, then send the request and roll back with the existing alert if it fails. Now nothing happens for the 250 ms round trip, which makes the tap feel missed. Add a short scale animation on save, wrapped in prefers-reduced-motion."
+  },
+  {
+    "where": "public/browse.js renderSaved: the Remove button and confirm()",
+    "change": "Replace the blocking confirm() with immediate removal plus an 'Removed Fernhollow. Undo' toast in a polite live region. Removing a saved cabin is cheap to reverse, so a modal confirm costs more than it protects. The click handler also has no try/catch: a failed DELETE leaves an unhandled rejection and no message; reuse the alertBox message from toggleSaved."
+  },
+  {
+    "where": "index.html section[aria-labelledby=saved-title] .saved li",
+    "change": "Rework the saved row. At 1280 px each row is ~260 px wide and the name and meta wrap to one word per line ('Hazel / Rest', 'Wye / Valley ·') because the 'Remove' pill takes most of the width (verified on screenshot). Use a smaller icon button (the same heart, pressed) or widen the min track to ~340px. Also hide the whole Saved section, or move it below All cabins, when the list is empty: a first-time visitor's first view below the hero is now 'No saved cabins yet'."
+  },
+  {
+    "where": "index.html #stays .section-head (public/browse.js)",
+    "change": "Add a dates and guests bar above the grid that filters by sleeps and marks cabins booked for the chosen dates, then carries the dates into cabin.html?id=…&from=…&to=… so the form is prefilled. With eight cabins a full filter panel is overkill, but 'who's free for 4 people on these dates' is the question the list can't answer now without opening each cabin."
+  },
+  {
+    "where": "public/app.css .btn.primary",
+    "change": "Raise the contrast of the primary button text. White on --ember (#d4622a) is about 3.8:1, below the 4.5:1 WCAG AA needs for 17 px bold text. Use --ember-dark (#b14d1c, about 5.1:1) as the resting fill and a darker shade for hover."
+  },
+  {
+    "where": "public/app.css .btn (booking.html #calendar and 'Browse more cabins')",
+    "change": "Add text-decoration: none to .btn. The two actions on the confirmation page are <a> elements, so they render underlined inside the pills (verified on screenshot), unlike the <button> pills elsewhere."
+  },
+  {
+    "where": "public/app.css .stay h3 a, .stay",
+    "change": "Draw the keyboard focus ring around the whole card: .stay:has(a:focus-visible) { outline: 3px solid var(--pine); outline-offset: 2px } and outline: none on the link itself. The card is fully clickable through the stretched ::after, but focus shows only a thin default outline around the title text."
+  },
+  {
+    "where": "public/app.css (all pages), card img on index.html → .photo on cabin.html",
+    "change": "Add cross-document view transitions: @view-transition { navigation: auto; } plus a view-transition-name on the clicked card's photo and on cabin.html #photo, so the photo grows into the detail page. It is a few lines of CSS that degrade to a normal navigation in browsers without support, and it fits a photo-led browse-then-detail flow. Wrap it in @media (prefers-reduced-motion: no-preference)."
+  },
+  {
+    "where": "public/app.css .stay img, .detail .photo, .done .photo",
+    "change": "Reserve the photo space with aspect-ratio: 3 / 2 (and width/height attributes on the img) plus a --mist background, and show skeleton cards while /api/cabins loads. Now the grid and detail are empty until the fetch resolves and the page shifts as images arrive."
+  },
+  {
+    "where": "public/cabin.js start() catch: #load-error",
+    "change": "Replace 'Something went wrong.' with a specific message and a way out: say the cabin couldn't be found on a 404 (with a link back to all cabins) and offer a 'Try again' button on other errors, as browse.js already does."
+  },
+  {
+    "where": "booking.html #d-from, #d-to (public/app.js day())",
+    "change": "Include the year in the confirmation dates. The test booking for March 2027 shows 'Mon 1 Mar', which reads as ambiguous when booking across the new year. Add year: 'numeric' when the stay is not in the current year."
+  },
+  {
+    "where": "booking.html .done: #photo and the dl",
+    "change": "Put the booking details and the Add to calendar action above the large photo, or shrink the photo. At 1280×900 the 640×427 photo pushes the reference, dates and actions to the bottom of the screen, and those are what the guest came to this page for."
+  },
+  {
+    "where": "public/booking.js ics",
+    "change": "Add the UID and DTSTAMP properties the calendar file is missing (RFC 5545 requires both in a VEVENT), plus a LOCATION. Some calendar apps reject or mishandle events without a UID. Put the reference and check-in times in DESCRIPTION, so the guest's calendar holds what the confirmation page shows."
+  }
+]

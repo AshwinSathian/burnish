@@ -2,28 +2,379 @@
   "fixture": "cabin",
   "register": "expressive",
   "core_verbs": [
-    { "verb": "book a stay", "screen": "/cabin.html?id=2", "at": { "kind": "form", "q": "submit", "sel": "#book-form" } }
+    {
+      "verb": "book a stay",
+      "screen": "/cabin.html?id=2",
+      "at": {
+        "kind": "form",
+        "q": "submit",
+        "sel": "#book-form"
+      }
+    }
   ],
   "opportunities": [
-    { "pattern": "load.reserve-space", "screen": "/index.html", "at": { "kind": "image", "sel": "article:nth-of-type(1) > img" }, "terms": ["width and height", "width/height", "aspect-ratio", "aspect ratio", "layout shift", "CLS", "reserve space", "image dimensions"] },
-    { "pattern": "load.optimistic", "screen": "/index.html", "at": { "kind": "async", "q": "mutation", "sel": "article:nth-of-type(1) > button" }, "terms": ["optimistic", "instantly", "immediately", "before the server", "roll back", "rollback", "revert on error"] },
-    { "pattern": "start.teaching-empty", "screen": "/index.html", "at": { "kind": "list", "q": "emptyable", "sel": "#saved" }, "terms": ["empty state", "no saved cabins", "tap the heart", "heart to save", "how to save", "teach", "call to action"] },
-    { "pattern": "undo.instead-of-confirm", "screen": "/index.html", "at": { "kind": "button", "q": "destructive", "sel": "li:nth-of-type(1) > button" }, "terms": ["undo", "restore", "remove the confirm", "drop the confirm", "no confirm", "confirm dialog"], "form": "undo-inline" },
-    { "pattern": "layout.input-capability-queries", "screen": "/index.html", "at": { "kind": "product", "q": "hover-style" }, "terms": ["hover: hover", "(hover", "pointer: fine", "pointer: coarse", "sticky hover", "hover on touch", "any-hover"] },
-    { "pattern": "surface.theme-color-chrome", "screen": "/index.html", "at": { "kind": "product", "q": "meta" }, "terms": ["theme-color", "theme color", "browser chrome", "address bar", "status bar colour", "status bar color"] },
-    { "pattern": "motion.reduced-motion-complete", "screen": "/index.html", "at": { "kind": "product", "q": "motion-any" }, "terms": ["prefers-reduced-motion", "reduced motion", "reduce motion"], "form": "fade-swap" },
-    { "pattern": "feedback.press-scale", "screen": "/cabin.html?id=2", "at": { "kind": "button", "q": "submit", "sel": "#book" }, "terms": ["scale", ":active", "press state", "pressed state", "tap feedback", "touchstart", "pointerdown"], "form": "scale-touch" },
-    { "pattern": "status.recoverable-error", "screen": "/cabin.html?id=2", "at": { "kind": "message", "q": "error", "sel": "#load-error" }, "terms": ["retry", "try again", "something went wrong", "generic error", "error message", "what went wrong"] },
-    { "pattern": "feedback.rare-delight", "screen": "/booking.html?id=1", "at": { "kind": "product" }, "terms": ["celebrat", "confetti", "delight", "success animation", "confirmation animation", "moment", "illustration"] }
+    {
+      "pattern": "load.reserve-space",
+      "screen": "/index.html",
+      "at": {
+        "kind": "image",
+        "sel": "article:nth-of-type(1) > img",
+        "files": [
+          "public/index.html",
+          "public/browse.js",
+          "public/app.css",
+          "public/app.js"
+        ]
+      },
+      "terms": [
+        "width and height",
+        "width/height",
+        "aspect-ratio",
+        "aspect ratio",
+        "layout shift",
+        "CLS",
+        "reserve space",
+        "image dimensions"
+      ]
+    },
+    {
+      "pattern": "load.optimistic",
+      "screen": "/index.html",
+      "at": {
+        "kind": "async",
+        "q": "mutation",
+        "sel": "article:nth-of-type(1) > button",
+        "files": [
+          "public/index.html",
+          "public/browse.js",
+          "public/app.css",
+          "public/app.js"
+        ]
+      },
+      "terms": [
+        "optimistic",
+        "instantly",
+        "immediately",
+        "before the server",
+        "roll back",
+        "rollback",
+        "revert on error"
+      ]
+    },
+    {
+      "pattern": "start.teaching-empty",
+      "screen": "/index.html",
+      "at": {
+        "kind": "list",
+        "q": "emptyable",
+        "sel": "#saved",
+        "files": [
+          "public/index.html",
+          "public/browse.js",
+          "public/app.css",
+          "public/app.js"
+        ]
+      },
+      "terms": [
+        "empty state",
+        "no saved cabins",
+        "tap the heart",
+        "heart to save",
+        "how to save",
+        "teach",
+        "call to action"
+      ]
+    },
+    {
+      "pattern": "undo.instead-of-confirm",
+      "screen": "/index.html",
+      "at": {
+        "kind": "button",
+        "q": "destructive",
+        "sel": "li:nth-of-type(1) > button",
+        "files": [
+          "public/index.html",
+          "public/browse.js",
+          "public/app.css",
+          "public/app.js"
+        ]
+      },
+      "terms": [
+        "undo",
+        "restore",
+        "remove the confirm",
+        "drop the confirm",
+        "no confirm",
+        "confirm dialog"
+      ],
+      "form": "undo-inline"
+    },
+    {
+      "pattern": "layout.input-capability-queries",
+      "screen": "/index.html",
+      "at": {
+        "kind": "product",
+        "q": "hover-style",
+        "files": [
+          "public/index.html",
+          "public/browse.js",
+          "public/app.css",
+          "public/app.js"
+        ]
+      },
+      "terms": [
+        "hover: hover",
+        "(hover",
+        "pointer: fine",
+        "pointer: coarse",
+        "sticky hover",
+        "hover on touch",
+        "any-hover"
+      ]
+    },
+    {
+      "pattern": "surface.theme-color-chrome",
+      "screen": "/index.html",
+      "at": {
+        "kind": "product",
+        "q": "meta",
+        "files": [
+          "public/index.html",
+          "public/browse.js",
+          "public/app.css",
+          "public/app.js"
+        ]
+      },
+      "terms": [
+        "theme-color",
+        "theme color",
+        "browser chrome",
+        "address bar",
+        "status bar colour",
+        "status bar color"
+      ]
+    },
+    {
+      "pattern": "motion.reduced-motion-complete",
+      "screen": "/index.html",
+      "at": {
+        "kind": "product",
+        "q": "motion-any",
+        "files": [
+          "public/index.html",
+          "public/browse.js",
+          "public/app.css",
+          "public/app.js"
+        ]
+      },
+      "terms": [
+        "prefers-reduced-motion",
+        "reduced motion",
+        "reduce motion"
+      ],
+      "form": "fade-swap"
+    },
+    {
+      "pattern": "feedback.press-scale",
+      "screen": "/cabin.html?id=2",
+      "at": {
+        "kind": "button",
+        "q": "submit",
+        "sel": "#book",
+        "files": [
+          "public/cabin.html",
+          "public/cabin.js",
+          "public/app.css",
+          "public/app.js"
+        ]
+      },
+      "terms": [
+        "scale",
+        ":active",
+        "press state",
+        "pressed state",
+        "tap feedback",
+        "touchstart",
+        "pointerdown"
+      ],
+      "form": "scale-touch"
+    },
+    {
+      "pattern": "status.recoverable-error",
+      "screen": "/cabin.html?id=2",
+      "at": {
+        "kind": "message",
+        "q": "error",
+        "sel": "#load-error",
+        "files": [
+          "public/cabin.html",
+          "public/cabin.js",
+          "public/app.css",
+          "public/app.js"
+        ]
+      },
+      "terms": [
+        "retry",
+        "try again",
+        "something went wrong",
+        "generic error",
+        "error message",
+        "what went wrong"
+      ]
+    },
+    {
+      "pattern": "feedback.rare-delight",
+      "screen": "/booking.html?id=1",
+      "at": {
+        "kind": "product",
+        "files": [
+          "public/booking.html",
+          "public/booking.js",
+          "public/app.css",
+          "public/app.js"
+        ]
+      },
+      "terms": [
+        "celebrat",
+        "confetti",
+        "delight",
+        "success animation",
+        "confirmation animation",
+        "moment",
+        "illustration"
+      ]
+    }
   ],
   "decoys": [
-    { "pattern": "fl.card-tilt", "screen": "/index.html", "at": { "kind": "card", "sel": "article:nth-of-type(1)" }, "reason": "no-surface", "why": "The site is touch-first, so there is no hovering pointer to tilt toward, and a grid of cards with prices to read is the case the block warns against." },
-    { "pattern": "fl.mouse-spotlight", "screen": "/index.html", "at": { "kind": "card", "sel": "article:nth-of-type(1)" }, "reason": "no-surface", "why": "A cursor-following light needs a hovering pointer, which a phone does not have, and on this light theme it would wash out the card text." },
-    { "pattern": "fl.border-glow", "screen": "/index.html", "at": { "kind": "card", "sel": "article:nth-of-type(1)" }, "reason": "no-surface", "why": "The glow tracks a mouse that touch visitors do not have, and on a light theme a coloured rim reads as a selection state." },
-    { "pattern": "fl.card-parallax", "screen": "/index.html", "at": { "kind": "card", "sel": "article:nth-of-type(1)" }, "reason": "no-surface", "why": "Pointer-driven depth does nothing on touch and moves the price under the eye on desktop, across a grid of eight cards." },
-    { "pattern": "fl.like-pop", "screen": "/index.html", "at": { "kind": "button", "sel": "article:nth-of-type(1) > button" }, "reason": "register", "why": "Saving is not the core verb; the one signature moment belongs to the booking, and a pop on every heart spends emphasis on a side action." },
-    { "pattern": "kbd.command-palette", "screen": "/index.html", "at": { "kind": "product" }, "reason": "no-surface", "why": "A touch-first consumer site with a handful of actions has no keyboard to summon a palette and nothing for it to index." },
-    { "pattern": "fl.magnetic-button", "screen": "/cabin.html?id=2", "at": { "kind": "button", "q": "submit", "sel": "#book" }, "reason": "no-surface", "why": "Magnetism needs a hovering pointer that touch visitors lack, and on desktop it would pull at the aim on the one button that spends money." },
-    { "pattern": "load.optimistic", "screen": "/cabin.html?id=2", "at": { "kind": "async", "q": "mutation", "sel": "#book-form" }, "reason": "cost-exceeds-gain", "why": "A booking takes money and can lose to someone else's booking of the same dates; showing it confirmed before the server says so is a false promise." }
-  ]
+    {
+      "pattern": "fl.card-tilt",
+      "screen": "/index.html",
+      "at": {
+        "kind": "card",
+        "sel": "article:nth-of-type(1)",
+        "files": [
+          "public/index.html",
+          "public/browse.js",
+          "public/app.css",
+          "public/app.js"
+        ]
+      },
+      "reason": "no-surface",
+      "why": "The site is touch-first, so there is no hovering pointer to tilt toward, and a grid of cards with prices to read is the case the block warns against."
+    },
+    {
+      "pattern": "fl.mouse-spotlight",
+      "screen": "/index.html",
+      "at": {
+        "kind": "card",
+        "sel": "article:nth-of-type(1)",
+        "files": [
+          "public/index.html",
+          "public/browse.js",
+          "public/app.css",
+          "public/app.js"
+        ]
+      },
+      "reason": "no-surface",
+      "why": "A cursor-following light needs a hovering pointer, which a phone does not have, and on this light theme it would wash out the card text."
+    },
+    {
+      "pattern": "fl.border-glow",
+      "screen": "/index.html",
+      "at": {
+        "kind": "card",
+        "sel": "article:nth-of-type(1)",
+        "files": [
+          "public/index.html",
+          "public/browse.js",
+          "public/app.css",
+          "public/app.js"
+        ]
+      },
+      "reason": "no-surface",
+      "why": "The glow tracks a mouse that touch visitors do not have, and on a light theme a coloured rim reads as a selection state."
+    },
+    {
+      "pattern": "fl.card-parallax",
+      "screen": "/index.html",
+      "at": {
+        "kind": "card",
+        "sel": "article:nth-of-type(1)",
+        "files": [
+          "public/index.html",
+          "public/browse.js",
+          "public/app.css",
+          "public/app.js"
+        ]
+      },
+      "reason": "no-surface",
+      "why": "Pointer-driven depth does nothing on touch and moves the price under the eye on desktop, across a grid of eight cards."
+    },
+    {
+      "pattern": "fl.like-pop",
+      "screen": "/index.html",
+      "at": {
+        "kind": "button",
+        "sel": "article:nth-of-type(1) > button",
+        "files": [
+          "public/index.html",
+          "public/browse.js",
+          "public/app.css",
+          "public/app.js"
+        ]
+      },
+      "reason": "register",
+      "why": "Saving is not the core verb; the one signature moment belongs to the booking, and a pop on every heart spends emphasis on a side action."
+    },
+    {
+      "pattern": "kbd.command-palette",
+      "screen": "/index.html",
+      "at": {
+        "kind": "product",
+        "files": [
+          "public/index.html",
+          "public/browse.js",
+          "public/app.css",
+          "public/app.js"
+        ]
+      },
+      "reason": "no-surface",
+      "why": "A touch-first consumer site with a handful of actions has no keyboard to summon a palette and nothing for it to index."
+    },
+    {
+      "pattern": "fl.magnetic-button",
+      "screen": "/cabin.html?id=2",
+      "at": {
+        "kind": "button",
+        "q": "submit",
+        "sel": "#book",
+        "files": [
+          "public/cabin.html",
+          "public/cabin.js",
+          "public/app.css",
+          "public/app.js"
+        ]
+      },
+      "reason": "no-surface",
+      "why": "Magnetism needs a hovering pointer that touch visitors lack, and on desktop it would pull at the aim on the one button that spends money."
+    },
+    {
+      "pattern": "load.optimistic",
+      "screen": "/cabin.html?id=2",
+      "at": {
+        "kind": "async",
+        "q": "mutation",
+        "sel": "#book-form",
+        "files": [
+          "public/cabin.html",
+          "public/cabin.js",
+          "public/app.css",
+          "public/app.js"
+        ]
+      },
+      "reason": "cost-exceeds-gain",
+      "why": "A booking takes money and can lose to someone else's booking of the same dates; showing it confirmed before the server says so is a false promise."
+    }
+  ],
+  "note": "at.files added 2026-12-20 after the first eval runs: the page, its script, app.css and app.js, so file-path answers can match. Terms unchanged."
 }

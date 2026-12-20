@@ -1,0 +1,17 @@
+{
+ "fixture": "polished",
+ "note": "Unmutated tally, where every keyed pattern is already built. H4: at most 3 adopts.",
+ "register": "balanced",
+ "core_verbs": [
+  {
+   "verb": "complete a task",
+   "screen": "/index.html",
+   "at": {
+    "kind": "list",
+    "sel": "#tasks"
+   }
+  }
+ ],
+ "opportunities": [],
+ "decoys": []
+}

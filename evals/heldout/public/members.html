@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Members · Mill Lane Library</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="bar">
+  <strong>Mill Lane Library <span>Circulation</span></strong>
+  <nav aria-label="Sections">
+    <a href="/index.html">Desk</a>
+    <a href="/members.html" aria-current="page">Members</a>
+    <a href="/catalogue.html">Catalogue</a>
+  </nav>
+</header>
+<main>
+  <div class="cols">
+    <section>
+      <h2>Members</h2>
+      <table id="members-table">
+        <thead><tr><th>Name</th><th>Card</th><th>Email</th><th class="num">Fines</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+    <section>
+      <h2>Selected member</h2>
+      <div id="member-card" hidden>
+        <strong id="mc-name"></strong>
+        <span class="cardno" id="mc-card"></span>
+        <div class="row"><button id="copy-card" class="small">Copy card number</button></div>
+        <span class="muted" id="mc-contact"></span>
+        <span>Fines owed: <b id="mc-fines"></b></span>
+        <form id="pay-form" class="row">
+          <label>Payment <input id="pay-amount" type="number" step="0.01" min="0.01" required></label>
+          <button class="small">Record payment</button>
+        </form>
+      </div>
+      <p id="no-member" class="muted">Pick a member from the list.</p>
+    </section>
+  </div>
+  <section>
+    <h2>Register a member</h2>
+    <form id="member-form" novalidate>
+      <ul id="member-errors" class="errors" hidden></ul>
+      <div class="row">
+        <label>Full name <input id="m-name" name="name"></label>
+        <label>Email <input id="m-email" name="email" type="text"></label>
+        <label>Phone <input id="m-phone" name="phone" type="text"></label>
+        <button id="m-submit" class="primary">Register</button>
+      </div>
+      <p id="member-msg" class="msg" role="status"></p>
+    </form>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+<script type="module" src="/members.js"></script>
+</body>
+</html>
