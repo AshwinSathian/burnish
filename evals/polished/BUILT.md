@@ -223,3 +223,4 @@ Each of these was named on the same surface by at least two of the three polishe
 - `status.recoverable-error`: a failed `/api/settings` load shows an alert with Try again instead of an empty form.
 - `search.zero-results`: a search with no match offers "Add “…” as a task".
 - `type.proximity-grouping`: Phone and the authenticator code reserve the same error line as Name and Email, so the fields sit at one gap.
+- Fixed during the first full runs: wrapping the title in a label let the settings rule `label span` turn open task titles faint grey. Two baseline runs reported it; `.list .title` now inherits the row's colour, as before the correction. Every polished run made on the faulty copy was discarded and rerun.
