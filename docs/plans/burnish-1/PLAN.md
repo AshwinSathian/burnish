@@ -1,0 +1,196 @@
+# burnish 1.0: UI upgrade audit judged for fit
+
+Status: draft · Tier: full · Baseline: none (new repo) · Updated: 2026-12-20
+Now: plan written and reviewed once by a fresh agent, nothing built. Next: the owner confirms the three one-way decisions, then S1.
+
+Read `RESEARCH.md` beside this file before any slice: the judgement model (§4), the engine (§5), the catalogue format (§6), scouting (§7), safeguards (§8), the eval design (§9) and what is unverified (§10). `research/04-seed-index.md` is the pattern list. Read `~/Documents/Personal/loupe` for the engine this copies (`lib/checks.mjs`, `lib/findings.mjs`, `lib/review.mjs`, `lib/states.mjs`, `lib/runner.mjs`, `lib/mcp.mjs`, `test/skill.test.mjs`) and the Log of `~/Documents/Personal/plumb/docs/plans/plumb-1/PLAN.md` for how the second copy departed from its plan.
+
+How to use this plan (no tool reads it): build slices in order; a slice may change only the files on its `Touch` line; it ends with its checks green and a commit. `checks.json` holds each check's command, run from the repo root. Paths under `protects` are the acceptance tests and keys: write them from this spec before the code, and do not edit them afterwards to get a pass. Append to the Log when a slice is done or when the build departs from the plan; never rewrite earlier entries.
+
+## Outcome
+
+A Node CLI, MCP server and thin skill named burnish. Given URLs, a repo or both, it inventories the UI's surfaces, retrieves the catalogue patterns that could apply, makes the model give every candidate a verdict (adopt, adapt, present, reject, defer) backed by evidence the engine checks, and writes house rules for the product, a roadmap of upgrades in the form that fits it, and the list of what it rejected and why.
+
+Done when:
+- `npm test` passes.
+- `npm run eval:mutation` passes for all 33 P1 patterns: planted ones retrieved as `absent`, unmutated ones `present`, no detector decoy `absent` (C5, C16).
+- `node --test test/full-loop.e2e.test.mjs` passes: a scripted review of `test/fixtures/tally`, one `review step` call per packet, yields `report.md` and `roadmap.json` with every section of `RESEARCH.md` §5.6 (C33).
+- `node evals/score.mjs --verify-results evals/results/full.json` exits 0: H1 to H6 recorded with run counts and transcript hashes, and the ship rule holds or the version is 0.x (C31).
+- `node bin/burnish.mjs corpus check --require-seed docs/plans/burnish-1/research/04-seed-index.md --max-unverified 10` exits 0: all 218 blocks exist and at most 10% are unverified (C35).
+- `node --test test/skill.accept.test.mjs` passes: `SKILL.md` is under 8,000 bytes (C20).
+
+## Decisions
+
+| Decision | Rejected | Reason: |
+|---|---|---|
+| A separate product that reads `.loupe.md` and routes defects to loupe | A mode inside loupe | Reason: loupe's stance is restraint and its enhancement list is capped at 8; one skill holding both stances has the model police a contradiction (`RESEARCH.md` §3). |
+| One engine with three doors: CLI, MCP, thin `SKILL.md` | A prose skill with a reference corpus | Reason: loupe 2.x as prose needed 235k tokens and small models never finished; 218 blocks cannot be read per run. |
+| The engine retrieves candidates from a surface inventory; the model gives verdicts | Letting the model pick patterns it thinks of | Reason: GPT-4o found 21.2% of expert issues and was weakest on control and efficiency, which is this ground. |
+| Every candidate gets a verdict; rejections are printed with a reason code | Reporting adopts only | Reason: the owner asked for visible judgement of fit, and unprinted rejections come back on the next run. |
+| Fit reasoning is prose (`because`); its evidence is fact ids (`why_here`) that must include a key from the block's `Fit-facts` | Free-text justification alone | Reason: any-fact-will-do evidence lets a generic proposal through; the block names what its fit condition rests on. |
+| 32 base surface kinds with qualifiers; a detector for every base, and for qualifiers only where a P1 needs one | A detector per pattern, or model-listed surfaces | Reason: the first draft had 174 kinds; retrieval must not depend on the model enumerating surfaces. |
+| The frequency gate is a table over surface frequency, trigger and each form's motion tag, enforced by the engine | A rule in `SKILL.md`, or "no motion on frequent" | Reason: loupe's eval failures were self-policed rules; NN/g says frequent means shorter, not none. |
+| Emphasis budget of 0, 1 or 2 signature adopts by register, on core-verb surfaces only | A cap on total suggestions | Reason: loupe's slop catalog flags the craft kit applied everywhere; the limit belongs on expressive moments, not on useful work. |
+| The report opens with house rules that each cite the verdicts they generalise | Roadmap rows only | Reason: the owner asked for a holistic guideline, not only a list. |
+| Up to 5 off-catalogue proposals, grade `J`, same evidence rules | Catalogue-only output | Reason: the reviewer will see things no block covers; uncapped, that becomes the generic report this tool exists to avoid. |
+| Scouted patterns are full blocks; the engine fetches their source and grades by host; `V` ones compete normally | Quarantining live finds, or trusting the model's grade | Reason: the owner asked for patterns found at review time to count; the source, not the model, earns the grade. |
+| No score, and no claims about conversion or engagement | A score out of N | Reason: scores invite score-chasing; WiserUI-Bench had models near chance at picking A/B winners. |
+| Catalogue as fixed-field markdown blocks, one file per family, index derived by the parser | JSON, CSV with BM25 search, or one file per pattern | Reason: the fields are prose; loupe's check lines already prove a parsed-markdown contract. |
+| 1.0 writes 218 of 234 patterns: all P1, all graded R, V, LAW or C, and everything from the owner's sources | All 234, or only the evidenced ones | Reason: the owner's own patterns are mostly single-author and must ship; 16 research-only opinion items can wait. |
+| Three catalogue layers: package, user, project | A single shipped list | Reason: the owner wants a saved list that grows across projects, and a product can have house patterns. |
+| Early eval gate at S6 | Evaluating at the end | Reason: loupe's blind round showed no recall gain late; plumb moved its gate early for the same reason. |
+| Results files must carry run counts and transcript hashes | A check that the file exists | Reason: plumb's build ran one run per arm and no held-out round, and its check still passed. |
+| Copy loupe's engine files a third time and log every divergence | Extracting a shared package first | Reason: extraction changes two published packages with their own eval suites; do it as its own plan with three consumers to read. |
+| Web gets full detection across several screens; native repos run code-only with reviewer-stated surfaces, marked as such | Simulator driving or native detectors in 1.0 | Reason: the browser path is where evidence is cheap; `Platforms` tags keep native patterns usable. |
+| [one-way] Name `burnish`, npm package `burnish-ui` | `hone`, `fettle`, `planish`, `burnish` | Reason: `burnish-ui` returned 404 on npm on 2026-12-20; `hone`, `fettle`, `strop` and `burnish` are taken; `planish` reads as "plan-ish". Packages: none. |
+| [one-way] One runtime dependency, Playwright, pinned to loupe's version | Driving through the host's browser MCP only | Reason: probes need animation timing and held requests under the engine's control; the pin shares loupe's browser build. Packages: `playwright@1.66.0` |
+| [one-way] Public repo, MIT, released like loupe and plumb | Private | Reason: matches the siblings; publishing waits for the owner in S20. Packages: none. |
+
+## Out of scope
+
+- Building the upgrades. The report offers slices; editing is a separate request.
+- Defect review. Accessibility failures, contrast, target size and deceptive patterns belong to loupe and appear only under "Fix first".
+- Native surface detectors and simulator driving. A SwiftUI or React Native repo still runs, code-only.
+- Driving controls on a non-loopback or signed-in site. Such pages are measured and screenshotted only.
+- Visual direction, palettes and type choice. loupe's Directions section covers them.
+- The 16 patterns marked `later` in the seed index, and extracting the engine shared with loupe and plumb.
+
+## Questions
+
+- None. The planner took every decision as asked. The owner's instruction to start building counts as the yes on the three one-way decisions: the builder then sets `Status: approved` and adds `Decided: owner <date>` to each. If the owner names a different choice, change it before S1.
+
+## Assumptions
+
+- loupe's `runner.mjs`, `states.mjs` and `mcp.mjs` can be copied without changing loupe.
+- Evals run through subagents in the build session: one run per arm at the S6 gate, three at S19. The owner can cap or cancel this.
+- Library and platform facts (Playwright API, MCP SDK shape, Baseline status) are checked against current documentation in the slice that uses them, through Context7 or webstatus.dev, not taken from this plan.
+- `claude plugin eval` may not have a no-plugin arm; the fallback is loupe's subagent harness.
+- Two real framework repos on this machine can be scanned for the S19 smoke run without recording their names.
+
+## Slices
+
+### S1: Catalogue format, parser, corpus check, first blocks [todo]
+Goal: the block contract of `RESEARCH.md` §6.1 is parsed; `corpus check` and its four flags (§5.7) work and fail on a missing field, an empty `Avoid`, an unknown fact key, a form with no motion tag or a dead source; `rules/facts.json` holds the keys of §5.1; the 19 foundation and feel P1 blocks exist; `lookup` and `brief` return them.
+Touch: `package.json (new)`, `bin/burnish.mjs (new)`, `lib/patterns.mjs (new)`, `lib/corpus.mjs (new)`, `rules/facts.json (new)`, `patterns/typography.md (new)`, `patterns/surface.md (new)`, `patterns/motion-system.md (new)`, `patterns/feedback.md (new)`, `patterns/overlays.md (new)`, `patterns/loading.md (new)`, `patterns/scroll-gesture.md (new)`, `patterns/lists-tables.md (new)`, `test/patterns.accept.test.mjs (new)`, `test/corpus.accept.test.mjs (new)`
+Checks: C1, C2
+- Risk: a source cannot be fetched, or `overscroll-behavior` support is not what the block says. Detect: `corpus check` fails on the URL; the `Support` field carries the webstatus.dev date. Fallback: mark the block `Unverified:`.
+
+### S2: Fixtures `tally` and `counter`, operators for the first 19 [todo]
+Goal: two served fixture apps with source trees; for each of the 19 P1 patterns a whole-file operator that removes it, a detector decoy and a judgement decoy with its keyed reason; keys and operators sha256-pinned.
+Touch: `test/fixtures/tally/ (new)`, `test/fixtures/counter/ (new)`, `evals/mutate.mjs (new)`, `evals/operators/ (new)`, `evals/operators.sha256 (new)`, `evals/keys/ (new)`, `test/mutate.accept.test.mjs (new)`
+Checks: C3
+- Risk: an operator leaves a marker that names the pattern. Detect: the test greps mutated trees for pattern ids and operator names. Fallback: operators replace whole files.
+
+### S3: Evidence: stack, census, inventory, presence, screens [todo]
+Goal: `burnish scan` writes stack, census, inventory and P1 presence from code and from served pages; `--crawl` collects screens with two screenshots each; a detector exists for all 31 non-product base kinds, each with a fixture and a decoy; `npm run eval:mutation` passes for the 19.
+Touch: `lib/runner.mjs (new)`, `lib/scan.mjs (new)`, `lib/inventory.mjs (new)`, `lib/census.mjs (new)`, `scripts/census.js (new)`, `scripts/inventory.js (new)`, `rules/stack.json (new)`, `rules/surfaces.json (new)`, `rules/presence.json (new)`, `evals/mutation.mjs (new)`, `test/fixtures/kinds/ (new)`, `test/inventory.accept.test.mjs (new)`, `test/scan.e2e.test.mjs (new)`
+Checks: C4, C5, C6
+- Risk: line patterns miss components behind wrappers. Detect: inventory count against each fixture's known surface list. Fallback: the browser inventory is primary where a URL exists; the model adds instances in `profile`, marked `asserted`.
+
+### S4: Probes [todo]
+Goal: on loopback pages the engine drives controls under loupe's safety rules, holds non-GET requests 600 ms before aborting, and records what animated, for how long, layout shift, focus, `pending_state` and `optimistic`.
+Touch: `lib/states.mjs (new)`, `scripts/probe.js (new)`, `test/fixtures/probe/ (new)`, `test/probes.accept.test.mjs (new)`, `test/probes.security.test.mjs (new)`
+Checks: C7, C8
+- Risk: a held request reaches the server. Detect: the security test runs a fixture server that fails the test on any non-GET, and asserts nothing is clicked off loopback. Fallback: abort at once and mark those two facts `unknown`.
+
+### S5: Loop core: profile, foundation, feel, report [todo]
+Goal: `review start`, `review step` and `review report` work for `profile`, `foundation` and `feel`; retrieval per `RESEARCH.md` §5.2; submission shapes per §5.5; validation per §5.4; the frequency gate table holds for every cell; `report.md` and `roadmap.json` carry the sections these steps can fill.
+Touch: `lib/review.mjs (new)`, `lib/retrieve.mjs (new)`, `lib/proposals.mjs (new)`, `lib/report.mjs (new)`, `references/report-template.md (new)`, `test/proposals.accept.test.mjs (new)`, `test/review.e2e.test.mjs (new)`, `test/gate.property.test.mjs (new)`
+Checks: C9, C10, C11
+- Risk: packets grow past a small model's context. Detect: the e2e test asserts each packet is at most 25 candidates and under a byte cap. Fallback: split by catalogue file.
+
+### S6: Early eval gate [todo]
+Goal: the scorer and its term lists (`RESEARCH.md` §9.2); one run per arm on mutated `tally` and on `counter`; H1 and H2 in `evals/results/gate.json` with transcript hashes. If both fail, stop and write what the evidence lacked before any further slice.
+Touch: `evals/cases.md (new)`, `evals/score.mjs (new)`, `evals/results/ (new)`, `test/score.accept.test.mjs (new)`
+Checks: C12, C13
+- Risk: one run per arm hides variance. Detect: the scorer prints per-pattern hits. Fallback: three runs on the failing case only.
+
+### S7: Flow and signature steps, budget, profile file, 14 flow P1 [todo]
+Goal: the `flow` and `signature` steps; `Requires` expressions and "ruled out by profile"; the emphasis budget; off-catalogue proposals; `declined`; `.burnish.md` drafted and `.loupe.md` read; the 14 flow P1 blocks with presence rules, fixtures, operators and both decoys.
+Touch: `lib/review.mjs (new)`, `lib/retrieve.mjs (new)`, `lib/proposals.mjs (new)`, `lib/profile.mjs (new)`, `references/profile-template.md (new)`, `rules/presence.json (new)`, `rules/surfaces.json (new)`, `rules/facts.json (new)`, `patterns/navigation.md (new)`, `patterns/lists-tables.md (new)`, `patterns/forms.md (new)`, `patterns/loading.md (new)`, `patterns/reversibility-status.md (new)`, `patterns/keyboard.md (new)`, `patterns/first-run-search.md (new)`, `patterns/ai.md (new)`, `patterns/overlays.md (new)`, `test/fixtures/tally/ (new)`, `test/fixtures/counter/ (new)`, `evals/operators/ (new)`, `evals/operators.sha256 (new)`, `evals/keys/ (new)`, `test/budget.accept.test.mjs (new)`, `test/profile.accept.test.mjs (new)`
+Checks: C14, C15, C16
+- Risk: the register guess is wrong and the budget follows it. Detect: fixture profiles with a known register. Fallback: the `profile` packet shows the evidence and the report prints any register the model changed.
+
+### S8: Scout step, live blocks, layers [todo]
+Goal: the `scout` step accepts a landscape table and up to 8 `live` blocks that pass `corpus check`; the engine fetches each source and grades by `rules/sources.json`; landscape ids work in `why_here`; `corpus add` and the user and project layers work; `review report` writes `scouted-patterns.md`; `--offline` skips the step.
+Touch: `lib/review.mjs (new)`, `lib/patterns.mjs (new)`, `lib/corpus.mjs (new)`, `rules/sources.json (new)`, `references/scout.md (new)`, `test/fixtures/inject/ (new)`, `test/scout.accept.test.mjs (new)`, `test/layers.accept.test.mjs (new)`
+Checks: C17
+- Risk: a page's text steers the model, or a live block claims a source it does not have. Detect: an injection fixture whose page text asks for a pattern to be adopted; a block with a dead URL. Fallback: peer text is clipped inside `<page-data>`; the block is dropped.
+
+### S9: Redteam, house rules, refute pass, full report [todo]
+Goal: the `redteam` step with its six-question rubric, kit counts and `rules/trends.json`; house rules that each cite verdict ids; `review refute`; the outcome-claim check of §4.8; every report section of §5.6; `references/examples.md` with the four examples of §11.
+Touch: `lib/review.mjs (new)`, `lib/redteam.mjs (new)`, `lib/report.mjs (new)`, `rules/trends.json (new)`, `references/examples.md (new)`, `references/redteam.md (new)`, `test/redteam.accept.test.mjs (new)`, `test/refute.accept.test.mjs (new)`, `test/report.accept.test.mjs (new)`
+Checks: C18, C19
+- Risk: the outcome-claim check refuses ordinary CSS values. Detect: the test passes `translateY(-100%)`, "opacity 60%" and a quoted source finding. Fallback: narrow the noun list.
+
+### S10: MCP door, `SKILL.md`, plugin manifests [todo]
+Goal: `burnish mcp` serves the loop over stdio; `SKILL.md` holds only rules, ways to run, the loop, the profile and side effects; plugin and marketplace manifests with synced versions.
+Touch: `lib/mcp.mjs (new)`, `SKILL.md (new)`, `.claude-plugin/plugin.json (new)`, `.claude-plugin/marketplace.json (new)`, `test/skill.accept.test.mjs (new)`, `test/mcp.accept.test.mjs (new)`
+Checks: C20, C21
+- Risk: the description overlaps loupe's and the wrong skill triggers. Detect: a test that the description names upgrades and roadmap and says "not for finding defects". Fallback: add "use loupe for" to both descriptions in a loupe PR.
+
+### S11: Catalogue A: typography, surface [todo]
+Goal: the 23 remaining 1.0 blocks of these files, each with opened sources, a dated `Support` field where needed, tagged forms and a non-empty `Avoid`.
+Touch: `patterns/typography.md (new)`, `patterns/surface.md (new)`
+Checks: C22
+- Risk: support data is stale by release. Detect: the dated `Support` field. Fallback: S20 rechecks every one.
+
+### S12: Catalogue B: motion system, scroll and gesture, loading [todo]
+Goal: the 25 remaining 1.0 blocks of these files; numeric values as ranges with a source for each end.
+Touch: `patterns/motion-system.md (new)`, `patterns/scroll-gesture.md (new)`, `patterns/loading.md (new)`
+Checks: C23
+- Risk: Material and Apple pages do not render for a fetch. Detect: `corpus check` fails on the URL. Fallback: the HIG JSON endpoint named in `research/03`; otherwise `Unverified:`.
+
+### S13: Catalogue C: feedback, keyboard, reversibility and status [todo]
+Goal: the 24 remaining 1.0 blocks of these files, with the counter-evidence of `research/02-interaction-motion.md` written into `Avoid`.
+Touch: `patterns/feedback.md (new)`, `patterns/keyboard.md (new)`, `patterns/reversibility-status.md (new)`
+Checks: C24
+- Risk: a conflict in the seed index is flattened to one side. Detect: the test requires both sources in any block the index marks `conflict`. Fallback: split into two forms with their conditions.
+
+### S14: Catalogue D: overlays, navigation [todo]
+Goal: the 24 remaining 1.0 blocks of these files.
+Touch: `patterns/overlays.md (new)`, `patterns/navigation.md (new)`
+Checks: C25
+- Risk: a detection signal taken from the research is wrong. Detect: it becomes a rule only with a fixture and decoy, which these slices do not add. Fallback: the qualifier stays reviewer-stated.
+
+### S15: Catalogue E: lists and tables, data and i18n [todo]
+Goal: the 23 remaining 1.0 blocks of these files.
+Touch: `patterns/lists-tables.md (new)`, `patterns/data-i18n.md (new)`
+Checks: C26
+- Risk: `Requires` is too loose and table patterns flood small apps. Detect: C30 in S18. Fallback: add a trait or a `count_in_container` term.
+
+### S16: Catalogue F: forms, trust and settings, mobile and adaptive [todo]
+Goal: the 25 remaining 1.0 blocks of these files; the three `LAW` blocks cite primary texts or carry `Unverified:`.
+Touch: `patterns/forms.md (new)`, `patterns/trust-settings.md (new)`, `patterns/mobile-adaptive.md (new)`
+Checks: C27
+- Risk: a legal claim is stated from a secondary source. Detect: the test requires an official-domain URL on a `LAW` block. Fallback: `Unverified:`.
+
+### S17: Catalogue G: first run and search, AI [todo]
+Goal: the 25 remaining 1.0 blocks of these files.
+Touch: `patterns/first-run-search.md (new)`, `patterns/ai.md (new)`
+Checks: C28
+- Risk: AI component library URLs have moved. Detect: `corpus check` fails on the URL. Fallback: cite the pattern source (shapeof.ai) and drop the component link.
+
+### S18: Catalogue H: flourish [todo]
+Goal: the 16 flourish blocks, every one `Tier: signature` with the failure named in the seed index written into `Avoid`; retrieval on every fixture stays within the packet cap.
+Touch: `patterns/flourish.md (new)`
+Checks: C29, C30
+- Risk: a flourish block reads as a recommendation. Detect: the test requires a named failure and a `[none]` form for every `fl.` id. Fallback: move it to the trend list.
+
+### S19: Full evaluation [todo]
+Goal: fixtures `cabin` and `polished`; a held-out fixture written from pattern names and definitions only; three runs per arm; the small-model completion case; a smoke run on two real framework repos; `evals/results/full.json` and a dated results file with H1 to H6 and "Not better".
+Touch: `test/fixtures/cabin/ (new)`, `test/fixtures/polished/ (new)`, `evals/heldout/ (new)`, `evals/keys.sha256 (new)`, `evals/cases.md (new)`, `evals/results/ (new)`, `test/eval-layout.accept.test.mjs (new)`, `test/full-loop.e2e.test.mjs (new)`
+Checks: C31, C32, C33
+- Risk: the held-out round fails the ship rule. Detect: the scorer. Fallback: ship as 0.x with the failure stated in the changelog.
+
+### S20: Release preparation [todo]
+Goal: every `Support` field rechecked against webstatus.dev; README that opens with a real run and whose commands a test executes; CONTRIBUTING that requires a fixture and decoy for a detector and eval cases for behaviour changes; CI; SHA-pinned actions; a trusted-publishing workflow. Publishing waits for the owner.
+Touch: `README.md (new)`, `CONTRIBUTING.md (new)`, `CHANGELOG.md (new)`, `LICENSE (new)`, `.github/workflows/ci.yml (new)`, `.github/workflows/publish.yml (new)`, `test/readme.accept.test.mjs (new)`
+Checks: C34, C35
+- Risk: the README drifts from the CLI. Detect: the test runs each documented command with `--help`. Fallback: generate the command list.
+
+## Log
+
+- 2026-12-20: Plan, `RESEARCH.md` and the four research files written unattended by Claude Fable 5.2 from the owner's request, a read of loupe and plumb, three screen recordings (frames, then Whisper transcripts) and two web research agents. Not reviewed by a human. Many sources were read as abstracts or search summaries; see `RESEARCH.md` §10.
+- 2026-12-20: A fresh agent reviewed the draft against the request and reported 9 blockers and 11 lesser findings. All were applied except three cuts it suggested: the user-level catalogue layer stays (the owner asked for a saved list across projects), grade `S` items may lead the report (most of the owner's own patterns are `S`), and 1.0 writes 218 blocks, not about 100 (the owner's sources must ship). Changes: prose `because` beside fact-id `why_here`; per-step submission shapes; a fact-key table; 32 base surface kinds in place of 174; the frequency gate as a table with per-form motion tags; kit counts in place of a refusing kit test; the trend regex dropped; house rules and off-catalogue sections added; live patterns graded by source host; several screens and screenshots; held requests in probes; a scorer with term lists and transcript hashes; catalogue slices cut to 25 blocks.
+- 2026-12-20: Status stays draft: three one-way decisions wait for the owner.

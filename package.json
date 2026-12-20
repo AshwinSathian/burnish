@@ -1,0 +1,22 @@
+{
+  "name": "burnish-ui",
+  "version": "0.1.0",
+  "description": "UI upgrade audit for coding agents: finds where modern UI/UX patterns fit an app, judges each one for this product, and writes house rules, a roadmap and the list of what it rejected and why.",
+  "keywords": ["ux", "ui", "design-review", "micro-interactions", "motion", "patterns", "playwright", "claude-code", "mcp", "mcp-server", "agent-skills"],
+  "homepage": "https://github.com/AshwinSathian/burnish#readme",
+  "bugs": { "url": "https://github.com/AshwinSathian/burnish/issues" },
+  "license": "MIT",
+  "author": "Ashwin Sathian (https://ashwinsathian.com/)",
+  "repository": { "type": "git", "url": "git+https://github.com/AshwinSathian/burnish.git" },
+  "type": "module",
+  "bin": { "burnish": "bin/burnish.mjs" },
+  "files": ["bin", "lib", "scripts", "rules", "patterns", "references", "SKILL.md", "LICENSE"],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "eval:mutation": "node evals/mutation.mjs",
+    "check:corpus": "node bin/burnish.mjs corpus check --require-seed docs/plans/burnish-1/research/04-seed-index.md --max-unverified 10"
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": { "playwright": "1.66.0" },
+  "publishConfig": { "access": "public" }
+}
