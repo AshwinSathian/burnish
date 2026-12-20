@@ -60,7 +60,7 @@ Notes from the research pass that change these entries (detail in `02`, "Counter
 
 ## C. Three screen recordings (43 items)
 
-Files: `~/Downloads/ScreenRecording_12-20-2026 15-50-58_1.MP4`, `…15-55-55_1.MP4`, `…15-57-01_1.MP4`. Creator: @shiv.remastered (handle read from the watermark). Every demo is a side-by-side of the same component without and with the pattern.
+Three screen recordings supplied by the owner. Creator: @shiv.remastered (handle read from the watermark). Every demo is a side-by-side of the same component without and with the pattern.
 
 Method and limits: every second was sampled as a still (the first recording at 1 frame/s, the other two at 2 frames/s), plus ten full-resolution frames for small annotations. Motion between samples was not watched, so easing and anything marked *inferred* is unconfirmed. Audio was transcribed afterwards with whisper.cpp (small.en); the narration matches the burned-in subtitles quoted here and adds no pattern or value. The Instagram descriptions were truncated and unread.
 

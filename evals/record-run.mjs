@@ -16,5 +16,5 @@ if (arm === "burnish") {
   const ev = JSON.parse(readFileSync(join(src, "evidence.json"), "utf8"));
   writeFileSync(join(dest, "screens.json"), JSON.stringify(ev.screens.map((s) => ({ id: s.id, url: new URL(s.url).pathname + new URL(s.url).search })), null, 1));
 } else copyFileSync(join(src, "findings.json"), join(dest, "findings.json"));
-writeFileSync(join(dest, "meta.json"), JSON.stringify({ case: cs, arm, n: +n, model: o.model || null, tokens: o.tokens ? +o.tokens : null }, null, 1) + "\n");
+writeFileSync(join(dest, "meta.json"), JSON.stringify({ case: cs, arm, n: Number.isNaN(+n) ? n : +n, model: o.model || null, tokens: o.tokens ? +o.tokens : null }, null, 1) + "\n");
 console.log(dest);

@@ -1,7 +1,7 @@
 # burnish 1.0: UI upgrade audit judged for fit
 
 Status: approved · Tier: full · Baseline: none (new repo) · Updated: 2026-12-20
-Now: S1 to S18 built and their checks green; S19 eval runs in progress. Next: S19 results, then S20 release.
+Now: S1 to S20 built; checks green; eval recorded (ship rule failed, released as 0.1.0). Next: fix the held-out retrieval gaps against a new held-out fixture, then run three runs per arm.
 
 Read `RESEARCH.md` beside this file before any slice: the judgement model (§4), the engine (§5), the catalogue format (§6), scouting (§7), safeguards (§8), the eval design (§9) and what is unverified (§10). `research/04-seed-index.md` is the pattern list. Read `~/Documents/Personal/loupe` for the engine this copies (`lib/checks.mjs`, `lib/findings.mjs`, `lib/review.mjs`, `lib/states.mjs`, `lib/runner.mjs`, `lib/mcp.mjs`, `test/skill.test.mjs`) and the Log of `~/Documents/Personal/plumb/docs/plans/plumb-1/PLAN.md` for how the second copy departed from its plan.
 
@@ -205,3 +205,4 @@ Checks: C34, C35
   - Scouted source URLs are fetched with an address check inside the socket's DNS lookup and a `BlockList` of every non-global range, after a security review found a rebinding window in the first version.
   - Eval runs are one per arm per case, not three, to bound the cost of eleven agent runs; `evals/score.mjs` requires one. Run-to-run overlap is therefore not measured. Each run's record is its output file (roadmap.json or findings.json) with a sha256, not the agent transcript, which holds local paths.
   - Both eval arms ran `--offline` (no scouting), so the runs measure the catalogue and the judgement steps, not the scout step.
+- 2026-12-20: S19 recorded in `evals/results/2026-12-20-eval.md`. H1 fails (burnish 74%, baseline 77%), H2 holds (4%, baseline 0%), H3 holds, H4 fails (8 adopts on polished), H5 fails (2.15x tokens), H6 holds (2 of 2). The ship rule fails, so the release is 0.1.0. After the runs, `at.files` was added to the counter and cabin keys and the scorer's term match was bounded at word edges; both apply to both arms and are listed in the write-up.

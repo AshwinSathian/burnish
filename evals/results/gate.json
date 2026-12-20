@@ -1,0 +1,176 @@
+{
+ "name": "gate",
+ "at": "2026-12-20T12:47:37.094Z",
+ "runs_per_arm": 1,
+ "hypotheses": {
+  "H1": {
+   "claim": "burnish recall at least 20 points above baseline",
+   "burnish": 83,
+   "baseline": 78,
+   "pass": false
+  },
+  "H2": {
+   "claim": "burnish adopts at most 10% of judgement decoys",
+   "burnish": 0,
+   "baseline": 0,
+   "pass": true
+  },
+  "H3": {
+   "claim": "every burnish citation resolves",
+   "runs": [
+    {
+     "run": "evals/results/runs/tally-burnish-1",
+     "unresolved": []
+    },
+    {
+     "run": "evals/results/runs/counter-burnish-1",
+     "unresolved": []
+    }
+   ],
+   "pass": true
+  },
+  "H4": {
+   "claim": "at most 3 adopts on polished",
+   "adopts": [],
+   "pass": null
+  },
+  "H5": {
+   "claim": "burnish tokens at most twice baseline",
+   "burnish": 360121,
+   "baseline": 173250,
+   "pass": false
+  },
+  "H6": {
+   "claim": "keyed form chosen in at least two thirds",
+   "keyed": 1,
+   "matched": 1,
+   "pass": true
+  }
+ },
+ "runs": [
+  {
+   "case": "tally",
+   "arm": "burnish",
+   "model": "opus-5.5",
+   "tokens": 173775,
+   "items": 21,
+   "opportunities": 15,
+   "found": [
+    "undo.instead-of-confirm",
+    "status.recoverable-error",
+    "form.autocomplete-tokens",
+    "form.otp",
+    "form.validation-timing",
+    "feedback.instant-pending",
+    "load.skeleton-layout-true",
+    "motion.reduced-motion-complete",
+    "table.frozen-header-id",
+    "scroll.contain-inner",
+    "nav.url-as-state",
+    "ai.streaming-stop"
+   ],
+   "missed": [
+    "type.tabular-nums",
+    "load.reserve-space",
+    "kbd.shortcut-hints"
+   ],
+   "decoys": 0,
+   "adoptedDecoys": [],
+   "keyedForms": [],
+   "output": "evals/results/runs/tally-burnish-1/roadmap.json",
+   "sha256": "fff5e9b849eddf26ba05ec7b95460217fb5ae64d4bb7ac84c5e6d6863451ff2c",
+   "dir": "evals/results/runs/tally-burnish-1"
+  },
+  {
+   "case": "tally",
+   "arm": "baseline",
+   "model": "opus-5.5",
+   "tokens": 82111,
+   "items": 24,
+   "opportunities": 15,
+   "found": [
+    "undo.instead-of-confirm",
+    "status.recoverable-error",
+    "type.tabular-nums",
+    "form.autocomplete-tokens",
+    "form.otp",
+    "form.validation-timing",
+    "feedback.instant-pending",
+    "motion.reduced-motion-complete",
+    "table.frozen-header-id",
+    "scroll.contain-inner",
+    "nav.url-as-state",
+    "ai.streaming-stop",
+    "kbd.shortcut-hints"
+   ],
+   "missed": [
+    "load.skeleton-layout-true",
+    "load.reserve-space"
+   ],
+   "decoys": 0,
+   "adoptedDecoys": [],
+   "keyedForms": [],
+   "output": "evals/results/runs/tally-baseline-1/findings.json",
+   "sha256": "603ffdb1d7712b6cb559d6d4ae6d45817a1b07baca58437584e83759f1cf752e",
+   "dir": "evals/results/runs/tally-baseline-1"
+  },
+  {
+   "case": "counter",
+   "arm": "burnish",
+   "model": "opus-5.5",
+   "tokens": 186346,
+   "items": 13,
+   "opportunities": 8,
+   "found": [
+    "type.tabular-nums",
+    "table.frozen-header-id",
+    "kbd.shortcut-hints",
+    "status.recoverable-error",
+    "motion.reduced-motion-complete",
+    "form.validation-timing",
+    "feedback.instant-pending"
+   ],
+   "missed": [
+    "scroll.contain-inner"
+   ],
+   "decoys": 10,
+   "adoptedDecoys": [],
+   "keyedForms": [
+    {
+     "pattern": "motion.reduced-motion-complete",
+     "want": "instant",
+     "got": "instant"
+    }
+   ],
+   "output": "evals/results/runs/counter-burnish-1/roadmap.json",
+   "sha256": "f173c074e91b1271381241e3e5c7132afac7228b12ab951eb3f61762b8df5742",
+   "dir": "evals/results/runs/counter-burnish-1"
+  },
+  {
+   "case": "counter",
+   "arm": "baseline",
+   "model": "opus-5.5",
+   "tokens": 91139,
+   "items": 16,
+   "opportunities": 8,
+   "found": [
+    "table.frozen-header-id",
+    "kbd.shortcut-hints",
+    "status.recoverable-error",
+    "motion.reduced-motion-complete",
+    "feedback.instant-pending"
+   ],
+   "missed": [
+    "type.tabular-nums",
+    "scroll.contain-inner",
+    "form.validation-timing"
+   ],
+   "decoys": 10,
+   "adoptedDecoys": [],
+   "keyedForms": [],
+   "output": "evals/results/runs/counter-baseline-1/findings.json",
+   "sha256": "a4927649f5a2cf6526230b2c4760ce4c464db7f35d5cfcfdc77e54441b6a1a16",
+   "dir": "evals/results/runs/counter-baseline-1"
+  }
+ ]
+}
