@@ -85,7 +85,7 @@ Verified: 2026-12-20
 
 ### start.checklist · Setup checklist driven by real state
 Tier: flow · Grade: V · P2
-Surfaces: product.setup
+Surfaces: product
 Platforms: web, ios, android, desktop
 Requires: trait:setup
 Is: A short, dismissible list of setup steps with progress, where each step ticks itself when the product sees it done.
@@ -125,7 +125,7 @@ Verified: 2026-12-20
 
 ### start.defaults-postpone · Defaults so setup can wait
 Tier: flow · Grade: R · P2
-Surfaces: product.setup
+Surfaces: product
 Platforms: web, ios, android, desktop
 Requires: trait:setup
 Is: Nonessential setup questions are removed, detected or given a sensible default, and asked later only when a feature needs the answer.

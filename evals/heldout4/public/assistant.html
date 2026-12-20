@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Producer · Signalhouse</title>
+<link rel="stylesheet" href="app.css">
+<script type="module" src="assistant.js"></script>
+</head>
+<body>
+<main>
+  <div class="page-head">
+    <div>
+      <h1>Producer</h1>
+      <p>Your assistant for titles, show notes and guest prep. It learns your show as you work together.</p>
+    </div>
+  </div>
+  <section class="chat" id="chat" aria-label="Conversation with Producer">
+    <ol class="thread" id="thread" aria-live="polite"></ol>
+    <form class="ask" id="ask">
+      <label class="sr-only" for="msg">Message Producer</label>
+      <textarea id="msg" name="message" rows="1" placeholder="Ask for titles, notes, intro ideas…" required></textarea>
+      <button class="btn primary" type="submit">Send</button>
+    </form>
+  </section>
+</main>
+</body>
+</html>

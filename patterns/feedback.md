@@ -118,7 +118,7 @@ Verified: 2026-12-20
 
 ### feedback.shake-on-error · Shake on refused input
 Tier: feel · Grade: S · P2
-Surfaces: input.refused
+Surfaces: input.password, input.code
 Platforms: web, ios, android, desktop
 Is: When a value is refused, such as a wrong code or password, the field shakes horizontally once while a text error appears.
 Fit: Refused secret entries where the value is not echoed and nothing else visibly changes: PIN, one-time code, unlock password (owner O15). The shake says "no" before the eye reaches the message; the text says what.

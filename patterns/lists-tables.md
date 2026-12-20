@@ -81,7 +81,7 @@ Verified: 2026-12-20
 
 ### list.swipe-actions · Swipe actions as a shortcut, never the only route
 Tier: feel · Grade: V · P2
-Surfaces: list.touch
+Surfaces: list
 Platforms: ios, android, web
 Requires: input:touch
 Is: Swiping a row reveals an action sized by the swipe distance and commits it past a threshold, while the same action stays reachable by a visible control.

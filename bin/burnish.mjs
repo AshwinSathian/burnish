@@ -84,7 +84,8 @@ try {
       out(r.text); process.exit(r.ok ? 0 : 1);
     } else if (sub === "report") {
       if (!rest[0]) die("review report needs <dir>");
-      out(rv.report(rest[0]).text);
+      const r = rv.report(rest[0]);
+      out(r.text); process.exit(r.ok === false ? 1 : 0);
     } else die(HELP);
   } else if (cmd === "mcp") {
     (await import("../lib/mcp.mjs")).serve();

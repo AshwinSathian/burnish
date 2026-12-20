@@ -87,7 +87,8 @@
     motion_count: durations.size,
     motion_tokens: motionTokens.length > 0 && usesVar,
     color_scheme: (rs.colorScheme && rs.colorScheme !== "normal") || !!document.querySelector('meta[name="color-scheme"]'),
-    dark_theme: /prefers-color-scheme:\s*dark/.test(allText) || /\.dark\b|\[data-theme=["']?dark/.test(allText),
+    // A dark rule, a dark theme class, or a page that is dark already (a dark-only product has no rule to find).
+    dark_theme: /prefers-color-scheme:\s*dark/.test(allText) || /\.dark\b|\[data-theme=["']?dark/.test(allText) || lum([document.body, document.documentElement].map((e) => cs(e).backgroundColor).find((c) => !clear(c)) || "rgb(255,255,255)") < 0.05,
     theme_color: !!document.querySelector('meta[name="theme-color"]'),
     anchor_offset: scrollPad(rs.scrollPaddingTop) || rules.some((r) => r.style && (scrollPad(r.style.getPropertyValue("scroll-margin-top")) || scrollPad(r.style.getPropertyValue("scroll-padding-top")))),
     shortcuts: keyshortcuts,
@@ -375,8 +376,14 @@
   product.toast_count = toasts;
   for (const el of document.querySelectorAll("[draggable=true]")) { add("gesture", el, [], {}); break; }
   for (const el of els) { if (/^(none|pan-[xy]|pinch-zoom)/.test(cs(el).touchAction) && !el.matches("input, button")) { add("gesture", el, [], {}); break; } }
+  // ai: an assistant, chat or generator. "answers" when it answers questions rather than producing a draft.
   for (const el of document.querySelectorAll("form, textarea")) {
-    if (/\b(ask|assistant|prompt|chat|copilot|ai)\b/i.test(`${labelOf(el.matches("form") ? el.querySelector("input, textarea") || el : el)} ${document.title} ${el.closest("main")?.querySelector("h1")?.innerText || ""}`)) { add("ai", el, [], {}); break; }
+    const f = el.closest("form") || el, h1 = el.closest("main")?.querySelector("h1")?.innerText || "";
+    const submit = f.querySelector?.("[type=submit], button:not([type])")?.innerText || "";
+    const words = `${labelOf(el.matches("form") ? el.querySelector("input, textarea") || el : el)} ${submit} ${document.title} ${h1}`;
+    // A generate verb counts only beside free text: "Generate report" over a date range is not a model.
+    const gen = f.querySelector?.("textarea") && /\b(generate|regenerate|summari[sz]e|rewrite|rephrase|paraphrase)\b/i.test(`${submit} ${h1}`);
+    if (gen || /\b(ask|assistant|prompt|chat|copilot|ai)\b/i.test(words)) { add("ai", el, /\b(ask|question|answer|chat|assistant|copilot)/i.test(words) ? ["answers"] : [], {}); break; }
   }
   return { product, productQualifiers: productQ, census, instances: out, url: location.href, title: document.title, stickyHeader: !!sticky.length, hasAnchors: anchors.length };
 }

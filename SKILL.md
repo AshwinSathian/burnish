@@ -36,7 +36,7 @@ Use the first that works.
 5. **Screening:** patterns whose surface no detector reads come first as one-line entries; send `applies` with the surface where each holds and what you saw. Only those come back.
 6. **Tier steps:** open the screenshots (`view_image` or the file path) before judging layout and type; send `"saw_images": true`. Patterns measured present on every surface are recorded by the engine and listed in one line; send `disputes` for a wrong reading. Spend your effort on the absent and unknown ones.
 7. **redteam:** answer the six questions per proposal, order the survivors, write house rules under the fixed topics citing ids, and the summary.
-8. For a whole app, run `burnish review refute <dir>`; give the packets to a fresh subagent that has not seen your reasoning, and record its verdicts with `--verdicts`.
+8. **refute:** run `burnish review refute <dir>`. Give the packet to a fresh subagent that has not seen your reasoning (with no subagent tool, read only that packet and judge it cold), and record its verdicts with `--verdicts`. The report refuses until this has run. A proposal falls when its Avoid holds, when the product already does it another way, or when the people using the product would not notice the difference.
 9. `burnish review report <dir>` writes `report.md` and `roadmap.json`. Show the user the report unchanged and the path.
 
 When the user asked a narrow question ("what should the settings page do better?"), answer it from the same ledger instead of the full report.

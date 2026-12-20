@@ -47,6 +47,9 @@ test("mcp drives a review end to end", { timeout: 120000 }, async () => {
     }
     const refused = await c.call("review_step", { review: out, findings: { step: "feel", verdicts: [] } });
     assert.equal(refused.isError, true, "a step after done is refused");
+    assert.equal((await c.call("review_report", { review: out })).isError, true, "no report before the refute pass");
+    const live = JSON.parse(readFileSync(join(out, "state.json"), "utf8")).ledger.proposals.filter((p) => !p.withdrawn);
+    assert.equal((await c.call("review_refute", { review: out, verdicts: { verdicts: live.map((p) => ({ proposal: p.id, verdict: "stands", because: "Holds." })) } })).isError, false);
     const rep = await c.call("review_report", { review: out });
     assert.match(rep.content[0].text, /## Roadmap/);
     for (const name of ["../state.json", "/etc/passwd", "u1-desktop.png.bak"]) assert.equal((await c.call("view_image", { review: out, name })).isError, true, name);

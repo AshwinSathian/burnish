@@ -15,7 +15,7 @@ Released as 0.x because the 1.0 ship rule failed again. On heldout3, the held-ou
 
 Known limits:
 
-- The inventory emits no `ai.*` surface, so the 14 AI patterns are never retrieved.
+- AI detection keys on a few words, so an AI feature named in other words (heldout3's "Description writer") gets no `ai` surface and no AI pattern. Five listed qualifiers (`answers`, `native`, `refused`, `setup`, `touch`) had no detector, so their patterns could never be retrieved.
 - The refute pass is optional, and most runs skip it.
 - A dark-only page can read as having no dark theme.
 

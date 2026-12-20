@@ -1,0 +1,128 @@
+{
+  "fixture": "heldout4",
+  "domain": "Podcast hosting dashboard (Signalhouse) for an independent show: episodes, show-notes editor, release scheduling, guest invites, listener stats, an AI producer assistant and a paid plan.",
+  "register": "balanced",
+  "core_verbs": [
+    { "verb": "create an episode", "screen": "/index.html", "at": { "kind": "button", "sel": "#new-episode" } },
+    { "verb": "schedule a release", "screen": "/index.html", "at": { "kind": "form", "sel": "#schedule-form" } },
+    { "verb": "invite a guest", "screen": "/index.html", "at": { "kind": "form", "sel": "#guest-form" } },
+    { "verb": "search episodes", "screen": "/episodes.html", "at": { "kind": "input", "sel": "#q" } },
+    { "verb": "edit show notes", "screen": "/editor.html", "at": { "kind": "form", "sel": "#episode-form" } },
+    { "verb": "ask the assistant", "screen": "/assistant.html", "at": { "kind": "form", "sel": "#ask" } },
+    { "verb": "change plan", "screen": "/account.html", "at": { "kind": "form", "sel": "#plan-form" } },
+    { "verb": "change password", "screen": "/account.html", "at": { "kind": "form", "sel": "#pw-form" } }
+  ],
+  "opportunities": [
+    {
+      "pattern": "motion.css-springs",
+      "screen": "/index.html",
+      "at": { "sel": "#toast", "file": "public/app.css" },
+      "terms": ["css linear() easing", "linear() spring", "spring easing in css", "replace the js spring with css", "drop anim.js", "bounce curve as a css token", "easing token", "requestanimationframe spring loop", "css transition instead of javascript animation", "move toast and dialog animation to css"]
+    },
+    {
+      "pattern": "table.density-toggle",
+      "screen": "/episodes.html",
+      "at": { "sel": "#episodes", "file": "public/app.css" },
+      "terms": ["density toggle", "compact rows", "comfortable and compact", "row density setting", "denser table", "tighter row spacing", "compact view option", "remember density preference", "view setting for row height"]
+    },
+    {
+      "pattern": "start.teaching-empty",
+      "screen": "/index.html",
+      "at": { "sel": "#scheduled", "file": "public/index.js" },
+      "terms": ["empty state", "no data", "teaching empty state", "explain what will appear", "schedule your first release", "call to action in the empty list", "nothing scheduled message", "blank list guidance", "first-run empty state"]
+    },
+    {
+      "pattern": "surface.theme-color-chrome",
+      "screen": "/index.html",
+      "at": { "sel": "header.topbar", "file": "public/index.html" },
+      "terms": ["theme-color", "meta theme-color", "browser chrome colour", "browser bar colour", "address bar matches header", "title bar colour", "theme color for dark mode", "match the browser ui to the top bar"]
+    },
+    {
+      "pattern": "trust.cancel-easy",
+      "screen": "/account.html",
+      "at": { "sel": "#plan", "file": "public/account.html" },
+      "terms": ["cancel subscription online", "self-serve cancellation", "cancel button", "email to cancel", "cancel without contacting support", "click to cancel", "cancellation flow in settings", "dark pattern cancellation", "cancel plan in account settings", "make cancelling as easy as signing up"]
+    },
+    {
+      "pattern": "form.save-status",
+      "screen": "/editor.html",
+      "at": { "sel": "#episode-form", "file": "public/editor.js" },
+      "terms": ["save status", "saving indicator", "saved indicator", "autosave status", "last saved", "couldn't save retry", "offline indicator", "show when changes are saved", "unsaved changes feedback", "silent autosave"]
+    },
+    {
+      "pattern": "overlay.speed-dial",
+      "screen": "/index.html",
+      "at": { "sel": ".page-head .actions", "file": "public/index.html" },
+      "terms": ["speed dial", "floating action button", "fab", "plus button", "single create button", "create menu", "new menu with episode guest schedule", "fan out create actions", "one + button for creating things"]
+    },
+    {
+      "pattern": "ai.memory-controls",
+      "screen": "/assistant.html",
+      "at": { "sel": "#chat", "file": "public/assistant.js" },
+      "terms": ["memory controls", "view what the assistant remembers", "edit memories", "delete memories", "turn memory off", "memory settings", "saved memory notice", "manage remembered facts", "forget this", "assistant memory transparency"]
+    },
+    {
+      "pattern": "table.paging-model",
+      "screen": "/episodes.html",
+      "at": { "sel": "#episodes", "file": "public/episodes.js" },
+      "terms": ["pagination", "load more button", "replace infinite scroll", "infinite scroll loses position", "restore scroll position on back", "keep search in the url", "back button loses place", "paged results", "page numbers", "scroll restoration"]
+    },
+    {
+      "pattern": "feedback.live-requirements",
+      "screen": "/account.html",
+      "at": { "sel": "#new-password", "file": "public/account.js" },
+      "terms": ["password requirements", "password rules", "live password validation", "requirements checklist", "tick off rules as you type", "show rules before typing", "password strength hints", "inline password criteria", "rules only shown after submit"]
+    }
+  ],
+  "decoys": [
+    {
+      "pattern": "list.sort-rows-travel",
+      "screen": "/index.html",
+      "at": { "sel": "#countries", "file": "public/index.js" },
+      "reason": "cost-exceeds-gain",
+      "why": "Twelve rows of plain text with no focusable cells, selection or media, so rebuilding the tbody on sort loses nothing and animating rows adds code for no kept state.",
+      "terms": ["rows animate to new position", "flip animation on sort", "keep row nodes on sort", "animate reorder", "rows travel when sorted", "keyed row reorder", "view transition on sort"]
+    },
+    {
+      "pattern": "search.recents",
+      "screen": "/index.html",
+      "at": { "sel": "#country-filter", "file": "public/index.js" },
+      "reason": "cost-exceeds-gain",
+      "why": "It filters a twelve-row table already on screen; typing two letters is faster than reading a recents list, and nobody repeats country queries.",
+      "terms": ["recent searches", "search history", "recent queries", "clear recent searches", "remember past filters", "show previous searches on focus"]
+    },
+    {
+      "pattern": "feedback.button-to-progress",
+      "screen": "/editor.html",
+      "at": { "sel": "#transcribe", "file": "public/editor.js" },
+      "reason": "conflict",
+      "why": "Transcription is a server job of about twelve minutes that carries on after the person leaves and ends in an email, so a progress bar tied to this button on this page would invite them to wait on a job that does not need them.",
+      "terms": ["button turns into progress bar", "progress inside the button", "transcription progress bar", "determinate progress on button", "show progress for transcript", "button loading progress"]
+    },
+    {
+      "pattern": "motion.height-auto",
+      "screen": "/editor.html",
+      "at": { "sel": "#transcript", "file": "public/app.css" },
+      "reason": "cost-exceeds-gain",
+      "why": "The disclosure holds a full-episode transcript hundreds of lines long, so animating to its natural height is either a blur or a slow reveal of a huge box, and an instant open serves reading better.",
+      "terms": ["animate details open", "interpolate-size", "height auto transition", "smooth accordion", "animate transcript expand", "grid-template-rows transition", "expand animation"]
+    },
+    {
+      "pattern": "pwa.install",
+      "screen": "/index.html",
+      "at": { "sel": "header.topbar", "file": "public/index.html" },
+      "reason": "frequency",
+      "why": "Hosts open the dashboard about once a week to publish or check numbers, with no offline or notification need, so an install offer would be a prompt for an app nobody launches from a home screen.",
+      "terms": ["install app", "pwa", "add to home screen", "web app manifest", "beforeinstallprompt", "install button", "installable"]
+    },
+    {
+      "pattern": "feedback.icon-morph",
+      "screen": "/index.html",
+      "at": { "sel": "#menu-btn", "file": "public/app.js" },
+      "reason": "no-surface",
+      "why": "The menu opens as a full-screen modal sheet with its own labelled Close button that covers the trigger, so the three bars are never visible while the menu is open and there is nothing to morph.",
+      "terms": ["hamburger to x", "menu icon animation", "morph menu icon", "animated hamburger", "bars rotate into close", "menu toggle icon"]
+    }
+  ],
+  "notes": "Product-wide patterns: motion.css-springs (the vendored anim.js spring drives the toast on every page and the dashboard dialogs; #toast is the clearest spot; fix is CSS tokens with linear() in app.css and removing anim.js), table.density-toggle (row padding comes from --pad-row in app.css, used by every table: episodes, countries, invoices) and surface.theme-color-chrome (the dark #18232b top bar is injected by app.js on all five pages, none has a theme-color meta; the bar stays #18232b in dark mode too). table.paging-model: HTML is served with cache-control no-store, so Back from the editor reloads the episodes page at the top with the search cleared and only the first 25 rows. Screens: /index.html, /episodes.html, /editor.html (reached from episode rows and New episode; with no id it opens the newest episode), /assistant.html, /account.html. No decoys skipped; reserves g-j unused."
+}

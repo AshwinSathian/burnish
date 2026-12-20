@@ -65,10 +65,27 @@ test("each qualifier is found on its instance and not on its decoy", { timeout: 
   } finally { await srv.close(); }
 });
 
+test("ai surfaces, answers and dark-only pages are read from the page, not from one product's words", { timeout: 60000 }, async () => {
+  const srv = await serve("kinds");
+  try {
+    const page = async (f) => (await scan({ urls: [`${srv.url}/${f}`], states: false }));
+    const ai = (ev) => ev.instances.filter((i) => i.kind === "ai").map((i) => [i.kind, ...i.qualifiers].join("."));
+    assert.deepEqual(ai(await page("ai-writer.html")), ["ai"], "a generate verb beside free text is a generator, and it does not answer questions");
+    assert.deepEqual(ai(await page("ai-ask.html")), ["ai.answers"], "a field that takes a question is an assistant that answers");
+    assert.deepEqual(ai(await page("decoy-report.html")), [], "\"Generate report\" over dates and a human review box are not models");
+    const dark = await page("dark.html"), plain = await page("qualifiers-plain.html");
+    assert.equal(dark.s0.facts.dark_theme, true, "a page that is dark already has a dark theme");
+    assert.ok(dark.s0.qualifiers.includes("theme"));
+    assert.equal(plain.s0.facts.dark_theme, false, "a light page with no dark rule has none");
+  } finally { await srv.close(); }
+});
+
 test("every listed qualifier is emitted somewhere in code", () => {
   const listed = JSON.parse(readFileSync(new URL("../rules/facts.json", import.meta.url), "utf8")).qualifiers;
   const lib = new URL("../lib/", import.meta.url);
-  const code = [readFileSync(new URL("../scripts/inventory.js", import.meta.url), "utf8"), ...readdirSync(lib).filter((f) => f.endsWith(".mjs")).map((f) => readFileSync(new URL(f, lib), "utf8"))].join("\n");
-  assert.deepEqual(listed.filter((q) => !code.includes(`"${q}"`) && !code.includes(`'${q}'`)), [], "qualifiers in rules/facts.json that no detector emits");
+  // Only the detectors count (inventory, states, scan, census): "refused" in a link checker or "native"
+  // in a red-team field once passed this check while no surface could ever carry them.
+  const code = [readFileSync(new URL("../scripts/inventory.js", import.meta.url), "utf8"), ...["states.mjs", "scan.mjs", "census.mjs"].map((f) => readFileSync(new URL(f, lib), "utf8"))].join("\n");
+  assert.deepEqual(listed.filter((q) => !code.includes(`"${q}"`) && !code.includes(`"product.${q}"`)), [], "qualifiers in rules/facts.json that no detector emits");
   assert.deepEqual(listed, [...listed].sort(), "the list is sorted");
 });

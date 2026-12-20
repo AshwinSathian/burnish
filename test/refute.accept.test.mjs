@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, writeFileSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { refute } from "../lib/review.mjs";
+import { refute, report } from "../lib/review.mjs";
 import { evidence } from "./verdicts.fixture.mjs";
 
 function folder() {
@@ -38,4 +38,11 @@ test("verdicts are validated and falls moves to rejected", () => {
   assert.equal(st.ledger.proposals[0].withdrawn, true);
   assert.equal(st.ledger.rejects[0].reason, "refuted");
   assert.deepEqual(st.refute.counts, { stands: 1, falls: 1, unsure: 0 });
+});
+
+test("the report refuses until the refute pass has run", () => {
+  const dir = folder();
+  const r = report(dir);
+  assert.equal(r.ok, false);
+  assert.match(r.text, /refute pass has not run/);
 });

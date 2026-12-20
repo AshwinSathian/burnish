@@ -63,3 +63,11 @@ export function scriptedAnswer(dir, { coreVerb = "s1" } = {}) {
   }
   return { step: st.step, saw_images: false, verdicts };
 }
+
+// The refute pass with every live proposal standing, for tests that need a report.
+export async function refuteStands(dir) {
+  const { refute } = await import("../lib/review.mjs");
+  const st = JSON.parse(readFileSync(join(dir, "state.json"), "utf8"));
+  const verdicts = st.ledger.proposals.filter((p) => !p.withdrawn).map((p) => ({ proposal: p.id, verdict: "stands", because: "Holds." }));
+  return verdicts.length ? refute(dir, JSON.stringify({ verdicts })) : { ok: true };
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Episodes · Signalhouse</title>
+<link rel="stylesheet" href="app.css">
+<script type="module" src="episodes.js"></script>
+</head>
+<body>
+<main>
+  <div class="page-head">
+    <div>
+      <h1>Episodes</h1>
+      <p id="count">Loading…</p>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="new-episode" type="button">New episode</button>
+    </div>
+  </div>
+
+  <div class="field" style="max-width:420px">
+    <label for="q">Search episodes</label>
+    <input type="search" id="q" placeholder="Title, show notes or number" autocomplete="off">
+  </div>
+
+  <div class="card" style="padding:0">
+    <div class="table-wrap">
+      <table id="episodes">
+        <thead><tr>
+          <th scope="col" class="num">#</th>
+          <th scope="col">Title</th>
+          <th scope="col">Published</th>
+          <th scope="col" class="num hide-sm">Length</th>
+          <th scope="col" class="num hide-sm">Downloads</th>
+          <th scope="col" class="hide-sm">Status</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="muted" id="more" style="padding:12px 16px;margin:0" aria-live="polite"></p>
+  </div>
+</main>
+</body>
+</html>

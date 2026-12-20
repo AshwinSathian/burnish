@@ -8,7 +8,7 @@ import { readFileSync, existsSync, mkdtempSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { start, step, report, probePublic, isPublicAddress } from "../lib/review.mjs";
-import { serve, scriptedAnswer, FIXTURES } from "./helpers.mjs";
+import { serve, scriptedAnswer, FIXTURES, refuteStands } from "./helpers.mjs";
 
 test("steering page text stays inside page-data", { timeout: 120000 }, async () => {
   const s = await serve("inject");
@@ -82,6 +82,7 @@ async function finish(out) {
     const x = await step(out, JSON.stringify(scriptedAnswer(out)));
     assert.ok(x.ok, x.text);
   }
+  assert.ok((await refuteStands(out)).ok);
   assert.ok(report(out).ok);
 }
 

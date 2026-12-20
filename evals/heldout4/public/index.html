@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard · Signalhouse</title>
+<link rel="stylesheet" href="app.css">
+<script type="module" src="index.js"></script>
+</head>
+<body>
+<main>
+  <div class="page-head">
+    <div>
+      <h1>Dashboard</h1>
+      <p id="latest">Loading…</p>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="new-episode" type="button">New episode</button>
+      <button class="btn" id="open-schedule" type="button">Schedule release</button>
+      <button class="btn" id="open-guest" type="button">Invite guest</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <section class="card stat span-4" aria-labelledby="s-dl">
+      <div class="label" id="s-dl">Downloads, last 30 days</div>
+      <div class="value" id="downloads">—</div>
+      <div class="bars" id="bars" role="img" aria-label="Daily downloads for the last 30 days"></div>
+    </section>
+    <section class="card stat span-4" aria-labelledby="s-fo">
+      <div class="label" id="s-fo">Followers</div>
+      <div class="value" id="followers">—</div>
+      <p class="muted">Across Apple Podcasts, Spotify and RSS</p>
+    </section>
+    <section class="card stat span-4" aria-labelledby="s-co">
+      <div class="label" id="s-co">Average completion</div>
+      <div class="value" id="completion">—</div>
+      <p class="muted">Share of each episode people hear</p>
+    </section>
+
+    <section class="card span-6" aria-labelledby="h-sched">
+      <h2 id="h-sched">Scheduled releases</h2>
+      <ul class="list" id="scheduled"></ul>
+    </section>
+    <section class="card span-6" aria-labelledby="h-guests">
+      <h2 id="h-guests">Guests</h2>
+      <ul class="list" id="guests"></ul>
+    </section>
+
+    <section class="card span-12" aria-labelledby="h-countries">
+      <div class="section-head">
+        <h2 id="h-countries">Listeners by country</h2>
+        <div class="filter">
+          <label class="sr-only" for="country-filter">Filter countries</label>
+          <input type="search" id="country-filter" placeholder="Filter countries" autocomplete="off">
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="countries">
+          <thead><tr>
+            <th scope="col"><button type="button" data-key="country">Country</button></th>
+            <th scope="col" class="num"><button type="button" data-key="listeners">Listeners</button></th>
+            <th scope="col" class="num"><button type="button" data-key="share">Share</button></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<dialog class="modal" id="schedule-dialog" aria-labelledby="sd-title">
+  <form id="schedule-form" method="dialog">
+    <h2 id="sd-title">Schedule a release</h2>
+    <p class="error" id="schedule-error" role="alert" hidden></p>
+    <div class="field">
+      <label for="sd-episode">Episode</label>
+      <select id="sd-episode" name="episodeId" required></select>
+    </div>
+    <div class="field">
+      <label for="sd-date">Release date</label>
+      <input type="date" id="sd-date" name="date" required min="2026-12-21">
+    </div>
+    <div class="dialog-actions">
+      <button class="btn" type="button" value="cancel" data-close>Cancel</button>
+      <button class="btn primary" type="submit">Schedule</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="modal" id="guest-dialog" aria-labelledby="gd-title">
+  <form id="guest-form" method="dialog">
+    <h2 id="gd-title">Invite a guest</h2>
+    <p class="muted">They'll get an email with your booking link and recording guide.</p>
+    <p class="error" id="guest-error" role="alert" hidden></p>
+    <div class="field">
+      <label for="gd-name">Name</label>
+      <input type="text" id="gd-name" name="name" required autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="gd-email">Email</label>
+      <input type="email" id="gd-email" name="email" required autocomplete="off">
+    </div>
+    <div class="dialog-actions">
+      <button class="btn" type="button" data-close>Cancel</button>
+      <button class="btn primary" type="submit">Send invite</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>
