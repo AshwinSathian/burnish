@@ -12,7 +12,16 @@
 <link rel="stylesheet" href="/app.css">
 </head>
 <body>
-<header class="top"><span class="brand">tally</span><a href="#totals">Totals</a></header>
+<header class="top">
+  <span class="brand">tally</span>
+  <input id="search" type="search" placeholder="Search tasks" aria-label="Search tasks" aria-keyshortcuts="/">
+  <button class="btn" id="menu-btn" popovertarget="acct-menu" aria-haspopup="menu">Account</button>
+  <div id="acct-menu" class="menu" popover role="menu">
+    <a role="menuitem" href="/settings.html">Profile</a>
+    <button role="menuitem" commandfor="keys" command="show-modal">Keyboard shortcuts <kbd>?</kbd></button>
+    <button role="menuitem" id="get-app" hidden>Install app</button>
+  </div>
+</header>
 <div class="layout">
   <nav class="side" aria-label="Main">
     <a href="/index.html">Tasks</a>
@@ -25,27 +34,41 @@
     <div class="table-wrap">
       <div class="edge" data-at="top" aria-hidden="true"></div>
       <table>
-        <thead><tr><th>Project</th><th>Owner</th><th class="num">Hours</th><th class="num">Cost</th></tr></thead>
-        <tbody id="rows"></tbody>
+        <thead><tr><th aria-sort="ascending"><button type="button" data-key="name">Project</button></th><th><button type="button" data-key="owner">Owner</button></th><th class="num"><button type="button" data-key="hours">Hours</button></th><th class="num"><button type="button" data-key="cost">Cost</button></th></tr></thead>
+        <tbody id="rows" class="skeleton" aria-busy="true"><tr><td><span class="bar"></span></td><td><span class="bar"></span></td><td><span class="bar"></span></td><td><span class="bar"></span></td></tr><tr><td><span class="bar"></span></td><td><span class="bar"></span></td><td><span class="bar"></span></td><td><span class="bar"></span></td></tr><tr><td><span class="bar"></span></td><td><span class="bar"></span></td><td><span class="bar"></span></td><td><span class="bar"></span></td></tr><tr><td><span class="bar"></span></td><td><span class="bar"></span></td><td><span class="bar"></span></td><td><span class="bar"></span></td></tr><tr><td><span class="bar"></span></td><td><span class="bar"></span></td><td><span class="bar"></span></td><td><span class="bar"></span></td></tr><tr><td><span class="bar"></span></td><td><span class="bar"></span></td><td><span class="bar"></span></td><td><span class="bar"></span></td></tr></tbody>
+        <tfoot id="totals"><tr><th scope="row" colspan="2">Total</th><td class="num" id="sum-hours"></td><td class="num" id="sum-cost"></td></tr></tfoot>
       </table>
       <div class="edge" data-at="bottom" aria-hidden="true"></div>
     </div>
-    <h2 id="totals">Totals</h2>
-    <p>Hours: <span class="num" id="sum-hours">0</span> · Cost: <span class="num" id="sum-cost">0</span></p>
   </main>
 </div>
+<dialog id="keys" aria-labelledby="keys-title" closedby="any"><h2 id="keys-title">Keyboard shortcuts</h2><p><kbd>N</kbd> New task · <kbd>/</kbd> Search · <kbd>?</kbd> This list</p><p class="status">Single-key shortcuts can be turned off in <a href="/settings.html#keys-pref">Settings</a>.</p><form method="dialog"><button class="btn">Close</button></form></dialog>
 <script type="module" src="/app.js"></script>
 <script type="module">
-  import { api, fmt } from "/app.js";
+  import { api, dur, money } from "/app.js";
   let p;
   try { p = await api("/api/projects"); }
   catch {
     document.querySelector(".table-wrap").outerHTML = `<div class="alert" role="alert"><span>Couldn't load projects. Nothing was changed.</span><button class="btn" onclick="location.reload()">Try again</button></div>`;
     throw new Error("projects did not load");
   }
-  document.querySelector("#rows").innerHTML = p.map((r) => `<tr><td>${r.name}</td><td>${r.owner}</td><td class="num">${fmt(+r.hours, 1)}</td><td class="num">${fmt(+r.cost)}</td></tr>`).join("");
-  document.querySelector("#sum-hours").textContent = fmt(p.reduce((s, r) => s + +r.hours, 0), 1);
-  document.querySelector("#sum-cost").textContent = fmt(p.reduce((s, r) => s + +r.cost, 0));
+  const rows = document.querySelector("#rows");
+  const show = () => (rows.innerHTML = p.map((r) => `<tr><td>${r.name}</td><td>${r.owner}</td><td class="num">${dur(+r.hours)}</td><td class="num">${money(+r.cost)}</td></tr>`).join(""));
+  rows.classList.remove("skeleton"); rows.removeAttribute("aria-busy");
+  show();
+  document.querySelector("#sum-hours").textContent = dur(p.reduce((s, r) => s + +r.hours, 0));
+  document.querySelector("#sum-cost").textContent = money(p.reduce((s, r) => s + +r.cost, 0));
+  document.querySelector("thead").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-key]");
+    if (!b) return;
+    const th = b.closest("th"), k = b.dataset.key;
+    const dir = th.getAttribute("aria-sort") === "ascending" ? "descending" : "ascending";
+    for (const h of document.querySelectorAll("thead th")) h.removeAttribute("aria-sort");
+    th.setAttribute("aria-sort", dir);
+    const num = k === "hours" || k === "cost";
+    p.sort((a, z) => (num ? a[k] - z[k] : a[k].localeCompare(z[k])) * (dir === "ascending" ? 1 : -1) || a.id - z.id);
+    show();
+  });
 </script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/api/*"}}]},"eagerness":"moderate"}]}</script>
 </body>

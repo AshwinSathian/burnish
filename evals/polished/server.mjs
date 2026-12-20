@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".json": "application/json", ".webmanifest": "application/manifest+json" };
 const DAY = 86400000;
+const HOUR = 3600000;
 
 export function makeServer(root = fileURLToPath(new URL(".", import.meta.url))) {
   let tasks = [
@@ -16,6 +17,16 @@ export function makeServer(root = fileURLToPath(new URL(".", import.meta.url))) 
     { id: 4, title: "Call the venue", project: "Offsite", hours: 0.5, done: false },
   ];
   let next = 5;
+  const now = Date.now();
+  const activity = [
+    { text: 'Ana closed "Fix invoice rounding".', at: now - 0.4 * HOUR },
+    { text: 'Ben added "Call the venue".', at: now - 2 * HOUR },
+    { text: 'Chi moved "Review onboarding copy" to Website.', at: now - 5 * HOUR },
+    { text: "Dev renamed Q3 plan.", at: now - 1.2 * DAY },
+    { text: 'Ana reopened "Draft the Q3 plan".', at: now - 2 * DAY },
+    { text: "Ben archived 3 tasks.", at: now - 3 * DAY },
+    { text: "Chi commented on Billing.", at: now - 6 * DAY },
+  ];
   let settings = { name: "", email: "", phone: "", charKeys: true };
   const projects = Array.from({ length: 30 }, (_, i) => ({ id: i + 1, name: `Project ${String(i + 1).padStart(2, "0")}`, owner: ["Ana", "Ben", "Chi", "Dev"][i % 4], hours: ((i * 7.3) % 41).toFixed(1), cost: ((i * 913.37) % 12000).toFixed(2) }));
   const json = (res, code, body) => { res.writeHead(code, { "content-type": "application/json" }); res.end(JSON.stringify(body)); };
@@ -30,6 +41,7 @@ export function makeServer(root = fileURLToPath(new URL(".", import.meta.url))) 
     if (m && req.method === "DELETE") { const t = tasks.find((x) => x.id === +m[1]); if (t) { t.deleted = true; t.deletedAt = Date.now(); } return json(res, 200, { ok: true }); }
     if (m && m[2] && req.method === "POST") { const t = tasks.find((x) => x.id === +m[1]); if (t) { delete t.deleted; delete t.deletedAt; } return json(res, 200, t || {}); }
     if (m && req.method === "PATCH") { const b = await body(req); const t = tasks.find((x) => x.id === +m[1]); Object.assign(t || {}, b); return json(res, 200, t || {}); }
+    if (p === "/api/activity") return json(res, 200, activity);
     if (p === "/api/projects") return json(res, 200, projects);
     if (p === "/api/settings" && req.method === "GET") return json(res, 200, settings);
     if (p === "/api/settings" && req.method === "PUT") { const { code, ...b } = await body(req); settings = { ...settings, ...b }; return json(res, 200, { ok: true }); }
@@ -39,7 +51,12 @@ export function makeServer(root = fileURLToPath(new URL(".", import.meta.url))) 
     }
     if (p === "/api/ask") {
       res.writeHead(200, { "content-type": "text/event-stream", "cache-control": "no-cache" });
-      const words = "Three tasks are open. The invoice fix took longest, at six hours.".split(" ");
+      const q = (url.searchParams.get("q") || "").toLowerCase();
+      const open = tasks.filter((t) => !t.done && !t.deleted);
+      const answer = /left|how many/.test(q) ? `${open.length} tasks are open, with ${open.reduce((s, t) => s + t.hours, 0)} hours left.`
+        : /which|still/.test(q) ? `Still open: ${open.map((t) => t.title).join(", ")}.`
+        : "Three tasks are open. The invoice fix took longest, at six hours.";
+      const words = answer.split(" ");
       let i = 0;
       const t = setInterval(() => { if (i >= words.length) { res.write("event: done\ndata: \n\n"); clearInterval(t); return res.end(); } res.write(`data: ${words[i++]} \n\n`); }, 120);
       req.on("close", () => clearInterval(t));

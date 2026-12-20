@@ -12,7 +12,16 @@
 <link rel="stylesheet" href="/app.css">
 </head>
 <body>
-<header class="top"><span class="brand">tally</span></header>
+<header class="top">
+  <span class="brand">tally</span>
+  <input id="search" type="search" placeholder="Search tasks" aria-label="Search tasks" aria-keyshortcuts="/">
+  <button class="btn" id="menu-btn" popovertarget="acct-menu" aria-haspopup="menu">Account</button>
+  <div id="acct-menu" class="menu" popover role="menu">
+    <a role="menuitem" href="/settings.html">Profile</a>
+    <button role="menuitem" commandfor="keys" command="show-modal">Keyboard shortcuts <kbd>?</kbd></button>
+    <button role="menuitem" id="get-app" hidden>Install app</button>
+  </div>
+</header>
 <div class="layout">
   <nav class="side" aria-label="Main">
     <a href="/index.html">Tasks</a>
@@ -27,7 +36,6 @@
       <div class="field"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-err"><span class="err" id="name-err"></span></div>
       <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" spellcheck="false" autocapitalize="off" required aria-describedby="email-err"><span class="err" id="email-err"></span></div>
       <div class="field"><label for="phone">Phone <span>(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel"><span class="err"></span></div>
-      <div class="field"><label for="code">Code from your authenticator app</label><input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" spellcheck="false"><span class="err"></span></div>
       <fieldset id="keys-pref"><legend>Keyboard</legend>
         <div class="check"><input type="checkbox" id="char-keys" name="charKeys" aria-describedby="char-keys-hint"><label for="char-keys">Single-key shortcuts <span id="char-keys-hint">(N for a new task, / for search, ? for the list). Turn them off if you use speech input or they fire by accident.</span></label></div>
       </fieldset>
@@ -41,6 +49,7 @@
     </section>
   </main>
 </div>
+<dialog id="keys" aria-labelledby="keys-title" closedby="any"><h2 id="keys-title">Keyboard shortcuts</h2><p><kbd>N</kbd> New task · <kbd>/</kbd> Search · <kbd>?</kbd> This list</p><p class="status">Single-key shortcuts can be turned off in <a href="/settings.html#keys-pref">Settings</a>.</p><form method="dialog"><button class="btn">Close</button></form></dialog>
 <script type="module" src="/app.js"></script>
 <script type="module" src="/settings.js"></script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/api/*"}}]},"eagerness":"moderate"}]}</script>

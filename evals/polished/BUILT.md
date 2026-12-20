@@ -224,3 +224,27 @@ Each of these was named on the same surface by at least two of the three polishe
 - `search.zero-results`: a search with no match offers "Add “…” as a task".
 - `type.proximity-grouping`: Phone and the authenticator code reserve the same error line as Name and Email, so the fields sit at one gap.
 - Fixed during the first full runs: wrapping the title in a label let the settings rule `label span` turn open task titles faint grey. Two baseline runs reported it; `.list .title` now inherits the row's colour, as before the correction. Every polished run made on the faulty copy was discarded and rerun.
+
+## Calibrated by the 0.2.0 baseline runs (S30)
+
+Each of these was named on the same surface by at least two of the three baseline audits. Checked in Chromium (Playwright) after the change.
+
+1. Cross-document view transitions: `@view-transition { navigation: auto; }` inside `prefers-reduced-motion: no-preference`, with `view-transition-name` on `.top` and `.side` (app.css).
+2. One header on every page: projects.html, settings.html and assistant.html carry index.html's `header.top` (search, Account menu) and the `#keys` shortcuts dialog; Enter in search on a non-Tasks page opens `index.html?q=…` (app.js).
+3. Each task row shows its project as a small muted label after the title, inside the row's label so clicking it still ticks the task (tasks.js, app.css).
+4. Rename in place: a quiet Rename button after the row's label swaps the title for an input; Enter or blur saves through the existing PATCH, Escape cancels, and focus returns to Rename (tasks.js, app.css).
+5. The team image is gone from the Tasks page (index.html).
+6. Activity comes from `/api/activity` with timestamps; each entry ends in a `<time>` showing relative time, with the full date in its title, newest first (server.mjs, tasks.js, app.js, index.html).
+7. Projects totals sit in a sticky `<tfoot>` row under Hours and Cost; `#sum-hours` and `#sum-cost` are those cells, and `#totals` is the tfoot. The separate heading and sentence are gone (projects.html, app.css).
+8. Project, Owner, Hours and Cost headers are sort buttons; the active column has `aria-sort`, Project ascending by default, a second click reverses (projects.html, app.css).
+9. Cost uses `Intl.NumberFormat` currency (USD) in rows and the total (app.js, projects.html).
+10. The authenticator code field is removed from Settings, and the save no longer strips it (settings.html, settings.js).
+11. The Assistant question has a placeholder instead of a prefilled value and is required; it fills the row with Ask beside it (assistant.html, app.css).
+12. The answer box stays hidden until the first words of an answer arrive (assistant.html).
+13. Projects shows six static skeleton rows, in the Tasks list's bar style, while `/api/projects` loads; totals stay blank until data arrives (projects.html, app.css).
+14. The All/Open/Done filter is plain links in a labelled group; the current one has `aria-current="page"`, with the same pill and URL behaviour (index.html, tasks.js).
+15. Hours read as spoken durations ("3.5 h", "30 min", "6 h") in task rows, Open hours, its delta, project rows and the projects total (app.js, tasks.js, projects.html).
+16. The Tasks h1 is "This week", with "Across every project you follow" as a muted line under it (index.html, app.css).
+17. An EventSource error closes the stream, keeps any partial answer, restores Ask and shows an inline alert with Try again in the Tasks alert style (assistant.html, app.css).
+18. The question goes with the request as `/api/ask?q=…`; the server answers "how many / left" and "which / still open" questions from the live task list, and otherwise keeps the old answer (assistant.html, server.mjs).
+19. The question appears above its answer (assistant.html, app.css).

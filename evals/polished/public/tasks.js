@@ -1,4 +1,4 @@
-import { api, say, fmt, day } from "/app.js";
+import { api, say, day, dur, ago, longDate } from "/app.js";
 
 const list = document.querySelector("#tasks");
 const err = document.querySelector("#error");
@@ -20,7 +20,7 @@ const still = () => lastInput === "key" || matchMedia("(prefers-reduced-motion: 
 function placePill() {
   const tab = document.querySelector(`.tabs [data-filter="${filter}"]`);
   const pill = document.querySelector(".tabs .pill");
-  for (const t of document.querySelectorAll(".tabs [role=tab]")) t.setAttribute("aria-selected", String(t === tab));
+  for (const t of document.querySelectorAll(".tabs a")) if (t === tab) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current");
   pill.style.width = `${tab.offsetWidth}px`;
   pill.style.transform = `translateX(${tab.offsetLeft}px)`;
 }
@@ -32,7 +32,7 @@ function setFilter(f) {
   history.pushState(null, "", `?${p}`);
   placePill(); render();
 }
-for (const t of document.querySelectorAll(".tabs [role=tab]")) t.addEventListener("click", (e) => { e.preventDefault(); setFilter(t.dataset.filter); });
+for (const t of document.querySelectorAll(".tabs a")) t.addEventListener("click", (e) => { e.preventDefault(); setFilter(t.dataset.filter); });
 addEventListener("popstate", () => {
   const p = new URLSearchParams(location.search);
   filter = p.get("filter") || "all"; query = p.get("q") || ""; search.value = query;
@@ -58,11 +58,13 @@ function row(t) {
   li.dataset.id = t.id;
   if (t.done) li.className = "done";
   if (t.pending) { li.classList.add("pending"); li.inert = true; }
-  li.innerHTML = `<label class="hit"><input type="checkbox"><span class="title"></span></label><span class="num">${fmt(t.hours)} h</span><button class="btn" data-act="delete">Delete</button>`;
+  li.innerHTML = `<label class="hit"><input type="checkbox"><span class="title"></span><span class="project"></span></label><button class="btn" data-act="rename">Rename</button><span class="num">${dur(t.hours)}</span><button class="btn" data-act="delete">Delete</button>`;
   li.querySelector("input").checked = t.done;
   li.querySelector("input").setAttribute("aria-label", `Done: ${t.title}`);
-  li.querySelector("button").setAttribute("aria-label", `Delete ${t.title}`);
+  li.querySelector("[data-act=delete]").setAttribute("aria-label", `Delete ${t.title}`);
+  li.querySelector("[data-act=rename]").setAttribute("aria-label", `Rename ${t.title}`);
   li.querySelector(".title").textContent = t.title;
+  li.querySelector(".project").textContent = t.project;
   return li;
 }
 
@@ -83,13 +85,13 @@ function emptyState() {
 
 let shownHours = null;
 function showHours(value) {
-  const text = fmt(value);
+  const text = dur(value);
   const before = hoursEl.textContent;
   if (shownHours === null || text === before || still()) {
     hoursEl.textContent = text;
     if (shownHours !== null && text !== before) {
       const d = document.querySelector("#hours-delta");
-      d.textContent = `${value > shownHours ? "+" : "−"}${fmt(Math.abs(value - shownHours))}`;
+      d.textContent = `${value > shownHours ? "+" : "−"}${dur(Math.abs(value - shownHours))}`;
       clearTimeout(d.timer); d.timer = setTimeout(() => (d.textContent = ""), 3000);
     }
     shownHours = value;
@@ -115,7 +117,7 @@ function render({ arrive = false } = {}) {
   const shown = tasks.filter(visible);
   const f = document.activeElement;
   const fid = list.contains(f) && f.closest("li")?.dataset.id;
-  const fsel = f?.matches?.("input") ? "input" : "button";
+  const fsel = f?.dataset?.act ? `[data-act="${f.dataset.act}"]` : "input";
   list.replaceChildren(...shown.map(row));
   if (fid) list.querySelector(`[data-id="${fid}"] ${fsel}`)?.focus();
   if (!shown.length) {
@@ -198,6 +200,7 @@ function offerUndo(t) {
 list.addEventListener("click", (e) => {
   const b = e.target.closest("[data-act]");
   if (b?.dataset.act === "delete") remove(b.closest("li"));
+  if (b?.dataset.act === "rename") rename(b.closest("li"));
   if (b?.dataset.act === "focus-new") document.querySelector("#new-title").focus();
   if (b?.dataset.act === "show-all") { setFilter("all"); list.querySelector("input, .empty .btn")?.focus(); }
   if (b?.dataset.act === "add-query") { const title = query; search.value = ""; search.dispatchEvent(new Event("input")); add(title); }
@@ -219,6 +222,7 @@ function burst(box) {
 }
 
 list.addEventListener("change", (e) => {
+  if (e.target.type !== "checkbox") return;
   const li = e.target.closest("li");
   const t = tasks.find((x) => x.id === +li.dataset.id);
   t.done = e.target.checked;
@@ -234,6 +238,48 @@ document.querySelector("#trash-list").addEventListener("click", (e) => {
   const t = tasks.find((x) => x.id === +b.closest("li").dataset.id);
   restore(t, true).then(() => say(`Restored “${t.title}”.`));
 });
+
+function rename(li) {
+  const t = tasks.find((x) => x.id === +li.dataset.id);
+  const input = Object.assign(document.createElement("input"), { value: t.title, autocomplete: "off" });
+  input.setAttribute("aria-label", `Rename ${t.title}`);
+  li.querySelector(".title").replaceWith(input);
+  input.focus(); input.select();
+  let finished = false;
+  const finish = (save) => {
+    if (finished) return;
+    finished = true;
+    const title = input.value.trim(), old = t.title;
+    if (save && title && title !== old) {
+      t.title = title;
+      api(`/api/tasks/${t.id}`, { method: "PATCH", body: { title } }).then(() => say("Renamed.")).catch(() => { t.title = old; render(); say(`Couldn't rename “${old}”. The old name is back.`); });
+    }
+    render();
+    list.querySelector(`[data-id="${t.id}"] [data-act=rename]`)?.focus();
+  };
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); finish(true); }
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); finish(false); }
+  });
+  input.addEventListener("blur", () => finish(true));
+}
+
+async function loadActivity() {
+  const feed = document.querySelector(".feed");
+  const [top, bottom] = feed.querySelectorAll(".edge");
+  let items;
+  try { items = await api("/api/activity"); }
+  catch { feed.replaceChildren(top, Object.assign(document.createElement("p"), { className: "status", textContent: "Couldn't load activity." }), bottom); return; }
+  feed.replaceChildren(top, ...items.sort((a, b) => b.at - a.at).map((a) => {
+    const p = document.createElement("p");
+    const time = document.createElement("time");
+    time.dateTime = new Date(a.at).toISOString();
+    time.title = longDate(a.at);
+    time.textContent = ago(a.at);
+    p.append(`${a.text} `, time);
+    return p;
+  }), bottom);
+}
 
 let tmp = 0;
 async function add(title) {
@@ -274,3 +320,4 @@ document.querySelector("#copy-link").addEventListener("click", async (e) => {
 
 placePill();
 load();
+loadActivity();

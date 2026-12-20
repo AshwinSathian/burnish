@@ -42,7 +42,7 @@ form.addEventListener("submit", async (e) => {
   clearTimeout(reset);
   btn.style.minWidth = `${btn.offsetWidth}px`;
   btn.setAttribute("aria-busy", "true"); btn.textContent = "Saving…";
-  const { code, ...data } = Object.fromEntries(new FormData(form));
+  const data = Object.fromEntries(new FormData(form));
   data.charKeys = charKeys.checked;
   try {
     await api("/api/settings", { method: "PUT", body: data });
