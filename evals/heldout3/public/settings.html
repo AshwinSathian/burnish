@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings · Halfmoon back office</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3a9 9 0 1 0 6 15.7A7.5 7.5 0 0 1 15 3z" fill="#8a3b1f"/></svg>Halfmoon</a>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html">Overview</a>
+    <a href="products.html">Products</a>
+    <a href="writer.html">Description writer</a>
+    <a href="orders.html">Orders</a>
+    <a href="settings.html" aria-current="page">Settings</a>
+  </nav>
+</header>
+<main>
+  <div class="page-head">
+    <div>
+      <h1>Settings</h1>
+      <p class="sub">Shop details used on packing slips, emails and the storefront footer.</p>
+    </div>
+  </div>
+
+  <div class="grid two">
+    <form class="card" id="settings-form" novalidate>
+      <h2>Shop</h2>
+      <div class="row">
+        <div class="field"><label for="s-name">Shop name</label><input id="s-name" name="shopName" autocomplete="organization"></div>
+        <div class="field"><label for="s-email">Contact email</label><input id="s-email" name="contactEmail" type="email" autocomplete="email" aria-describedby="s-email-err"><div class="err" id="s-email-err"></div></div>
+      </div>
+      <div class="field"><label for="s-low">Low-stock threshold (bags)</label><input id="s-low" name="lowStock" type="number" min="0" step="1"><div class="help">Coffees below this count show on the overview.</div></div>
+      <label class="check"><input type="checkbox" name="emailOnOrder" id="s-notify"> Email me for every new order</label>
+
+      <fieldset id="return-address" style="border:0;padding:0;margin:1.25rem 0 0">
+        <legend><h2 style="margin-bottom:.75rem">Return address</h2></legend>
+        <div class="field"><label for="a-line1">Address line 1</label><input id="a-line1" name="line1" autocomplete="address-line1" aria-describedby="a-err"><div class="err" id="a-err"></div></div>
+        <div class="field"><label for="a-line2">Address line 2</label><input id="a-line2" name="line2" autocomplete="address-line2"></div>
+        <div class="row">
+          <div class="field"><label for="a-city">Town or city</label><input id="a-city" name="city" autocomplete="address-level2"></div>
+          <div class="field"><label for="a-postcode">Postcode</label><input id="a-postcode" name="postcode" autocomplete="postal-code"></div>
+        </div>
+        <div class="field"><label for="a-country">Country</label><input id="a-country" name="country" autocomplete="country-name"></div>
+      </fieldset>
+      <div class="actions"><button type="submit" class="btn primary" id="settings-save">Save settings</button></div>
+    </form>
+
+    <section class="card" aria-labelledby="kb-h">
+      <h2 id="kb-h">Keyboard shortcuts</h2>
+      <dl class="shortcuts" id="shortcuts">
+        <dt><kbd>Ctrl</kbd> + <kbd>Enter</kbd></dt><dd>Write a description (Description writer)</dd>
+        <dt><kbd>Ctrl</kbd> + <kbd>S</kbd></dt><dd>Save settings</dd>
+        <dt><kbd>Esc</kbd></dt><dd>Close a dialog</dd>
+      </dl>
+      <p class="meta">On a Mac, use <kbd>⌘</kbd> in place of <kbd>Ctrl</kbd>.</p>
+    </section>
+  </div>
+</main>
+<div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+<script type="module" src="settings.js"></script>
+</body>
+</html>

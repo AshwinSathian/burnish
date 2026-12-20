@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Description writer · Halfmoon back office</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3a9 9 0 1 0 6 15.7A7.5 7.5 0 0 1 15 3z" fill="#8a3b1f"/></svg>Halfmoon</a>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html">Overview</a>
+    <a href="products.html">Products</a>
+    <a href="writer.html" aria-current="page">Description writer</a>
+    <a href="orders.html">Orders</a>
+    <a href="settings.html">Settings</a>
+  </nav>
+</header>
+<main>
+  <div class="page-head">
+    <div>
+      <h1>Description writer</h1>
+      <p class="sub">Drafts a product description from the coffee's origin, process and tasting notes, checked against the house style guide. Review every draft before it goes live.</p>
+    </div>
+  </div>
+
+  <div class="grid writer">
+    <form class="card" id="writer-form">
+      <div class="field"><label for="w-product">Coffee</label><select id="w-product" name="productId" required><option value="">Loading…</option></select></div>
+      <div class="field"><label for="w-tone">Tone</label>
+        <select id="w-tone" name="tone"><option value="warm">Warm, plain</option><option value="playful">Playful</option><option value="technical">Technical, for wholesale</option></select></div>
+      <div class="field"><label for="w-extra">Anything to mention</label><textarea id="w-extra" name="extra" rows="3"></textarea><div class="help">For example: limited lot, new harvest, works well with milk.</div></div>
+      <button type="submit" class="btn primary" id="write-btn">Write description</button>
+      <p class="meta">Or press <kbd>Ctrl</kbd> + <kbd>Enter</kbd></p>
+    </form>
+
+    <section class="card" aria-labelledby="draft-h">
+      <h2 id="draft-h">Draft</h2>
+      <div id="status" class="meta" role="status">Choose a coffee and press Write description. A draft takes about ten seconds.</div>
+      <div class="field" style="margin-top:.75rem">
+        <label for="draft" class="sr">Draft text</label>
+        <textarea id="draft" class="draft" rows="9" disabled></textarea>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn" id="copy-btn" disabled>Copy</button>
+        <button type="button" class="btn primary" id="apply-btn" disabled>Use on product page</button>
+      </div>
+    </section>
+  </div>
+</main>
+<div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+<script type="module" src="writer.js"></script>
+</body>
+</html>

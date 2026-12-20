@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Products · Halfmoon back office</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3a9 9 0 1 0 6 15.7A7.5 7.5 0 0 1 15 3z" fill="#8a3b1f"/></svg>Halfmoon</a>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html">Overview</a>
+    <a href="products.html" aria-current="page">Products</a>
+    <a href="writer.html">Description writer</a>
+    <a href="orders.html">Orders</a>
+    <a href="settings.html">Settings</a>
+  </nav>
+</header>
+<main>
+  <div class="page-head">
+    <div>
+      <h1>Products</h1>
+      <p class="sub">Prices are per 250 g bag, including VAT. Stock counts are roasted bags ready to ship.</p>
+    </div>
+    <a class="btn primary" href="writer.html">Write a description</a>
+  </div>
+
+  <div class="seg" id="status-tabs" role="group" aria-label="Filter by status">
+    <button type="button" data-status="all" aria-pressed="true">All</button>
+    <button type="button" data-status="active" aria-pressed="false">On sale</button>
+    <button type="button" data-status="draft" aria-pressed="false">Drafts</button>
+    <button type="button" data-status="archived" aria-pressed="false">Archived</button>
+  </div>
+
+  <div class="table-wrap">
+    <table id="product-table">
+      <thead><tr><th>Coffee</th><th>Origin</th><th>Process</th><th class="num">Price</th><th class="num">Stock</th><th>Status</th><th><span class="sr">Actions</span></th></tr></thead>
+      <tbody><tr><td colspan="7" class="loading">Loading products…</td></tr></tbody>
+    </table>
+  </div>
+</main>
+
+<dialog id="edit-dialog" aria-labelledby="edit-h">
+  <form id="edit-form" method="dialog">
+    <h2 id="edit-h">Edit product</h2>
+    <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" required></div>
+    <div class="row">
+      <div class="field"><label for="f-price">Price (£)</label><input id="f-price" name="price" inputmode="decimal"></div>
+      <div class="field"><label for="f-stock">Stock (bags)</label><input id="f-stock" name="stock" inputmode="numeric"></div>
+    </div>
+    <div class="field"><label for="f-status">Status</label>
+      <select id="f-status" name="status"><option value="active">On sale</option><option value="draft">Draft</option><option value="archived">Archived</option></select></div>
+    <div class="field"><label for="f-notes">Tasting notes</label><input id="f-notes" name="notes"><div class="help">Comma separated, shown on the product card.</div></div>
+    <div class="field"><label for="f-desc">Description</label><textarea id="f-desc" name="description" rows="4"></textarea></div>
+    <div class="actions">
+      <button type="button" class="btn" value="cancel" data-close>Cancel</button>
+      <button type="submit" class="btn primary" id="save-btn">Save changes</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="delete-dialog" aria-labelledby="del-h">
+  <h2 id="del-h">Delete product?</h2>
+  <p id="del-text"></p>
+  <div class="actions">
+    <button type="button" class="btn" data-close>Keep it</button>
+    <button type="button" class="btn danger solid" id="confirm-delete">Delete</button>
+  </div>
+</dialog>
+<div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+<script type="module" src="products.js"></script>
+</body>
+</html>

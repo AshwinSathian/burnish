@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orders · Halfmoon back office</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3a9 9 0 1 0 6 15.7A7.5 7.5 0 0 1 15 3z" fill="#8a3b1f"/></svg>Halfmoon</a>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html">Overview</a>
+    <a href="products.html">Products</a>
+    <a href="writer.html">Description writer</a>
+    <a href="orders.html" aria-current="page">Orders</a>
+    <a href="settings.html">Settings</a>
+  </nav>
+</header>
+<main>
+  <div class="page-head">
+    <div>
+      <h1>Orders</h1>
+      <p class="sub">Web shop and subscription orders. Refunds go back to the card used and need a shift manager's PIN.</p>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="field"><label for="order-search">Search orders</label><input id="order-search" type="search" placeholder="Order number or customer" autocomplete="off"></div>
+  </div>
+  <details class="filters" id="order-filters">
+    <summary>Filters</summary>
+    <div class="row">
+      <div class="field"><label for="f-ostatus">Status</label><select id="f-ostatus"><option value="">Any</option><option>Paid</option><option>Shipped</option><option>Refunded</option></select></div>
+      <div class="field"><label for="f-from">Placed on or after</label><input id="f-from" type="date" min="2026-12-01" max="2026-12-31"></div>
+    </div>
+  </details>
+
+  <div class="table-wrap" style="margin-top:.75rem">
+    <table id="order-table">
+      <thead><tr><th>Order</th><th>Customer</th><th>Items</th><th class="num">Total</th><th>Status</th><th>Placed</th><th><span class="sr">Actions</span></th></tr></thead>
+      <tbody><tr><td colspan="7" class="loading">Loading orders…</td></tr></tbody>
+    </table>
+  </div>
+</main>
+
+<dialog id="refund-dialog" aria-labelledby="refund-h">
+  <form id="refund-form" novalidate>
+    <h2 id="refund-h">Refund order</h2>
+    <p id="refund-text"></p>
+    <div class="field">
+      <label for="refund-pin">Manager PIN</label>
+      <input id="refund-pin" name="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" aria-describedby="refund-err">
+      <div class="err" id="refund-err" role="alert"></div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn" data-close>Cancel</button>
+      <button type="submit" class="btn danger solid" id="refund-btn">Refund</button>
+    </div>
+  </form>
+</dialog>
+<div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+<script type="module" src="orders.js"></script>
+</body>
+</html>

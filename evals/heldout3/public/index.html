@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview · Halfmoon back office</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3a9 9 0 1 0 6 15.7A7.5 7.5 0 0 1 15 3z" fill="#8a3b1f"/></svg>Halfmoon</a>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html" aria-current="page">Overview</a>
+    <a href="products.html">Products</a>
+    <a href="writer.html">Description writer</a>
+    <a href="orders.html">Orders</a>
+    <a href="settings.html">Settings</a>
+  </nav>
+</header>
+<main>
+  <div class="page-head">
+    <div>
+      <h1>Overview</h1>
+      <p class="sub">Last 7 days compared with the 7 days before. Figures update when orders sync from the storefront.</p>
+    </div>
+  </div>
+
+  <section class="grid kpis" aria-label="Key figures">
+    <div class="card kpi" id="kpi-revenue"><div class="label">Revenue</div><div class="value" data-k="revenue">–</div><div class="delta">+11% on last week</div><svg class="spark" aria-hidden="true" viewBox="0 0 100 28" preserveAspectRatio="none"></svg></div>
+    <div class="card kpi" id="kpi-orders"><div class="label">Orders</div><div class="value" data-k="orders">–</div><div class="delta">+24% on last week</div><svg class="spark" aria-hidden="true" viewBox="0 0 100 28" preserveAspectRatio="none"></svg></div>
+    <div class="card kpi" id="kpi-subscribers"><div class="label">Subscribers</div><div class="value" data-k="subscribers">–</div><div class="delta">+16 this week</div><svg class="spark" aria-hidden="true" viewBox="0 0 100 28" preserveAspectRatio="none"></svg></div>
+    <div class="card kpi" id="kpi-stock"><div class="label">Low-stock coffees</div><div class="value" data-k="lowStock">–</div><div class="delta down">Below your threshold</div></div>
+  </section>
+
+  <div class="grid two" style="margin-top:1rem">
+    <section class="card" aria-labelledby="orders-h">
+      <h2 id="orders-h">Orders per day</h2>
+      <figure>
+        <svg class="chart" id="orders-chart" viewBox="0 0 560 200" role="img" aria-labelledby="orders-cap"></svg>
+        <figcaption id="orders-cap">Loading…</figcaption>
+      </figure>
+      <details class="data">
+        <summary>Show figures</summary>
+        <div class="table-wrap"><table id="orders-data"><thead><tr><th>Date</th><th class="num">Orders</th></tr></thead><tbody></tbody></table></div>
+      </details>
+    </section>
+
+    <section class="roast" id="roast-panel" aria-labelledby="roast-h">
+      <h2 id="roast-h">Roasting this week</h2>
+      <ol id="roast-list"><li><span></span><span class="note">Loading…</span><span></span></li></ol>
+      <p class="foot">Batches are planned from stock levels and subscription renewals each Sunday.</p>
+    </section>
+  </div>
+</main>
+<div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+<script type="module" src="dashboard.js"></script>
+</body>
+</html>

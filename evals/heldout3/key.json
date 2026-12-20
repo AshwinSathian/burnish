@@ -1,0 +1,125 @@
+{
+  "fixture": "heldout3",
+  "domain": "Back office for a small specialty coffee roastery's online shop (Halfmoon Roasters): overview with orders chart and roast schedule, product catalogue, AI description writer, orders with PIN-gated refunds, shop settings",
+  "register": "balanced",
+  "core_verbs": [
+    { "verb": "edit a product's price, stock or status", "screen": "/products.html", "at": { "kind": "table", "sel": "#product-table" } },
+    { "verb": "delete a product", "screen": "/products.html", "at": { "kind": "dialog", "sel": "#delete-dialog" } },
+    { "verb": "write a product description with the AI writer", "screen": "/writer.html", "at": { "kind": "form", "sel": "#writer-form" } },
+    { "verb": "refund an order", "screen": "/orders.html", "at": { "kind": "form", "sel": "#refund-form" } },
+    { "verb": "save shop settings", "screen": "/settings.html", "at": { "kind": "form", "sel": "#settings-form" } }
+  ],
+  "opportunities": [
+    {
+      "pattern": "notif.panel",
+      "screen": "/index.html",
+      "at": { "sel": "#toasts", "file": "public/app.js" },
+      "terms": ["notification panel", "notification centre", "inbox", "bell icon", "activity feed", "missed toasts", "toast history", "new order toasts disappear", "keep a log of notifications", "read notifications later"]
+    },
+    {
+      "pattern": "overlay.message-routing",
+      "screen": "/products.html",
+      "at": { "sel": "#edit-form", "file": "public/products.js" },
+      "terms": ["validation error shown in a toast", "show errors inline", "inline field error", "inconsistent feedback", "sync warning should be a banner", "banner for sync status", "feedback channel rule", "which message goes where", "too many toasts", "error next to the field"]
+    },
+    {
+      "pattern": "overlay.toast-stack",
+      "screen": "/products.html",
+      "at": { "sel": "#toasts", "file": "public/app.css" },
+      "terms": ["stack toasts", "toast stack", "collapse toasts into a pile", "expand on hover", "pause timer on hover", "toasts pile up", "toasts disappear before i can read them", "sonner-style toasts", "pause on focus"]
+    },
+    {
+      "pattern": "table.inline-edit",
+      "screen": "/products.html",
+      "at": { "sel": "#product-table", "file": "public/products.js" },
+      "terms": ["inline edit", "edit in place", "edit price in the table", "click to edit cell", "editable cells", "edit stock without a dialog", "f2 to edit", "escape to cancel edit", "quick edit stock", "spreadsheet-style editing"]
+    },
+    {
+      "pattern": "surface.hue-consistent-neutrals",
+      "screen": "/index.html",
+      "at": { "sel": "#roast-panel", "file": "public/app.css" },
+      "terms": ["grey borders on the cream panel", "tinted neutrals", "warm the borders", "shadow tinted to the surface", "secondary text matches the tint", "muddy grey on beige", "hue-matched greys", "color-mix toward the panel colour", "roast panel looks dirty", "neutral grey clashes with the warm tint"]
+    },
+    {
+      "pattern": "undo.soft-delete",
+      "screen": "/products.html",
+      "at": { "sel": "#delete-dialog", "file": "public/products.js" },
+      "terms": ["trash", "recycle bin", "restore deleted product", "soft delete", "undo delete", "recover deleted items", "deleted items kept for 30 days", "can't be undone", "archive instead of delete", "recently deleted"]
+    },
+    {
+      "pattern": "ai.progress-trace",
+      "screen": "/writer.html",
+      "at": { "sel": "#status", "file": "public/writer.js" },
+      "terms": ["show progress steps", "step trace", "what the ai is doing", "spinner for ten seconds", "progress indicator for the writer", "show current step", "checking style guide step", "collapsible steps", "agent activity log", "stream the steps"]
+    },
+    {
+      "pattern": "feedback.shake-on-error",
+      "screen": "/orders.html",
+      "at": { "sel": "#refund-pin", "file": "public/orders.js" },
+      "terms": ["shake the pin field", "shake on wrong pin", "shake animation", "wiggle on error", "wrong pin feedback", "horizontal shake", "field shakes when refused", "motion on rejected input"]
+    },
+    {
+      "pattern": "type.three-text-levels",
+      "screen": "/index.html",
+      "at": { "sel": ".page-head .sub", "file": "public/app.css" },
+      "terms": ["tertiary text colour", "three text levels", "text hierarchy by colour", "primary secondary tertiary", "only two grey levels", "de-emphasise metadata", "hint text uses smaller font", "colour tokens for text", "muted and subtle text"]
+    },
+    {
+      "pattern": "type.stable-weight",
+      "screen": "/products.html",
+      "at": { "sel": "#status-tabs", "file": "public/app.css" },
+      "terms": ["tabs shift when selected", "bold selected tab", "font weight change on selection", "layout shift on tab change", "labels jump", "keep font weight constant", "reserve width for bold", "selected state without bold", "tab text widens"]
+    }
+  ],
+  "decoys": [
+    {
+      "pattern": "gesture.keyboard-avoidance",
+      "screen": "/orders.html",
+      "at": { "sel": "#order-search", "file": "public/orders.js" },
+      "reason": "native-does-it",
+      "why": "The search box sits at the top of the page, filters as you type with no submit button to keep in view, and the browser already scrolls a focused input above the on-screen keyboard.",
+      "terms": ["keyboard covers the search field", "keep field above keyboard", "visualviewport", "on-screen keyboard avoidance", "scroll input into view when keyboard opens", "interactive-widget resizes-content"]
+    },
+    {
+      "pattern": "motion.interruptible",
+      "screen": "/orders.html",
+      "at": { "sel": "#order-filters", "file": "public/orders.js" },
+      "reason": "no-surface",
+      "why": "The filters use a native details element that opens and closes instantly; there is no animation to interrupt, and adding one just to make it reversible adds motion for no gain.",
+      "terms": ["interruptible animation", "reverse mid-animation", "animate filter panel", "retarget transition", "spring animation for filters", "smooth expand filters"]
+    },
+    {
+      "pattern": "ai.stick-to-bottom",
+      "screen": "/writer.html",
+      "at": { "sel": "#draft", "file": "public/writer.js" },
+      "reason": "no-surface",
+      "why": "The writer returns one short draft placed whole into an editable textarea; there is no streamed conversation that grows below the reader, so there is nothing to follow.",
+      "terms": ["auto-scroll to bottom", "stick to bottom", "follow new output", "scroll lock while streaming", "jump to latest", "streaming output scroll"]
+    },
+    {
+      "pattern": "viz.table-access",
+      "screen": "/index.html",
+      "at": { "sel": "#kpi-revenue .spark", "file": "public/dashboard.js" },
+      "reason": "cost-exceeds-gain",
+      "why": "The KPI sparklines are aria-hidden decoration beside the figure and week-on-week change already given as text; the one informative chart, orders per day, already has a written summary and a figures table, so a table per sparkline repeats seven numbers no one needs.",
+      "terms": ["sparkline data table", "text alternative for sparkline", "accessible sparkline", "chart table for kpi", "describe the sparkline", "sparkline alt text"]
+    },
+    {
+      "pattern": "form.address-lookup",
+      "screen": "/settings.html",
+      "at": { "sel": "#return-address", "file": "public/settings.js" },
+      "reason": "frequency",
+      "why": "The shop's return address is typed once at setup and changes only if the roastery moves; a lookup service costs an API key and a dependency for a field filled about once a year, and autofill already covers it.",
+      "terms": ["address lookup", "postcode lookup", "address autocomplete", "find address by postcode", "places autocomplete", "type ahead address"]
+    },
+    {
+      "pattern": "kbd.single-key-off-switch",
+      "screen": "/settings.html",
+      "at": { "sel": "#shortcuts", "file": "public/settings.js" },
+      "reason": "no-surface",
+      "why": "Every shortcut the app defines uses Ctrl or Cmd, and Esc only closes native dialogs; there are no single-character shortcuts to turn off, so a setting would control nothing.",
+      "terms": ["turn off keyboard shortcuts", "disable single key shortcuts", "shortcut settings toggle", "remap shortcuts", "character key shortcuts", "wcag 2.1.4"]
+    }
+  ],
+  "notes": "All six decoys a-f were placed; no reserves used. Product-wide patterns: overlay.message-routing (validation errors in the product edit dialog go to a toast while settings and refunds show them inline, the storefront sync state on the overview is a toast rather than a banner, and success confirmations like 'Copied' also toast); type.three-text-levels (only --ink and --muted exist in app.css, and hints and SKU lines are de-emphasised by shrinking font size instead); notif.panel and overlay.toast-stack apply on every screen through app.js and the #toasts region (new-order events arrive by polling /api/events every 15 s once 40 s of server time have passed). Writer run takes about 8.5 s server-side. Refund PIN is 4821."
+}

@@ -1,7 +1,7 @@
 # burnish 1.0: UI upgrade audit judged for fit
 
 Status: approved · Tier: full · Baseline: none (new repo) · Updated: 2026-12-20
-Now: 0.1.0 released. S21 to S23 done; S24 gate failed (heldout2), stopped for the owner. Next: retrieval for undetected qualifiers, a third held-out case, the gate again.
+Now: 0.1.0 released. S24 gate failed on heldout2; owner said go on (2026-12-20). Working S26 and S27.
 
 Read `RESEARCH.md` beside this file before any slice: the judgement model (§4), the engine (§5), the catalogue format (§6), scouting (§7), safeguards (§8), the eval design (§9) and what is unverified (§10). `research/04-seed-index.md` is the pattern list. Read `~/Documents/Personal/loupe` for the engine this copies (`lib/checks.mjs`, `lib/findings.mjs`, `lib/review.mjs`, `lib/states.mjs`, `lib/runner.mjs`, `lib/mcp.mjs`, `test/skill.test.mjs`) and the Log of `~/Documents/Personal/plumb/docs/plans/plumb-1/PLAN.md` for how the second copy departed from its plan.
 
@@ -210,6 +210,15 @@ Goal: three runs per arm per case on tally, counter, cabin, polished and heldout
 Touch: `evals/score.mjs`, `evals/results/`, `test/score.accept.test.mjs`, `test/eval-layout.accept.test.mjs`
 Checks: C12, C31
 - Risk: the baseline finds over 80% of heldout2, so H1's 20-point margin cannot be met by any tool. Detect: the gate. Fallback: report it and leave the ship rule to the owner; the rule is not changed by the builder.
+
+### S26: Reach the blocks no detector reads [todo]
+Goal: the 78 web blocks whose surfaces need a qualifier no detector emits can be retrieved. DOM detectors for the qualifiers the page shows reliably, each with a fixture instance and a decoy (`test/qualifiers.accept.test.mjs`), listed in `rules/facts.json` "qualifiers"; every other qualifier matches on its base kind as unchecked, and those patterns are screened in one line each in a single packet before `foundation`: the model names the surface where each holds, and only those reach a tier packet. Packet text on tally stays within 25% of S21's.
+Touch: `scripts/inventory.js`, `rules/facts.json`, `lib/patterns.mjs`, `lib/retrieve.mjs`, `lib/review.mjs`, `lib/proposals.mjs`, `lib/report.mjs`, `SKILL.md`, `test/helpers.mjs`, `test/screen.accept.test.mjs (new)`, `test/qualifiers.accept.test.mjs (new)`, `test/fixtures/kinds/public/qualifiers.html (new)`
+Checks: C4, C5, C10
+
+### S27: Third held-out case and the gate again [todo]
+Goal: `evals/heldout3`, written like heldout2 (seed `burnish-heldout-3`, the pool without patterns keyed in heldout or heldout2), key pinned before any run; the gate (`gate2`: heldout3 and polished, one run per arm, pinned scorer and blind judge); then S24's full runs on tally, counter, cabin, polished and heldout3 if it holds.
+Touch: `evals/heldout3/ (new)`, `evals/keys.sha256`, `evals/build-case.mjs`, `evals/score.mjs`, `evals/results/`
 
 ### S25: Release [todo]
 Goal: 1.0.0 if the ship rule holds, else the next 0.x with the results stated; CHANGELOG, README results, memory; publish through `publish.yml` on a GitHub release.
