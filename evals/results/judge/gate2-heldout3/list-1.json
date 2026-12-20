@@ -1,0 +1,66 @@
+[
+ {
+  "where": "product",
+  "change": "Neutrals that follow the surface hue: On Halfmoon's Overview the cream Roasting this week panel (#fbf1de) is drawn with cool grey #d6d6d6 borders and row rules, #666 notes and a black rgba(0,0,0,.12) shadow, the only off-palette greys in a palette that is otherwise warm (--line #e3dfda, --muted #5f5a55). Mix the border, rules and note text toward the panel's hue and drop the shadow so it sits flat like the other cards."
+ },
+ {
+  "where": "/settings.html #settings-save · public/settings.html:48 public/settings.html:48",
+  "change": "Confirm success on the control: Saving Halfmoon's shop settings leaves the long form on screen unchanged and confirms only with a 'Settings saved' toast in the bottom-right corner (settings.js:29), far from the Save settings button at the foot of the form; showing 'Saved' on the button for 2 s puts the answer where the person is looking. The toast goes."
+ },
+ {
+  "where": "/writer.html #copy-btn · public/writer.html:46 public/writer.html:46",
+  "change": "Copied in place: The description writer's Copy button reports success with a 'Copied' toast in the far corner (writer.js:41); staff copying a coffee description into the storefront or a wholesale email see nothing change at the button. 'Copy' becomes 'Copied' for 2 s after writeText resolves, and the existing fallback that selects the draft stays for when it rejects."
+ },
+ {
+  "where": "/index.html #kpi-revenue > div:nth-of-type(2) · public/dashboard.js:33 public/dashboard.js:33",
+  "change": "Numbers shown with what they compare to: Halfmoon's Overview tiles show '+11% on last week', '+24% on last week' and '+16 this week', but those strings are hard-coded in index.html:29-31 and never change with the data, while the chart caption computes the real change (228 vs 198 orders, about +15%). The owner reads these tiles to decide what to roast; a delta that contradicts the chart under it is worse than none."
+ },
+ {
+  "where": "/products.html #product-table · public/products.html:37 public/products.html:37",
+  "change": "Edit a cell in place: Updating a coffee's stock after a roast is one of Halfmoon's two core tasks, and today it means Edit, a seven-field modal, change one number, Save, repeated per coffee (products.js:42-66). Making the Stock and Price cells editable in place (Enter saves through the existing PATCH, Escape cancels, Tab moves to the next row's Stock) fits the one-field-at-a-time change the roastery makes; name, notes and description stay in the Edit dialog."
+ },
+ {
+  "where": "/orders.html #order-search · public/orders.html:29 public/orders.html:29",
+  "change": "Zero-result recovery: Halfmoon's Orders page answers an empty match with a bare 'No orders match.' row (orders.js:20), and the status and date filters that may be excluding the order sit inside a collapsed Filters disclosure, so a shift manager hunting a customer's order cannot see that 'Refunded' or a date is still set. The empty row should name each active filter with a remove control and a Clear all."
+ },
+ {
+  "where": "/products.html #toasts · public/index.html:55 public/index.html:55",
+  "change": "A routing rule for feedback channels: Halfmoon sends 8 error messages through auto-dismissing toasts, including product-save failures where the server names the field (server.mjs:109-111) but products.js:68 shows a corner toast while the Edit dialog stays open, delete failures behind the delete dialog, and writer failures that blank the Draft status line (writer.js:28-29). Errors move to the thing that failed: beside the field in Edit product, inside the delete dialog, and in the Draft card's status line."
+ },
+ {
+  "where": "/index.html body",
+  "change": "Recoverable error message: When /api/summary fails, Halfmoon's Overview leaves every KPI on '–', the chart caption on 'Loading…' and the roast plan on 'Loading…', and says why only in an error toast that leaves after 8 s (dashboard.js:40-41, app.js:31); Products and Orders say 'Couldn't load' in the table but offer no Retry. Each failed region should say what failed and carry a Retry that re-runs its fetch."
+ },
+ {
+  "where": "/products.html tr:nth-of-type(1) > td:nth-of-type(7) > button:nth-of-type(2)",
+  "change": "Trash with a restore window: Every row of Halfmoon's Products table carries a red Delete beside Edit (16 of them) for an action that 'can't be undone' and pulls the coffee from the shop, while retiring a lot is exactly what the existing Archived status is for. Moving permanent delete behind the Archived tab takes the irreversible button out of the daily stock-editing path."
+ },
+ {
+  "where": "product",
+  "change": "A notification panel that keeps what toasts said: Halfmoon polls /api/events every 15 s and shows 'New order #…' as a toast that removes itself after 5 s (app.js:31, 41-53), while the Orders table is loaded once and never gains the new row (orders.js:70), so an order announced while staff were on the Products page leaves no trace until a reload."
+ },
+ {
+  "where": "/index.html #kpi-stock > div:nth-of-type(2) · public/index.html:32 public/index.html:32",
+  "change": "Numbers shown with what they compare to: Halfmoon's Low-stock coffees tile says '2' and 'Below your threshold' without saying which coffees or what the threshold is (index.html:32), so the roaster planning the week has to open Products and scan 16 stock counts to find them."
+ },
+ {
+  "where": "/writer.html #writer-form · public/writer.html:29 public/writer.html:29",
+  "change": "Defaults chosen for the user: Halfmoon's description writer already preselects a coffee from ?product= (writer.js:58-60), but nothing links to it: the Products page's only entry is a generic 'Write a description' button (products.html:26), so staff who spot a coffee with a thin description must remember it and find it again in the Coffee select."
+ },
+ {
+  "where": "/orders.html #order-table · public/orders.html:40 public/orders.html:40",
+  "change": "The URL holds the view state: Halfmoon's order filters live only in the controls (orders.js:14-19) and are hidden once the Filters disclosure closes, so a refresh drops them and a shift manager cannot send a colleague 'the refunded orders this week'. Putting status and date in the URL also lets the Filters disclosure open itself when a filter is active."
+ },
+ {
+  "where": "/orders.html #order-table · public/orders.html:40 public/orders.html:40",
+  "change": "Tables keep their labels on narrow screens: In the mobile Orders screenshot Halfmoon's table cuts off after Items: Total, Status, Placed and the Refund button sit off screen with no cue to scroll, so a manager on the roastery floor checking a customer's order cannot see whether it was paid or refunded."
+ },
+ {
+  "where": "/products.html #status-tabs > button:nth-of-type(1) · public/products.html:29",
+  "change": "Status filter tabs keep one font weight in every state; the pressed tab is shown by the accent underline and ink colour only. The Products status tabs (All, On sale, Drafts, Archived) switch from weight 400 to 650 when pressed (app.css .seg button[aria-pressed]), so the row of tabs shifts sideways each time staff filter the catalogue; the accent underline already carries the state, matching the nav."
+ },
+ {
+  "where": "/orders.html #order-search · public/orders.html:29",
+  "change": "Order search matches an order number typed the way the table prints it, with or without the leading '#', and ignores surrounding spaces. Halfmoon's Orders table shows ids as '#1050' and customers quote them that way, but search compares the raw query to String(o.id) (orders.js:17), so typing '#1050' as printed returns 'No orders match'."
+ }
+]

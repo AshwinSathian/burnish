@@ -38,6 +38,7 @@ test("sections, order, merging and the first three moves", () => {
   const undo = roadmap.rows.filter((r) => r.pattern === "undo.instead-of-confirm");
   assert.equal(undo.length, 1, "same pattern, form and kind merge into one row");
   assert.equal(undo[0].locations.length, 2);
+  assert.match(md, /- Also on s7 \(p3\): Because p3\. Verify: v/, "a merged proposal keeps its own reasoning and check");
   assert.ok(undo[0].build, "rows carry the block's Build note");
   const order = roadmap.rows.map((r) => r.tier);
   assert.deepEqual(order, ["foundation", "flow", "feel", "signature"], "a flow item feel work depends on comes before feel");

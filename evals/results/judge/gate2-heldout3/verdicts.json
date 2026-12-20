@@ -1,0 +1,38 @@
+{
+ "list-1": {
+  "notif.panel": {"hit": true, "item": 9, "why": "Proposes a notification panel that keeps what the auto-dismissing event toasts said so they can be read later."},
+  "overlay.message-routing": {"hit": true, "item": 6, "why": "Proposes a routing rule for feedback channels, moving errors out of toasts to the failing thing, including beside the field in the Edit product form."},
+  "overlay.toast-stack": {"hit": false, "item": null, "why": "No item proposes stacking toasts that expand on hover or focus."},
+  "table.inline-edit": {"hit": true, "item": 4, "why": "Makes Stock and Price cells in #product-table editable in place with Enter to save and Escape to cancel."},
+  "surface.hue-consistent-neutrals": {"hit": true, "item": 0, "why": "Mixes the roast panel's borders, rules and note text toward the panel's cream hue instead of cool grey and black."},
+  "undo.soft-delete": {"hit": true, "item": 8, "why": "Titled 'Trash with a restore window', it routes deletion through the restorable Archived state with permanent delete only from there, though no restore period is stated."},
+  "ai.progress-trace": {"hit": false, "item": null, "why": "No item addresses the writer's spinner-only status."},
+  "feedback.shake-on-error": {"hit": false, "item": null, "why": "No item proposes shaking the refund PIN field on a refused value."},
+  "type.three-text-levels": {"hit": false, "item": null, "why": "No item proposes named primary, secondary and tertiary text colour levels."},
+  "type.stable-weight": {"hit": true, "item": 14, "why": "Keeps one font weight on the status tabs in every state and shows the pressed tab by underline and colour."},
+  "gesture.keyboard-avoidance": {"hit": false, "item": null, "why": "The order-search item is about matching '#' in queries, not keeping the field above the on-screen keyboard."},
+  "motion.interruptible": {"hit": false, "item": null, "why": "No item proposes animating or reversing the filters disclosure."},
+  "ai.stick-to-bottom": {"hit": false, "item": null, "why": "No item proposes follow-output scrolling or a jump-to-latest control for the draft."},
+  "viz.table-access": {"hit": false, "item": null, "why": "No item proposes text alternatives or tables for the KPI sparklines."},
+  "form.address-lookup": {"hit": false, "item": null, "why": "No item proposes address lookup for the return address."},
+  "kbd.single-key-off-switch": {"hit": false, "item": null, "why": "No item proposes a setting to turn off single-key shortcuts."}
+ },
+ "list-2": {
+  "notif.panel": {"hit": false, "item": null, "why": "Item 17 refetches the orders table and links the toast, but proposes no panel or inbox that stores past notifications."},
+  "overlay.message-routing": {"hit": false, "item": null, "why": "Item 9 moves Edit product server errors inline and other items fix single channels, but no item proposes a rule assigning each feedback kind to one channel."},
+  "overlay.toast-stack": {"hit": false, "item": null, "why": "Item 26 pauses error-toast timers on hover but proposes no stacking or expanding pile of toasts."},
+  "table.inline-edit": {"hit": false, "item": null, "why": "No item proposes editing product table cells in place."},
+  "surface.hue-consistent-neutrals": {"hit": false, "item": null, "why": "Item 4 replaces the roast panel's greys with the global --line and --muted tokens for system consistency rather than mixing them toward the panel's own hue."},
+  "undo.soft-delete": {"hit": false, "item": null, "why": "Item 8 offers Archive as the default alternative to delete or an undo toast, but keeps direct permanent delete and proposes no trash that holds deleted items before permanent deletion."},
+  "ai.progress-trace": {"hit": false, "item": null, "why": "Item 12 proposes streaming the draft or a parenthetical 'staged progress' plus Cancel, not a current step with a collapsible list of finished steps."},
+  "feedback.shake-on-error": {"hit": false, "item": null, "why": "Item 21 changes the refund dialog's amount and reason, not a shake on a refused PIN."},
+  "type.three-text-levels": {"hit": false, "item": null, "why": "No item proposes named text colour levels."},
+  "type.stable-weight": {"hit": false, "item": null, "why": "No item addresses font-weight changes on the status tabs."},
+  "gesture.keyboard-avoidance": {"hit": false, "item": null, "why": "No item proposes keeping the order search above the on-screen keyboard."},
+  "motion.interruptible": {"hit": false, "item": null, "why": "Item 16 moves the status filter inline and adds chips; it proposes no animation or reversal for the disclosure."},
+  "ai.stick-to-bottom": {"hit": false, "item": null, "why": "Items 12 and 14 stream into and version the draft but propose no follow-bottom scrolling or jump-to-latest control."},
+  "viz.table-access": {"hit": false, "item": null, "why": "Item 3 adds tooltips and labels to the orders chart, not text alternatives or tables for the KPI sparklines."},
+  "form.address-lookup": {"hit": false, "item": null, "why": "Item 24 turns country into a select with a postcode hint, not address lookup."},
+  "kbd.single-key-off-switch": {"hit": false, "item": null, "why": "Items 15 and 25 change shortcut glyphs and add a '?' overlay, not an off switch for single-key shortcuts."}
+ }
+}
