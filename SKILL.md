@@ -24,7 +24,7 @@ burnish reviews a product's UI for upgrades that fit it: patterns it lacks, alre
 Use the first that works.
 
 1. **burnish's MCP tools** (`review_start`, `review_step`, `review_refute`, `review_report`, `view_image`, `lookup`, `brief`), if your host lists them.
-2. **A shell.** `node <skill dir>/bin/burnish.mjs review start <url> --source <repo>`, or `npx -y burnish-ui@1 review start …`. Node 22 or later. Browser: `npx playwright install chromium` once, if missing.
+2. **A shell.** `node <skill dir>/bin/burnish.mjs review start <url> --source <repo>`, or `npx -y burnish-ui review start …`. Node 22 or later. Browser: `npx playwright install chromium` once, if missing.
 3. **No tools.** Read `references/block-format.md`, then `burnish lookup`-style blocks from `patterns/*.md` for the surfaces you see, and give verdicts in the same shape; say that nothing was measured.
 
 ## The loop
