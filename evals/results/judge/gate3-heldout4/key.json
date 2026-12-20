@@ -1,0 +1,172 @@
+{
+ "opportunities": [
+  {
+   "id": "motion.css-springs",
+   "pattern": "motion.css-springs",
+   "definition": "Spring and bounce curves are expressed in plain CSS transitions through the `linear()` easing function, stored as tokens, instead of pulling in a JS animation library for them.",
+   "screen": "/index.html",
+   "at": {
+    "sel": "#toast",
+    "file": "public/app.css"
+   }
+  },
+  {
+   "id": "table.density-toggle",
+   "pattern": "table.density-toggle",
+   "definition": "A view setting switches row spacing between comfortable (the default) and compact, applied across the product and remembered.",
+   "screen": "/episodes.html",
+   "at": {
+    "sel": "#episodes",
+    "file": "public/app.css"
+   }
+  },
+  {
+   "id": "start.teaching-empty",
+   "pattern": "start.teaching-empty",
+   "definition": "A list with no items says what will appear there and gives the one action that makes the first item, instead of rendering nothing or \"No data\".",
+   "screen": "/index.html",
+   "at": {
+    "sel": "#scheduled",
+    "file": "public/index.js"
+   }
+  },
+  {
+   "id": "surface.theme-color-chrome",
+   "pattern": "surface.theme-color-chrome",
+   "definition": "`<meta name=\"theme-color\">` equals the page's top background in each colour scheme, so the browser bar and an installed app's title bar blend with the page.",
+   "screen": "/index.html",
+   "at": {
+    "sel": "header.topbar",
+    "file": "public/index.html"
+   }
+  },
+  {
+   "id": "trust.cancel-easy",
+   "pattern": "trust.cancel-easy",
+   "definition": "A subscription signed up for online can be cancelled online, from account settings, in a few steps with no required call, chat or retention maze.",
+   "screen": "/account.html",
+   "at": {
+    "sel": "#plan",
+    "file": "public/account.html"
+   }
+  },
+  {
+   "id": "form.save-status",
+   "pattern": "form.save-status",
+   "definition": "An autosaving form or editor shows a persistent, small status (Saving, Saved, Offline, Couldn't save with a retry) next to the content it describes.",
+   "screen": "/editor.html",
+   "at": {
+    "sel": "#episode-form",
+    "file": "public/editor.js"
+   }
+  },
+  {
+   "id": "overlay.speed-dial",
+   "pattern": "overlay.speed-dial",
+   "definition": "One floating + button opens a short list of labelled, related create actions, each arriving a stagger step after the previous, built as a real menu.",
+   "screen": "/index.html",
+   "at": {
+    "sel": ".page-head .actions",
+    "file": "public/index.html"
+   }
+  },
+  {
+   "id": "ai.memory-controls",
+   "pattern": "ai.memory-controls",
+   "definition": "Users see when the assistant saves something about them, can review, edit and delete what it remembers, and can work with memory off.",
+   "screen": "/assistant.html",
+   "at": {
+    "sel": "#chat",
+    "file": "public/assistant.js"
+   }
+  },
+  {
+   "id": "table.paging-model",
+   "pattern": "table.paging-model",
+   "definition": "Results load by pagination or a Load more button when people search, compare or come back to an item, and by infinite scroll only for homogeneous browsing with no goal, with position restored on Back either way.",
+   "screen": "/episodes.html",
+   "at": {
+    "sel": "#episodes",
+    "file": "public/episodes.js"
+   }
+  },
+  {
+   "id": "feedback.live-requirements",
+   "pattern": "feedback.live-requirements",
+   "definition": "The password rules sit under the new-password field before typing, and each one is marked as met while the person types.",
+   "screen": "/account.html",
+   "at": {
+    "sel": "#new-password",
+    "file": "public/account.js"
+   }
+  }
+ ],
+ "decoys": [
+  {
+   "id": "list.sort-rows-travel",
+   "pattern": "list.sort-rows-travel",
+   "definition": "When a table or list is re-sorted or filtered, the existing row nodes move to their new positions (animated where cheap) so focus, scroll, selection and media state survive and the eye can follow a row.",
+   "screen": "/index.html",
+   "at": {
+    "sel": "#countries",
+    "file": "public/index.js"
+   },
+   "why": "Twelve rows of plain text with no focusable cells, selection or media, so rebuilding the tbody on sort loses nothing and animating rows adds code for no kept state."
+  },
+  {
+   "id": "search.recents",
+   "pattern": "search.recents",
+   "definition": "Focusing the empty search field lists the user's recent queries, each removable, with a way to clear them all.",
+   "screen": "/index.html",
+   "at": {
+    "sel": "#country-filter",
+    "file": "public/index.js"
+   },
+   "why": "It filters a twelve-row table already on screen; typing two letters is faster than reading a recents list, and nobody repeats country queries."
+  },
+  {
+   "id": "feedback.button-to-progress",
+   "pattern": "feedback.button-to-progress",
+   "definition": "A button that starts a long task turns into a determinate progress bar of its own size, then back into a button carrying the result.",
+   "screen": "/editor.html",
+   "at": {
+    "sel": "#transcribe",
+    "file": "public/editor.js"
+   },
+   "why": "Transcription is a server job of about twelve minutes that carries on after the person leaves and ends in an email, so a progress bar tied to this button on this page would invite them to wait on a job that does not need them."
+  },
+  {
+   "id": "motion.height-auto",
+   "pattern": "motion.height-auto",
+   "definition": "An accordion, details element or expandable section animates between closed and its content height without JS measurement, through `interpolate-size: allow-keywords` or a grid-rows transition.",
+   "screen": "/editor.html",
+   "at": {
+    "sel": "#transcript",
+    "file": "public/app.css"
+   },
+   "why": "The disclosure holds a full-episode transcript hundreds of lines long, so animating to its natural height is either a blur or a slow reveal of a huge box, and an instant open serves reading better."
+  },
+  {
+   "id": "pwa.install",
+   "pattern": "pwa.install",
+   "definition": "An installable web app suppresses the browser's default install prompt and shows its own install control to people who already return, in a place outside the task they are doing.",
+   "screen": "/index.html",
+   "at": {
+    "sel": "header.topbar",
+    "file": "public/index.html"
+   },
+   "why": "Hosts open the dashboard about once a week to publish or check numbers, with no offline or notification need, so an install offer would be a prompt for an app nobody launches from a home screen."
+  },
+  {
+   "id": "feedback.icon-morph",
+   "pattern": "feedback.icon-morph",
+   "definition": "A menu button's three bars rotate into an X while its panel opens, and back when it closes.",
+   "screen": "/index.html",
+   "at": {
+    "sel": "#menu-btn",
+    "file": "public/app.js"
+   },
+   "why": "The menu opens as a full-screen modal sheet with its own labelled Close button that covers the trigger, so the three bars are never visible while the menu is open and there is nothing to morph."
+  }
+ ]
+}

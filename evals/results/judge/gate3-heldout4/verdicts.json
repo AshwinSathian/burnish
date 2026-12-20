@@ -1,0 +1,38 @@
+{
+ "list-1": {
+  "motion.css-springs": {"hit": true, "item": 11, "why": "Replaces the JS spring library with CSS transitions on .toast (and the dialog); it does not name linear() spring curves, but the change is the same: toast motion moves from JS to CSS."},
+  "table.density-toggle": {"hit": false, "item": null, "why": "No item proposes a comfortable/compact row-density setting."},
+  "start.teaching-empty": {"hit": true, "item": 5, "why": "Replaces 'No data' in #scheduled with an explanatory empty state and a 'Schedule release' button."},
+  "surface.theme-color-chrome": {"hit": false, "item": null, "why": "No item touches meta theme-color."},
+  "trust.cancel-easy": {"hit": true, "item": 18, "why": "Adds a self-serve 'Cancel subscription' action in #plan in place of emailing billing."},
+  "form.save-status": {"hit": true, "item": 0, "why": "Adds a role=status line next to the editor content reading Saving / Saved / Couldn't save with Retry."},
+  "overlay.speed-dial": {"hit": false, "item": null, "why": "No item proposes a floating + button that opens a menu of create actions."},
+  "ai.memory-controls": {"hit": true, "item": 17, "why": "Adds a 'What Producer remembers' panel with a Forget action per fact and Undo on save, on the Producer page."},
+  "table.paging-model": {"hit": false, "item": null, "why": "Item 13 restores the query and scroll position but keeps infinite scroll; it does not propose pagination or Load more."},
+  "feedback.live-requirements": {"hit": true, "item": 20, "why": "Shows the password rules under #new-password as a checklist that ticks off while typing."},
+  "list.sort-rows-travel": {"hit": false, "item": null, "why": "Item 7 adds sort chevrons and share bars but does not move or animate rows on re-sort."},
+  "search.recents": {"hit": false, "item": null, "why": "Item 8 removes the country filter instead of adding recent queries."},
+  "feedback.button-to-progress": {"hit": false, "item": null, "why": "Item 4 changes the button label to 'Transcribing… (about 12 min)' and keeps the state; it adds no progress bar."},
+  "motion.height-auto": {"hit": false, "item": null, "why": "No item animates the transcript disclosure's height."},
+  "pwa.install": {"hit": false, "item": null, "why": "No item proposes a custom install control."},
+  "feedback.icon-morph": {"hit": false, "item": null, "why": "No item morphs the menu icon into an X."}
+ },
+ "list-2": {
+  "motion.css-springs": {"hit": false, "item": null, "why": "Item 5 is about #toast but routes errors elsewhere; no item moves the animation to CSS."},
+  "table.density-toggle": {"hit": false, "item": null, "why": "No item proposes a row-density setting."},
+  "start.teaching-empty": {"hit": false, "item": null, "why": "No item addresses the #scheduled empty state."},
+  "surface.theme-color-chrome": {"hit": false, "item": null, "why": "No item touches meta theme-color."},
+  "trust.cancel-easy": {"hit": false, "item": null, "why": "No item addresses cancelling the subscription."},
+  "form.save-status": {"hit": true, "item": 2, "why": "Proposes a save status near the autosaved #episode-form content, covering silent failures."},
+  "overlay.speed-dial": {"hit": false, "item": null, "why": "No item proposes a floating + speed dial."},
+  "ai.memory-controls": {"hit": true, "item": 8, "why": "Proposes visible, editable, deletable Producer memory on the assistant page."},
+  "table.paging-model": {"hit": true, "item": 6, "why": "Proposes a paging model that fits the find-an-episode task instead of infinite scroll on #episodes, citing Back landing at the top."},
+  "feedback.live-requirements": {"hit": true, "item": 9, "why": "Lists the rules under the new-password field before typing, each ticking as it is met."},
+  "list.sort-rows-travel": {"hit": false, "item": null, "why": "No item addresses re-sorting #countries."},
+  "search.recents": {"hit": false, "item": null, "why": "No item adds recent queries to #country-filter."},
+  "feedback.button-to-progress": {"hit": false, "item": null, "why": "Item 3 proposes background-job status on return, not turning the button into a progress bar."},
+  "motion.height-auto": {"hit": false, "item": null, "why": "No item animates the transcript disclosure."},
+  "pwa.install": {"hit": false, "item": null, "why": "No item proposes an install control."},
+  "feedback.icon-morph": {"hit": false, "item": null, "why": "No item touches #menu-btn."}
+ }
+}

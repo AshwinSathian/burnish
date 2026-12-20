@@ -1,0 +1,42 @@
+[
+ {
+  "where": "/assistant.html #msg · public/assistant.html:22 public/assistant.html:22",
+  "change": "Fields that grow with their content: Signalhouse's Producer composer is a one-row textarea (assistant.html:22), so a host pasting a guest bio or a paragraph of notes to rework sees one line at a time."
+ },
+ {
+  "where": "/episodes.html #episodes · public/episodes.html:29 public/episodes.html:29",
+  "change": "Only the list region updates on filter: Signalhouse's episode search empties the table on every keystroke pause (episodes.js reset() sets innerHTML to empty) and waits 500-1400 ms for results, so a host hunting a back-catalogue episode watches the table vanish; keeping the old rows dimmed with aria-busy holds the place."
+ },
+ {
+  "where": "/editor.html?id=142 #episode-form · public/editor.html:13 public/editor.html:13",
+  "change": "Save status near what was saved: Signalhouse's episode editor autosaves title and show notes 800 ms after typing (editor.js:29-32) and says nothing, while the PUT takes up to 1.8 s and a failure is dropped silently; a host writing show notes before release cannot tell whether they were kept."
+ },
+ {
+  "where": "/editor.html?id=142 #transcribe · public/editor.html:26 public/editor.html:26",
+  "change": "Long jobs run in the background and report back: Signalhouse's Generate transcript starts a 12-minute job and says it carries on if the host leaves, but on return the editor shows 'No transcript yet' and an enabled Generate transcript button, so the host cannot tell the job is running and can start it again."
+ },
+ {
+  "where": "/index.html body",
+  "change": "Recoverable error message: When Signalhouse's /api/dashboard call fails, the raw error lands in the 'Latest' subtitle while every tile keeps its dash and the tables stay empty, with no retry; the same one-line catch repeats on Episodes, Producer, Account and the editor."
+ },
+ {
+  "where": "/index.html #toast",
+  "change": "A routing rule for feedback channels: Signalhouse sends failures to a toast that leaves after 3.2 s (New episode on dashboard and Episodes, Generate transcript, Update plan), while its dialogs and password form already show errors inline; moving those four to the control that failed makes one rule for the whole app."
+ },
+ {
+  "where": "/episodes.html #episodes · public/episodes.html:29 public/episodes.html:29",
+  "change": "Paging model matched to the task: Signalhouse hosts open the episodes table to find a specific episode, the task NN/g says infinite scroll serves badly; with 142 episodes loading 25 at a time, find in page misses unloaded ones and Back lands at the top."
+ },
+ {
+  "where": "product",
+  "change": "Back restores position and state: Signalhouse serves every HTML page with Cache-Control: no-store (server.mjs), which keeps pages out of the back/forward cache, so going Back from an episode to the episodes table refetches from row 1 and drops the search; the pages hold no signed-in secrets that need no-store."
+ },
+ {
+  "where": "/assistant.html #ask · public/assistant.html:20 public/assistant.html:20",
+  "change": "Visible, editable memory: Signalhouse's Producer saves facts from chat ('Noted. I'll remember that…') and greets Sam with them, but there is nowhere to see, fix or delete what it holds, and the show has two hosts whose preferences could bleed into each other's answers."
+ },
+ {
+  "where": "/account.html #pw-form · public/account.html:35",
+  "change": "The new-password field lists its rules (12+ characters, a number, a symbol, not containing the product name) under the field before the first keystroke, each ticking as it is met. Signalhouse's Change password form shows no rules until the server rejects the submit with a long sentence of four requirements (server.mjs password check), so the host guesses, fails, rereads and retypes three fields."
+ }
+]

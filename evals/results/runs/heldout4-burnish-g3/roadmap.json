@@ -1,0 +1,1288 @@
+{
+ "generated": "2026-12-20T17:00:19.930Z",
+ "profile": {
+  "purpose": "Signalhouse is a podcast hosting dashboard for one show (Field & Fence): draft and edit episodes, generate transcripts, schedule releases, invite guests, read download stats, and ask an AI Producer for titles and show notes.",
+  "audience": "Independent podcast hosts (Sam Okoro and co-host Priya) running a weekly show on a paid Creator plan; they come in several times a week around recording and release days.",
+  "frequency": "weekly",
+  "register": "utilitarian",
+  "platforms": [
+   "web"
+  ],
+  "input": [
+   "pointer",
+   "touch"
+  ],
+  "traits": [
+   "mutations",
+   "multi-user",
+   "subscription",
+   "records",
+   "ai"
+  ],
+  "core_verbs": [
+   {
+    "verb": "write and edit an episode's title and show notes",
+    "surface": "s109"
+   },
+   {
+    "verb": "find an episode in the back catalogue",
+    "surface": "s52"
+   }
+  ],
+  "motion_character": null,
+  "declined": []
+ },
+ "house_rules": [
+  {
+   "topic": "motion",
+   "rule": "Signalhouse moves only occasional overlays (two dialogs, the toast), in CSS with an ease-out curve and no overshoot; no JS springs, nothing on navigation, tables or buttons.",
+   "from": [
+    "p6",
+    "p7",
+    "r45",
+    "r51",
+    "r52",
+    "r57",
+    "r59"
+   ]
+  },
+  {
+   "topic": "feedback and messages",
+   "rule": "Errors sit beside the control or region that failed and stay until the next attempt, with Retry when the cause is transient; toasts carry short confirmations only.",
+   "from": [
+    "p21",
+    "p22",
+    "p9",
+    "r47"
+   ]
+  },
+  {
+   "topic": "forms",
+   "rule": "Autosaving fields show a save state in the editor chrome; explicit forms keep one submit and show their rules before the host types.",
+   "from": [
+    "p11",
+    "p14",
+    "p3",
+    "r49"
+   ]
+  },
+  {
+   "topic": "lists and data",
+   "rule": "The episodes table keeps its rows on screen while it refreshes, loads more only when asked, and keeps its header in view; dashboard numbers state their period and comparison.",
+   "from": [
+    "p10",
+    "p15",
+    "p16",
+    "p18",
+    "r57"
+   ]
+  },
+  {
+   "topic": "navigation and state",
+   "rule": "Back returns to the exact list a host left; pages stay bfcache-eligible, and nothing on them needs no-store.",
+   "from": [
+    "p20",
+    "p16",
+    "r59"
+   ]
+  },
+  {
+   "topic": "loading",
+   "rule": "Waits under a second show a quiet in-place placeholder; jobs over a minute say on return that they are running and when they will finish.",
+   "from": [
+    "p17",
+    "r60",
+    "r46"
+   ]
+  },
+  {
+   "topic": "keyboard",
+   "rule": "The Producer composer sends on Enter and adds lines on Shift+Enter; show notes keep Enter as a newline and never submit.",
+   "from": [
+    "p3",
+    "p12"
+   ]
+  },
+  {
+   "topic": "emphasis",
+   "rule": "Signalhouse is utilitarian: no signature flourishes, no raised or squishing buttons, and the AI Producer is labelled in words, not with a magic icon.",
+   "from": [
+    "r45",
+    "r49",
+    "p13",
+    "p12"
+   ]
+  }
+ ],
+ "summary": "Signalhouse is a calm, working podcast dashboard whose main gaps are silence when work is saved, fails or runs long: the episode editor autosaves with no status, the 12-minute transcription looks unstarted on return, and failures land in a toast or a subtitle that offers no retry. Fix those first, then the episodes table (load-more instead of infinite scroll, Back that restores it, rows that stay while searching, a sticky header), then the Producer (editable memory, episode-aware starters). The few motion changes remove the JS spring rather than add motion. Seven proposals were withdrawn as duplicates, rare surfaces or changes hosts would not notice.",
+ "rows": [
+  {
+   "pattern": "form.field-sizing",
+   "verdict": "adopt",
+   "surface": "s61",
+   "form": "grow-capped",
+   "because": "Signalhouse's Producer composer is a one-row textarea (assistant.html:22), so a host pasting a guest bio or a paragraph of notes to rework sees one line at a time.",
+   "why_here": [
+    "p.traits",
+    "p.platforms"
+   ],
+   "cost": {
+    "a11y": "1.4.4: cap max-block-size in rem",
+    "effort": "S",
+    "risk": "on mobile the sticky composer must cap low so Send stays visible"
+   },
+   "depends_on": [],
+   "verify": "Paste five lines into the Producer box: it grows to the cap then scrolls; Send stays beside it at 390 px wide.",
+   "tier": "foundation",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p3",
+   "step": "foundation",
+   "redteam": {
+    "proposal": "p3",
+    "any_product": "Names the one-row Producer composer and the pasting of guest bios and notes.",
+    "subtraction": "None; rows=1 is the cause.",
+    "cost": "1.4.4 cap in rem; on mobile cap low so the sticky composer keeps Send visible.",
+    "conflict": "None.",
+    "native": "field-sizing is the native route; no JS.",
+    "kit_trend": "Not a trend.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "The Producer box is a rows=1 textarea with only a manual resize handle and Shift+Enter allows multi-line prompts, so long asks scroll inside a one-line box today, and none of the Avoid cases apply (it is a chat composer with Send beside it, not an editor or single-line input)."
+   },
+   "kind": "input",
+   "ids": [
+    "p3"
+   ],
+   "locations": [
+    {
+     "surface": "s61",
+     "where": "u3 #msg · public/assistant.html:22",
+     "file": "public/assistant.html:22"
+    }
+   ],
+   "build": "`textarea { field-sizing: content; min-block-size: <2 lines>; max-block-size: <app token>; }`; `rows` and `cols` have no effect once it applies (MDN); do not animate the height growth.",
+   "support": "newly available (Chrome 123, Firefox 152, Safari 26.2; Baseline since 2026-06-16), checked 2026-12-20 on webstatus.dev; fallback: a fixed `rows` textarea with `resize: vertical`."
+  },
+  {
+   "pattern": "list.partial-update",
+   "verdict": "adopt",
+   "surface": "s52",
+   "form": "dim-in-place",
+   "because": "Signalhouse's episode search empties the table on every keystroke pause (episodes.js reset() sets innerHTML to empty) and waits 500-1400 ms for results, so a host hunting a back-catalogue episode watches the table vanish; keeping the old rows dimmed with aria-busy holds the place.",
+   "why_here": [
+    "s52.state_in_url",
+    "s56.load_ms",
+    "p.core_verbs"
+   ],
+   "values_from": [
+    "--surface",
+    "--muted"
+   ],
+   "cost": {
+    "a11y": "aria-busy on the table; announce the new count via #count",
+    "effort": "S",
+    "risk": "stale rows must not be clickable while pending (pointer-events none)"
+   },
+   "depends_on": [],
+   "verify": "Type 'fence' in Search episodes: the old rows stay at about 60% opacity until results arrive, then swap; the count line updates once.",
+   "tier": "feel",
+   "grade": "S",
+   "motion": "micro",
+   "asserted": false,
+   "id": "p10",
+   "step": "feel",
+   "redteam": {
+    "proposal": "p10",
+    "any_product": "Names episodes.js reset() emptying the table and the 500-1400 ms search wait.",
+    "subtraction": "Removing the innerHTML='' on reset is most of the fix; the dim is the micro rest.",
+    "cost": "aria-busy on table; stale rows not clickable while pending.",
+    "conflict": "Works with p16 and p20 on the same table.",
+    "native": "No.",
+    "kit_trend": "Micro opacity on a frequent surface, allowed.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "episodes.js reset() empties the tbody the moment a search fires and the server takes 500-1400 ms for queries, so the frequent search collapses the table and jumps the page, and dimming in place is well above the 100 ms Avoid threshold."
+   },
+   "kind": "table",
+   "ids": [
+    "p10"
+   ],
+   "locations": [
+    {
+     "surface": "s52",
+     "where": "u2 #episodes · public/episodes.html:29",
+     "file": "public/episodes.html:29"
+    }
+   ],
+   "build": "Wrap the results in a region with `aria-busy=\"true\"` during the request and `false` after; start the dim only after 100 to 300 ms (ours, to avoid flicker on fast responses) and drop requests superseded by a newer filter (AbortController). Keep the filter state in the URL so Back restores it (nav.url-as-state). Announce \"24 results\" once in a status region outside the list.",
+   "support": null
+  },
+  {
+   "pattern": "form.save-status",
+   "verdict": "adopt",
+   "surface": "s109",
+   "form": "document-status",
+   "because": "Signalhouse's episode editor autosaves title and show notes 800 ms after typing (editor.js:29-32) and says nothing, while the PUT takes up to 1.8 s and a failure is dropped silently; a host writing show notes before release cannot tell whether they were kept.",
+   "why_here": [
+    "p.frequency",
+    "p.core_verbs",
+    "s0.toast_count"
+   ],
+   "cost": {
+    "a11y": "4.1.3: status in a polite live region, announced on Saved and on failure only",
+    "effort": "S",
+    "risk": "low; reuse the existing .meta row"
+   },
+   "depends_on": [],
+   "verify": "Type in show notes: the meta row shows 'Saving…' then 'Saved'; stop the server and type: it shows 'Couldn't save · Retry' and keeps the text.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p11",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p11",
+    "any_product": "Names the 800 ms autosave and silent failure in Signalhouse's episode editor.",
+    "subtraction": "None; the status is what is missing.",
+    "cost": "4.1.3 polite live region, announce Saved and failures only.",
+    "conflict": "None.",
+    "native": "No.",
+    "kit_trend": "No motion.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "The editor autosaves on an 800 ms debounce with PUTs taking up to 1.8 s and shows no status at all, and save() failures are dropped silently, so the person writing show notes cannot tell whether their text is saved."
+   },
+   "kind": "form",
+   "ids": [
+    "p11"
+   ],
+   "locations": [
+    {
+     "surface": "s109",
+     "where": "u5 #episode-form · public/editor.html:13",
+     "file": "public/editor.html:13"
+    }
+   ],
+   "build": "A `role=\"status\"` element holding one of four states driven by the save mutation; debounce announcements so a burst of edits produces one \"Saved\"; on failure keep the content, show the error with a Retry control and keep it until a save succeeds; offline state from `navigator.onLine` and the failed request, not from one alone.",
+   "support": null
+  },
+  {
+   "pattern": "load.long-job-survives",
+   "verdict": "adopt",
+   "surface": "s118",
+   "form": "inline-resume",
+   "because": "Signalhouse's Generate transcript starts a 12-minute job and says it carries on if the host leaves, but on return the editor shows 'No transcript yet' and an enabled Generate transcript button, so the host cannot tell the job is running and can start it again.",
+   "why_here": [
+    "p.core_verbs",
+    "s0.toast_count",
+    "s118.pending_state"
+   ],
+   "cost": {
+    "a11y": "status text in the existing role=status line",
+    "effort": "M",
+    "risk": "needs a job status field on GET /api/episodes/:id"
+   },
+   "depends_on": [],
+   "verify": "Press Generate transcript, leave and reopen the episode: the line reads 'Transcribing, started 2 min ago, about 10 min left' and the button is disabled until done.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p17",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p17",
+    "any_product": "Names the 12-minute transcription job and the re-enabled button on return.",
+    "subtraction": "None.",
+    "cost": "Needs job status on the episode GET; effort M.",
+    "conflict": "None.",
+    "native": "No.",
+    "kit_trend": "No.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "The 'carries on if you leave' message exists only until reload: on reopening the episode the server keeps no job state and the button comes back enabled as 'Generate transcript', so a 12-minute job looks forgotten and can be started twice."
+   },
+   "kind": "async",
+   "ids": [
+    "p17"
+   ],
+   "locations": [
+    {
+     "surface": "s118",
+     "where": "u5 #transcribe · public/editor.html:26",
+     "file": "public/editor.html:26"
+    }
+   ],
+   "build": "Start the job server-side and return an id at once; store it in the URL (`?job=…`) or the user's job list so it survives navigation and reload. Poll or stream status; show determinate progress when the server knows the total, switch from indeterminate to determinate when it learns it (Apple). Even pacing: Apple warns that 90% in five seconds and the last 10% in five minutes \"can even feel deceptive\". Offer Cancel, and Pause where cancelling loses work. Completion in a persistent region, not only a toast.",
+   "support": null
+  },
+  {
+   "pattern": "status.recoverable-error",
+   "verdict": "adopt",
+   "surface": "s32",
+   "form": "request-failure",
+   "because": "When Signalhouse's /api/dashboard call fails, the raw error lands in the 'Latest' subtitle while every tile keeps its dash and the tables stay empty, with no retry; the same one-line catch repeats on Episodes, Producer, Account and the editor.",
+   "why_here": [
+    "s32.error_generic",
+    "s32.error_retry",
+    "p.traits"
+   ],
+   "cost": {
+    "a11y": "4.1.3: message in a role=status region; Retry is a real button",
+    "effort": "S",
+    "risk": "low; one shared helper in app.js for all five pages"
+   },
+   "depends_on": [],
+   "verify": "Stop the server and open the dashboard: a message in the page says the show's stats could not load, with Retry; restart the server and press Retry: the dashboard fills without a reload.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p21",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p21",
+    "any_product": "Names the dashboard's failed load landing in the Latest subtitle, and the four other pages.",
+    "subtraction": "None.",
+    "cost": "role=status region and a real Retry button.",
+    "conflict": "Complements p22 (loads here, mutations there).",
+    "native": "No.",
+    "kit_trend": "No.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "When the dashboard fails to load, the only sign is a raw message like 'Failed to fetch' in place of the 'Latest' line, the tiles stay at '—' and there is no Retry, which is the generic, no-recovery case this proposal targets."
+   },
+   "kind": "message",
+   "ids": [
+    "p21"
+   ],
+   "locations": [
+    {
+     "surface": "s32",
+     "where": "u1 body",
+     "file": null
+    }
+   ],
+   "build": "Map error classes to messages: validation goes to the field; a 4xx with a known fix names the fix; 5xx and network say \"Couldn't save your changes. Your text is still here.\" with Retry. Retries reuse an idempotency key. On submit, move focus to the error summary (GOV.UK). Write messages as what to do next, in the product's voice.",
+   "support": null
+  },
+  {
+   "pattern": "overlay.message-routing",
+   "verdict": "adopt",
+   "surface": "s30",
+   "form": "inline-errors-only",
+   "because": "Signalhouse sends failures to a toast that leaves after 3.2 s (New episode on dashboard and Episodes, Generate transcript, Update plan), while its dialogs and password form already show errors inline; moving those four to the control that failed makes one rule for the whole app.",
+   "why_here": [
+    "s0.toast_count",
+    "p.traits"
+   ],
+   "cost": {
+    "a11y": "4.1.3: inline errors in role=alert or status lines next to the control",
+    "effort": "S",
+    "risk": "none"
+   },
+   "depends_on": [],
+   "verify": "Make each of New episode, Generate transcript and Update plan fail: each error appears beside its button and stays until the next attempt; success toasts are unchanged.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p22",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p22",
+    "any_product": "Names the four failure toasts in Signalhouse.",
+    "subtraction": "Yes: removes error toasts.",
+    "cost": "Inline role=alert/status by each control.",
+    "conflict": "Absorbs p9.",
+    "native": "No.",
+    "kit_trend": "No.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "The errors from New episode, Generate transcript and Update plan only appear in a role=status toast that disappears after 3.2 s, while the dialog forms already show their errors inline, and the app has several kinds of message, so the tiny-app Avoid does not hold."
+   },
+   "kind": "message",
+   "ids": [
+    "p22"
+   ],
+   "locations": [
+    {
+     "surface": "s30",
+     "where": "u1 #toast",
+     "file": null
+    }
+   ],
+   "build": "One `notify(kind, message, options)` module; a lint rule against `toast.error(` and against toasts with actions plus a duration; inline errors with `aria-describedby` on the field and `role=\"alert\"` on submit failure; a page-top banner that scrolls with content (Carbon) for product-wide state; a modal only for a decision that blocks work. Reuse the app's existing components.",
+   "support": null
+  },
+  {
+   "pattern": "table.paging-model",
+   "verdict": "adapt",
+   "surface": "s52",
+   "form": "load-more",
+   "adapted": "Replace the IntersectionObserver infinite scroll with a 'Show more episodes' button under the table and a 'Showing 25 of 142' count in the existing #more line; focus moves to the first new row.",
+   "because": "Signalhouse hosts open the episodes table to find a specific episode, the task NN/g says infinite scroll serves badly; with 142 episodes loading 25 at a time, find in page misses unloaded ones and Back lands at the top.",
+   "why_here": [
+    "s52.state_in_url",
+    "s52.rows",
+    "p.core_verbs"
+   ],
+   "cost": {
+    "a11y": "2.4.3: focus to first new row",
+    "effort": "S",
+    "risk": "low"
+   },
+   "depends_on": [],
+   "verify": "Open Episodes: 25 rows and 'Showing 25 of 142'; press Show more: 50 rows, focus on row 26, nothing loads on scroll alone.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p16",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p16",
+    "any_product": "Names Signalhouse's 142 episodes and the find-a-specific-episode task.",
+    "subtraction": "Yes: removes the IntersectionObserver.",
+    "cost": "2.4.3 focus to the first new row.",
+    "conflict": "Works with p20 and p10.",
+    "native": "No.",
+    "kit_trend": "No.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "This is an admin table people search and leave for the editor, exactly the Avoid case for infinite scroll, and the IntersectionObserver auto-loads with no count of how many rows are showing and no keyboard place to land on."
+   },
+   "kind": "table",
+   "ids": [
+    "p16"
+   ],
+   "locations": [
+    {
+     "surface": "s52",
+     "where": "u2 #episodes · public/episodes.html:29",
+     "file": "public/episodes.html:29"
+    }
+   ],
+   "build": "Put the page or cursor in the URL (`?page=3` or `?after=<cursor>`); for Load more and feeds store the loaded count in `history.state` and restore it plus scroll position on Back. Use cursor paging on the server for feeds that change while read. For feeds, `IntersectionObserver` on a sentinel a screen or two ahead, and a manual \"Load more\" fallback after a few batches so the footer becomes reachable.",
+   "support": null
+  },
+  {
+   "pattern": "nav.back-restores",
+   "verdict": "adopt",
+   "surface": "s0",
+   "form": "bfcache-eligible",
+   "because": "Signalhouse serves every HTML page with Cache-Control: no-store (server.mjs), which keeps pages out of the back/forward cache, so going Back from an episode to the episodes table refetches from row 1 and drops the search; the pages hold no signed-in secrets that need no-store.",
+   "why_here": [
+    "s52.state_in_url",
+    "p.traits",
+    "p.core_verbs"
+   ],
+   "cost": {
+    "a11y": "none",
+    "effort": "S",
+    "risk": "editor's pagehide keepalive save already fits bfcache; dashboard numbers may be a visit old"
+   },
+   "depends_on": [],
+   "verify": "In Chrome DevTools > Application > Back/forward cache, test Episodes: eligible; search 'fence', open a result, press Back: same rows, query and scroll.",
+   "tier": "flow",
+   "grade": "R",
+   "motion": "none",
+   "asserted": false,
+   "id": "p20",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p20",
+    "any_product": "Names server.mjs no-store on HTML and the Episodes to editor Back trip.",
+    "subtraction": "Yes: delete the no-store header for HTML.",
+    "cost": "None; dashboard may show one visit old numbers until pageshow refetch.",
+    "conflict": "None.",
+    "native": "bfcache is the browser's own.",
+    "kit_trend": "No.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "Every HTML page is served with Cache-Control: no-store for no sign-out reason, and the search query is not in the URL, so Episodes -> editor -> Back, the core loop, reloads to the first 25 rows with the search and scroll lost."
+   },
+   "kind": "product",
+   "ids": [
+    "p20"
+   ],
+   "locations": [
+    {
+     "surface": "s0",
+     "where": "product",
+     "file": null
+    }
+   ],
+   "build": "Replace `unload` with `pagehide`; use `no-cache` or `max-age=0` instead of `no-store` where content is not sensitive (web.dev); check `NotRestoredReasons` in the field. In SPAs, key scroll positions by history entry, keep list queries cached across the detail route, and restore focus to the opened row.",
+   "support": null
+  },
+  {
+   "pattern": "ai.memory-controls",
+   "verdict": "adopt",
+   "surface": "s71",
+   "form": "memory-manager",
+   "because": "Signalhouse's Producer saves facts from chat ('Noted. I'll remember that…') and greets Sam with them, but there is nowhere to see, fix or delete what it holds, and the show has two hosts whose preferences could bleed into each other's answers.",
+   "why_here": [
+    "p.traits",
+    "p.audience",
+    "s0.toast_count"
+   ],
+   "cost": {
+    "a11y": "list with labelled Edit and Delete buttons per item",
+    "effort": "M",
+    "risk": "delete must remove the stored fact, not only hide it"
+   },
+   "depends_on": [],
+   "verify": "Tell Producer 'remember I prefer titles under five words'; open the memory list from the Producer page: the item is there, can be edited and deleted, and the next greeting no longer uses a deleted item.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p13",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p13",
+    "any_product": "Names Producer's 'I'll remember that' capture and the two hosts.",
+    "subtraction": "Alternative is turning memory off entirely; the greeting shows the hosts rely on it, so make it visible instead.",
+    "cost": "Labelled Edit/Delete per item; delete must remove the stored fact.",
+    "conflict": "None.",
+    "native": "No.",
+    "kit_trend": "No.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "The server keeps persistent memory that it quotes in every greeting and appends to on 'remember/I prefer', with no way to see, edit or delete entries, and this is a single-person account, so neither Avoid case applies."
+   },
+   "kind": "ai",
+   "ids": [
+    "p13"
+   ],
+   "locations": [
+    {
+     "surface": "s71",
+     "where": "u3 #ask · public/assistant.html:20",
+     "file": "public/assistant.html:20"
+    }
+   ],
+   "build": "Each memory item is a record with source message, scope and timestamp; retrieval reads only the active scope. Capture writes an inline notice with Undo, not a toast that disappears. Delete and Reset remove the record and its index entries in the same operation.",
+   "support": null
+  }
+ ],
+ "off_catalogue": [
+  {
+   "pattern": "off-catalogue",
+   "verdict": "adopt",
+   "surface": "s86",
+   "name": "Password rules shown before typing",
+   "is": "The new-password field lists its rules (12+ characters, a number, a symbol, not containing the product name) under the field before the first keystroke, each ticking as it is met.",
+   "avoid": "Hiding rules until the server refuses; ticking marks that rely on colour alone; announcing every keystroke to screen readers.",
+   "form": "rule-list",
+   "motion": "none",
+   "because": "Signalhouse's Change password form shows no rules until the server rejects the submit with a long sentence of four requirements (server.mjs password check), so the host guesses, fails, rereads and retypes three fields.",
+   "why_here": [
+    "s86.disabled_until_valid",
+    "p.audience"
+   ],
+   "cost": {
+    "a11y": "3.3.2: rules tied to the field with aria-describedby; state shown by text and icon, not colour",
+    "effort": "S",
+    "risk": "client rules must match the server's four checks"
+   },
+   "depends_on": [],
+   "verify": "Open Account: the four rules show under New password before typing; typing 'harbour-lights-2026!' ticks each; the server never returns the requirements error for a password that ticks all four.",
+   "tier": "flow",
+   "grade": "J",
+   "asserted": false,
+   "id": "p14",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p14",
+    "any_product": "Names the server's four password checks shown only after failure.",
+    "subtraction": "Could drop the 'not containing signalhouse' rule; still the rules must be visible.",
+    "cost": "3.3.2, aria-describedby; client checks must mirror server.",
+    "conflict": "None.",
+    "native": "No; passwordrules attribute is Safari-only.",
+    "kit_trend": "No.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "The four password rules (12+ characters, a number, a symbol, no 'signalhouse') exist only in the server's 422 message, so the person learns them only after a failed submit."
+   }
+  }
+ ],
+ "rejected": [
+  {
+   "id": "r1",
+   "pattern": "load.interaction-budget",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r2",
+   "pattern": "adaptive.foldables",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r3",
+   "pattern": "gesture.keyboard-avoidance",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r4",
+   "pattern": "surface.dark-rim-light",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r5",
+   "pattern": "surface.hue-consistent-neutrals",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r6",
+   "pattern": "surface.banding-avoidance",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r7",
+   "pattern": "type.proximity-grouping",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r8",
+   "pattern": "layout.container-queries",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r9",
+   "pattern": "layout.logical-properties",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r10",
+   "pattern": "feedback.button-to-progress",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r11",
+   "pattern": "feedback.sound-restraint",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r12",
+   "pattern": "motion.interruptible",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r13",
+   "pattern": "nav.directional-transitions",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r14",
+   "pattern": "nav.shared-element-expand",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r15",
+   "pattern": "nav.large-title-collapse",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r16",
+   "pattern": "overlay.interest-hovercard",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r17",
+   "pattern": "scroll.pull-to-reveal",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r18",
+   "pattern": "ai.tool-call-card",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r19",
+   "pattern": "ai.plan-approve",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r20",
+   "pattern": "ai.progress-trace",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r21",
+   "pattern": "ai.edit-resend",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r22",
+   "pattern": "ai.disclosure",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r23",
+   "pattern": "start.permission-priming",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r24",
+   "pattern": "form.forgiving-formats",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r25",
+   "pattern": "table.differences-only",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r26",
+   "pattern": "load.degraded-partial",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r27",
+   "pattern": "nav.peek-split-view",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r28",
+   "pattern": "nav.remember-last-choice",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r29",
+   "pattern": "overlay.side-panel-over-modal",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r30",
+   "pattern": "overlay.selection-toolbar",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r31",
+   "pattern": "notif.granular",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r32",
+   "pattern": "notif.panel",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r33",
+   "pattern": "trust.all-in-price",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r34",
+   "pattern": "motion.masked-reveal",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r35",
+   "pattern": "type.hierarchy-roles",
+   "surface": "s11",
+   "reason": "register",
+   "because": "Signalhouse is a dense dashboard of tables and stat cards; it already uses three steps (h1 1.6rem, h2 1.1rem, body 15px, app.css) and the screenshots read in order, so a bigger scale would only cost rows."
+  },
+  {
+   "id": "r36",
+   "pattern": "type.tracking-by-size",
+   "surface": "s11",
+   "reason": "no-surface",
+   "because": "Signalhouse's largest heading is 1.6rem (about 26 px) in the system face and there are no uppercase labels, so neither form has a target."
+  },
+  {
+   "id": "r37",
+   "pattern": "type.three-text-levels",
+   "surface": "s93",
+   "reason": "cost-exceeds-gain",
+   "because": "Signalhouse uses --text and --muted consistently for labels against metadata (stat captions, episode meta); there is no third tier of text that competes, so a tertiary token adds nothing."
+  },
+  {
+   "id": "r38",
+   "pattern": "type.balance-pretty",
+   "surface": "s11",
+   "reason": "evidence-thin",
+   "because": "Every Signalhouse heading is a one- or two-word single line (Dashboard, Guests, Plan), so balance changes nothing visible on these screens."
+  },
+  {
+   "id": "r39",
+   "pattern": "type.text-box-trim",
+   "surface": "s1",
+   "reason": "cost-exceeds-gain",
+   "because": "Signalhouse buttons and status pills use the system UI face, whose labels sit centred in the screenshots; trimming would fix nothing a host would see."
+  },
+  {
+   "id": "r40",
+   "pattern": "layout.safe-areas",
+   "surface": "s0",
+   "reason": "native-does-it",
+   "because": "Signalhouse pages do not set viewport-fit=cover, so the browser already keeps the Producer composer and toast out of the notch area."
+  },
+  {
+   "id": "r41",
+   "pattern": "overlay.invoker-commands",
+   "surface": "s26",
+   "reason": "cost-exceeds-gain",
+   "because": "The Schedule release dialog in Signalhouse needs its draft-episode list from /api/dashboard before it is useful, and both dialogs already open with one line of script; declarative opening buys nothing a host would notice."
+  },
+  {
+   "id": "r42",
+   "pattern": "surface.alpha-borders",
+   "surface": "s19",
+   "reason": "cost-exceeds-gain",
+   "because": "Signalhouse cards sit on one background per theme and --line is already redefined for dark mode, so the opaque border never sits over a tint where it would look pasted on."
+  },
+  {
+   "id": "r43",
+   "pattern": "form.field-sizing",
+   "surface": "s108",
+   "reason": "conflict",
+   "because": "Signalhouse's show-notes field is already a 14-row long-form box with vertical resize; growing it would push Generate transcript and the transcript down as notes get long."
+  },
+  {
+   "id": "r44",
+   "pattern": "list.no-dead-zones",
+   "surface": "s23",
+   "reason": "no-surface",
+   "because": "Signalhouse's guest and scheduled lists are read-only rows (names and status pills), so there are no hit targets with gaps between them."
+  },
+  {
+   "id": "r45",
+   "pattern": "feedback.press-scale",
+   "surface": "s1",
+   "reason": "cost-exceeds-gain",
+   "because": "Every Signalhouse action button already disables the moment it is pressed (instant pending measured on New episode, Send, Change password, Generate transcript), so a scale adds a second acknowledgement to a utilitarian tool."
+  },
+  {
+   "id": "r46",
+   "pattern": "feedback.anti-flicker-guard",
+   "surface": "s56",
+   "reason": "conflict",
+   "because": "Signalhouse's one load that straddles the window is episode search (500-1400 ms); list.partial-update below keeps the old rows dimmed there, which replaces a delayed indicator."
+  },
+  {
+   "id": "r47",
+   "pattern": "feedback.confirm-on-control",
+   "surface": "s75",
+   "reason": "native-does-it",
+   "because": "Signalhouse's Update plan already rewrites the plan summary right above the button (account.js summary()), so the result is visible where the host looks."
+  },
+  {
+   "id": "r48",
+   "pattern": "feedback.confirm-on-control",
+   "surface": "s59",
+   "reason": "no-surface",
+   "because": "In Signalhouse's Producer chat the reply appearing in the thread is the confirmation."
+  },
+  {
+   "id": "r49",
+   "pattern": "feedback.shake-on-error",
+   "surface": "s82",
+   "reason": "register",
+   "because": "Signalhouse is a utilitarian account page; the password form already shows a text error in a role=alert line, and its failures span several fields (mismatch, rules), where a shake on one field misleads."
+  },
+  {
+   "id": "r50",
+   "pattern": "feedback.selection-glide",
+   "surface": "s9",
+   "reason": "no-surface",
+   "because": "Signalhouse's top nav items are full page loads (multi-page app), so there is no single indicator that could slide between them."
+  },
+  {
+   "id": "r51",
+   "pattern": "motion.softer-exits",
+   "surface": "s30",
+   "reason": "cost-exceeds-gain",
+   "because": "Signalhouse's toast is one short line; once motion.css-springs moves it to a plain CSS transition, a separately tuned exit is a difference hosts would not notice."
+  },
+  {
+   "id": "r52",
+   "pattern": "motion.height-auto",
+   "surface": "s112",
+   "reason": "cost-exceeds-gain",
+   "because": "Signalhouse's transcript disclosure holds about 260 timestamped lines, so animating to its natural height would be a long slide pushing nothing below it; opening instantly is right."
+  },
+  {
+   "id": "r53",
+   "pattern": "overlay.dialog-light-dismiss",
+   "surface": "s26",
+   "reason": "conflict",
+   "because": "Both Signalhouse dialogs hold typed input (guest name and email, release date), so a stray backdrop click would discard it."
+  },
+  {
+   "id": "r54",
+   "pattern": "overlay.sheet-detents",
+   "surface": "s25",
+   "reason": "conflict",
+   "because": "Signalhouse's sheet is the full-screen navigation menu on phones; detents and dragging fit contextual tasks, not a menu people navigate from."
+  },
+  {
+   "id": "r55",
+   "pattern": "overlay.speed-dial",
+   "surface": "s1",
+   "reason": "no-surface",
+   "because": "Signalhouse has one create kind (an episode); New episode is already a labelled button."
+  },
+  {
+   "id": "r56",
+   "pattern": "overlay.search-expand",
+   "surface": "s47",
+   "reason": "conflict",
+   "because": "Finding an episode is a Signalhouse core verb, so the always-visible search field it has is the right form."
+  },
+  {
+   "id": "r57",
+   "pattern": "list.sort-rows-travel",
+   "surface": "s24",
+   "reason": "cost-exceeds-gain",
+   "because": "Signalhouse's listeners-by-country table has 12 rows and the sort buttons sit in the thead outside the rebuilt tbody, so focus survives; rows travelling would be motion in a utilitarian stats card."
+  },
+  {
+   "id": "r58",
+   "pattern": "list.swipe-actions",
+   "surface": "s23",
+   "reason": "no-surface",
+   "because": "Signalhouse's guest and scheduled lists have no per-row actions to swipe to."
+  },
+  {
+   "id": "r59",
+   "pattern": "nav.cross-document-transitions",
+   "surface": "s0",
+   "reason": "frequency",
+   "because": "Signalhouse hosts hop between Episodes and the editor many times a session, and the gate leaves frequent navigation instant; the header flash there comes from app.js injecting the top bar at load, which a transition would only mask."
+  },
+  {
+   "id": "r60",
+   "pattern": "load.skeleton-layout-true",
+   "surface": "s31",
+   "reason": "cost-exceeds-gain",
+   "because": "Signalhouse's page loads come back in 200-700 ms (server.mjs waits), under the 1 s floor, and the dashboard already holds its layout with dash placeholders in each stat card; a skeleton would flash."
+  },
+  {
+   "id": "r61",
+   "pattern": "surface.press-elevation",
+   "surface": "s1",
+   "reason": "register",
+   "because": "Signalhouse is a flat, bordered utilitarian dashboard with no raised controls; one raised button would break that system."
+  },
+  {
+   "id": "r62",
+   "pattern": "layout.actions-on-tab",
+   "surface": "s0",
+   "reason": "register",
+   "because": "Signalhouse's dashboard has many cards and its page actions sit in a plain header row beside the title, which is what a utilitarian tool expects."
+  },
+  {
+   "id": "r63",
+   "pattern": "start.sample-data",
+   "surface": "s0",
+   "reason": "no-surface",
+   "because": "Signalhouse opens on a show with 142 real episodes, guests and stats; there is no blank workspace to seed."
+  },
+  {
+   "id": "r64",
+   "pattern": "start.contextual-tips",
+   "surface": "s0",
+   "reason": "cost-exceeds-gain",
+   "because": "Signalhouse has four labelled pages and plainly named buttons; nothing on them needs a tip that a label does not already give."
+  },
+  {
+   "id": "r65",
+   "pattern": "search.autocomplete",
+   "surface": "s47",
+   "reason": "cost-exceeds-gain",
+   "because": "Signalhouse's episode search already filters the table in place across 142 episodes the hosts made themselves; a suggestion list would duplicate the results below it."
+  },
+  {
+   "id": "r66",
+   "pattern": "search.recents",
+   "surface": "s47",
+   "reason": "conflict",
+   "because": "Signalhouse's episode search is a filter over the visible table, which is already the memory; hosts rarely repeat a search for their own episode."
+  },
+  {
+   "id": "r67",
+   "pattern": "search.zero-results",
+   "surface": "s47",
+   "reason": "cost-exceeds-gain",
+   "because": "Signalhouse already says 'No episodes match your search.' only after the request returns, and with one scope and no filters there is nothing to relax."
+  },
+  {
+   "id": "r68",
+   "pattern": "search.typo-tolerance",
+   "surface": "s47",
+   "reason": "evidence-thin",
+   "because": "Signalhouse hosts search their own episode titles and numbers; nothing in the app suggests misspelled lookups fail them, and number search must stay exact."
+  },
+  {
+   "id": "r69",
+   "pattern": "form.validation-timing",
+   "surface": "s86",
+   "reason": "conflict",
+   "because": "Signalhouse's password form has strict rules the host builds toward, where blur timing is wrong; the off-catalogue rules-shown-up-front row below covers it."
+  },
+  {
+   "id": "r70",
+   "pattern": "form.focus-first-error",
+   "surface": "s86",
+   "reason": "cost-exceeds-gain",
+   "because": "Signalhouse's password card is three fields with one role=alert error line above them, all in view at once; moving focus adds nothing there."
+  },
+  {
+   "id": "r71",
+   "pattern": "form.smart-defaults",
+   "surface": "s109",
+   "reason": "no-surface",
+   "because": "Signalhouse's episode editor has free-text title and notes only; the field with a predictable answer is the release date in the Schedule dialog, which is not among these forms."
+  },
+  {
+   "id": "r72",
+   "pattern": "form.textarea-submit",
+   "surface": "s108",
+   "reason": "no-surface",
+   "because": "Signalhouse's show-notes field autosaves and has no submit, so Enter must stay a newline."
+  },
+  {
+   "id": "r73",
+   "pattern": "ai.regenerate-branch",
+   "surface": "s71",
+   "reason": "native-does-it",
+   "because": "Signalhouse's Producer thread is append-only: asking for titles again adds a new reply and earlier ideas stay above it, so nothing is overwritten."
+  },
+  {
+   "id": "r74",
+   "pattern": "ai.citations",
+   "surface": "s71",
+   "reason": "no-surface",
+   "because": "Signalhouse's Producer has no retrieval behind its answers (server.mjs reply()), so citations would be invented."
+  },
+  {
+   "id": "r75",
+   "pattern": "ai.uncertainty",
+   "surface": "s71",
+   "reason": "cost-exceeds-gain",
+   "because": "Signalhouse's Producer writes titles, intros and show-note drafts, low-stakes creative output the host edits before use, where hedges carry no meaning."
+  },
+  {
+   "id": "r76",
+   "pattern": "table.saved-views",
+   "surface": "s52",
+   "reason": "cost-exceeds-gain",
+   "because": "Signalhouse's episodes table has one search box and no other filters or sort, so there is no view worth naming."
+  },
+  {
+   "id": "r77",
+   "pattern": "table.columns-persisted",
+   "surface": "s52",
+   "reason": "cost-exceeds-gain",
+   "because": "Signalhouse's episodes table has six fixed columns that already drop to three on phones (hide-sm)."
+  },
+  {
+   "id": "r78",
+   "pattern": "table.inline-edit",
+   "surface": "s52",
+   "reason": "conflict",
+   "because": "Signalhouse edits an episode's title and notes together on the autosaving editor page; a second edit path in the table would split that."
+  },
+  {
+   "id": "r79",
+   "pattern": "table.virtualise-findable",
+   "surface": "s52",
+   "reason": "cost-exceeds-gain",
+   "because": "Signalhouse's episodes table tops out at 142 short rows, well inside what the browser renders fast."
+  },
+  {
+   "id": "r80",
+   "pattern": "load.wait-ladder",
+   "surface": "s31",
+   "reason": "cost-exceeds-gain",
+   "because": "Signalhouse's page loads finish in 200-700 ms and show a quiet 'Loading…' or dash in place, which is the under-1 s rung; the one long wait, transcription, is handled by load.long-job-survives."
+  },
+  {
+   "id": "r81",
+   "pattern": "load.optimistic",
+   "surface": "s33",
+   "reason": "conflict",
+   "because": "Signalhouse's mutations are creates, invites, plan and password changes and job starts, the kinds that must not show a false done; none is a high-frequency toggle."
+  },
+  {
+   "id": "r82",
+   "pattern": "load.stale-while-revalidate",
+   "surface": "s31",
+   "reason": "cost-exceeds-gain",
+   "because": "Signalhouse's dashboard comes back in 250-450 ms with layout held by placeholders; caching it would save under half a second on a page opened a few times a week."
+  },
+  {
+   "id": "r83",
+   "pattern": "nav.url-as-state",
+   "surface": "s52",
+   "reason": "cost-exceeds-gain",
+   "because": "Signalhouse's only view state is the episode search text; once Back restores the page (nav.back-restores), keeping it in the URL adds little for two hosts who do not share search links."
+  },
+  {
+   "id": "r84",
+   "pattern": "nav.recents-pins",
+   "surface": "s0",
+   "reason": "cost-exceeds-gain",
+   "because": "Signalhouse has four nav items and the episodes table and dashboard already list the newest episodes first, which is where the hosts' recent work is."
+  },
+  {
+   "id": "r85",
+   "pattern": "status.offline-queue",
+   "surface": "s0",
+   "reason": "cost-exceeds-gain",
+   "because": "Signalhouse is a desk-side hosting dashboard whose writes (invites, schedules, transcripts, Producer) need the server; the one offline risk, unsaved show notes, is covered by form.save-status saying 'Couldn't save' and keeping the text."
+  },
+  {
+   "id": "r86",
+   "pattern": "status.conflict",
+   "surface": "s109",
+   "reason": "evidence-thin",
+   "because": "Signalhouse shows one signed-in host (Sam Okoro) and no co-host accounts or presence, so concurrent edits to one episode have no evidence yet; revisit if Priya gets her own login."
+  },
+  {
+   "id": "r87",
+   "pattern": "layout.input-capability-queries",
+   "surface": "s0",
+   "reason": "withdrawn",
+   "because": "Names Signalhouse's seven ungated hover rules and the row tint on its tables."
+  },
+  {
+   "id": "r88",
+   "pattern": "surface.theme-color-chrome",
+   "surface": "s0",
+   "reason": "withdrawn",
+   "because": "Specific to the ink top bar."
+  },
+  {
+   "id": "r89",
+   "pattern": "nav.prerender-on-intent",
+   "surface": "s0",
+   "reason": "withdrawn",
+   "because": "Names the editor's API wait."
+  },
+  {
+   "id": "r90",
+   "pattern": "feedback.confirm-on-control",
+   "surface": "s76",
+   "reason": "withdrawn",
+   "because": "Names the Account password card."
+  },
+  {
+   "id": "r91",
+   "pattern": "motion.top-layer-enter-exit",
+   "surface": "s27",
+   "reason": "withdrawn",
+   "because": "Same as p7."
+  },
+  {
+   "id": "r92",
+   "pattern": "overlay.toast-stack",
+   "surface": "s115",
+   "reason": "withdrawn",
+   "because": "Names the editor's transcribe failure."
+  },
+  {
+   "id": "r93",
+   "pattern": "viz.table-access",
+   "surface": "s164",
+   "reason": "withdrawn",
+   "because": "Names the bars' aria-label."
+  },
+  {
+   "id": "r94",
+   "pattern": "motion.css-springs",
+   "surface": "s0",
+   "reason": "refuted",
+   "because": "The toast spring in anim.js is near-critically damped (only a few percent overshoot) and already skips to the end state under reduced motion, so replacing it with a bezier changes nothing a podcaster would notice; it is code cleanup, not a user-facing upgrade."
+  },
+  {
+   "id": "r95",
+   "pattern": "motion.top-layer-enter-exit",
+   "surface": "s26",
+   "reason": "refuted",
+   "because": "openDialog already scales the occasional Schedule and Invite dialogs in, so the only visible gain is an exit fade on a rarely opened dialog (and it is instant in Firefox anyway), which is polish on something that already works."
+  },
+  {
+   "id": "r96",
+   "pattern": "ai.prompt-suggestions",
+   "surface": "s71",
+   "reason": "refuted",
+   "because": "The thread is never empty (Producer greets by name and asks what to work on), the subtitle and placeholder already list titles, notes, intro ideas and guest prep, and the default reply repeats them, so the product already teaches what it can do."
+  },
+  {
+   "id": "r97",
+   "pattern": "table.frozen-header-id",
+   "surface": "s52",
+   "reason": "refuted",
+   "because": "The cells label themselves (dates, 'NN min', comma-grouped downloads beside a short episode number, Draft/Published pills), so losing the header while scrolling costs almost nothing, and the overflow-x .table-wrap would also stop a vertical sticky header from pinning to the viewport."
+  },
+  {
+   "id": "r98",
+   "pattern": "viz.comparison-context",
+   "surface": "s16",
+   "reason": "refuted",
+   "because": "The downloads tile already names its period ('last 30 days') and shows the daily trend in bars, Followers is a running total where a delta adds little, and the API has no previous-period data to compare against."
+  }
+ ]
+}

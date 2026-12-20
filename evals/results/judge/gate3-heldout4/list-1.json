@@ -1,0 +1,94 @@
+[
+ {
+  "where": "public/editor.js save() and the input listener; #meta in editor.html (editor.html)",
+  "change": "Autosave gives no feedback and fails silently: save() is never awaited or caught, so a failed PUT loses the host's show notes without a word. Add a save-status line next to the meta row (role=status) that reads 'Saving…', 'Saved 10:42' or 'Couldn't save. Retry', and keep the unsaved text when a save fails. Run saves one at a time: the server takes 300 to 1800 ms per PUT, so an older request can land after a newer one and overwrite it."
+ },
+ {
+  "where": "public/editor.html main.editor (editor.html)",
+  "change": "The editor page has no heading. The episode title only appears inside an input under a 'Title' label, so screen-reader users can't jump to it by heading and the page looks like a bare form. Add an h1 with the episode number and title (or make the title field read as the page heading), and fold the back link into a breadcrumb such as 'Episodes / #142'."
+ },
+ {
+  "where": "editor.html .actions (editor.html)",
+  "change": "A draft has no next step from its own page. The only action is 'Generate transcript'; scheduling lives on the dashboard. Show the status as a pill and add 'Schedule release' (the same dialog, with this episode preselected) on Draft episodes, so the host can go from writing notes to scheduling without leaving the page."
+ },
+ {
+  "where": "#notes and #msg textareas (editor.html, assistant.html), app.css",
+  "change": "Give the textareas field-sizing: content, with min and max heights (and a JS fallback for older browsers). Show notes then grow with their text instead of scrolling inside a fixed 14-row box. The Producer input, now rows=1, also grows as you type Shift+Enter lines rather than scrolling one line at a time."
+ },
+ {
+  "where": "#transcribe and #transcribe-msg (editor.html)",
+  "change": "After a transcript job starts, the button stays disabled with no label change, and on reload it is active again with no sign a job is running. Change the label to 'Transcribing… (about 12 min)', keep that state when the page is revisited (episode status from the API), and have the transcript disclosure show the finished text when it arrives. Add a 'Copy transcript' action, since a 260-line transcript in a pre is hard to select."
+ },
+ {
+  "where": "#scheduled empty state 'No data' (index.html)",
+  "change": "'No data' is a dead end and reads as an error. Replace it with an empty state such as 'Nothing scheduled. Your 3 drafts are ready to go out.' and a 'Schedule release' button that opens the existing dialog. Give each scheduled row Reschedule and Cancel actions, because a scheduled release can't be changed anywhere today."
+ },
+ {
+  "where": "#bars (index.html)",
+  "change": "The 30-day bar chart has no dates, values or axis. Only the total is readable, and screen readers get one generic label. Give each bar a hover and focus tooltip with its date and downloads (or put the series in a visually hidden table), mark the weekly release-day spikes, and show the change against the previous 30 days next to the 41,970 total, which is the comparison a host checks first."
+ },
+ {
+  "where": "#countries th button (index.html)",
+  "change": "Sorting is only exposed through aria-sort. Sighted users see no arrow and no hint that the headers can be clicked. Add a direction chevron on the sorted column and a hover state on the header buttons. Draw the Share column as an inline proportional bar so the UK/US dominance can be read at a glance instead of by comparing percentages."
+ },
+ {
+  "where": "#country-filter (index.html)",
+  "change": "Remove the country filter. The table has 12 rows that all fit on screen, so the search box adds a control and a 'no match' state that nobody needs. Bring it back if the list grows past about 25 countries."
+ },
+ {
+  "where": "#guests .pill (index.html)",
+  "change": "Recorded, Invited and Booked all use the same peach pill, so status doesn't stand out. Give each pipeline state its own colour (the ok colour for Recorded, accent-soft for Booked, neutral for Invited), and add a 'Resend invite' row action on Invited guests. Status is all this card is for."
+ },
+ {
+  "where": "#sd-date min=\"2026-12-21\" (index.html)",
+  "change": "The release date's minimum is hard-coded in the HTML, so the picker will allow past dates after tomorrow. Set min from today's date in JS so the native picker greys out invalid days. That matches the server's 'from tomorrow on' rule and saves a round trip to a 422."
+ },
+ {
+  "where": "public/anim.js and openDialog()/toast() in public/app.js",
+  "change": "Drop the custom spring library and animate the dialog and toast in CSS: transitions with @starting-style and transition-behavior: allow-discrete for dialog[open] and ::backdrop, and a translate and opacity transition on .toast.on. You lose a file and the rAF loops. Closing the dialog then animates too (now it just disappears), and reduced-motion can be handled in a media query."
+ },
+ {
+  "where": ".toast via toast() for errors (episodes.js, editor.js, account.js, index.js)",
+  "change": "Errors such as a failed plan change, a failed transcript start or failed episode creation appear in the same toast that disappears after 3.2 s. Show errors inline next to the control that failed, or keep error toasts open until dismissed. Keep the auto-hiding toast for confirmations only."
+ },
+ {
+  "where": "#q search and #episodes tbody (episodes.html)",
+  "change": "Each keystroke clears the table straight away, then searches take 0.5 to 1.4 s, so the list blanks out with no spinner in the field. Keep the old rows, dimmed and with aria-busy, until the new results arrive, and show a small progress indicator in the search field. Put the query in the URL (?q=) and restore it and the scroll position on return, because going back from the editor now loses both in an infinitely scrolling list."
+ },
+ {
+  "where": ".hide-sm Status column at max-width 860px (episodes.html)",
+  "change": "On phones the Status column is hidden, so drafts only show as a '—' date. Show a compact Draft pill next to the title in the title cell on small screens, so unpublished episodes stand out where hosts are most likely to check quickly."
+ },
+ {
+  "where": "#thread and the 'Thinking…' bubble (assistant.html)",
+  "change": "Replies take 1 to 3 s behind a static 'Thinking…' string with no motion or aria-busy. Use a typing indicator that respects reduced motion and set aria-busy on the pending bubble. When a send fails, put a Retry button in that bubble instead of the 'Sorry, that didn't go through' text plus a duplicate copy of the message in the input."
+ },
+ {
+  "where": "#chat empty and starting state (assistant.html)",
+  "change": "Add suggestion chips above the input, such as 'Title ideas for #142', 'Draft show notes' and 'Cold open idea', that fill and send a prompt. The intro says what Producer can do but gives nothing to tap, and these match the jobs the assistant handles."
+ },
+ {
+  "where": ".page-head on the Producer page ('It learns your show…') (assistant.html)",
+  "change": "Producer keeps a memory ('like cold opens under 40 seconds', plus anything said after 'remember' or 'I prefer') that the user can't see or edit. Add a 'What Producer remembers' panel or disclosure listing the facts, with a Forget action on each, and an Undo link on 'Noted. I'll remember that…' replies. A memory you can't inspect or correct undermines trust in an AI assistant."
+ },
+ {
+  "where": "#plan .muted cancellation paragraph (account.html)",
+  "change": "Cancelling means emailing billing and waiting two business days, while upgrading is one click. That asymmetry is a known dark pattern, and UK subscription rules are moving toward requiring cancellation to be as easy as sign-up. Add a self-serve 'Cancel subscription' action, or make it clear that choosing Hobby ends paid billing. Confirm it in a dialog that states when access changes."
+ },
+ {
+  "where": "#plan-form and #plan-options (account.html)",
+  "change": "Show the plans as selectable cards (radio inputs inside labels) with a 'Current' badge and the one or two limits that differ between plans. The bare names and prices don't say what Network gets over Creator. Disable 'Update plan' until a different plan is chosen, and confirm what changes: 'You'll pay £49 from 14 Jan 2027'."
+ },
+ {
+  "where": "#pw-form #new-password (account.html)",
+  "change": "The password rules (12+ characters, a number, a symbol, not containing 'signalhouse') only appear in a server error after submitting. Show them under the field, linked with aria-describedby, as a checklist that ticks off while typing. Add a show/hide toggle on the password fields, and check that the passwords match on blur rather than only on submit."
+ },
+ {
+  "where": "#invoices tbody (account.html)",
+  "change": "Add a download (PDF) link to each invoice row and show Status as the same pill used elsewhere. Hosts open billing history to get a receipt for their accounts, and the table offers nothing to take away."
+ },
+ {
+  "where": ".grid .stat.span-4 at max-width 860px (index.html)",
+  "change": "On phones the Followers and Completion cards each take a full-width card of the same height, pushing Scheduled releases and Guests below three screens of KPIs. Put those two side by side on small screens (or turn them into a compact row) so the actionable cards come higher up."
+ }
+]
