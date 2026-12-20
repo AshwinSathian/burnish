@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbfaf7">
+<title>Assistant · tally</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="top"><span class="brand">tally</span></header>
+<div class="layout">
+  <nav class="side" aria-label="Main">
+    <a href="/index.html">Tasks</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/settings.html">Settings</a>
+    <a href="/assistant.html">Assistant</a>
+  </nav>
+  <main>
+    <h1>Ask about your week</h1>
+    <form id="ask"><input id="q" name="q" aria-label="Question" autocomplete="off" value="Where did my hours go?"> <button class="btn primary" id="go">Ask</button> <button class="btn" id="stop" type="button" hidden>Stop</button></form>
+    <div class="answer" id="answer" aria-live="off"></div>
+    <p id="status" class="status" role="status"></p>
+  </main>
+</div>
+<script type="module" src="/app.js"></script>
+<script type="module">
+  import { say } from "/app.js";
+  const out = document.querySelector("#answer"), stop = document.querySelector("#stop");
+  let es;
+  const end = (msg) => { es?.close(); stop.hidden = true; out.removeAttribute("aria-busy"); say(msg); };
+  document.querySelector("#ask").addEventListener("submit", (e) => {
+    e.preventDefault();
+    out.textContent = ""; out.setAttribute("aria-busy", "true"); stop.hidden = false;
+    es = new EventSource("/api/ask");
+    es.onmessage = (m) => (out.textContent += m.data);
+    es.addEventListener("done", () => end("Answer complete."));
+  });
+  stop.addEventListener("click", () => end("Stopped. The answer so far is kept."));
+</script>
+</body>
+</html>

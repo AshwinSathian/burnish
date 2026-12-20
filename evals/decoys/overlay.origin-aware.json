@@ -1,0 +1,16 @@
+{
+  "pattern": "overlay.origin-aware",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "menu"
+  },
+  "edits": [
+    {
+      "file": "public/app.css",
+      "find": "transform-origin: top right;",
+      "replace": "transform-origin: 100% 0;"
+    }
+  ],
+  "note": "Origin in percentages."
+}

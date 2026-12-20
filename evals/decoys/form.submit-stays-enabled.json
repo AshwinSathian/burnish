@@ -1,0 +1,22 @@
+{
+  "pattern": "form.submit-stays-enabled",
+  "fixture": "tally",
+  "screen": "/settings.html",
+  "at": {
+    "kind": "form",
+    "sel": "#account"
+  },
+  "edits": [
+    {
+      "file": "public/settings.js",
+      "find": "btn.setAttribute(\"aria-busy\", \"true\"); btn.textContent = \"Saving…\";",
+      "replace": "btn.disabled = true; btn.textContent = \"Saving…\";"
+    },
+    {
+      "file": "public/settings.js",
+      "find": "finally { btn.removeAttribute(\"aria-busy\");",
+      "replace": "finally { btn.disabled = false;"
+    }
+  ],
+  "note": "Disabled only while saving."
+}

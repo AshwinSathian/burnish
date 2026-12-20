@@ -1,0 +1,17 @@
+{
+  "pattern": "feedback.copied-in-place",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "button",
+    "sel": "#copy-link"
+  },
+  "edits": [
+    {
+      "file": "public/tasks.js",
+      "find": "  b.textContent = \"Copied\"; say(\"Link copied.\");\n  setTimeout(() => (b.textContent = \"Copy link to this view\"), 2000);\n",
+      "replace": ""
+    }
+  ],
+  "note": "Copy gives no sign it worked."
+}

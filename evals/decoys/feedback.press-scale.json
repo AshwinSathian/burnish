@@ -1,0 +1,17 @@
+{
+  "pattern": "feedback.press-scale",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "button",
+    "sel": "#add"
+  },
+  "edits": [
+    {
+      "file": "public/app.css",
+      "find": ".btn:active { transform: scale(0.97); }",
+      "replace": ".btn:active { scale: 0.97; }"
+    }
+  ],
+  "note": "Individual scale property."
+}

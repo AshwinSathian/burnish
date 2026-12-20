@@ -1,0 +1,16 @@
+{
+  "pattern": "surface.scroll-edge-shade",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "header"
+  },
+  "edits": [
+    {
+      "file": "public/app.css",
+      "find": "\n  animation: edge linear both; animation-timeline: scroll(); animation-range: 0 48px; }",
+      "replace": " }"
+    }
+  ],
+  "note": "Content slides under the sticky header with no edge."
+}

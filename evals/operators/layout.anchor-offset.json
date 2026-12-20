@@ -1,0 +1,16 @@
+{
+  "pattern": "layout.anchor-offset",
+  "fixture": "tally",
+  "screen": "/projects.html",
+  "at": {
+    "kind": "header"
+  },
+  "edits": [
+    {
+      "file": "public/app.css",
+      "find": "html { scroll-padding-top: 72px; background",
+      "replace": "html { background"
+    }
+  ],
+  "note": "In-page anchors land under the sticky header."
+}

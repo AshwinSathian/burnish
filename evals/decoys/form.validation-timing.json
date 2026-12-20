@@ -1,0 +1,22 @@
+{
+  "pattern": "form.validation-timing",
+  "fixture": "tally",
+  "screen": "/settings.html",
+  "at": {
+    "kind": "form",
+    "sel": "#account"
+  },
+  "edits": [
+    {
+      "file": "public/settings.js",
+      "find": "  input.addEventListener(\"blur\", () => check(input));\n",
+      "replace": ""
+    },
+    {
+      "file": "public/settings.js",
+      "find": "form.addEventListener(\"submit\"",
+      "replace": "form.addEventListener(\"focusout\", (e) => { if (e.target.matches(\"input[required]\")) check(e.target); });\nform.addEventListener(\"submit\""
+    }
+  ],
+  "note": "One focusout listener on the form."
+}

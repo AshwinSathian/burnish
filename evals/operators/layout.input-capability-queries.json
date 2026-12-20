@@ -1,0 +1,16 @@
+{
+  "pattern": "layout.input-capability-queries",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "product"
+  },
+  "edits": [
+    {
+      "file": "public/app.css",
+      "find": "@media (hover: hover) { .btn:hover { background: color-mix(in oklab, var(--surface), var(--text) 6%); } .btn.primary:hover { background: color-mix(in oklab, var(--accent), black 10%); } }",
+      "replace": ".btn:hover { background: color-mix(in oklab, var(--surface), var(--text) 6%); } .btn.primary:hover { background: color-mix(in oklab, var(--accent), black 10%); }"
+    }
+  ],
+  "note": "Hover styles stick on touch."
+}

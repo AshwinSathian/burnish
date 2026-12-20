@@ -1,0 +1,17 @@
+{
+  "pattern": "form.autocomplete-tokens",
+  "fixture": "tally",
+  "screen": "/settings.html",
+  "at": {
+    "kind": "input",
+    "sel": "#email"
+  },
+  "edits": [
+    {
+      "file": "public/settings.html",
+      "find": "type=\"email\" autocomplete=\"email\" required",
+      "replace": "type=\"email\" required"
+    }
+  ],
+  "note": "Email field has no autocomplete token."
+}

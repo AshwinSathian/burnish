@@ -1,0 +1,17 @@
+{
+  "pattern": "form.submit-stays-enabled",
+  "fixture": "tally",
+  "screen": "/settings.html",
+  "at": {
+    "kind": "form",
+    "sel": "#account"
+  },
+  "edits": [
+    {
+      "file": "public/settings.js",
+      "find": "form.addEventListener(\"submit\", async (e) => {",
+      "replace": "const saveBtn = document.querySelector(\"#save\");\nconst sync = () => { saveBtn.disabled = [...form.querySelectorAll(\"input[required]\")].some((i) => !i.value.trim()); };\nform.addEventListener(\"input\", sync); sync();\nform.addEventListener(\"submit\", async (e) => {"
+    }
+  ],
+  "note": "Save is disabled until the form is valid."
+}

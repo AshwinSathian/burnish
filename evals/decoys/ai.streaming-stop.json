@@ -1,0 +1,16 @@
+{
+  "pattern": "ai.streaming-stop",
+  "fixture": "tally",
+  "screen": "/assistant.html",
+  "at": {
+    "kind": "ai"
+  },
+  "edits": [
+    {
+      "file": "public/assistant.html",
+      "find": "<button class=\"btn\" id=\"stop\" type=\"button\" hidden>Stop</button>",
+      "replace": "<button class=\"btn\" id=\"stop\" type=\"button\" aria-label=\"Cancel answer\" hidden>■</button>"
+    }
+  ],
+  "note": "Icon-only stop labelled Cancel."
+}

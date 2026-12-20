@@ -1,0 +1,17 @@
+{
+  "pattern": "scroll.contain-inner",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "scroller",
+    "sel": "details > div"
+  },
+  "edits": [
+    {
+      "file": "public/app.css",
+      "find": "overflow: auto; overscroll-behavior: contain; border: 1px solid var(--line); border-radius: 8px; padding",
+      "replace": "overflow: auto; overscroll-behavior-y: none; border: 1px solid var(--line); border-radius: 8px; padding"
+    }
+  ],
+  "note": "overscroll-behavior-y: none."
+}

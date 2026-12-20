@@ -1,0 +1,17 @@
+{
+  "pattern": "start.teaching-empty",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "list",
+    "sel": "#tasks"
+  },
+  "edits": [
+    {
+      "file": "public/index.html",
+      "find": "<button class=\"btn primary\" data-act=\"focus-new\">Add your first task</button>",
+      "replace": "<a href=\"#new-title\">Add your first task</a>"
+    }
+  ],
+  "note": "Call to action as a link."
+}

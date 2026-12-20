@@ -1,0 +1,16 @@
+{
+  "pattern": "feedback.selection-glide",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "tabs"
+  },
+  "edits": [
+    {
+      "file": "public/app.css",
+      "find": "box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);\n  transition: transform var(--dur-2) var(--ease-out), width var(--dur-2) var(--ease-out); }",
+      "replace": "box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); }"
+    }
+  ],
+  "note": "Tab indicator jumps."
+}

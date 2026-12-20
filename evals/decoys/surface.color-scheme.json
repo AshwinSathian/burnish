@@ -1,0 +1,21 @@
+{
+  "pattern": "surface.color-scheme",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "product"
+  },
+  "edits": [
+    {
+      "file": "public/app.css",
+      "find": "  color-scheme: light dark;\n",
+      "replace": ""
+    },
+    {
+      "file": "public/index.html",
+      "find": "<meta name=\"viewport\"",
+      "replace": "<meta name=\"color-scheme\" content=\"light dark\">\n<meta name=\"viewport\""
+    }
+  ],
+  "note": "color-scheme in a meta tag."
+}

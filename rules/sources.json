@@ -1,0 +1,8 @@
+{
+  "note": "Hosts whose pages grade a scouted pattern V (platform vendor or standards body). Anything else grades S. RESEARCH.md §7.",
+  "V": [
+    "w3.org", "whatwg.org", "developer.mozilla.org", "web.dev", "developer.chrome.com", "webkit.org", "developer.apple.com", "material.io", "m3.material.io",
+    "developer.android.com", "learn.microsoft.com", "fluent2.microsoft.design", "design-system.service.gov.uk", "carbondesignsystem.com", "primer.style",
+    "polaris.shopify.com", "atlassian.design", "spectrum.adobe.com", "webstatus.dev", "html.spec.whatwg.org", "drafts.csswg.org", "baseline.dev"
+  ]
+}

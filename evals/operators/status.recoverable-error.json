@@ -1,0 +1,17 @@
+{
+  "pattern": "status.recoverable-error",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "message",
+    "sel": "#error"
+  },
+  "edits": [
+    {
+      "file": "public/tasks.js",
+      "find": "err.innerHTML = `<div class=\"alert\"><span>Couldn't load your tasks. Your connection may have dropped; nothing was lost.</span><button class=\"btn\" data-act=\"retry\">Try again</button></div>`;",
+      "replace": "err.innerHTML = `<div class=\"alert\"><span>Something went wrong.</span></div>`;"
+    }
+  ],
+  "note": "Load error is generic with no way to retry."
+}

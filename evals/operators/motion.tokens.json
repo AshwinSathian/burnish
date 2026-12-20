@@ -1,0 +1,34 @@
+{
+  "pattern": "motion.tokens",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "product"
+  },
+  "edits": [
+    {
+      "file": "public/app.css",
+      "find": "  --dur-1: 120ms; --dur-2: 200ms; --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);\n",
+      "replace": ""
+    },
+    {
+      "file": "public/app.css",
+      "find": "var(--dur-1)",
+      "replace": "120ms",
+      "all": true
+    },
+    {
+      "file": "public/app.css",
+      "find": "var(--dur-2)",
+      "replace": "200ms",
+      "all": true
+    },
+    {
+      "file": "public/app.css",
+      "find": "var(--ease-out)",
+      "replace": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+      "all": true
+    }
+  ],
+  "note": "Durations and easing written inline."
+}

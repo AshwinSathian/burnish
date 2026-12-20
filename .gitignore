@@ -2,3 +2,4 @@ node_modules/
 .DS_Store
 .burnish-review/
 evals/results/runs/*.raw
+.scratch/

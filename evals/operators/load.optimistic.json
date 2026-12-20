@@ -1,0 +1,18 @@
+{
+  "pattern": "load.optimistic",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "async",
+    "q": "mutation",
+    "sel": "li:nth-of-type(1) > input"
+  },
+  "edits": [
+    {
+      "file": "public/tasks.js",
+      "find": "  t.done = e.target.checked;\n  li.classList.toggle(\"done\", t.done);\n  render();\n  api(`/api/tasks/${t.id}`, { method: \"PATCH\", body: { done: t.done } }).catch(() => { t.done = !t.done; render(); say(\"Couldn't save that change. It has been undone.\"); });",
+      "replace": "  const done = e.target.checked;\n  api(`/api/tasks/${t.id}`, { method: \"PATCH\", body: { done } }).then(() => { t.done = done; render(); }).catch(() => { e.target.checked = !done; say(\"Couldn't save that change.\"); });"
+    }
+  ],
+  "note": "Completing a task waits for the server."
+}

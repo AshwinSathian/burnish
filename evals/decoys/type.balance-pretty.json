@@ -1,0 +1,17 @@
+{
+  "pattern": "type.balance-pretty",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "heading",
+    "sel": "h1"
+  },
+  "edits": [
+    {
+      "file": "public/app.css",
+      "find": "h1, h2 { text-wrap: balance;",
+      "replace": "h1, h2 { text-wrap: pretty;"
+    }
+  ],
+  "note": "pretty instead of balance."
+}

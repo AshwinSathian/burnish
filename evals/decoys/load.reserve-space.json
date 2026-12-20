@@ -1,0 +1,17 @@
+{
+  "pattern": "load.reserve-space",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "image",
+    "sel": "img"
+  },
+  "edits": [
+    {
+      "file": "public/index.html",
+      "find": " width=\"320\" height=\"120\">",
+      "replace": " style=\"aspect-ratio: 8 / 3; width: 320px\">"
+    }
+  ],
+  "note": "aspect-ratio instead of attributes."
+}

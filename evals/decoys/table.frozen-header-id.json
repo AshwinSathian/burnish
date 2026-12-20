@@ -1,0 +1,16 @@
+{
+  "pattern": "table.frozen-header-id",
+  "fixture": "tally",
+  "screen": "/projects.html",
+  "at": {
+    "kind": "table"
+  },
+  "edits": [
+    {
+      "file": "public/app.css",
+      "find": "thead th { position: sticky; top: 0; background: var(--surface); }",
+      "replace": "thead { position: sticky; top: 0; z-index: 1; background: var(--surface); }"
+    }
+  ],
+  "note": "Sticky thead instead of sticky cells."
+}

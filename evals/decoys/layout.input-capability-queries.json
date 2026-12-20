@@ -1,0 +1,16 @@
+{
+  "pattern": "layout.input-capability-queries",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "product"
+  },
+  "edits": [
+    {
+      "file": "public/app.css",
+      "find": "@media (hover: hover) {",
+      "replace": "@media (any-hover: hover) {"
+    }
+  ],
+  "note": "any-hover query."
+}

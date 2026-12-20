@@ -1,0 +1,23 @@
+{
+  "pattern": "motion.tokens",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "product"
+  },
+  "edits": [
+    {
+      "file": "public/app.css",
+      "find": "--dur-1",
+      "replace": "--motion-fast",
+      "all": true
+    },
+    {
+      "file": "public/app.css",
+      "find": "--dur-2",
+      "replace": "--motion-base",
+      "all": true
+    }
+  ],
+  "note": "Tokens named differently."
+}

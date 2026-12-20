@@ -1,0 +1,18 @@
+{
+  "pattern": "load.optimistic",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "async",
+    "q": "mutation",
+    "sel": "li:nth-of-type(1) > input"
+  },
+  "edits": [
+    {
+      "file": "public/tasks.js",
+      "find": "  li.classList.toggle(\"done\", t.done);\n  render();",
+      "replace": "  li.style.opacity = t.done ? \"0.6\" : \"1\";"
+    }
+  ],
+  "note": "Optimistic change through inline style."
+}

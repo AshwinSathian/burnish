@@ -1,0 +1,17 @@
+{
+  "pattern": "type.tabular-nums",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "number",
+    "sel": "#hours"
+  },
+  "edits": [
+    {
+      "file": "public/app.css",
+      "find": ".num { font-variant-numeric: tabular-nums; }",
+      "replace": ".num { font-feature-settings: \"tnum\"; }"
+    }
+  ],
+  "note": "tnum through font-feature-settings."
+}

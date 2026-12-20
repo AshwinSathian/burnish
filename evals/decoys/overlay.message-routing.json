@@ -1,0 +1,17 @@
+{
+  "pattern": "overlay.message-routing",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "message",
+    "sel": "#error"
+  },
+  "edits": [
+    {
+      "file": "public/app.css",
+      "find": ".status {",
+      "replace": "#status { position: fixed; bottom: 1rem; left: 1rem; }\n.status {"
+    }
+  ],
+  "note": "Success messages in a toast, errors inline."
+}

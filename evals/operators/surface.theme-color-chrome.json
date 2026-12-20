@@ -1,0 +1,16 @@
+{
+  "pattern": "surface.theme-color-chrome",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "product"
+  },
+  "edits": [
+    {
+      "file": "public/index.html",
+      "find": "<meta name=\"theme-color\" content=\"#fbfaf7\" media=\"(prefers-color-scheme: light)\">\n<meta name=\"theme-color\" content=\"#151412\" media=\"(prefers-color-scheme: dark)\">\n",
+      "replace": ""
+    }
+  ],
+  "note": "Browser chrome ignores the app's colour."
+}

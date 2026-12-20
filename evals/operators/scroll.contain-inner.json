@@ -1,0 +1,17 @@
+{
+  "pattern": "scroll.contain-inner",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "scroller",
+    "sel": "details > div"
+  },
+  "edits": [
+    {
+      "file": "public/app.css",
+      "find": ".feed { max-height: 180px; overflow: auto; overscroll-behavior: contain; border",
+      "replace": ".feed { max-height: 180px; overflow: auto; border"
+    }
+  ],
+  "note": "Scrolling the activity feed past its end scrolls the page."
+}

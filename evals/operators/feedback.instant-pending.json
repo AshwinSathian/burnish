@@ -1,0 +1,18 @@
+{
+  "pattern": "feedback.instant-pending",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "async",
+    "q": "mutation",
+    "sel": "#new-task"
+  },
+  "edits": [
+    {
+      "file": "public/tasks.js",
+      "find": "  btn.setAttribute(\"aria-busy\", \"true\"); btn.textContent = \"Adding…\";\n",
+      "replace": ""
+    }
+  ],
+  "note": "Add shows nothing until the server answers."
+}

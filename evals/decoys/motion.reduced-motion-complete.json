@@ -1,0 +1,16 @@
+{
+  "pattern": "motion.reduced-motion-complete",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "product"
+  },
+  "edits": [
+    {
+      "file": "public/app.css",
+      "find": "@media (prefers-reduced-motion: reduce) {",
+      "replace": "@media not (prefers-reduced-motion: no-preference) {"
+    }
+  ],
+  "note": "Query written the other way round."
+}

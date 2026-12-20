@@ -1,0 +1,17 @@
+{
+  "pattern": "start.teaching-empty",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "list",
+    "sel": "#tasks"
+  },
+  "edits": [
+    {
+      "file": "public/index.html",
+      "find": "<p>Nothing here yet. Tasks you add appear in this list.</p><button class=\"btn primary\" data-act=\"focus-new\">Add your first task</button>",
+      "replace": "<p>No tasks.</p>"
+    }
+  ],
+  "note": "Empty list says only that it is empty."
+}

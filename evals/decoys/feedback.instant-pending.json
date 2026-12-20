@@ -1,0 +1,23 @@
+{
+  "pattern": "feedback.instant-pending",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "async",
+    "q": "mutation",
+    "sel": "#new-task"
+  },
+  "edits": [
+    {
+      "file": "public/tasks.js",
+      "find": "btn.setAttribute(\"aria-busy\", \"true\"); btn.textContent = \"Adding…\";",
+      "replace": "btn.disabled = true;"
+    },
+    {
+      "file": "public/tasks.js",
+      "find": "finally { btn.removeAttribute(\"aria-busy\"); btn.textContent = \"Add task\"; }",
+      "replace": "finally { btn.disabled = false; }"
+    }
+  ],
+  "note": "Pending shown by disabling the button."
+}

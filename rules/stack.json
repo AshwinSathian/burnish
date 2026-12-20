@@ -1,0 +1,26 @@
+{
+  "frameworks": {
+    "next": "Next.js", "react": "React", "preact": "Preact", "vue": "Vue", "nuxt": "Nuxt", "svelte": "Svelte", "@sveltejs/kit": "SvelteKit",
+    "@angular/core": "Angular", "solid-js": "Solid", "astro": "Astro", "@remix-run/react": "Remix", "react-router": "React Router",
+    "react-native": "React Native", "expo": "Expo", "lit": "Lit", "htmx.org": "htmx", "alpinejs": "Alpine", "@builder.io/qwik": "Qwik"
+  },
+  "ui": {
+    "@radix-ui/": "Radix", "@mui/material": "MUI", "@chakra-ui/react": "Chakra", "antd": "Ant Design", "@headlessui/react": "Headless UI",
+    "@mantine/core": "Mantine", "bootstrap": "Bootstrap", "@ark-ui/": "Ark", "react-aria-components": "React Aria", "@base-ui-components/react": "Base UI",
+    "vuetify": "Vuetify", "primevue": "PrimeVue", "@shoelace-style/shoelace": "Shoelace", "daisyui": "daisyUI", "@carbon/react": "Carbon", "@primer/react": "Primer"
+  },
+  "motion": {
+    "framer-motion": "Framer Motion", "motion": "Motion", "gsap": "GSAP", "@react-spring/web": "React Spring", "react-native-reanimated": "Reanimated",
+    "@formkit/auto-animate": "AutoAnimate", "lottie-web": "Lottie", "@lottiefiles/dotlottie-web": "Lottie", "animejs": "anime.js", "@vueuse/motion": "VueUse Motion"
+  },
+  "css": {
+    "tailwindcss": "Tailwind", "styled-components": "styled-components", "@emotion/react": "Emotion", "sass": "Sass", "@vanilla-extract/css": "vanilla-extract",
+    "@pandacss/dev": "Panda", "unocss": "UnoCSS", "@stylexjs/stylex": "StyleX"
+  },
+  "toast": { "sonner": "sonner", "react-hot-toast": "react-hot-toast", "react-toastify": "react-toastify", "notistack": "notistack", "vue-toastification": "vue-toastification" },
+  "files": {
+    "components.json": "shadcn/ui", "pubspec.yaml": "Flutter", "Package.swift": "Swift package", "tailwind.config.js": "Tailwind", "tailwind.config.ts": "Tailwind",
+    "tokens.json": "design tokens", "style-dictionary.config.json": "Style Dictionary"
+  },
+  "native": ["react-native", "expo", "Flutter", "SwiftUI", "Swift package"]
+}

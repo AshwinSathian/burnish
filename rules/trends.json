@@ -1,0 +1,13 @@
+{
+  "note": "Looks that read as tells when nothing in the product motivates them. The failure is unmotivated use, not the effect; swapping in the next tasteful default is the same failure. RESEARCH.md §4.6.",
+  "trends": [
+    { "id": "glass-content", "look": "Glass or frosted blur on the content layer", "why": "Platform glass belongs to the navigation layer; on content it costs contrast and reads as a template." },
+    { "id": "bento", "look": "Bento grid of uneven cards", "why": "A layout for marketing feature lists; on a working screen it ranks nothing." },
+    { "id": "aurora", "look": "Aurora, mesh or blurred-blob gradients", "why": "Decoration with no information; the 2024-26 default hero." },
+    { "id": "gradient-text", "look": "Gradient-filled headings or numbers", "why": "Lowers contrast at the edges and is the most common AI-template tell." },
+    { "id": "scramble", "look": "Scrambled or typewriter text reveals", "why": "Delays reading on every visit and fails screen readers unless handled." },
+    { "id": "cream-serif-sage", "look": "Cream background, editorial serif, sage or terracotta accent", "why": "The tasteful default that replaced purple gradients; same failure if the brand did not choose it." },
+    { "id": "glow", "look": "Glows, neon outlines, pulsing badges", "why": "Draws the eye to what is not the task." },
+    { "id": "spring-everything", "look": "Bouncy springs on every control", "why": "Motion as a kit applied everywhere; frequent controls should be quiet." }
+  ]
+}

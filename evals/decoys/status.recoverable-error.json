@@ -1,0 +1,17 @@
+{
+  "pattern": "status.recoverable-error",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "message",
+    "sel": "#error"
+  },
+  "edits": [
+    {
+      "file": "public/tasks.js",
+      "find": "<button class=\"btn\" data-act=\"retry\">Try again</button>",
+      "replace": "<a href=\"\" data-act=\"retry\">Reload</a>"
+    }
+  ],
+  "note": "Retry as a link."
+}

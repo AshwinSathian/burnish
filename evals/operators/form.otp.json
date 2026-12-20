@@ -1,0 +1,18 @@
+{
+  "pattern": "form.otp",
+  "fixture": "tally",
+  "screen": "/settings.html",
+  "at": {
+    "kind": "input",
+    "q": "code",
+    "sel": "#code"
+  },
+  "edits": [
+    {
+      "file": "public/settings.html",
+      "find": "<input id=\"code\" name=\"code\" inputmode=\"numeric\" autocomplete=\"one-time-code\" pattern=\"[0-9]*\" maxlength=\"6\">",
+      "replace": "<input id=\"code\" name=\"code\" maxlength=\"6\">"
+    }
+  ],
+  "note": "Code field gets no autofill or numeric keypad."
+}

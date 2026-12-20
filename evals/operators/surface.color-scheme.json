@@ -1,0 +1,16 @@
+{
+  "pattern": "surface.color-scheme",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "product"
+  },
+  "edits": [
+    {
+      "file": "public/app.css",
+      "find": "  color-scheme: light dark;\n",
+      "replace": ""
+    }
+  ],
+  "note": "Dark palette without color-scheme: form controls and scrollbars stay light."
+}

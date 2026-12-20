@@ -1,0 +1,16 @@
+{
+  "pattern": "nav.real-links",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "nav"
+  },
+  "edits": [
+    {
+      "file": "public/app.js",
+      "find": "const SHORTCUTS",
+      "replace": "for (const a of document.querySelectorAll(\".side a\")) a.addEventListener(\"click\", (e) => { e.preventDefault(); location.assign(a.href); });\nconst SHORTCUTS"
+    }
+  ],
+  "note": "Links with a client-side click handler."
+}

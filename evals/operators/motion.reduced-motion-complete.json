@@ -1,0 +1,16 @@
+{
+  "pattern": "motion.reduced-motion-complete",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "product"
+  },
+  "edits": [
+    {
+      "file": "public/app.css",
+      "find": "@media (prefers-reduced-motion: reduce) {\n  *, *::before, *::after, ::details-content { transition-duration: 0s !important; animation-duration: 0s !important; animation-iteration-count: 1 !important; }\n}\n",
+      "replace": ""
+    }
+  ],
+  "note": "No reduced-motion handling."
+}

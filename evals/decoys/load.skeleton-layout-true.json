@@ -1,0 +1,22 @@
+{
+  "pattern": "load.skeleton-layout-true",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "async",
+    "q": "load"
+  },
+  "edits": [
+    {
+      "file": "public/index.html",
+      "find": "<ul class=\"list skeleton\" id=\"tasks\" aria-busy=\"true\">",
+      "replace": "<ul class=\"list skeleton placeholder\" id=\"tasks\">"
+    },
+    {
+      "file": "public/tasks.js",
+      "find": "  list.removeAttribute(\"aria-busy\");\n",
+      "replace": "  list.classList.remove(\"placeholder\");\n"
+    }
+  ],
+  "note": "Skeleton marked by class only."
+}

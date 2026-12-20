@@ -1,0 +1,22 @@
+{
+  "pattern": "undo.instead-of-confirm",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "button",
+    "q": "destructive"
+  },
+  "edits": [
+    {
+      "file": "public/tasks.js",
+      "find": "  const t = tasks.find((x) => x.id === id);\n  t.deleted = true;",
+      "replace": "  const t = tasks.find((x) => x.id === id);\n  if (!confirm(`Delete \"${t.title}\"?`)) return;\n  t.deleted = true;"
+    },
+    {
+      "file": "public/tasks.js",
+      "find": "setTimeout(() => { render(); offerUndo(t); }, 200);",
+      "replace": "setTimeout(() => { render(); }, 200);"
+    }
+  ],
+  "note": "Delete asks first and offers no undo."
+}

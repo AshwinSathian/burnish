@@ -1,0 +1,16 @@
+{
+  "pattern": "table.frozen-header-id",
+  "fixture": "tally",
+  "screen": "/projects.html",
+  "at": {
+    "kind": "table"
+  },
+  "edits": [
+    {
+      "file": "public/app.css",
+      "find": "thead th { position: sticky; top: 0; background: var(--surface); }\n",
+      "replace": ""
+    }
+  ],
+  "note": "Header scrolls away in the 30-row table."
+}

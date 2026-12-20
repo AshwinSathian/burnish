@@ -1,0 +1,17 @@
+{
+  "pattern": "undo.instead-of-confirm",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "button",
+    "q": "destructive"
+  },
+  "edits": [
+    {
+      "file": "public/tasks.js",
+      "find": "  document.querySelector(\"#status\").replaceChildren(bar);",
+      "replace": "  bar.style.cssText = \"position:fixed;bottom:1rem;right:1rem\";\n  document.body.append(bar);"
+    }
+  ],
+  "note": "Undo in a floating bar."
+}

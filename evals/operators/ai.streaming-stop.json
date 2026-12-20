@@ -1,0 +1,21 @@
+{
+  "pattern": "ai.streaming-stop",
+  "fixture": "tally",
+  "screen": "/assistant.html",
+  "at": {
+    "kind": "ai"
+  },
+  "edits": [
+    {
+      "file": "public/assistant.html",
+      "find": " <button class=\"btn\" id=\"stop\" type=\"button\" hidden>Stop</button>",
+      "replace": ""
+    },
+    {
+      "file": "public/assistant.html",
+      "find": "const out = document.querySelector(\"#answer\"), stop = document.querySelector(\"#stop\");",
+      "replace": "const out = document.querySelector(\"#answer\"), stop = { hidden: true, addEventListener() {} };"
+    }
+  ],
+  "note": "No way to stop an answer while it streams."
+}

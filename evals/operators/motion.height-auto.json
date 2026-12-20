@@ -1,0 +1,17 @@
+{
+  "pattern": "motion.height-auto",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "disclosure",
+    "sel": "details"
+  },
+  "edits": [
+    {
+      "file": "public/app.css",
+      "find": "details.more::details-content { height: 0; overflow: clip; transition: height var(--dur-2) var(--ease-out), content-visibility var(--dur-2) allow-discrete; }\ndetails.more[open]::details-content { height: auto; }\n",
+      "replace": ""
+    }
+  ],
+  "note": "Disclosure snaps open."
+}

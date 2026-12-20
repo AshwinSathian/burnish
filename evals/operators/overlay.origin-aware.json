@@ -1,0 +1,16 @@
+{
+  "pattern": "overlay.origin-aware",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "menu"
+  },
+  "edits": [
+    {
+      "file": "public/app.css",
+      "find": "\n  transform-origin: top right; transition",
+      "replace": "\n  transition"
+    }
+  ],
+  "note": "Menu scales from its centre, away from the trigger."
+}

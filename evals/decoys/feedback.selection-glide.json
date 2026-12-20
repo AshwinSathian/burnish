@@ -1,0 +1,21 @@
+{
+  "pattern": "feedback.selection-glide",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "tabs"
+  },
+  "edits": [
+    {
+      "file": "public/tasks.js",
+      "find": "  pill.style.transform = `translateX(${tab.offsetLeft}px)`;",
+      "replace": "  pill.style.left = `${tab.offsetLeft}px`;"
+    },
+    {
+      "file": "public/app.css",
+      "find": "transition: transform var(--dur-2) var(--ease-out), width var(--dur-2) var(--ease-out); }",
+      "replace": "transition: left var(--dur-2) var(--ease-out), width var(--dur-2) var(--ease-out); }"
+    }
+  ],
+  "note": "Indicator moved with left."
+}

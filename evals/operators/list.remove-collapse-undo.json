@@ -1,0 +1,17 @@
+{
+  "pattern": "list.remove-collapse-undo",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "list",
+    "sel": "#tasks"
+  },
+  "edits": [
+    {
+      "file": "public/tasks.js",
+      "find": "  li.style.height = `${li.offsetHeight}px`;\n  requestAnimationFrame(() => li.classList.add(\"leaving\"));\n  setTimeout(() => { render(); offerUndo(t); }, 200);",
+      "replace": "  render(); offerUndo(t);"
+    }
+  ],
+  "note": "Removed rows vanish and the list jumps."
+}

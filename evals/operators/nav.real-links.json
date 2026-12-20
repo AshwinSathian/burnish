@@ -1,0 +1,16 @@
+{
+  "pattern": "nav.real-links",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "nav"
+  },
+  "edits": [
+    {
+      "file": "public/index.html",
+      "find": "    <a href=\"/index.html\">Tasks</a>\n    <a href=\"/projects.html\">Projects</a>\n    <a href=\"/settings.html\">Settings</a>\n    <a href=\"/assistant.html\">Assistant</a>",
+      "replace": "    <button class=\"btn\" onclick=\"location.href='/index.html'\">Tasks</button>\n    <button class=\"btn\" onclick=\"location.href='/projects.html'\">Projects</button>\n    <button class=\"btn\" onclick=\"location.href='/settings.html'\">Settings</button>\n    <button class=\"btn\" onclick=\"location.href='/assistant.html'\">Assistant</button>"
+    }
+  ],
+  "note": "Navigation items are buttons with click handlers."
+}

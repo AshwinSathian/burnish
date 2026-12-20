@@ -1,0 +1,17 @@
+{
+  "pattern": "form.validation-timing",
+  "fixture": "tally",
+  "screen": "/settings.html",
+  "at": {
+    "kind": "form",
+    "sel": "#account"
+  },
+  "edits": [
+    {
+      "file": "public/settings.js",
+      "find": "  input.addEventListener(\"blur\", () => check(input));\n",
+      "replace": ""
+    }
+  ],
+  "note": "Errors appear only on submit."
+}

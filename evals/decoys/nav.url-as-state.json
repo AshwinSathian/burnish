@@ -1,0 +1,16 @@
+{
+  "pattern": "nav.url-as-state",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "tabs"
+  },
+  "edits": [
+    {
+      "file": "public/tasks.js",
+      "find": "history.pushState(null, \"\", `?filter=${filter}`);",
+      "replace": "history.replaceState(null, \"\", `?filter=${filter}`);"
+    }
+  ],
+  "note": "replaceState."
+}

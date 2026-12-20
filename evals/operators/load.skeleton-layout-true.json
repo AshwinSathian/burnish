@@ -1,0 +1,17 @@
+{
+  "pattern": "load.skeleton-layout-true",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "async",
+    "q": "load"
+  },
+  "edits": [
+    {
+      "file": "public/index.html",
+      "find": "<ul class=\"list skeleton\" id=\"tasks\" aria-busy=\"true\">\n      <li><span class=\"bar\"></span></li><li><span class=\"bar\"></span></li><li><span class=\"bar\"></span></li><li><span class=\"bar\"></span></li>\n    </ul>",
+      "replace": "<ul class=\"list\" id=\"tasks\"><li>Loading…</li></ul>"
+    }
+  ],
+  "note": "Loading shows one line of text, then the list pushes the page down."
+}

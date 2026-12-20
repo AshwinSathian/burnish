@@ -1,0 +1,22 @@
+{
+  "pattern": "motion.height-auto",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "disclosure",
+    "sel": "details"
+  },
+  "edits": [
+    {
+      "file": "public/app.css",
+      "find": "details.more::details-content { height: 0; overflow: clip; transition: height var(--dur-2) var(--ease-out), content-visibility var(--dur-2) allow-discrete; }\ndetails.more[open]::details-content { height: auto; }\n",
+      "replace": "details.more { overflow: hidden; }\n"
+    },
+    {
+      "file": "public/tasks.js",
+      "find": "placePill();\nload();",
+      "replace": "document.querySelector(\"details.more\").addEventListener(\"toggle\", (e) => { const el = e.target; if (!el.open) return; const h = el.scrollHeight; el.animate([{ height: \"24px\" }, { height: `${h}px` }], { duration: 200, easing: \"ease-out\" }); });\nplacePill();\nload();"
+    }
+  ],
+  "note": "Height animated with the Web Animations API."
+}

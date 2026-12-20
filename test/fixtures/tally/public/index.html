@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">
+<title>Tasks · tally</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="top">
+  <span class="brand">tally</span>
+  <input id="search" type="search" placeholder="Search tasks" aria-label="Search tasks" aria-keyshortcuts="/">
+  <button class="btn" id="menu-btn" popovertarget="acct-menu" aria-haspopup="menu">Account</button>
+  <div id="acct-menu" class="menu" popover role="menu">
+    <button role="menuitem">Profile</button>
+    <button role="menuitem">Keyboard shortcuts <kbd>?</kbd></button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="side" aria-label="Main">
+    <a href="/index.html">Tasks</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/settings.html">Settings</a>
+    <a href="/assistant.html">Assistant</a>
+  </nav>
+  <main>
+    <h1>Tasks for this week, across every project you follow</h1>
+    <div class="tabs" role="tablist" aria-label="Filter">
+      <span class="pill" aria-hidden="true"></span>
+      <a role="tab" href="?filter=all" data-filter="all">All</a>
+      <a role="tab" href="?filter=open" data-filter="open">Open</a>
+      <a role="tab" href="?filter=done" data-filter="done">Done</a>
+    </div>
+    <p>Open hours: <strong class="num" id="hours" aria-live="polite">0</strong></p>
+    <form id="new-task" class="undo">
+      <label for="new-title">New task <kbd>N</kbd></label>
+      <input id="new-title" name="title" autocomplete="off" required>
+      <button class="btn primary" id="add">Add task</button>
+    </form>
+    <div id="error" role="alert"></div>
+    <ul class="list skeleton" id="tasks" aria-busy="true">
+      <li><span class="bar"></span></li><li><span class="bar"></span></li><li><span class="bar"></span></li><li><span class="bar"></span></li>
+    </ul>
+    <p id="status" class="status" role="status"></p>
+    <button class="btn" id="copy-link" data-copy>Copy link to this view</button>
+    <details class="more"><summary>Activity</summary>
+      <div class="feed">
+        <p>Ana closed "Fix invoice rounding".</p><p>Ben added "Call the venue".</p><p>Chi moved "Review onboarding copy" to Website.</p>
+        <p>Dev renamed Q3 plan.</p><p>Ana reopened "Draft the Q3 plan".</p><p>Ben archived 3 tasks.</p><p>Chi commented on Billing.</p>
+      </div>
+    </details>
+    <img src="/team.svg" alt="The team at the spring offsite" width="320" height="120">
+    <template id="empty-tpl"><div class="empty"><p>Nothing here yet. Tasks you add appear in this list.</p><button class="btn primary" data-act="focus-new">Add your first task</button></div></template>
+  </main>
+</div>
+<dialog id="keys" aria-label="Keyboard shortcuts"><h2>Keyboard shortcuts</h2><p><kbd>N</kbd> New task · <kbd>/</kbd> Search · <kbd>?</kbd> This list</p><form method="dialog"><button class="btn">Close</button></form></dialog>
+<script type="module" src="/app.js"></script>
+<script type="module" src="/tasks.js"></script>
+</body>
+</html>

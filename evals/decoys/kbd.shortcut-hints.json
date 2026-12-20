@@ -1,0 +1,16 @@
+{
+  "pattern": "kbd.shortcut-hints",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "product"
+  },
+  "edits": [
+    {
+      "file": "public/index.html",
+      "find": "<label for=\"new-title\">New task <kbd>N</kbd></label>",
+      "replace": "<label for=\"new-title\">New task</label>"
+    }
+  ],
+  "note": "Hints only in the ? dialog."
+}

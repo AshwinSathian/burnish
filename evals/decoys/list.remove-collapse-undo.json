@@ -1,0 +1,17 @@
+{
+  "pattern": "list.remove-collapse-undo",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "list",
+    "sel": "#tasks"
+  },
+  "edits": [
+    {
+      "file": "public/tasks.js",
+      "find": "  li.style.height = `${li.offsetHeight}px`;\n  requestAnimationFrame(() => li.classList.add(\"leaving\"));",
+      "replace": "  li.animate([{ opacity: 1, height: `${li.offsetHeight}px` }, { opacity: 0, height: \"0px\" }], { duration: 200, fill: \"forwards\" });"
+    }
+  ],
+  "note": "Collapse with the Web Animations API."
+}

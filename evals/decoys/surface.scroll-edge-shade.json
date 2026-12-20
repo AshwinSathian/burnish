@@ -1,0 +1,21 @@
+{
+  "pattern": "surface.scroll-edge-shade",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "header"
+  },
+  "edits": [
+    {
+      "file": "public/app.css",
+      "find": "\n  animation: edge linear both; animation-timeline: scroll(); animation-range: 0 48px; }",
+      "replace": " }\n.top.scrolled { box-shadow: 0 1px 0 var(--line); }"
+    },
+    {
+      "file": "public/app.js",
+      "find": "export const api",
+      "replace": "addEventListener(\"scroll\", () => document.querySelector(\".top\")?.classList.toggle(\"scrolled\", scrollY > 4), { passive: true });\nexport const api"
+    }
+  ],
+  "note": "Edge toggled by a scroll listener."
+}
