@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync, mkdtempSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { start, step } from "../lib/review.mjs";
+import { start, step, SCREEN_MAX } from "../lib/review.mjs";
 import { serve, scriptedAnswer } from "./helpers.mjs";
 
 const CAP = 60000;
@@ -23,7 +23,9 @@ for (const fixture of ["tally", "counter", "cabin"]) {
         sizes.push(r.text.length);
         const st = JSON.parse(readFileSync(join(out, "state.json"), "utf8"));
         if (st.step === "done") break;
-        if (st.packets?.[st.packet]) assert.ok(st.packets[st.packet].ids.length <= 25, `${st.step} packet ${st.packet} has ${st.packets[st.packet].ids.length} candidates`);
+        // full candidates at most 25 a packet; a screening packet holds one line each, at most SCREEN_MAX
+        const pk = st.packets?.[st.packet];
+        if (pk) assert.ok(pk.ids.length <= (pk.screen ? SCREEN_MAX : 25), `${st.step} packet ${st.packet} has ${pk.ids.length} ${pk.screen ? "screening lines" : "candidates"}`);
         r = await step(out, JSON.stringify(scriptedAnswer(out)));
         assert.ok(r.ok, `${st.step} refused:\n${r.text}`);
       }

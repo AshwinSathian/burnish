@@ -1,0 +1,74 @@
+// Qualifier detectors: each qualifier the inventory emits is found on its fixture instance and not on
+// a decoy that looks like it; rules/facts.json "qualifiers" names only qualifiers some code emits.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import { scan } from "../lib/scan.mjs";
+import { serve } from "./helpers.mjs";
+
+// [kind, qualifier, positives, decoys]
+const CASES = [
+  ["button", "filled", ["#btn-filled"], ["#decoy-filled"]],
+  ["button", "icon-only", ["#btn-icon-only", "#btn-theme"], ["#btn-icon-label", "#btn-filled"]],
+  ["button", "icon-label", ["#btn-icon-label"], ["#btn-icon-only", "#btn-filled"]],
+  ["button", "disabled", ["#btn-disabled", "#btn-aria-disabled"], ["#btn-filled"]],
+  ["button", "add", ["#btn-add"], ["#decoy-add"]],
+  ["button", "theme-toggle", ["#btn-theme"], ["#decoy-darken"]],
+  ["card", "interactive", ["#card-link"], ["#card-plain"]],
+  ["card", "to-detail", ["#card-link"], ["#card-plain"]],
+  ["surface", "elevated", ["#surface-raised"], ["#surface-line"]],
+  ["surface", "bordered", ["#surface-line"], ["#decoy-bordered"]],
+  ["surface", "gradient", ["#surface-gradient"], ["#surface-raised"]],
+  ["input", "password", ["#in-password"], ["#decoy-password"]],
+  ["input", "date", ["#in-date"], ["#decoy-password"]],
+  ["input", "textarea", ["#in-textarea"], ["#decoy-password"]],
+  ["input", "slider", ["#in-slider", "#in-aria-slider"], ["#in-date"]],
+  ["input", "address", ["#in-address", "#in-postcode"], ["#decoy-address"]],
+  ["form", "long", ["#form-long", "#form-fields"], ["#decoy-long"]],
+  ["form", "sign-in", ["#form-signin"], ["#decoy-signin", "#form-fields"]],
+  ["form", "settings", ["#form-settings"], ["#decoy-settings"]],
+  ["form", "multi-step", ["#form-steps", "#form-fieldsets"], ["#decoy-steps"]],
+  ["list", "reorderable", ["#list-reorder", "#list-handles"], ["#decoy-reorder"]],
+  ["list", "selectable", ["#list-select", "#list-aria-select"], ["#decoy-select"]],
+  ["list", "feed", ["#list-feed", "#list-feed-long"], ["#decoy-feed"]],
+  ["table", "sortable", ["#table-sort", "#table-sort-btn"], ["#table-group"]],
+  ["table", "long", ["#table-long"], ["#table-sort"]],
+  ["table", "grouped", ["#table-group", "#table-group-span"], ["#decoy-table"]],
+  ["nav", "breadcrumbs", ["#nav-crumbs", "#nav-trail"], ["#decoy-crumbs"]],
+  ["scroller", "carousel", ["#scroller-carousel"], ["#decoy-carousel"]],
+  ["sheet", "drawer", ["#sheet-drawer"], ["#decoy-drawer"]],
+  ["menu", "nested", ["#menu-nested"], ["#decoy-menu"]],
+  ["text", "badge", ["#text-badge"], ["#decoy-badge"]],
+  ["text", "caps-label", ["#text-caps"], ["#decoy-caps"]],
+  ["number", "kpi", ["#num-kpi"], ["#decoy-kpi"]],
+];
+const PRODUCT = ["viewport-mobile", "dynamic-background", "page-header", "route-mpa", "settings"];
+
+test("each qualifier is found on its instance and not on its decoy", { timeout: 60000 }, async () => {
+  const srv = await serve("kinds");
+  try {
+    const ev = await scan({ urls: [`${srv.url}/qualifiers.html`], states: false });
+    assert.equal(ev.screens.length, 1, `page scanned: ${ev.log.join("; ")}`);
+    const got = ev.instances.map((i) => `${[i.kind, ...i.qualifiers].join(".")} ${i.sel}`).join("\n");
+    const has = (kind, q, sel) => ev.instances.some((i) => i.kind === kind && i.sel === sel && i.qualifiers.includes(q));
+    const missing = [], misread = [];
+    for (const [kind, q, pos, dec] of CASES) {
+      for (const sel of pos) if (!has(kind, q, sel)) missing.push(`${kind}.${q} ${sel}`);
+      for (const sel of dec) if (has(kind, q, sel)) misread.push(`${kind}.${q} ${sel}`);
+    }
+    assert.deepEqual(missing, [], `qualifiers not found; inventory gave:\n${got}`);
+    assert.deepEqual(misread, [], `decoys given the qualifier; inventory gave:\n${got}`);
+    assert.deepEqual(PRODUCT.filter((q) => !ev.s0.qualifiers.includes(q)), [], `product qualifiers: ${ev.s0.qualifiers.join(", ")}`);
+
+    const plain = await scan({ urls: [`${srv.url}/qualifiers-plain.html`], states: false });
+    assert.deepEqual(PRODUCT.filter((q) => plain.s0.qualifiers.includes(q)), [], "the plain page earns none of the product qualifiers");
+  } finally { await srv.close(); }
+});
+
+test("every listed qualifier is emitted somewhere in code", () => {
+  const listed = JSON.parse(readFileSync(new URL("../rules/facts.json", import.meta.url), "utf8")).qualifiers;
+  const lib = new URL("../lib/", import.meta.url);
+  const code = [readFileSync(new URL("../scripts/inventory.js", import.meta.url), "utf8"), ...readdirSync(lib).filter((f) => f.endsWith(".mjs")).map((f) => readFileSync(new URL(f, lib), "utf8"))].join("\n");
+  assert.deepEqual(listed.filter((q) => !code.includes(`"${q}"`) && !code.includes(`'${q}'`)), [], "qualifiers in rules/facts.json that no detector emits");
+  assert.deepEqual(listed, [...listed].sort(), "the list is sorted");
+});

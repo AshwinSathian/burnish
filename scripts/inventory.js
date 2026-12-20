@@ -25,6 +25,25 @@
     out.push({ kind, qualifiers, sel: selOf(el), name: nameOf(el), box: [r.x, r.y + scrollY, r.width, r.height].map(Math.round), facts });
   };
 
+  // Qualifier helpers. A colour is see-through when it is transparent or has zero alpha.
+  const clear = (c) => !c || c === "transparent" || /rgba?\([^)]*[,/]\s*0(\.0+)?\s*\)$/.test(c);
+  const bgBehind = (el) => { for (let n = el; n; n = n.parentElement) { const c = cs(n).backgroundColor; if (!clear(c)) return c; } return "rgb(255, 255, 255)"; };
+  // Relative luminance (WCAG) of an rgb() colour; two fills are distinct when their contrast is 1.5:1 or more.
+  const lum = (c) => { const [r, g, b] = (String(c).match(/[\d.]+/g) || [255, 255, 255]).slice(0, 3).map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const distinct = (a, b) => { if (!/^rgb/.test(a) || !/^rgb/.test(b)) return a !== b;
+    const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05) >= 1.5; };
+  const bodyPx = parseFloat(cs(document.body).fontSize) || 16;
+  const textOf = (el) => flat(el.innerText ?? el.textContent ?? "", 200);
+  const sameOriginPage = (a) => { try { const u = new URL(a.href); return u.origin === location.origin && (u.pathname !== location.pathname || u.search !== location.search); } catch { return false; } };
+  const surfaceQ = (el) => {
+    const s = cs(el), q = [];
+    if (parseFloat(s.borderTopWidth) > 0 && s.borderTopStyle !== "none" && !clear(s.borderTopColor)) q.push("bordered");
+    if (s.boxShadow !== "none") q.push("elevated");
+    if (/gradient\(/.test(s.backgroundImage)) q.push("gradient");
+    return q;
+  };
+  const ICON = "svg, img, i[class], [class*=icon i], [data-icon]";
+
   // ---- CSS census, from the CSSOM (same-origin sheets) ----
   const rules = [];
   const walk = (list, media) => { for (const r of list) {
@@ -84,6 +103,19 @@
   if (keyshortcuts) productQ.push("shortcut");
   // A page that marks a finished goal (a booking confirmed, an order placed) is a milestone.
   if ([...document.querySelectorAll("h1, [role=status]")].some((h) => shown(h) && /\b(confirmed|you('|\u2019)re (all )?set|booked|order placed|all done|thank you)\b/i.test(h.innerText))) productQ.push("milestone");
+  // viewport-mobile: a device-width viewport and a width media query that adapts the layout
+  if (/width\s*=\s*device-width/.test(document.querySelector('meta[name="viewport"]')?.content || "") && rules.some((r) => r.media.some((m) => /(max|min)-width/.test(m)))) productQ.push("viewport-mobile");
+  // dynamic-background: three or more distinct background colours set in inline styles (label colours)
+  if (new Set([...document.querySelectorAll("[style]")].map((e) => e.style.backgroundColor).filter(Boolean)).size > 2) productQ.push("dynamic-background");
+  // page-header: the h1 shares a compact header region with a page action
+  const h1 = [...document.querySelectorAll("h1")].find(shown);
+  for (let n = h1?.parentElement, up = 0; n && up < 3 && !n.matches("body, main"); n = n.parentElement, up++) {
+    if (n.getBoundingClientRect().height <= 240 && n.querySelector("button, [role=button], a[class*=btn i], a[class*=button i]")) { productQ.push("page-header"); break; }
+  }
+  // route-mpa: links to other same-origin pages and no client router's root in the DOM
+  const SPA = "#__next, #__nuxt, #___gatsby, [ng-version], [data-v-app], [data-reactroot], [data-sveltekit-preload-data], [data-turbo], #root:not(:empty), #app:not(:empty)";
+  if ([...document.querySelectorAll("a[href]")].some(sameOriginPage) && !document.querySelector(SPA)) productQ.push("route-mpa");
+  if (/\b(settings|preferences)\b/i.test(document.title) || [...document.querySelectorAll("a[href], h1")].some((a) => /^\s*(settings|preferences)\s*$/i.test(a.innerText) || /\/(settings|preferences)\b/i.test(a.getAttribute("href") || ""))) productQ.push("settings");
   const census = {
     durations: Object.fromEntries([...durations].sort((a, b) => b[1] - a[1]).slice(0, 12)),
     easings: Object.fromEntries([...easings].sort((a, b) => b[1] - a[1]).slice(0, 8)),
@@ -123,6 +155,15 @@
     if (el.form && (el.type === "submit" || el.getAttribute("type") === null && el.tagName === "BUTTON")) q.push("submit");
     if (/\b(primary|cta)\b/i.test(el.className) || /^(book|reserve|get started|sign up|start|subscribe|join|try)\b/i.test(name)) q.push("cta");
     if ((el.hasAttribute("aria-pressed") || /heart|like|fav/i.test(el.className)) && /\b(like|favou?rite|heart|save|star)\b/i.test(name + " " + el.className)) q.push("like");
+    // filled: an opaque face that differs from what sits behind it; a link-styled button has none.
+    const bs = cs(el);
+    if (!clear(bs.backgroundColor) && distinct(bs.backgroundColor, bgBehind(el.parentElement)) && !/underline/.test(bs.textDecorationLine)) q.push("filled");
+    const visible = (el.tagName === "INPUT" ? el.value : el.innerText || "").trim(), icon = el.querySelector(ICON);
+    if (icon && !visible && name) q.push("icon-only");
+    else if (icon && visible) q.push("icon-label");
+    if (el.disabled || el.getAttribute("aria-disabled") === "true") q.push("disabled");
+    if (/^(\+|add|new|create)\b/i.test(name.trim()) || name.trim() === "+") q.push("add");
+    if (/\btheme\b|\b(dark|light)\s*(mode|theme)\b/i.test(`${name} ${el.getAttribute("title") || ""} ${el.id}`)) q.push("theme-toggle");
     add("button", el, q, { press_feedback: pressFeedback(el), transition: transition(el), shortcut: el.hasAttribute("aria-keyshortcuts") || el.hasAttribute("accesskey"), count_in_container: 1 });
     if (list) seenRow.set(`${selOf(list)}|${first}`, out[out.length - 1]);
   }
@@ -131,7 +172,7 @@
 
   const PURPOSE = [[/e-?mail/i, "email"], [/(full|first|last|given|family)?\s*name\b/i, "name"], [/phone|tel\b|mobile/i, "tel"], [/password/i, "current-password"], [/address|street/i, "street-address"], [/postal|zip/i, "postal-code"], [/\b(one.?time|otp|verification|2fa|auth).*code|\bcode\b/i, "one-time-code"], [/card number|cc-?num/i, "cc-number"]];
   const labelOf = (el) => flat([el.labels?.[0]?.innerText, el.getAttribute("aria-label"), el.name, el.id, el.placeholder, el.type].filter(Boolean).join(" "), 120);
-  for (const el of document.querySelectorAll("input, select, textarea")) {
+  for (const el of document.querySelectorAll("input, select, textarea, [role=slider]")) {
     if (["hidden", "button", "submit", "reset", "image"].includes(el.type) || !shown(el)) continue;
     if (el.type === "search" || el.closest("[role=search]")) { add("search", el, [], {}); continue; }
     const label = labelOf(el), purpose = PURPOSE.find(([re]) => re.test(label));
@@ -140,6 +181,12 @@
     const ac = (el.getAttribute("autocomplete") || "").trim();
     const isCode = purpose?.[1] === "one-time-code" || /one-time-code/.test(ac);
     if (isCode) q.push("code");
+    if (el.type === "password") q.push("password");
+    if (["date", "datetime-local", "month", "time", "week"].includes(el.type)) q.push("date");
+    if (el.tagName === "TEXTAREA") q.push("textarea");
+    if (el.type === "range" || el.getAttribute("role") === "slider") q.push("slider");
+    // "Email address" and "web address" are not postal addresses.
+    if (/street-address|address-line|postal-code/.test(ac) || (/address|post\s?code|\bzip\b/i.test(label) && !/e-?mail|web|url|ip\b/i.test(label) && el.type !== "email")) q.push("address");
     const facts = { autocomplete_missing: purpose && !["checkbox", "radio"].includes(el.type) && (!ac || ac === "on") && !(purpose[1] === "name" && /search|task|title|project/i.test(label)) ? 1 : 0 };
     if (isCode) facts.otp_ready = /one-time-code/.test(ac) && el.inputMode === "numeric";
     add("input", el, q, facts);
@@ -149,7 +196,19 @@
     if (!fields.length || !shown(el) || el.getAttribute("role") === "search" || fields.every((f) => f.type === "search")) continue;
     const submit = [...el.elements].find((x) => x.type === "submit");
     const required = fields.filter((f) => f.required || f.getAttribute("aria-required") === "true");
-    add("form", el, submit ? ["submit"] : [], { disabled_until_valid: !!submit && submit.disabled && required.some((f) => !f.value), required: required.length });
+    const q = submit ? ["submit"] : [], vis = fields.filter(shown), pw = vis.filter((f) => f.type === "password");
+    if (vis.length >= 6) q.push("long");
+    const signIn = pw.length === 1 && vis.length <= 3 && !/new-password/.test(pw[0].getAttribute("autocomplete") || "");
+    if (signIn) q.push("sign-in");
+    // settings: the form, its region or the page is named Settings, Preferences or (My) Account.
+    const region = el.closest("section, [role=region], article, main");
+    const names = [document.title, document.querySelector("h1")?.innerText, el.getAttribute("aria-label"), el.querySelector("legend, h2, h3")?.innerText, region?.querySelector("h1, h2, h3")?.innerText];
+    if (!signIn && names.some((t) => /\b(settings|preferences)\b|^\s*(my |your )?account( settings| details)?\s*$/i.test(t || ""))) q.push("settings");
+    // multi-step: a stepper, "Step n of m", or fieldsets shown one at a time with a Next control.
+    const sets = [...el.querySelectorAll("fieldset")];
+    if (el.querySelector("[aria-current=step], .stepper, [class*=stepper i]") || /\bstep \d+ (of|\/) \d+\b/i.test(`${textOf(el)} ${el.previousElementSibling ? textOf(el.previousElementSibling) : ""}`)
+      || (sets.length >= 2 && sets.some((f) => !shown(f)) && [...el.querySelectorAll("button, [role=button]")].some((b) => /^(next|continue)\b/i.test(nameOf(b))))) q.push("multi-step");
+    add("form", el, q, { disabled_until_valid: !!submit && submit.disabled && required.some((f) => !f.value), required: required.length });
   }
   for (const el of document.querySelectorAll('[role=tablist]')) {
     const tabs = el.querySelectorAll("[role=tab]");
@@ -158,7 +217,12 @@
   for (const el of document.querySelectorAll("nav, [role=navigation]")) {
     const items = [...el.querySelectorAll("a, button, [role=link], [role=menuitem], [role=tab]")].filter(shown);
     if (!items.length) continue;
-    add("nav", el, items.length >= 3 ? ["list", "item"] : ["item"], { is_anchor: items.every((a) => a.tagName === "A" && a.hasAttribute("href")), count_in_container: items.length });
+    const q = items.length >= 3 ? ["list", "item"] : ["item"];
+    // breadcrumbs: named so, or an ordered trail of links ending at the current page.
+    const trail = el.querySelector("ol"), lastLi = trail && [...trail.children].pop();
+    if (/breadcrumb/i.test(`${el.getAttribute("aria-label") || ""} ${el.className} ${el.id}`)
+      || (trail && trail.children.length >= 2 && lastLi?.matches("[aria-current=page], :has(> [aria-current=page])") && trail.querySelector("li:not(:last-child) a[href]"))) q.push("breadcrumbs");
+    add("nav", el, q, { is_anchor: items.every((a) => a.tagName === "A" && a.hasAttribute("href")), count_in_container: items.length });
   }
   const header = document.querySelector("header, [role=banner]") || sticky[0];
   if (header && shown(header)) { const st = /sticky|fixed/.test(cs(header).position); add("header", header, st ? ["sticky"] : [], { sticky: st }); }
@@ -166,6 +230,22 @@
   for (const el of document.querySelectorAll("h1, h2, h3, [role=heading]")) if (shown(el) && heads++ < 8) add("heading", el, [], { balanced: /balance|pretty/.test(cs(el).textWrap || cs(el).textWrapStyle || "") });
   const paras = [...document.querySelectorAll("p")].filter((p) => shown(p) && p.innerText.length >= 80);
   if (paras.length) add("text", paras[0], [], { balanced: /pretty|balance/.test(cs(paras[0]).textWrap || cs(paras[0]).textWrapStyle || ""), count_in_container: paras.length });
+  // badge: a short pill with its own fill, set inline among other content. caps-label: small
+  // uppercase text with opened tracking. Controls are left to their own kinds; one per class.
+  const textQ = new Map(), textSeen = new Set();
+  for (const el of els) {
+    if (textQ.size >= 6 || el.closest("button, a, [role=button], label, select, option, th") || el.matches("svg, svg *, img, input, textarea") || !shown(el)) continue;
+    const t = el.textContent.trim();
+    if (!t || t.length > 40 || [...el.children].some((c) => !c.matches(ICON)) || ![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
+    const s = cs(el), r = el.getBoundingClientRect(), q = [];
+    const rad = /%/.test(s.borderTopLeftRadius) ? parseFloat(s.borderTopLeftRadius) / 100 * r.width : parseFloat(s.borderTopLeftRadius);
+    const inline = el.parentElement && textOf(el.parentElement).length > t.length;
+    if (t.length <= 24 && r.height <= 32 && rad >= r.height / 3 && !clear(s.backgroundColor) && s.backgroundColor !== bgBehind(el.parentElement) && inline) q.push("badge");
+    if ((s.textTransform === "uppercase" || (t === t.toUpperCase() && (t.match(/[A-Z]/g) || []).length >= 3)) && parseFloat(s.letterSpacing) > 0 && parseFloat(s.fontSize) <= bodyPx) q.push("caps-label");
+    const k = `${el.tagName}.${el.className}|${q.join(".")}`;
+    if (q.length && !textSeen.has(k)) { textSeen.add(k); textQ.set(el, q); }
+  }
+  for (const [el, q] of textQ) add("text", el, q, {});
   const tnum = (el) => /tabular-nums/.test(cs(el).fontVariantNumeric) || /["']tnum["'](?!\s+(0|off))/.test(cs(el).fontFeatureSettings);
   const NUM = /^[-+]?[$€£¥]?\s?\d[\d,.:]*\s?(%|h|ms|s|k|m)?$/i;
   let nums = 0;
@@ -176,7 +256,10 @@
     if (l) { if (numLists.has(l)) continue; numLists.add(l); }
     const live = !!el.closest("[aria-live]:not([aria-live=off]), [role=status], output");
     nums++;
-    add("number", el, live ? ["live"] : [], { tabular: tnum(el), live });
+    // kpi: a figure at least 1.5 times body size with a short label beside it.
+    const label = el.parentElement ? textOf(el.parentElement).replace(el.textContent.trim(), "").trim() : "";
+    const kpi = parseFloat(cs(el).fontSize) >= bodyPx * 1.5 && label.length >= 2 && label.length <= 60;
+    add("number", el, [...(live ? ["live"] : []), ...(kpi ? ["kpi"] : [])], { tabular: tnum(el), live });
   }
   let icons = 0;
   for (const el of document.querySelectorAll("svg, img, [class*=icon]")) { const r = el.getBoundingClientRect(); if (r.width >= 8 && r.height >= 8 && r.width <= 32 && r.height <= 32 && icons++ < 1) add("icon", el, [], { count_in_container: 1 }); }
@@ -186,23 +269,51 @@
     add("image", el, /VIDEO|IFRAME/.test(el.tagName) ? ["embed"] : [], { reserved_space: (el.hasAttribute("width") && el.hasAttribute("height")) || (ar && ar !== "auto") });
   }
   const cards = new Map();
+  const flatSeen = new Set();
   for (const el of els) {
     const s = cs(el); if (s.borderTopLeftRadius === "0px" || (s.boxShadow === "none" && s.borderTopWidth === "0px") || !el.parentElement || !shown(el)) continue;
     if (el.matches("button, input, a, li, ul, ol, table, dialog, [role=menu], [popover], header, nav, form, details, .tabs, [role=tablist]") || el.querySelectorAll("*").length < 3) continue;
     const sibs = [...el.parentElement.children].filter((c) => c.className === el.className);
     // A card repeats; a panel holding a table is a section. The first card of a group stands for it.
-    if (sibs.length >= 2 && el.querySelector("h2, h3, h4, strong") && !el.querySelector("table")) { if (!cards.has(el.parentElement)) cards.set(el.parentElement, el); } else if (s.boxShadow !== "none" && !cards.has(el)) add("surface", el, [], {});
+    if (sibs.length >= 2 && el.querySelector("h2, h3, h4, strong") && !el.querySelector("table")) { if (!cards.has(el.parentElement)) cards.set(el.parentElement, el); } else if (!cards.has(el)) {
+      // A raised panel is a surface; of flat bordered panels, one per class stands for the rest.
+      const q = surfaceQ(el);
+      if (q.includes("elevated") || (q.includes("bordered") && !flatSeen.has(el.className) && flatSeen.add(el.className))) add("surface", el, q, {});
+    }
   }
-  for (const el of cards.values()) add("card", el, [], { count_in_container: el.parentElement.children.length });
-  for (const el of document.querySelectorAll("ul, ol, [role=list]")) {
-    if (el.closest("nav, [role=menu], [role=tablist]") || el.parentElement?.closest("ul, ol")) continue;
-    const items = [...el.children].filter((c) => /LI/.test(c.tagName) || c.getAttribute("role") === "listitem");
+  for (const el of cards.values()) {
+    const q = [], r = el.getBoundingClientRect(), s = cs(el);
+    // interactive: the card is one click target (wrapped in a link, a button role, a handler, a pointer
+    // cursor, or a link stretched over its whole area); a button inside it does not count.
+    if (el.closest("a[href]") || el.matches("[role=button], [role=link], [onclick]") || typeof el.onclick === "function" || s.cursor === "pointer"
+      || [...el.querySelectorAll("a[href]")].some((a) => { const b = a.getBoundingClientRect(); return b.width * b.height >= r.width * r.height * 0.9; })) q.push("interactive");
+    if ([el.closest("a[href]"), ...el.querySelectorAll("a[href]")].some((a) => a && sameOriginPage(a))) q.push("to-detail");
+    add("card", el, q, { count_in_container: el.parentElement.children.length });
+  }
+  // gradient fills large enough to be a background (heroes, glows), when no surface above holds them
+  let grads = 0;
+  for (const el of els) {
+    if (grads >= 3 || !/gradient\(/.test(cs(el).backgroundImage) || out.some((i) => i.sel === selOf(el))) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width >= 200 && r.height >= 100 && shown(el)) { grads++; add("surface", el, surfaceQ(el), {}); }
+  }
+  for (const el of document.querySelectorAll("ul, ol, [role=list], [role=feed]")) {
+    if (el.closest("nav, [role=menu], [role=tablist]") || el.parentElement?.closest("ul, ol, [role=feed]")) continue;
+    const items = [...el.children].filter((c) => /LI|ARTICLE/.test(c.tagName) || /listitem|article/.test(c.getAttribute("role")));
     if (items.length < 2 && !el.id) continue;
     const q = [];
     if (items.some((i) => [...i.querySelectorAll("button, [role=button]")].some(destructive))) q.push("removable");
     const scope = el.closest("main") || document.body;
     if (filtered(scope)) q.push("filtered");
     if ([...scope.querySelectorAll("a, button")].some((b) => /^(next|older|previous|load more|page \d+)$/i.test(nameOf(b)))) q.push("paged");
+    // reorderable: draggable rows or drag handles; a link's default draggability does not count.
+    if (items.some((i) => i.getAttribute("draggable") === "true" || i.querySelector("[draggable=true], [aria-roledescription*=drag i], [aria-roledescription*=sortable i], [aria-label*=drag i], [aria-label*=reorder i], [class*=drag-handle i], [data-drag-handle]"))) q.push("reorderable");
+    // selectable: a multi-select list, or a checkbox per row with a select-all beside it. Checkboxes
+    // alone mark done-state in a to-do list and are not a selection.
+    const boxed = items.filter((i) => i.querySelector("input[type=checkbox], [role=checkbox]")).length;
+    const selectAll = [...(el.parentElement || el).querySelectorAll("input[type=checkbox], [role=checkbox]")].some((c) => !items.some((i) => i.contains(c)) && /select all|all rows|all items/i.test(labelOf(c) + " " + (c.getAttribute("aria-label") || "")));
+    if (el.getAttribute("aria-multiselectable") === "true" || items.some((i) => i.hasAttribute("aria-selected")) || (boxed >= 2 && selectAll)) q.push("selectable");
+    if (el.getAttribute("role") === "feed" || (items.length >= 10 && items.filter((i) => i.matches("article, [role=article]") || i.querySelector("article, time")).length >= items.length * 0.8)) q.push("feed");
     add("list", el, q, { count_in_container: items.length });
   }
   for (const el of document.querySelectorAll("table")) {
@@ -214,13 +325,26 @@
     if (rows >= 15) f.frozen_header = !!th && [th, th.parentElement, th.closest("thead")].some((x) => x && /sticky|fixed/.test(cs(x).position) && cs(x).top !== "auto");
     const n = el.querySelector("tbody td.num, tbody td[data-type=number]") || [...el.querySelectorAll("tbody td")].find((td) => NUM.test(td.textContent.trim()));
     if (n) f.tabular = tnum(n);
-    add("table", el, filtered(el.closest("main") || document.body) ? ["filtered"] : [], f);
+    const q = filtered(el.closest("main") || document.body) ? ["filtered"] : [];
+    if (el.querySelector("th[aria-sort], th button, th [role=button]")) q.push("sortable");
+    const bodyRows = [...el.tBodies].reduce((n, b) => n + b.rows.length, 0);
+    if (bodyRows >= 25) q.push("long");
+    // grouped: row-group headers, or two or more body rows with one cell spanning every column
+    const cols = Math.max(...[...el.rows].map((r) => [...r.cells].reduce((n, c) => n + c.colSpan, 0)));
+    if (el.querySelector("th[scope=rowgroup]") || [...el.tBodies].flatMap((b) => [...b.rows]).filter((r) => r.cells.length === 1 && cols >= 2 && r.cells[0].colSpan >= cols).length >= 2) q.push("grouped");
+    add("table", el, q, f);
   }
   for (const el of document.querySelectorAll("canvas, svg[role=img], [class*=chart]")) { const r = el.getBoundingClientRect(); if (r.width > 120 && r.height > 80) { add("chart", el, [], {}); break; } }
   for (const el of els) {
     if (el === document.body) continue;
     const s = cs(el);
-    if (!/auto|scroll/.test(s.overflowY) || el.matches("textarea, select")) continue;
+    if (el.matches("textarea, select")) continue;
+    // carousel: a horizontal scroller that snaps, or that holds three or more same-width items
+    if (/auto|scroll/.test(s.overflowX) && el.scrollWidth > el.clientWidth + 4) {
+      const kids = [...el.children].filter(shown), w = kids.map((k) => Math.round(k.getBoundingClientRect().width));
+      if (/x|both|inline/.test(s.scrollSnapType) || (kids.length >= 3 && w.every((x) => Math.abs(x - w[0]) <= 1))) { add("scroller", el, ["carousel"], { contained: /contain|none/.test(s.overscrollBehaviorX) }); continue; }
+    }
+    if (!/auto|scroll/.test(s.overflowY)) continue;
     if (el.scrollHeight <= el.clientHeight + 4 && s.maxHeight === "none") continue;
     add("scroller", el, ["inner"], { contained: /contain|none/.test(s.overscrollBehaviorY) });
   }
@@ -228,12 +352,15 @@
   for (const el of document.querySelectorAll("details, [aria-expanded][aria-controls]:not([aria-haspopup])")) if (shown(el)) add("disclosure", el, [], { height_animated_css: heightCss });
   for (const el of document.querySelectorAll('[aria-current=step], .stepper, [class*=steps]')) { add("stepper", el, [], {}); break; }
   for (const el of document.querySelectorAll("progress, meter, [role=progressbar], [role=meter]")) if (shown(el)) add("progress", el, [], {});
-  for (const el of document.querySelectorAll("[role=menu], [popover][role=menu]")) add("menu", el, [], { trigger: (document.querySelector(`[popovertarget="${el.id}"], [aria-controls="${el.id}"]`) && selOf(document.querySelector(`[popovertarget="${el.id}"], [aria-controls="${el.id}"]`))) || null });
+  for (const el of document.querySelectorAll("[role=menu], [popover][role=menu]")) add("menu", el, el.querySelector("[aria-haspopup]:not([aria-haspopup=false]), [role=menu]") ? ["nested"] : [], { trigger: (document.querySelector(`[popovertarget="${el.id}"], [aria-controls="${el.id}"]`) && selOf(document.querySelector(`[popovertarget="${el.id}"], [aria-controls="${el.id}"]`))) || null });
   for (const el of document.querySelectorAll("[popover]:not([role=menu]):not([role=tooltip]):not([popover=hint])")) add("popover", el, [], { trigger: document.querySelector(`[popovertarget="${el.id}"]`) ? selOf(document.querySelector(`[popovertarget="${el.id}"]`)) : null });
   for (const el of document.querySelectorAll("[role=tooltip], [popover=hint]")) { add("tooltip", el, [], {}); break; }
   for (const el of document.querySelectorAll("dialog, [role=dialog], [role=alertdialog]")) {
-    const s = cs(el), sheet = /drawer|sheet/i.test(el.className) || (s.position === "fixed" && (s.bottom === "0px" || s.right === "0px") && s.top !== "0px");
-    add(sheet ? "sheet" : "dialog", el, [], {});
+    const s = cs(el), r = el.getBoundingClientRect();
+    // drawer: pinned to the left or right edge and the full viewport height
+    const drawer = /drawer/i.test(el.className) || (shown(el) && /fixed/.test(s.position) && r.height >= innerHeight * 0.95 && (r.left <= 1 || r.right >= innerWidth - 1) && r.width <= innerWidth * 0.8);
+    const sheet = drawer || /sheet/i.test(el.className) || (s.position === "fixed" && (s.bottom === "0px" || s.right === "0px") && s.top !== "0px");
+    add(sheet ? "sheet" : "dialog", el, drawer ? ["drawer"] : [], {});
   }
   let toasts = 0;
   for (const el of document.querySelectorAll("[role=status], [role=alert], [aria-live]:not([aria-live=off]), output")) {

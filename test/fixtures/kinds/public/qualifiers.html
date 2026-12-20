@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Qualifiers</title>
+<style>
+body{font:16px system-ui;margin:2rem;background:#fff}
+.fill{background:#1d4ed8;color:#fff;border:0;padding:6px 12px}
+.linkish{background:transparent;border:0;color:#1d4ed8;text-decoration:underline}
+.cards{display:flex;gap:8px}
+.card{border:1px solid #ccc;border-radius:8px;padding:8px;width:160px}
+.tile{border:1px solid #ccc;border-radius:8px;padding:8px;width:160px}
+.panel-raised{border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.3);padding:8px}
+.panel-line{border:1px solid #ddd;border-radius:8px;padding:8px}
+.panel-clear{border:1px solid transparent;border-radius:8px;box-shadow:0 1px 2px #0003;padding:8px}
+.hero{background-image:linear-gradient(90deg,#eef,#fee);width:400px;height:120px}
+.hero-flat{background:#eef;width:400px;height:120px}
+.row{display:flex;overflow-x:auto;width:300px;scroll-snap-type:x mandatory}
+.row > div{flex:0 0 140px;height:60px;scroll-snap-align:start;background:#eee;margin-right:4px}
+.wide{overflow-x:auto;width:300px}
+.wide table{width:600px}
+.side{position:fixed;top:0;right:0;width:280px;height:100vh;background:#fff;box-shadow:0 0 8px #0004}
+.bottom{position:fixed;left:0;right:0;bottom:0;height:200px;background:#fff}
+.pill{background:#dcfce7;color:#166534;border-radius:999px;padding:0 8px;font-size:12px;line-height:20px}
+.square-tag{background:#dcfce7;padding:0 8px;font-size:12px}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+.shout{text-transform:uppercase;font-size:12px}
+.big{font-size:32px}
+</style></head>
+<body><main>
+<div id="page-head"><h1>Library desk</h1><button id="btn-page-action" type="button">Export</button></div>
+
+<!-- button -->
+<button id="btn-filled" class="fill" type="button">Save draft</button>
+<button id="decoy-filled" class="linkish" type="button">Show more</button>
+<button id="btn-icon-only" type="button" aria-label="Close"><svg width="16" height="16" aria-hidden="true"><path d="M2 2L14 14"/></svg></button>
+<button id="btn-icon-label" type="button"><svg width="16" height="16" aria-hidden="true"><path d="M2 2L14 14"/></svg> Upload</button>
+<button id="btn-disabled" type="button" disabled>Merge</button>
+<button id="btn-aria-disabled" type="button" aria-disabled="true">Publish</button>
+<button id="btn-add" type="button">Add book</button>
+<button id="decoy-add" type="button">Address book</button>
+<button id="btn-theme" type="button" aria-label="Switch to dark mode"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6"/></svg></button>
+<button id="decoy-darken" type="button">Darken image</button>
+
+<!-- card -->
+<div class="cards" id="cards-link">
+  <div class="card" id="card-link" style="cursor:pointer"><strong>Winter Orchard</strong><p>3 copies</p><a href="/kinds.html?book=1">Open</a></div>
+  <div class="card" style="cursor:pointer"><strong>Quiet River</strong><p>1 copy</p><a href="/kinds.html?book=2">Open</a></div>
+</div>
+<div class="cards" id="cards-plain">
+  <div class="tile" id="card-plain"><strong>North branch</strong><p>Open till 6</p><button type="button">Call</button><a href="https://example.com/map">Map</a></div>
+  <div class="tile"><strong>South branch</strong><p>Open till 8</p><button type="button">Call</button><a href="https://example.com/map">Map</a></div>
+</div>
+
+<!-- surface -->
+<div class="panel-raised" id="surface-raised"><strong>Due soon</strong><p>Two loans</p><span>Today</span></div>
+<div class="panel-line" id="surface-line"><strong>Notes</strong><p>Shelf B</p><span>Edited</span></div>
+<div class="panel-clear" id="decoy-bordered"><strong>Tips</strong><p>Hold a book</p><span>Help</span></div>
+<div class="hero" id="surface-gradient"></div>
+<div class="hero-flat" id="decoy-gradient"></div>
+
+<!-- input -->
+<form id="form-fields">
+  <label>Password <input id="in-password" type="password" autocomplete="current-password"></label>
+  <label>Return date <input id="in-date" type="date"></label>
+  <label>Comment <textarea id="in-textarea"></textarea></label>
+  <label>Volume <input id="in-slider" type="range"></label>
+  <div id="in-aria-slider" role="slider" aria-label="Zoom" aria-valuenow="5" tabindex="0" style="width:100px;height:10px;background:#ccc"></div>
+  <label>Street address <input id="in-address" type="text"></label>
+  <label>Postcode <input id="in-postcode" autocomplete="postal-code"></label>
+  <label>Email address <input id="decoy-address" type="email"></label>
+  <label>Borrower name <input id="decoy-password" type="text"></label>
+</form>
+
+<!-- form -->
+<form id="form-signin"><label>Email <input type="email" autocomplete="username"></label><label>Password <input type="password" autocomplete="current-password"></label><button>Sign in</button></form>
+<form id="decoy-signin"><label>Email <input type="email"></label><label>New password <input type="password" autocomplete="new-password"></label><label>Repeat <input type="password" autocomplete="new-password"></label><button>Create account</button></form>
+<form id="form-long"><input aria-label="a"><input aria-label="b"><input aria-label="c"><input aria-label="d"><input aria-label="e"><input aria-label="f"><button>Send</button></form>
+<form id="decoy-long"><input aria-label="a"><input aria-label="b"><input aria-label="c"><input aria-label="d"><input aria-label="e"><input type="hidden" name="x"><button>Send</button></form>
+<section><h2>Notification settings</h2><form id="form-settings"><label>Digest <select><option>Daily</option></select></label><button>Save</button></form></section>
+<section><h2>Request a book</h2><form id="decoy-settings"><label>Title <input></label><button>Request</button></form></section>
+<p>Step 2 of 4</p>
+<form id="form-steps"><label>Card <input></label><button>Next</button></form>
+<form id="form-fieldsets"><fieldset><legend>You</legend><input aria-label="name"></fieldset><fieldset hidden><legend>Card</legend><input aria-label="card"></fieldset><button type="button">Next</button></form>
+<form id="decoy-steps"><fieldset><legend>You</legend><input aria-label="name"></fieldset><fieldset><legend>Card</legend><input aria-label="card"></fieldset><button>Pay</button></form>
+
+<!-- list -->
+<ul id="list-reorder"><li draggable="true">First</li><li draggable="true">Second</li></ul>
+<ul id="list-handles"><li><span aria-roledescription="drag handle" tabindex="0">::</span> First</li><li><span aria-roledescription="drag handle" tabindex="0">::</span> Second</li></ul>
+<ul id="decoy-reorder"><li><a href="/kinds.html">First</a></li><li><a href="/kinds.html">Second</a></li></ul>
+<div><label><input type="checkbox" aria-label="Select all"> Select all</label>
+<ul id="list-select"><li><input type="checkbox" aria-label="Pick Winter"> Winter</li><li><input type="checkbox" aria-label="Pick River"> River</li></ul></div>
+<ul id="list-aria-select" role="listbox" aria-multiselectable="true"><li role="option" aria-selected="false">One</li><li role="option" aria-selected="true">Two</li></ul>
+<div><ul id="decoy-select"><li><input type="checkbox" aria-label="Done"> Return book</li><li><input type="checkbox" aria-label="Done"> Pay fine</li></ul></div>
+<div id="list-feed" role="feed"><article>One <time>9:00</time></article><article>Two <time>9:05</time></article></div>
+<ul id="list-feed-long">
+  <li><article>a <time>1</time></article></li><li><article>b <time>2</time></article></li><li><article>c <time>3</time></article></li><li><article>d <time>4</time></article></li><li><article>e <time>5</time></article></li>
+  <li><article>f <time>6</time></article></li><li><article>g <time>7</time></article></li><li><article>h <time>8</time></article></li><li><article>i <time>9</time></article></li><li><article>j <time>10</time></article></li>
+</ul>
+<ul id="decoy-feed"><li>a</li><li>b</li><li>c</li><li>d</li><li>e</li><li>f</li><li>g</li><li>h</li><li>i</li><li>j</li><li>k</li><li>l</li></ul>
+
+<!-- table -->
+<table id="table-sort"><thead><tr><th aria-sort="ascending">Title</th><th>Copies</th></tr></thead><tbody><tr><td>A</td><td>1</td></tr></tbody></table>
+<table id="table-sort-btn"><thead><tr><th><button type="button">Title</button></th><th>Copies</th></tr></thead><tbody><tr><td>A</td><td>1</td></tr></tbody></table>
+<table id="table-group"><thead><tr><th>Title</th><th>Copies</th></tr></thead>
+<tbody><tr><th colspan="2" scope="rowgroup">Fiction</th></tr><tr><td>A</td><td>1</td></tr></tbody>
+<tbody><tr><th colspan="2" scope="rowgroup">History</th></tr><tr><td>B</td><td>2</td></tr></tbody></table>
+<table id="table-group-span"><thead><tr><th>Title</th><th>Copies</th></tr></thead>
+<tbody><tr><td colspan="2">Monday</td></tr><tr><td>A</td><td>1</td></tr><tr><td colspan="2">Tuesday</td></tr><tr><td>B</td><td>2</td></tr></tbody></table>
+<table id="decoy-table"><thead><tr><th>Title</th><th>Copies</th></tr></thead><tbody><tr><td colspan="2">No results</td></tr></tbody><tfoot><tr><td colspan="2">Total 0</td></tr></tfoot></table>
+<table id="table-long"><thead><tr><th>N</th></tr></thead><tbody id="long-body"></tbody></table>
+
+<!-- nav -->
+<nav id="nav-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/kinds.html">Books</a></li><li aria-current="page">Winter</li></ol></nav>
+<nav id="nav-trail"><ol><li><a href="/">Home</a> /</li><li><a href="/kinds.html">Books</a> /</li><li><a href="/rows.html" aria-current="page">Holds</a></li></ol></nav>
+<nav id="decoy-crumbs"><ul><li><a href="/">Home</a></li><li><a href="/kinds.html">Books</a></li><li><a href="/rows.html" aria-current="page">Holds</a></li></ul></nav>
+
+<!-- scroller -->
+<div class="row" id="scroller-carousel"><div></div><div></div><div></div><div></div></div>
+<div class="wide" id="decoy-carousel"><table><tr><th>Wide</th><td>table</td></tr></table></div>
+
+<!-- menu -->
+<div role="menu" id="menu-nested"><div role="menuitem" aria-haspopup="menu">Move to</div><div role="menuitem">Delete</div></div>
+<div role="menu" id="decoy-menu"><div role="menuitem">Rename</div><div role="menuitem">Delete</div></div>
+
+<!-- text -->
+<p id="p-badge-host">Winter Orchard <span class="pill" id="text-badge">Available</span></p>
+<p id="p-decoy-badge">Quiet River <span class="square-tag" id="decoy-badge">On loan</span></p>
+<div><span class="eyebrow" id="text-caps">New arrivals</span> this week</div>
+<div><span class="shout" id="decoy-caps">Overdue</span> items</div>
+
+<!-- number -->
+<div id="kpi-tile"><div class="big" id="num-kpi">1,284</div><div>Loans this month</div></div>
+<div id="plain-num"><span id="decoy-kpi">42</span> items</div>
+</main>
+<div role="dialog" aria-label="Filters" class="side" id="sheet-drawer"><p>Filters</p></div>
+<div role="dialog" aria-label="Share" class="bottom" id="decoy-drawer"><p>Share</p></div>
+<a href="?view=settings" id="link-settings">Settings</a>
+<script>
+const b = document.getElementById("long-body");
+for (let i = 0; i < 26; i++) b.insertAdjacentHTML("beforeend", `<tr><td>${i}</td></tr>`);
+for (const [id, c] of [["lbl-a", "#fecaca"], ["lbl-b", "#bbf7d0"], ["lbl-c", "#bfdbfe"]]) document.body.insertAdjacentHTML("beforeend", `<span id="${id}" style="background-color:${c}">label</span>`);
+</script>
+<style>@media (max-width: 600px) { body { margin: 1rem } }</style>
+</body></html>

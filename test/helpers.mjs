@@ -32,6 +32,12 @@ export function scriptedAnswer(dir, { coreVerb = "s1" } = {}) {
       order: live.map((p) => p.id), house_rules: [{ topic: "motion", rule: "Two durations from the existing tokens, and nothing reached by shortcut animates.", from: cite.slice(0, 2) }], summary: "A plain, competent task tracker. Most foundation and feel patterns are already in place. The open work is small and listed below." };
   }
   const { byId } = loadCatalogue();
+  // screening: the first unchecked pattern applies on the first surface of its base kind
+  if (st.packets[st.packet].screen) {
+    const id = st.packets[st.packet].ids[0], base = byId.get(id).surfaces[0].split(".")[0];
+    const inst = base === "product" ? ev.s0 : ev.instances.find((i) => i.kind === base);
+    return { step: st.step, applies: inst ? [{ pattern: id, surface: inst.id, because: "Scripted test: the qualifier holds on this surface." }] : [] };
+  }
   const ids = st.packets[st.packet].ids;
   const verdicts = [];
   let adopted = st.ledger.proposals.some((p) => p.pattern !== "off-catalogue");
