@@ -1,0 +1,1457 @@
+{
+ "generated": "2026-12-20T16:17:08.547Z",
+ "profile": {
+  "purpose": "Back office for Halfmoon, a small coffee roaster: track the week's sales and roasting plan, keep the coffee catalogue (price, stock, status) current, draft product descriptions, look up and refund web shop and subscription orders.",
+  "audience": "The roaster's own staff (owner, shift managers, packers) on a desktop or laptop in the roastery, several times a day.",
+  "frequency": "daily",
+  "register": "utilitarian",
+  "platforms": [
+   "web"
+  ],
+  "input": [
+   "pointer",
+   "touch"
+  ],
+  "traits": [
+   "mutations",
+   "subscription",
+   "records"
+  ],
+  "core_verbs": [
+   {
+    "verb": "update a coffee's price, stock or status",
+    "surface": "s29"
+   },
+   {
+    "verb": "find an order and refund it",
+    "surface": "s66"
+   }
+  ],
+  "motion_character": null,
+  "declined": []
+ },
+ "house_rules": [
+  {
+   "topic": "motion",
+   "rule": "Halfmoon spends no motion: dialogs, disclosures, toasts and page changes stay instant; the writer spinner is the only animation and keeps its reduced-motion slowdown.",
+   "from": [
+    "r43",
+    "r49",
+    "r50",
+    "r51",
+    "r57",
+    "r42"
+   ]
+  },
+  {
+   "topic": "feedback and messages",
+   "rule": "Errors go beside what failed (field, panel or status line) with Retry where the cause is transient; toasts are only for brief success and background events, never the sole record of an error.",
+   "from": [
+    "p16",
+    "p17",
+    "p19",
+    "p7",
+    "r53"
+   ]
+  },
+  {
+   "topic": "forms",
+   "rule": "Keep one explicit Save per form and show server field errors under the named field with focus moved there, as settings.js does; prefill the writer from the product the person came from.",
+   "from": [
+    "p16",
+    "p9",
+    "r60"
+   ]
+  },
+  {
+   "topic": "lists and data",
+   "rule": "Archive, don't delete: row actions are Edit and Archive, and permanent delete lives in the edit dialog of archived products; the stock cell is edited in place; no columns menu, density toggle or paging at today's 16 coffees and few dozen orders.",
+   "from": [
+    "p15",
+    "p13",
+    "p14",
+    "r54"
+   ]
+  },
+  {
+   "topic": "navigation and state",
+   "rule": "Filter and tab choices that define a view (order status, placed-after date, product status tab) live in the URL; free-text searches that hold customer names never do.",
+   "from": [
+    "p11",
+    "p10",
+    "r56"
+   ]
+  },
+  {
+   "topic": "loading",
+   "rule": "Stock and order data are never shown from cache as current; slow loads keep the table's shape with static rows, and figures carry their as-of time.",
+   "from": [
+    "p8",
+    "p18",
+    "r44"
+   ]
+  },
+  {
+   "topic": "keyboard",
+   "rule": "Shortcuts stay few and listed on Settings (Ctrl/Cmd+Enter to write, Ctrl/Cmd+S to save, Esc to close); new in-place edits take Enter to save and Escape to cancel.",
+   "from": [
+    "p13",
+    "r40"
+   ]
+  },
+  {
+   "topic": "emphasis",
+   "rule": "Flat bordered cards on --line, one accent (--accent) for the primary action and current page; no raised buttons, layered shadows or extra flourishes.",
+   "from": [
+    "r38",
+    "r58",
+    "r29",
+    "p1"
+   ]
+  }
+ ],
+ "summary": "Halfmoon's back office is a tidy, utilitarian tool for a small roaster, and most catalogue patterns either already hold (native dialogs, details, chart with data table, real nav links, explicit saves) or would add motion and chrome it does not need. The upgrades that fit are about the two core jobs: replace the row-level Delete with the Archived status the product already has, let staff correct stock in the table itself, and put errors where they happen (edit dialog fields, overview panels, the writer's status line) instead of in toasts that vanish or sit behind the modal backdrop. Order lookups gain URL-held filters, an empty state that names the hidden filter, and new orders that reach the open list. Fix first (loupe's territory, seen in passing): product-save error toasts render beneath the modal dialog's backdrop while the dialog is open, so the error is dimmed and cannot be dismissed.",
+ "rows": [
+  {
+   "pattern": "i18n.locale-format",
+   "verdict": "adapt",
+   "surface": "s9",
+   "form": "intl-formatters",
+   "adapted": "One en-GB GBP Intl.NumberFormat replacing the hand-built money() in app.js; dates stay ISO because staff copy order dates into the storefront admin.",
+   "because": "Halfmoon's money() in app.js builds '£' + toFixed(2), so the overview KPI and any order total of £1,000 or more prints without a thousands separator (£1234.50); one shared en-GB currency formatter formats every KPI, price and total the same way.",
+   "why_here": [
+    "s9.tabular",
+    "p.audience"
+   ],
+   "cost": {
+    "a11y": "none",
+    "effort": "S",
+    "risk": "low; output matches today's below £1,000"
+   },
+   "depends_on": [],
+   "verify": "money(1234.5) returns '£1,234.50' and money(13.5) returns '£13.50'; overview, products and orders show identical figures for current data.",
+   "tier": "foundation",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p3",
+   "step": "foundation",
+   "redteam": {
+    "proposal": "p3",
+    "any_product": "Names money() in app.js and the missing thousands separator on Halfmoon's KPIs and totals.",
+    "subtraction": "Replaces a hand-built helper with Intl; net code shrinks.",
+    "cost": "None; output unchanged under £1,000.",
+    "conflict": "None.",
+    "native": "Intl.NumberFormat is the native path.",
+    "kit_trend": "No.",
+    "outcome": "keep"
+   },
+   "kind": "number",
+   "ids": [
+    "p3"
+   ],
+   "locations": [
+    {
+     "surface": "s9",
+     "where": "u1 #kpi-revenue > div:nth-of-type(2) · public/dashboard.js:33",
+     "file": "public/dashboard.js:33"
+    }
+   ],
+   "build": "Grep for `toFixed(`, `toLocaleString()` with no locale, `'en-US'` literals, manual `${m}/${d}/${y}` and `moment().format('MM/DD`; replace with formatters keyed on one locale value (the user's setting, else `navigator.languages[0]`). Currency comes from the record, not the locale (a euro price stays in euros for a US reader). Use `style: \"unit\"` for units and `signDisplay: \"exceptZero\"` for deltas. Combine with `font-variant-numeric: tabular-nums` in tables.",
+   "support": null
+  },
+  {
+   "pattern": "form.field-sizing",
+   "verdict": "adopt",
+   "surface": "s52",
+   "form": "grow-capped",
+   "because": "Halfmoon's description writer asks staff to review every draft before it goes live, but the Draft textarea is fixed at 220 px, so a long description scrolls inside the box; growing to its content up to a cap shows the whole draft at once.",
+   "why_here": [
+    "p.traits",
+    "p.platforms"
+   ],
+   "cost": {
+    "a11y": "cap in rem so it scales with text size (1.4.4)",
+    "effort": "S",
+    "risk": "low; unsupported browsers keep the fixed height"
+   },
+   "depends_on": [],
+   "verify": "textarea.draft has field-sizing: content, min-block-size 220px equivalent in rem and a max-block-size; a 250-word draft shows without an inner scrollbar on desktop.",
+   "tier": "foundation",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p4",
+   "step": "foundation",
+   "redteam": {
+    "proposal": "p4",
+    "any_product": "Names the writer's fixed 220 px Draft box and the review-before-live instruction.",
+    "subtraction": "None.",
+    "cost": "Cap in rem (1.4.4); upkeep nil.",
+    "conflict": "None.",
+    "native": "field-sizing is the native control behaviour; older browsers keep today's box.",
+    "kit_trend": "No.",
+    "outcome": "keep"
+   },
+   "kind": "input",
+   "ids": [
+    "p4"
+   ],
+   "locations": [
+    {
+     "surface": "s52",
+     "where": "u3 #draft · public/writer.html:39",
+     "file": "public/writer.html:39"
+    }
+   ],
+   "build": "`textarea { field-sizing: content; min-block-size: <2 lines>; max-block-size: <app token>; }`; `rows` and `cols` have no effect once it applies (MDN); do not animate the height growth.",
+   "support": "newly available (Chrome 123, Firefox 152, Safari 26.2; Baseline since 2026-06-16), checked 2026-12-20 on webstatus.dev; fallback: a fixed `rows` textarea with `resize: vertical`."
+  },
+  {
+   "pattern": "layout.input-capability-queries",
+   "verdict": "adopt",
+   "surface": "s0",
+   "form": "gated-hover",
+   "because": "Halfmoon's four :hover rules (.nav a, .btn, .btn.primary, .seg button) are ungated, so on a roastery tablet a tapped Edit or Refund button keeps its hover background after the dialog closes; wrapping them in a hover query removes that sticky state.",
+   "why_here": [
+    "s0.hover_rules",
+    "s0.hover_gated",
+    "p.input"
+   ],
+   "cost": {
+    "a11y": "focus-visible stays outside the query, unchanged",
+    "effort": "S",
+    "risk": "none; desktop pointer users see the same hovers"
+   },
+   "depends_on": [],
+   "verify": "Grep app.css: every :hover rule sits inside @media (hover: hover) and (pointer: fine); in devtools touch emulation, tap Edit then close the dialog and the button shows no hover fill.",
+   "tier": "foundation",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p1",
+   "step": "foundation",
+   "redteam": {
+    "proposal": "p1",
+    "any_product": "Names Halfmoon's four ungated hover rules and the Edit/Refund buttons tapped on a roastery tablet.",
+    "subtraction": "None; the rules stay, only gated.",
+    "cost": "Focus-visible stays outside the query; no criterion at risk.",
+    "conflict": "None.",
+    "native": "No; browsers apply :hover on tap.",
+    "kit_trend": "No motion; not a trend.",
+    "outcome": "keep"
+   },
+   "kind": "product",
+   "ids": [
+    "p1"
+   ],
+   "locations": [
+    {
+     "surface": "s0",
+     "where": "product",
+     "file": null
+    }
+   ],
+   "build": "Move hover rules into the query. Replace the default tap highlight (`-webkit-tap-highlight-color: transparent`) only together with a designed `:active` state (Rauno).",
+   "support": null
+  },
+  {
+   "pattern": "load.skeleton-layout-true",
+   "verdict": "adopt",
+   "surface": "s83",
+   "form": "static-matched",
+   "because": "Halfmoon's orders page waits about 1.2 s on /api/orders showing one 'Loading orders…' row, then a 24-row table pushes the page down; static placeholder rows at the real row height keep the table's shape while staff wait to look up an order.",
+   "why_here": [
+    "s83.skeleton",
+    "s83.load_ms",
+    "p.frequency"
+   ],
+   "cost": {
+    "a11y": "placeholder rows aria-hidden, table aria-busy=true until rows arrive",
+    "effort": "S",
+    "risk": "none"
+   },
+   "depends_on": [],
+   "verify": "Throttle and reload orders.html: about 10 muted rows at the final row height show, then real rows replace them with no layout shift (CLS 0 in devtools).",
+   "tier": "feel",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p8",
+   "step": "feel",
+   "redteam": {
+    "proposal": "p8",
+    "any_product": "Names the 1.2 s /api/orders wait and the 24-row table shift.",
+    "subtraction": "Replaces the single 'Loading orders…' row; no new indicator elsewhere.",
+    "cost": "aria-busy on the table; placeholders aria-hidden.",
+    "conflict": "None.",
+    "native": "No.",
+    "kit_trend": "Static, no shimmer.",
+    "outcome": "keep"
+   },
+   "kind": "async",
+   "ids": [
+    "p8"
+   ],
+   "locations": [
+    {
+     "surface": "s83",
+     "where": "u4 body · public/orders.js:55",
+     "file": "public/orders.js:55"
+    }
+   ],
+   "build": "Build the skeleton from the real component with data stubbed (same grid, same line heights, text lines at realistic widths, image boxes with the real `aspect-ratio`), not a generic `<Skeleton/>`. Hide it from assistive tech (`aria-hidden`) and set `aria-busy=\"true\"` on the container. Show only after a short delay and keep it at least a minimum time (Vercel: show-delay 150 to 300 ms, minimum 300 to 500 ms) so it never flashes. Handoff crossfade 100 ms (NN/g simple feedback) to 200 ms (Rauno's interaction ceiling). Pulse or shimmer inside `prefers-reduced-motion: no-preference`. Use the app's own surface and radius tokens.",
+   "support": null
+  },
+  {
+   "pattern": "feedback.copied-in-place",
+   "verdict": "adopt",
+   "surface": "s46",
+   "form": "label-text",
+   "because": "Halfmoon's writer reports a successful copy with a 'Copied' toast in the corner, and when the clipboard write fails it silently selects the text instead; the Copy button itself should read 'Copied' only after writeText resolves.",
+   "why_here": [
+    "s46.copied_feedback",
+    "p.frequency"
+   ],
+   "cost": {
+    "a11y": "polite status announcement; inline size locked to 'Copied'",
+    "effort": "S",
+    "risk": "none"
+   },
+   "depends_on": [],
+   "verify": "After a draft, press Copy: the button reads 'Copied' for about 2 s at unchanged width and no toast appears; with clipboard permission denied the label stays 'Copy' and the draft is selected.",
+   "tier": "feel",
+   "grade": "S",
+   "motion": "none",
+   "asserted": false,
+   "id": "p7",
+   "step": "feel",
+   "redteam": {
+    "proposal": "p7",
+    "any_product": "Names the writer's Copy button, its corner toast and the silent select fallback.",
+    "subtraction": "Removes the 'Copied' toast.",
+    "cost": "Polite status; width locked.",
+    "conflict": "None.",
+    "native": "No.",
+    "kit_trend": "No motion.",
+    "outcome": "keep"
+   },
+   "kind": "button",
+   "ids": [
+    "p7"
+   ],
+   "locations": [
+    {
+     "surface": "s46",
+     "where": "u3 #copy-btn · public/writer.html:46",
+     "file": "public/writer.html:46"
+    }
+   ],
+   "build": "`await navigator.clipboard.writeText(text)` (Baseline widely available, secure contexts only), then set the copied state; on rejection show \"Couldn't copy\" and, for keys, select the text so the person can copy by hand. Revert after about 2 s (owner list) and restart the timer on a repeat click. Use the app's icon set for the check.",
+   "support": null
+  },
+  {
+   "pattern": "undo.soft-delete",
+   "verdict": "adopt",
+   "surface": "s30",
+   "form": "archive",
+   "because": "Halfmoon already has an Archived status that hides a coffee from the shop, yet every products row has a red Delete beside Edit that destroys the record its past orders name; archive becomes the row action and permanent Delete moves into the edit dialog for archived drafts only.",
+   "why_here": [
+    "s30.restore_path",
+    "s30.confirm",
+    "p.traits"
+   ],
+   "cost": {
+    "a11y": "Archive labelled with the coffee name; archived rows reachable from the Archived tab",
+    "effort": "S",
+    "risk": "low; PATCH status=archived already exists"
+   },
+   "depends_on": [],
+   "verify": "Rows show Edit and Archive, no Delete; Archive moves the coffee to the Archived tab with a status toast; Delete appears only inside the edit dialog of an archived product.",
+   "tier": "flow",
+   "grade": "C",
+   "motion": "none",
+   "asserted": false,
+   "id": "p15",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p15",
+    "any_product": "Names Halfmoon's existing Archived status and the red Delete on all 16 rows.",
+    "subtraction": "Yes, this is the subtraction: the row Delete goes.",
+    "cost": "Archive named per coffee.",
+    "conflict": "Shares the row with p13; both reduce row actions to Edit and Archive.",
+    "native": "n/a",
+    "kit_trend": "No.",
+    "outcome": "keep"
+   },
+   "kind": "button",
+   "ids": [
+    "p15"
+   ],
+   "locations": [
+    {
+     "surface": "s30",
+     "where": "u2 tr:nth-of-type(1) > td:nth-of-type(7) > button:nth-of-type(2)",
+     "file": null
+    }
+   ],
+   "build": "`deleted_at` plus default scopes; a partial unique index over live rows only. Purge after N days, N from the product's policy (observed 30 days in Google Drive to 90 days in GitHub). Restore returns the item to its parent, or to the root if the parent is gone, and says so.",
+   "support": null
+  },
+  {
+   "pattern": "table.inline-edit",
+   "verdict": "adopt",
+   "surface": "s39",
+   "form": "cell-edit",
+   "because": "Correcting stock after a roast is Halfmoon's most frequent edit, yet it takes Edit, a six-field modal and Save per coffee; the Stock cell edited in place (Enter saves, Escape cancels) uses the PATCH that already accepts stock alone.",
+   "why_here": [
+    "p.core_verbs",
+    "p.frequency",
+    "s39.rows"
+   ],
+   "cost": {
+    "a11y": "cell is a button labelled 'Stock for Kenya Kiambu AA: 18, edit'; input gets that label; errors announced beside the cell",
+    "effort": "M",
+    "risk": "low; server already validates stock alone and returns field: stock"
+   },
+   "depends_on": [],
+   "verify": "Click or Enter on a Stock cell: it becomes a numeric input; Enter PATCHes {stock} and shows the new value and updated date; '-1' shows 'Stock must be a whole number, 0 or more.' beside the cell; Escape restores the old value.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p13",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p13",
+    "any_product": "Names the stock correction after a roast and the six-field modal it takes today.",
+    "subtraction": "Takes most traffic out of the edit dialog.",
+    "cost": "Button-to-input pattern must keep labels and announce errors; effort M.",
+    "conflict": "Pairs with p15 (row actions) and p16 (field errors): build p16's error plumbing first.",
+    "native": "No.",
+    "kit_trend": "No motion.",
+    "outcome": "keep"
+   },
+   "kind": "table",
+   "ids": [
+    "p13"
+   ],
+   "locations": [
+    {
+     "surface": "s39",
+     "where": "u2 #product-table · public/products.html:37",
+     "file": "public/products.html:37"
+    }
+   ],
+   "build": "Use the grid pattern for keyboard movement when many cells are editable; a button inside each editable cell otherwise. Same font size and weight in read and edit views (Atlassian). Show a pencil or a hover background as the affordance, with the hover rule inside `@media (hover: hover)` and an always-visible affordance on touch. Save optimistically (load.optimistic) and restore the old value with an inline error if the server rejects.",
+   "support": null
+  },
+  {
+   "pattern": "status.recoverable-error",
+   "verdict": "adopt",
+   "surface": "s44",
+   "form": "field-error",
+   "because": "When a Halfmoon product save fails (price over £500, stock not whole), the server returns which field, but products.js shows it as a toast behind the modal backdrop and leaves the field unmarked; the message belongs under Price or Stock in the edit dialog, as settings.js already does.",
+   "why_here": [
+    "s44.error_generic",
+    "s0.toast_errors",
+    "p.traits"
+   ],
+   "cost": {
+    "a11y": "aria-invalid plus aria-describedby on the field, focus moves to it",
+    "effort": "S",
+    "risk": "none"
+   },
+   "depends_on": [],
+   "verify": "In the edit dialog enter stock 2.5 and Save: 'Stock must be a whole number, 0 or more.' appears under Stock, the field is aria-invalid and focused, the dialog stays open, no toast.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p16",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p16",
+    "any_product": "Names the field the server returns, the toast behind the modal backdrop and settings.js as the in-repo model.",
+    "subtraction": "Removes an error toast.",
+    "cost": "aria-invalid and describedby.",
+    "conflict": "None.",
+    "native": "No.",
+    "kit_trend": "No.",
+    "outcome": "keep"
+   },
+   "kind": "message",
+   "ids": [
+    "p16"
+   ],
+   "locations": [
+    {
+     "surface": "s44",
+     "where": "u2 body",
+     "file": null
+    }
+   ],
+   "build": "Map error classes to messages: validation goes to the field; a 4xx with a known fix names the fix; 5xx and network say \"Couldn't save your changes. Your text is still here.\" with Retry. Retries reuse an idempotency key. On submit, move focus to the error summary (GOV.UK). Write messages as what to do next, in the product's voice.",
+   "support": null
+  },
+  {
+   "pattern": "search.zero-results",
+   "verdict": "adopt",
+   "surface": "s68",
+   "form": "relax-filters",
+   "because": "Halfmoon's order status and date filters sit inside a collapsed Filters disclosure, so a search that finds nothing shows only 'No orders match.' while the filter hiding the order is out of sight; the empty row should name the active status and date filters, each removable, plus Clear filters.",
+   "why_here": [
+    "p.purpose",
+    "s78.state_in_url"
+   ],
+   "cost": {
+    "a11y": "the empty message sits in the table's polite status; buttons named 'Remove status filter: Shipped'",
+    "effort": "S",
+    "risk": "none"
+   },
+   "depends_on": [],
+   "verify": "Set Status to Refunded with Filters collapsed and search 'Nadia': the empty row reads 'No orders match \"Nadia\" with Status: Refunded' and a Remove button restores the matching rows.",
+   "tier": "flow",
+   "grade": "R",
+   "motion": "none",
+   "asserted": false,
+   "id": "p10",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p10",
+    "any_product": "Names the collapsed Filters disclosure and 'No orders match.'",
+    "subtraction": "An alternative is to stop collapsing Filters; but on mobile the disclosure saves space, so naming active filters in the empty row is the smaller change.",
+    "cost": "Buttons named per filter.",
+    "conflict": "Works with p11 (filters from URL).",
+    "native": "No.",
+    "kit_trend": "No.",
+    "outcome": "keep"
+   },
+   "kind": "search",
+   "ids": [
+    "p10"
+   ],
+   "locations": [
+    {
+     "surface": "s68",
+     "where": "u4 #order-search · public/orders.html:29",
+     "file": "public/orders.html:29"
+    }
+   ],
+   "build": "Keep the query in the field. Distinguish loading, zero and error states in code. Ask the backend for a spelling suggestion and for counts with each filter removed; show only suggestions that return results. Log zero-result queries; they feed search.typo-tolerance aliases.",
+   "support": null
+  },
+  {
+   "pattern": "load.degraded-partial",
+   "verdict": "adopt",
+   "surface": "s0",
+   "form": "region-error",
+   "because": "If /api/summary fails, Halfmoon's overview only toasts the error for 8 s and leaves the chart caption and roasting list reading 'Loading…' forever; each panel should say it couldn't load and offer Retry.",
+   "why_here": [
+    "s24.error_generic",
+    "s24.error_retry",
+    "p.purpose"
+   ],
+   "cost": {
+    "a11y": "panel message in role=status; Retry is a real button",
+    "effort": "S",
+    "risk": "none"
+   },
+   "depends_on": [],
+   "verify": "Block /api/summary in devtools and load the overview: KPIs, chart and roasting panels each say 'Couldn't load' with Retry; unblock and Retry fills them without a reload.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p17",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p17",
+    "any_product": "Names /api/summary and the 'Loading…' text that never clears.",
+    "subtraction": "Removes an error toast.",
+    "cost": "Retry button; status role.",
+    "conflict": "None.",
+    "native": "No.",
+    "kit_trend": "No.",
+    "outcome": "keep"
+   },
+   "kind": "product",
+   "ids": [
+    "p17"
+   ],
+   "locations": [
+    {
+     "surface": "s0",
+     "where": "product",
+     "file": null
+    }
+   ],
+   "build": "Fetch per region (`Promise.allSettled`, separate queries, or streamed Suspense boundaries) instead of one combined request. Wrap each independent panel in its own error boundary with a fallback that names what failed and offers Retry; data errors set per-query error state. Keep header and navigation outside every boundary. Use the app's own message component, not a toast.",
+   "support": null
+  },
+  {
+   "pattern": "overlay.message-routing",
+   "verdict": "adopt",
+   "surface": "s65",
+   "form": "inline-errors-only",
+   "because": "On Halfmoon's description writer a failed draft clears the status line and shows the error only in an 8 s toast, so after a ten-second wait staff can miss why nothing appeared; the failure belongs in the Draft status line with a Retry, as the edit-dialog and overview fixes above do for theirs.",
+   "why_here": [
+    "s65.error_generic",
+    "s65.error_retry",
+    "s0.toast_errors"
+   ],
+   "cost": {
+    "a11y": "status line is already role=status; Retry is a button",
+    "effort": "S",
+    "risk": "none"
+   },
+   "depends_on": [],
+   "verify": "Make /api/writer fail: the Draft status line reads the server message with a Retry button and no toast appears; success toasts ('Description saved to …') are unchanged.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p19",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p19",
+    "any_product": "Names the writer's cleared status line after a ten-second wait.",
+    "subtraction": "Removes an error toast.",
+    "cost": "Retry button.",
+    "conflict": "Same rule as p16/p17.",
+    "native": "No.",
+    "kit_trend": "No.",
+    "outcome": "keep"
+   },
+   "kind": "message",
+   "ids": [
+    "p19"
+   ],
+   "locations": [
+    {
+     "surface": "s65",
+     "where": "u3 body",
+     "file": null
+    }
+   ],
+   "build": "One `notify(kind, message, options)` module; a lint rule against `toast.error(` and against toasts with actions plus a duration; inline errors with `aria-describedby` on the field and `role=\"alert\"` on submit failure; a page-top banner that scrolls with content (Carbon) for product-wide state; a modal only for a decision that blocks work. Reuse the app's existing components.",
+   "support": null
+  },
+  {
+   "pattern": "nav.url-as-state",
+   "verdict": "adapt",
+   "surface": "s78",
+   "form": "push-per-change",
+   "adapted": "Only the orders Status and 'Placed on or after' filters and the products status tab go in the URL; the free-text order search stays out because it holds customer names.",
+   "because": "Halfmoon's order filters and product status tab live only in JS variables, so a shift manager cannot send a colleague 'refunded orders since the 10th' or reload without losing the view; status and date are safe to put in the query string.",
+   "why_here": [
+    "s78.state_in_url",
+    "p.traits",
+    "p.frequency"
+   ],
+   "cost": {
+    "a11y": "none",
+    "effort": "S",
+    "risk": "low; unknown values fall back to Any/All"
+   },
+   "depends_on": [],
+   "verify": "Choose Status Shipped and a date on orders.html: the URL gains ?status=Shipped&from=2026-12-10, reload keeps both, and the search box text never appears in the URL.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p11",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p11",
+    "any_product": "Names Halfmoon's orders status/date filters and products status tab, and keeps customer names out of the URL.",
+    "subtraction": "None.",
+    "cost": "None.",
+    "conflict": "None.",
+    "native": "n/a",
+    "kit_trend": "No.",
+    "outcome": "keep"
+   },
+   "kind": "table",
+   "ids": [
+    "p11"
+   ],
+   "locations": [
+    {
+     "surface": "s78",
+     "where": "u4 #order-table · public/orders.html:40",
+     "file": "public/orders.html:40"
+    }
+   ],
+   "build": "Read state from the query with the router's search-params API or a typed helper (Vercel names nuqs); parse with defaults and leave defaults out of the URL; validate and clamp every param; `pushState` for discrete changes, `replaceState` for continuous ones; tabs and pagination as `<a href>` so they open in new tabs.",
+   "support": null
+  },
+  {
+   "pattern": "form.smart-defaults",
+   "verdict": "adopt",
+   "surface": "s53",
+   "form": "context-default",
+   "because": "Halfmoon's writer already preselects a coffee from ?product= (writer.js), but nothing links with it: the Products page's Write a description button opens writer.html blank, so staff choose the coffee again; a per-product link from the edit dialog (and from the page button when a status tab narrows to one) carries the coffee in.",
+   "why_here": [
+    "p.purpose",
+    "p.frequency"
+   ],
+   "cost": {
+    "a11y": "link text names the coffee ('Write a description for Kenya Kiambu AA')",
+    "effort": "S",
+    "risk": "none; the query parameter is already handled"
+   },
+   "depends_on": [],
+   "verify": "From the products edit dialog, the writer link opens writer.html?product=<id> with that coffee selected in the Coffee select.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p9",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p9",
+    "any_product": "Names writer.js's unused ?product= handling and the blank Write a description link.",
+    "subtraction": "Uses code that already exists.",
+    "cost": "Link text names the coffee.",
+    "conflict": "Touches the edit dialog also changed by p15/p16; independent markup.",
+    "native": "n/a",
+    "kit_trend": "No.",
+    "outcome": "narrow",
+    "surface": [
+     "s53"
+    ],
+    "verify": "From a product's edit dialog, 'Write a description for <coffee>' opens writer.html?product=<id> with that coffee selected."
+   },
+   "surfaces": [
+    "s53"
+   ],
+   "kind": "form",
+   "ids": [
+    "p9"
+   ],
+   "locations": [
+    {
+     "surface": "s53",
+     "where": "u3 #writer-form · public/writer.html:29",
+     "file": "public/writer.html:29"
+    }
+   ],
+   "build": "Set `defaultValue` from locale (`Intl` and the Accept-Language header), the account record or a per-user last-used store; never default a checkbox that gives consent or adds cost; make every default visible and editable, not hidden in a collapsed section.",
+   "support": null
+  },
+  {
+   "pattern": "viz.comparison-context",
+   "verdict": "adapt",
+   "surface": "s9",
+   "form": "as-of",
+   "adapted": "Deltas and sparklines already exist; add only an 'Updated hh:mm' line under the page subtitle, and when the summary says sync is delayed, show it there in --warn instead of a 5 s toast.",
+   "because": "Halfmoon's overview says figures update when orders sync and warns once in a toast that stock may be 30 minutes old; the toast leaves in 5 s while the stale KPIs stay, so the age should sit with the numbers.",
+   "why_here": [
+    "s9.live",
+    "s9.tabular",
+    "p.purpose"
+   ],
+   "cost": {
+    "a11y": "text, not colour alone",
+    "effort": "S",
+    "risk": "none"
+   },
+   "depends_on": [],
+   "verify": "With syncDelayed true the overview shows 'Updated 10:42 · storefront sync running behind' under the subtitle for as long as the page is open, and no toast.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p18",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p18",
+    "any_product": "Names the 30-minute sync warning and its 5 s toast on Halfmoon's overview.",
+    "subtraction": "Removes a toast; deltas and sparklines stay as they are.",
+    "cost": "Text, not colour alone.",
+    "conflict": "None.",
+    "native": "No.",
+    "kit_trend": "No.",
+    "outcome": "keep"
+   },
+   "kind": "number",
+   "ids": [
+    "p18"
+   ],
+   "locations": [
+    {
+     "surface": "s9",
+     "where": "u1 #kpi-revenue > div:nth-of-type(2) · public/dashboard.js:33",
+     "file": "public/dashboard.js:33"
+    }
+   ],
+   "build": "Give each metric a definition with `{period, comparison: previous|target|benchmark, polarity: higher-is-better|lower-is-better, refreshedAt}`. Format the delta with `Intl.NumberFormat` and `signDisplay: \"exceptZero\"` so the sign is always explicit; use tabular figures for the value. Colour by polarity, not by sign. Hide the delta when the comparison window has no data rather than showing ∞ or 0%.",
+   "support": null
+  },
+  {
+   "pattern": "table.mobile-labels",
+   "verdict": "adopt",
+   "surface": "s39",
+   "form": "choose-columns",
+   "because": "On a phone the Halfmoon products table shows only Coffee and Origin; Stock, Status and Edit are cut off past the right edge (u2 mobile screenshot), which are the columns staff check from the roastery floor.",
+   "why_here": [
+    "s39.frozen_header",
+    "s39.rows",
+    "p.platforms"
+   ],
+   "cost": {
+    "a11y": "1.4.10 reflow; hidden columns stay in the edit dialog",
+    "effort": "S",
+    "risk": "none"
+   },
+   "depends_on": [],
+   "verify": "At 390 px width the products table shows Coffee, Stock, Status and Edit without horizontal scroll; Origin, Process and Price return above 700 px.",
+   "tier": "flow",
+   "grade": "C",
+   "motion": "none",
+   "asserted": false,
+   "id": "p14",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p14",
+    "any_product": "Names the products table cut off after Origin on a phone (u2 mobile screenshot).",
+    "subtraction": "Hides three columns on narrow screens.",
+    "cost": "1.4.10 reflow improves.",
+    "conflict": "None.",
+    "native": "No.",
+    "kit_trend": "No.",
+    "outcome": "keep"
+   },
+   "kind": "table",
+   "ids": [
+    "p14"
+   ],
+   "locations": [
+    {
+     "surface": "s39",
+     "where": "u2 #product-table · public/products.html:37",
+     "file": "public/products.html:37"
+    }
+   ],
+   "build": "Use `@container` on the table wrapper rather than a viewport `@media`, so the table adapts inside sidebars too (loupe modern-web-components). Adrian Roselli's tests: since October 2023 Chromium, Gecko and WebKit keep table semantics when `display` changes, except `display: contents`; on older targets add `role=\"table\"`, `row`, `cell`, `columnheader` explicitly. Keep the `data-label` values in the same translation source as the `<th>` text so the two cannot drift.",
+   "support": null
+  }
+ ],
+ "off_catalogue": [
+  {
+   "pattern": "off-catalogue",
+   "verdict": "adapt",
+   "surface": "s78",
+   "is": "When app.js's event poll reports a new order while the Orders page is open, the order is added to the top of the table (or a '1 new order · Show' row appears above it when a search or filter is active) instead of only a corner toast while the table stays stale.",
+   "avoid": "Inserting rows while someone is typing a PIN in the refund dialog or has the table scrolled mid-way; hold new rows behind the 'Show' row then. Do not move rows under the pointer.",
+   "form": "show-new-row",
+   "motion": "none",
+   "adapted": "Uses the existing /api/events poll and orders.js render(); no new endpoint.",
+   "because": "Halfmoon's server adds a paid order every ~40 s and announces it as 'New order #1051' in a 5 s toast, but orders.js never refetches, so a shift manager on the Orders page answering a customer cannot find the order the toast just named without reloading.",
+   "why_here": [
+    "s78.state_in_url",
+    "s0.toast_count",
+    "p.core_verbs"
+   ],
+   "cost": {
+    "a11y": "the 'n new orders · Show' row is a button announced politely; focus never moves",
+    "effort": "S",
+    "risk": "low"
+   },
+   "depends_on": [],
+   "verify": "Keep orders.html open past one event: a 'New order #1051' event adds a row at the top (or the Show row when filtered), and searching 1051 finds it without reload.",
+   "tier": "flow",
+   "grade": "J",
+   "asserted": false,
+   "id": "p20",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p20",
+    "any_product": "Names the ~40 s new-order event, the 5 s toast and orders.js never refetching.",
+    "subtraction": "Could drop new-order toasts on the Orders page once the row appears.",
+    "cost": "Polite announcement; no focus move; hold rows while the refund dialog is open.",
+    "conflict": "Must respect p11 filters and p10 empty-row text.",
+    "native": "No.",
+    "kit_trend": "No motion; off-catalogue grade J.",
+    "outcome": "keep"
+   }
+  }
+ ],
+ "rejected": [
+  {
+   "id": "r1",
+   "pattern": "load.interaction-budget",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r2",
+   "pattern": "adaptive.foldables",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r3",
+   "pattern": "gesture.keyboard-avoidance",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r4",
+   "pattern": "surface.dark-rim-light",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r5",
+   "pattern": "surface.hue-consistent-neutrals",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r6",
+   "pattern": "surface.banding-avoidance",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r7",
+   "pattern": "type.proximity-grouping",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r8",
+   "pattern": "layout.container-queries",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r9",
+   "pattern": "layout.logical-properties",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r10",
+   "pattern": "feedback.icon-swap-crossfade",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r11",
+   "pattern": "feedback.sound-restraint",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r12",
+   "pattern": "motion.interruptible",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r13",
+   "pattern": "motion.css-springs",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r14",
+   "pattern": "nav.directional-transitions",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r15",
+   "pattern": "nav.shared-element-expand",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r16",
+   "pattern": "nav.large-title-collapse",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r17",
+   "pattern": "overlay.interest-hovercard",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r18",
+   "pattern": "scroll.pull-to-reveal",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r19",
+   "pattern": "start.permission-priming",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r20",
+   "pattern": "form.save-status",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r21",
+   "pattern": "form.forgiving-formats",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r22",
+   "pattern": "table.differences-only",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r23",
+   "pattern": "load.long-job-survives",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r24",
+   "pattern": "nav.peek-split-view",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r25",
+   "pattern": "overlay.selection-toolbar",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r26",
+   "pattern": "notif.granular",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r27",
+   "pattern": "trust.all-in-price",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r28",
+   "pattern": "motion.masked-reveal",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r29",
+   "pattern": "type.hierarchy-roles",
+   "surface": "s5",
+   "reason": "register",
+   "because": "Halfmoon's back office is a dense table-and-form tool; the screenshots already show one h1 per page at 1.5rem with h2 at 1.05rem and labels at .78–.85rem, so a bigger scale would cost table rows for no clearer reading order."
+  },
+  {
+   "id": "r30",
+   "pattern": "type.line-height-by-size",
+   "surface": "s5",
+   "reason": "evidence-thin",
+   "because": "Every Halfmoon page heading (Overview, Products, Orders) is a single line at 24 px, so the inherited 1.45 leading never shows between lines; nothing to tighten."
+  },
+  {
+   "id": "r31",
+   "pattern": "type.tracking-by-size",
+   "surface": "s5",
+   "reason": "evidence-thin",
+   "because": "app.css already sets h1 to -0.01em at 1.5rem and Halfmoon has no uppercase labels (table headers are sentence case), so both forms are already met or have no target."
+  },
+  {
+   "id": "r32",
+   "pattern": "type.three-text-levels",
+   "surface": "s8",
+   "reason": "evidence-thin",
+   "because": "Halfmoon already separates primary text (--ink) from SKUs, page subtitles and help text (--muted); the tables and cards in the screenshots do not need a third level."
+  },
+  {
+   "id": "r33",
+   "pattern": "type.balance-pretty",
+   "surface": "s5",
+   "reason": "evidence-thin",
+   "because": "Halfmoon's headings are one- or two-word titles that never wrap, and the subtitles are one line on desktop where staff work; there is no orphan to fix."
+  },
+  {
+   "id": "r34",
+   "pattern": "type.text-box-trim",
+   "surface": "s29",
+   "reason": "evidence-thin",
+   "because": "The Edit/Delete/Refund buttons and status pills in the Halfmoon products and orders screenshots sit optically centred in the system font; no label rides high or low."
+  },
+  {
+   "id": "r35",
+   "pattern": "type.stable-weight",
+   "surface": "s3",
+   "reason": "evidence-thin",
+   "because": "Halfmoon's top nav marks the current page with a background and an accent underline at constant weight, so it already meets the indicator form; the products status tabs that do bold on selection (.seg button[aria-pressed=true] at 650) are not in this candidate's surfaces and are noted under house rules."
+  },
+  {
+   "id": "r36",
+   "pattern": "layout.optical-alignment",
+   "surface": "s13",
+   "reason": "no-surface",
+   "because": "The only icon in Halfmoon is the crescent brand mark beside the wordmark; there are no icon buttons or icon-and-label controls to nudge."
+  },
+  {
+   "id": "r37",
+   "pattern": "layout.safe-areas",
+   "surface": "s0",
+   "reason": "no-surface",
+   "because": "Halfmoon's pages use the default viewport (no viewport-fit=cover) and have no fixed bottom bar, so the browser already keeps content clear of notches."
+  },
+  {
+   "id": "r38",
+   "pattern": "surface.layered-shadows",
+   "surface": "s17",
+   "reason": "conflict",
+   "because": "The Roasting this week panel is the only Halfmoon card with a shadow and it does not float over anything; the fix is to drop that one grey shadow so it matches the flat bordered cards beside it, not to add more layers."
+  },
+  {
+   "id": "r39",
+   "pattern": "surface.theme-color-chrome",
+   "surface": "s0",
+   "reason": "evidence-thin",
+   "because": "Halfmoon's top bar is white (--card), which is what mobile browsers already draw, and there is no dark theme to match."
+  },
+  {
+   "id": "r40",
+   "pattern": "overlay.invoker-commands",
+   "surface": "s40",
+   "reason": "cost-exceeds-gain",
+   "because": "Halfmoon's edit, delete and refund dialogs must be filled from the clicked row before they open (products.js copies the product into the form, orders.js writes the refund amount), which is this pattern's avoid case; only the close buttons would move, for no visible change."
+  },
+  {
+   "id": "r41",
+   "pattern": "list.no-dead-zones",
+   "surface": "s18",
+   "reason": "no-surface",
+   "because": "The roasting list on Halfmoon's overview is read-only; its rows are not clickable, so gaps between them have no hit area to lose."
+  },
+  {
+   "id": "r42",
+   "pattern": "motion.tokens",
+   "surface": "s0",
+   "reason": "cost-exceeds-gain",
+   "because": "Halfmoon has two motions in total (the writer spinner and its reduced-motion slowdown); a token file for them is ceremony."
+  },
+  {
+   "id": "r43",
+   "pattern": "feedback.press-scale",
+   "surface": "s29",
+   "reason": "frequency",
+   "because": "The Edit, Delete and Refund buttons repeat 16 to 24 times per Halfmoon table and are pressed all day; a squish on each is motion on a constant surface in a utilitarian tool, and the existing hover fill already acknowledges the press."
+  },
+  {
+   "id": "r44",
+   "pattern": "feedback.anti-flicker-guard",
+   "surface": "s43",
+   "reason": "cost-exceeds-gain",
+   "because": "Halfmoon's loading states are a single muted 'Loading products…' or 'Loading orders…' table row, not a spinner, so there is nothing that blinks; a delay-and-hold timer adds code for no visible gain."
+  },
+  {
+   "id": "r45",
+   "pattern": "feedback.confirm-on-control",
+   "surface": "s45",
+   "reason": "evidence-thin",
+   "because": "On Halfmoon's description writer the result of Write description is the draft itself filling the textarea, plus a word count in the status line; a check on the button repeats it."
+  },
+  {
+   "id": "r46",
+   "pattern": "feedback.button-to-progress",
+   "surface": "s45",
+   "reason": "evidence-thin",
+   "because": "Halfmoon's /api/writer is one request that takes about 8.5 s and reports no progress, so a determinate bar inside Write description would be a fake fill; the existing spinner and 'Writing…' status is the honest form."
+  },
+  {
+   "id": "r47",
+   "pattern": "feedback.disabled-says-why",
+   "surface": "s47",
+   "reason": "evidence-thin",
+   "because": "On Halfmoon's writer the status line directly above the disabled Copy and Use on product page buttons already says 'Choose a coffee and press Write description', which is the reason they are blocked."
+  },
+  {
+   "id": "r48",
+   "pattern": "feedback.selection-glide",
+   "surface": "s3",
+   "reason": "no-surface",
+   "because": "Halfmoon's top nav items are links to separate HTML pages, so the current-page indicator is redrawn on each load and there is no live element to glide."
+  },
+  {
+   "id": "r49",
+   "pattern": "motion.softer-exits",
+   "surface": "s22",
+   "reason": "register",
+   "because": "Halfmoon is a utilitarian back office whose only motion is the writer spinner; giving toasts an exit animation adds motion budget it does not spend elsewhere, and the toasts themselves are reconsidered under notif.panel."
+  },
+  {
+   "id": "r50",
+   "pattern": "motion.height-auto",
+   "surface": "s79",
+   "reason": "register",
+   "because": "The orders Filters and overview Show figures disclosures in Halfmoon open instantly to short content; animating them adds motion to a utilitarian tool for no orientation gain."
+  },
+  {
+   "id": "r51",
+   "pattern": "motion.top-layer-enter-exit",
+   "surface": "s40",
+   "reason": "register",
+   "because": "Halfmoon's edit, delete and refund dialogs open from row buttons many times a shift; a utilitarian register keeps them instant."
+  },
+  {
+   "id": "r52",
+   "pattern": "overlay.dialog-light-dismiss",
+   "surface": "s40",
+   "reason": "conflict",
+   "because": "Halfmoon's edit dialog holds typed price, stock and description, and the delete and refund dialogs are destructive confirmations; a stray backdrop click must not discard edits or count as a choice."
+  },
+  {
+   "id": "r53",
+   "pattern": "overlay.toast-stack",
+   "surface": "s22",
+   "reason": "conflict",
+   "because": "Halfmoon's toasts carry errors (8 toast(…, 'error') calls) and are the only record of new orders from the event poll, the pattern's avoid case; the fix is inline errors and a kept list (notif.panel), not a prettier pile."
+  },
+  {
+   "id": "r54",
+   "pattern": "gesture.hold-to-confirm",
+   "surface": "s30",
+   "reason": "better-removed",
+   "because": "Halfmoon products already have an Archived status that takes a coffee off the shop while keeping its record, yet every row carries a red Delete beside Edit; the row-level Delete should go (archive from the edit dialog's status, delete only from there for archived drafts), not gain a hold gesture."
+  },
+  {
+   "id": "r55",
+   "pattern": "gesture.slide-to-confirm",
+   "surface": "s30",
+   "reason": "conflict",
+   "because": "Halfmoon is used with a mouse and keyboard at the roastery; a drag-only confirm fails WCAG 2.5.7, and the delete dialog already confirms by name."
+  },
+  {
+   "id": "r56",
+   "pattern": "list.partial-update",
+   "surface": "s78",
+   "reason": "evidence-thin",
+   "because": "Halfmoon's orders search and filters run client-side in orders.js over the already-loaded list, so results swap in well under 100 ms and a pending style would only flicker."
+  },
+  {
+   "id": "r57",
+   "pattern": "nav.cross-document-transitions",
+   "surface": "s0",
+   "reason": "frequency",
+   "because": "Staff move between Halfmoon's five pages many times a shift; a crossfade on every navigation is motion on a constant path."
+  },
+  {
+   "id": "r58",
+   "pattern": "surface.press-elevation",
+   "surface": "s45",
+   "reason": "register",
+   "because": "Halfmoon's buttons and cards are flat with 1 px borders throughout; one raised Write description or Save settings button would break that system in a utilitarian tool."
+  },
+  {
+   "id": "r59",
+   "pattern": "layout.actions-on-tab",
+   "surface": "s0",
+   "reason": "evidence-thin",
+   "because": "Halfmoon's only page-level action, Write a description on Products, already sits on one line with the page title above the table; overlapping it onto the table's edge is a look change with no task gain."
+  },
+  {
+   "id": "r60",
+   "pattern": "form.validation-timing",
+   "surface": "s96",
+   "reason": "frequency",
+   "because": "Halfmoon's settings form is filled once and touched rarely; its two server checks (contact email, address line 1) already show beside the field on Save, which is enough for a form edited a few times a year."
+  },
+  {
+   "id": "r61",
+   "pattern": "form.draft-recovery-guard",
+   "surface": "s96",
+   "reason": "frequency",
+   "because": "Halfmoon's settings are ten short fields edited rarely and refilled from /api/settings on load; a leave guard there would mostly fire as a false alarm."
+  },
+  {
+   "id": "r62",
+   "pattern": "form.typeable-dates",
+   "surface": "s70",
+   "reason": "native-does-it",
+   "because": "The orders 'Placed on or after' filter is a native date input bounded to December 2026, which already accepts typed dates beside its picker."
+  },
+  {
+   "id": "r63",
+   "pattern": "form.one-thing-per-page",
+   "surface": "s96",
+   "reason": "register",
+   "because": "Halfmoon's settings are a short page for staff who know the shop; splitting ten fields into question pages is the admin-tool avoid case."
+  },
+  {
+   "id": "r64",
+   "pattern": "start.sample-data",
+   "surface": "s0",
+   "reason": "no-surface",
+   "because": "Halfmoon's back office runs on the roaster's real catalogue and orders; there is no new-workspace start where samples would help, and a sample order next to real refunds would mislead."
+  },
+  {
+   "id": "r65",
+   "pattern": "start.contextual-tips",
+   "surface": "s0",
+   "reason": "evidence-thin",
+   "because": "Every Halfmoon page already opens with a one-line subtitle explaining it (VAT-inclusive prices, manager PIN for refunds, ten-second drafts); staff use it daily, where tips become interruptions."
+  },
+  {
+   "id": "r66",
+   "pattern": "search.autocomplete",
+   "surface": "s68",
+   "reason": "cost-exceeds-gain",
+   "because": "Halfmoon's order search filters a few dozen orders in place as you type, by order number or customer; suggestions add nothing over the live-filtered table."
+  },
+  {
+   "id": "r67",
+   "pattern": "search.recents",
+   "surface": "s68",
+   "reason": "evidence-thin",
+   "because": "A Halfmoon order is looked up for one customer query and rarely again, and the roastery machine is shared by staff, so recent customer names in a dropdown would be noise and a privacy leak."
+  },
+  {
+   "id": "r68",
+   "pattern": "search.typo-tolerance",
+   "surface": "s68",
+   "reason": "cost-exceeds-gain",
+   "because": "Halfmoon's order search is mostly exact order numbers, where a one-edit match is a different order, over a list short enough to scan; fuzzy matching risks refunding the wrong order."
+  },
+  {
+   "id": "r69",
+   "pattern": "search.settings",
+   "surface": "s0",
+   "reason": "no-surface",
+   "because": "Halfmoon's settings page has ten fields in two groups on one screen; there is nothing to search."
+  },
+  {
+   "id": "r70",
+   "pattern": "nav.recents-pins",
+   "surface": "s0",
+   "reason": "evidence-thin",
+   "because": "Halfmoon sells 16 coffees across five pages that all fit in the top nav; recents or pins add a layer over a list already one click away."
+  },
+  {
+   "id": "r71",
+   "pattern": "nav.remember-last-choice",
+   "surface": "s0",
+   "reason": "evidence-thin",
+   "because": "On Halfmoon's products page 'All' is the right default for the daily stock check, and the shared roastery machine would carry one person's tab to the next; the URL state above covers deliberate views."
+  },
+  {
+   "id": "r72",
+   "pattern": "table.saved-views",
+   "surface": "s78",
+   "reason": "cost-exceeds-gain",
+   "because": "Halfmoon's orders table has two filters and a search; with status and date in the URL (nav.url-as-state) a bookmark is the saved view, the pattern's own cheaper step."
+  },
+  {
+   "id": "r73",
+   "pattern": "table.columns-persisted",
+   "surface": "s39",
+   "reason": "cost-exceeds-gain",
+   "because": "Halfmoon's products and orders tables have six or seven fixed columns that all matter to the task; a columns menu is ceremony."
+  },
+  {
+   "id": "r74",
+   "pattern": "table.density-toggle",
+   "surface": "s39",
+   "reason": "register",
+   "because": "Halfmoon's tables have 16 to 24 rows at one comfortable density that fits a laptop; a density setting is a choice nobody at a small roastery needs to make."
+  },
+  {
+   "id": "r75",
+   "pattern": "table.paging-model",
+   "surface": "s78",
+   "reason": "evidence-thin",
+   "because": "Halfmoon shows 24 orders and 16 coffees, which fit one page; paging is worth revisiting only when the order list grows past a few hundred."
+  },
+  {
+   "id": "r76",
+   "pattern": "undo.instead-of-confirm",
+   "surface": "s30",
+   "reason": "conflict",
+   "because": "Deleting a Halfmoon coffee removes it from the live storefront at once; the fix is archive in place of delete (undo.soft-delete), not a timed undo on a public change."
+  },
+  {
+   "id": "r77",
+   "pattern": "status.offline-queue",
+   "surface": "s0",
+   "reason": "conflict",
+   "because": "Halfmoon's writes are stock counts and refunds, where queued stale changes are the pattern's dangerous case; failing loudly online is right."
+  },
+  {
+   "id": "r78",
+   "pattern": "load.wait-ladder",
+   "surface": "s23",
+   "reason": "cost-exceeds-gain",
+   "because": "Halfmoon's waits are already matched: products in 400 ms with a quiet text row, orders 1.2 s (skeleton rows adopted above), the 8.5 s writer with a spinner and a stated ten-second estimate."
+  },
+  {
+   "id": "r79",
+   "pattern": "load.optimistic",
+   "surface": "s108",
+   "reason": "conflict",
+   "because": "Halfmoon's settings save is validated server-side (contact email, address line 1) and often the reason for an error; showing it saved before the server agrees would be a false 'done'."
+  },
+  {
+   "id": "r80",
+   "pattern": "load.stale-while-revalidate",
+   "surface": "s43",
+   "reason": "conflict",
+   "because": "Halfmoon's products page shows stock levels, the pattern's avoid case: a cached count shown as current could sell bags that are gone."
+  },
+  {
+   "id": "r81",
+   "pattern": "overlay.side-panel-over-modal",
+   "surface": "s39",
+   "reason": "cost-exceeds-gain",
+   "because": "With stock edited in the Halfmoon products table itself (table.inline-edit), the edit dialog is left for occasional name, notes and description changes, a focused task where a modal is fine and a second layout mode is not worth it."
+  },
+  {
+   "id": "r82",
+   "pattern": "notif.panel",
+   "surface": "s0",
+   "reason": "evidence-thin",
+   "because": "Halfmoon's only background events are new orders, and the Orders page is already their record in time order; a bell panel would duplicate it. What is missing is the new order reaching the open orders list, proposed below."
+  },
+  {
+   "id": "r83",
+   "pattern": "surface.alpha-borders",
+   "surface": "s17",
+   "reason": "withdrawn",
+   "because": "Names the cream roasting panel, but the change is a colour tweak to one card."
+  },
+  {
+   "id": "r84",
+   "pattern": "nav.prerender-on-intent",
+   "surface": "s0",
+   "reason": "withdrawn",
+   "because": "Names five HTML pages, but their documents are tiny static files whose wait is the API call, which prefetch does not cover."
+  },
+  {
+   "id": "r85",
+   "pattern": "feedback.confirm-on-control",
+   "surface": "s85",
+   "reason": "withdrawn",
+   "because": "Names the settings toast, but settings are saved a few times a year."
+  },
+  {
+   "id": "r86",
+   "pattern": "table.frozen-header-id",
+   "surface": "s78",
+   "reason": "withdrawn",
+   "because": "Names the 24-row orders table, but its columns (order number, name, items, £ total, status pill, ISO date) are self-describing."
+  }
+ ]
+}

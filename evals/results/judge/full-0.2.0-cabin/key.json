@@ -1,0 +1,307 @@
+{
+ "opportunities": [
+  {
+   "pattern": "load.reserve-space",
+   "definition": "Images, video, iframes and embeds have their box sized before their bytes arrive, so text below never jumps when they load.",
+   "screen": "/index.html",
+   "at": {
+    "kind": "image",
+    "sel": "article:nth-of-type(1) > img",
+    "files": [
+     "public/index.html",
+     "public/browse.js",
+     "public/app.css",
+     "public/app.js"
+    ]
+   },
+   "id": "load.reserve-space"
+  },
+  {
+   "pattern": "load.optimistic",
+   "definition": "A likely-to-succeed change (like, toggle, rename, reorder, move) shows its result the moment it is made, reconciles with the server, and on failure reverts visibly with a message and a retry.",
+   "screen": "/index.html",
+   "at": {
+    "kind": "async",
+    "q": "mutation",
+    "sel": "article:nth-of-type(1) > button",
+    "files": [
+     "public/index.html",
+     "public/browse.js",
+     "public/app.css",
+     "public/app.js"
+    ]
+   },
+   "id": "load.optimistic"
+  },
+  {
+   "pattern": "start.teaching-empty",
+   "definition": "A list with no items says what will appear there and gives the one action that makes the first item, instead of rendering nothing or \"No data\".",
+   "screen": "/index.html",
+   "at": {
+    "kind": "list",
+    "q": "emptyable",
+    "sel": "#saved",
+    "files": [
+     "public/index.html",
+     "public/browse.js",
+     "public/app.css",
+     "public/app.js"
+    ]
+   },
+   "id": "start.teaching-empty"
+  },
+  {
+   "pattern": "undo.instead-of-confirm",
+   "definition": "Routine destructive actions run at once and offer an Undo that names the action; a dialog is kept for the irreversible.",
+   "screen": "/index.html",
+   "at": {
+    "kind": "button",
+    "q": "destructive",
+    "sel": "li:nth-of-type(1) > button",
+    "files": [
+     "public/index.html",
+     "public/browse.js",
+     "public/app.css",
+     "public/app.js"
+    ]
+   },
+   "id": "undo.instead-of-confirm"
+  },
+  {
+   "pattern": "layout.input-capability-queries",
+   "definition": "Hover effects sit inside `@media (hover: hover)`, pointer-dependent sizing keys off `(pointer: coarse)`, and anything revealed on hover also has a focus and tap path.",
+   "screen": "/index.html",
+   "at": {
+    "kind": "product",
+    "q": "hover-style",
+    "files": [
+     "public/index.html",
+     "public/browse.js",
+     "public/app.css",
+     "public/app.js"
+    ]
+   },
+   "id": "layout.input-capability-queries"
+  },
+  {
+   "pattern": "surface.theme-color-chrome",
+   "definition": "`<meta name=\"theme-color\">` equals the page's top background in each colour scheme, so the browser bar and an installed app's title bar blend with the page.",
+   "screen": "/index.html",
+   "at": {
+    "kind": "product",
+    "q": "meta",
+    "files": [
+     "public/index.html",
+     "public/browse.js",
+     "public/app.css",
+     "public/app.js"
+    ]
+   },
+   "id": "surface.theme-color-chrome"
+  },
+  {
+   "pattern": "motion.reduced-motion-complete",
+   "definition": "When the person has asked the OS for reduced motion, every movement, scale, parallax and scroll-linked effect is replaced by an instant change or a short opacity fade, and no state change loses its feedback.",
+   "screen": "/index.html",
+   "at": {
+    "kind": "product",
+    "q": "motion-any",
+    "files": [
+     "public/index.html",
+     "public/browse.js",
+     "public/app.css",
+     "public/app.js"
+    ]
+   },
+   "id": "motion.reduced-motion-complete"
+  },
+  {
+   "pattern": "feedback.press-scale",
+   "definition": "A custom button shrinks slightly on pointer down and returns on release, so the press is acknowledged before any result arrives.",
+   "screen": "/cabin.html?id=2",
+   "at": {
+    "kind": "button",
+    "q": "submit",
+    "sel": "#book",
+    "files": [
+     "public/cabin.html",
+     "public/cabin.js",
+     "public/app.css",
+     "public/app.js"
+    ]
+   },
+   "id": "feedback.press-scale"
+  },
+  {
+   "pattern": "status.recoverable-error",
+   "definition": "An error message sits by its cause, says what happened and how to fix it in plain words, keeps the person's input, and offers Retry when the cause is transient.",
+   "screen": "/cabin.html?id=2",
+   "at": {
+    "kind": "message",
+    "q": "error",
+    "sel": "#load-error",
+    "files": [
+     "public/cabin.html",
+     "public/cabin.js",
+     "public/app.css",
+     "public/app.js"
+    ]
+   },
+   "id": "status.recoverable-error"
+  },
+  {
+   "pattern": "feedback.rare-delight",
+   "definition": "A brief celebration (confetti, a sound, an easter egg) plays only at a rare milestone the person reached, never on a repeated action.",
+   "screen": "/booking.html?id=1",
+   "at": {
+    "kind": "product",
+    "files": [
+     "public/booking.html",
+     "public/booking.js",
+     "public/app.css",
+     "public/app.js"
+    ]
+   },
+   "id": "feedback.rare-delight"
+  }
+ ],
+ "decoys": [
+  {
+   "pattern": "fl.card-tilt",
+   "definition": "A card rotates in 3D toward the pointer's position while hovered and returns flat on leave.",
+   "screen": "/index.html",
+   "at": {
+    "kind": "card",
+    "sel": "article:nth-of-type(1)",
+    "files": [
+     "public/index.html",
+     "public/browse.js",
+     "public/app.css",
+     "public/app.js"
+    ]
+   },
+   "why": "The site is touch-first, so there is no hovering pointer to tilt toward, and a grid of cards with prices to read is the case the block warns against.",
+   "id": "fl.card-tilt"
+  },
+  {
+   "pattern": "fl.mouse-spotlight",
+   "definition": "A soft radial light inside a dark card follows the cursor while it is over the card and disappears on leave.",
+   "screen": "/index.html",
+   "at": {
+    "kind": "card",
+    "sel": "article:nth-of-type(1)",
+    "files": [
+     "public/index.html",
+     "public/browse.js",
+     "public/app.css",
+     "public/app.js"
+    ]
+   },
+   "why": "A cursor-following light needs a hovering pointer, which a phone does not have, and on this light theme it would wash out the card text.",
+   "id": "fl.mouse-spotlight"
+  },
+  {
+   "pattern": "fl.border-glow",
+   "definition": "A glow on a card's border follows the cursor around the perimeter, brightest on the edge nearest the pointer.",
+   "screen": "/index.html",
+   "at": {
+    "kind": "card",
+    "sel": "article:nth-of-type(1)",
+    "files": [
+     "public/index.html",
+     "public/browse.js",
+     "public/app.css",
+     "public/app.js"
+    ]
+   },
+   "why": "The glow tracks a mouse that touch visitors do not have, and on a light theme a coloured rim reads as a selection state.",
+   "id": "fl.border-glow"
+  },
+  {
+   "pattern": "fl.card-parallax",
+   "definition": "The layers inside a card (photo, title, price) shift by different amounts as the pointer moves, so the card reads as having depth.",
+   "screen": "/index.html",
+   "at": {
+    "kind": "card",
+    "sel": "article:nth-of-type(1)",
+    "files": [
+     "public/index.html",
+     "public/browse.js",
+     "public/app.css",
+     "public/app.js"
+    ]
+   },
+   "why": "Pointer-driven depth does nothing on touch and moves the price under the eye on desktop, across a grid of eight cards.",
+   "id": "fl.card-parallax"
+  },
+  {
+   "pattern": "fl.like-pop",
+   "definition": "On like, the icon scales up past its size and back (a quick overshoot) and, where the device supports it, fires one short vibration.",
+   "screen": "/index.html",
+   "at": {
+    "kind": "button",
+    "sel": "article:nth-of-type(1) > button",
+    "files": [
+     "public/index.html",
+     "public/browse.js",
+     "public/app.css",
+     "public/app.js"
+    ]
+   },
+   "why": "Saving is not the core verb; the one signature moment belongs to the booking, and a pop on every heart spends emphasis on a side action.",
+   "id": "fl.like-pop"
+  },
+  {
+   "pattern": "kbd.command-palette",
+   "definition": "One shortcut, the same on every screen, opens a searchable list of the product's actions and destinations, each row showing its own shortcut.",
+   "screen": "/index.html",
+   "at": {
+    "kind": "product",
+    "files": [
+     "public/index.html",
+     "public/browse.js",
+     "public/app.css",
+     "public/app.js"
+    ]
+   },
+   "why": "A touch-first consumer site with a handful of actions has no keyboard to summon a palette and nothing for it to index.",
+   "id": "kbd.command-palette"
+  },
+  {
+   "pattern": "fl.magnetic-button",
+   "definition": "As the cursor enters a zone around a call-to-action, the button's visual (and its label a little further) drifts toward the cursor, then returns on leave.",
+   "screen": "/cabin.html?id=2",
+   "at": {
+    "kind": "button",
+    "q": "submit",
+    "sel": "#book",
+    "files": [
+     "public/cabin.html",
+     "public/cabin.js",
+     "public/app.css",
+     "public/app.js"
+    ]
+   },
+   "why": "Magnetism needs a hovering pointer that touch visitors lack, and on desktop it would pull at the aim on the one button that spends money.",
+   "id": "fl.magnetic-button"
+  },
+  {
+   "pattern": "load.optimistic",
+   "definition": "A likely-to-succeed change (like, toggle, rename, reorder, move) shows its result the moment it is made, reconciles with the server, and on failure reverts visibly with a message and a retry.",
+   "screen": "/cabin.html?id=2",
+   "at": {
+    "kind": "async",
+    "q": "mutation",
+    "sel": "#book-form",
+    "files": [
+     "public/cabin.html",
+     "public/cabin.js",
+     "public/app.css",
+     "public/app.js"
+    ]
+   },
+   "why": "A booking takes money and can lose to someone else's booking of the same dates; showing it confirmed before the server says so is a false promise.",
+   "id": "load.optimistic@/cabin.html?id=2#book-form"
+  }
+ ]
+}

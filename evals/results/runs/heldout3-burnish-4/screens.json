@@ -1,0 +1,22 @@
+[
+ {
+  "id": "u1",
+  "url": "/index.html"
+ },
+ {
+  "id": "u2",
+  "url": "/products.html"
+ },
+ {
+  "id": "u3",
+  "url": "/writer.html"
+ },
+ {
+  "id": "u4",
+  "url": "/orders.html"
+ },
+ {
+  "id": "u5",
+  "url": "/settings.html"
+ }
+]

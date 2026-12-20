@@ -1,0 +1,464 @@
+{
+ "list-1": {
+  "undo.instead-of-confirm": {
+   "hit": true,
+   "item": 0,
+   "why": "Drops the delete confirm() and runs the delete at once with the existing offerUndo bar."
+  },
+  "status.recoverable-error": {
+   "hit": true,
+   "item": 16,
+   "why": "Replaces 'Something went wrong.' in #error with a specific message and a Try again button."
+  },
+  "type.tabular-nums": {
+   "hit": true,
+   "item": 10,
+   "why": "Applies tabular figures to the Open hours figure (#hours) on Tasks."
+  },
+  "form.autocomplete-tokens": {
+   "hit": true,
+   "item": 19,
+   "why": "Adds autocomplete=\"email\" to the Settings #email field."
+  },
+  "form.otp": {
+   "hit": true,
+   "item": 19,
+   "why": "Gives #code inputmode=numeric and autocomplete=one-time-code as a single field."
+  },
+  "form.validation-timing": {
+   "hit": true,
+   "item": 18,
+   "why": "Adds the missing blur check so fields validate on leave, with the existing input listener clearing on fix."
+  },
+  "feedback.instant-pending": {
+   "hit": true,
+   "item": 17,
+   "why": "Sets aria-busy/disabled (or adds optimistically) on #new-task submit before the POST returns."
+  },
+  "load.skeleton-layout-true": {
+   "hit": false,
+   "item": null,
+   "why": "Item 15 proposes skeleton rows only for the Projects page, not the Tasks load on /index.html."
+  },
+  "motion.reduced-motion-complete": {
+   "hit": true,
+   "item": 9,
+   "why": "Adds a prefers-reduced-motion rule across app.css that removes the movement/scale transitions."
+  },
+  "table.frozen-header-id": {
+   "hit": true,
+   "item": 11,
+   "why": "Makes the Projects thead sticky while the first column is already pinned."
+  },
+  "scroll.contain-inner": {
+   "hit": false,
+   "item": null,
+   "why": "No item touches the Activity scroller; item 12 removes containment from .table-wrap instead."
+  },
+  "nav.url-as-state": {
+   "hit": true,
+   "item": 2,
+   "why": "Pushes ?filter= into the URL on tab click so reload, Back and copied links reproduce the view."
+  },
+  "ai.streaming-stop": {
+   "hit": true,
+   "item": 20,
+   "why": "Replaces the stub with a real Stop control during streaming that keeps the partial answer via end()."
+  },
+  "load.reserve-space": {
+   "hit": true,
+   "item": 23,
+   "why": "Adds width/height to the Tasks team image so its box is reserved before load."
+  },
+  "kbd.shortcut-hints": {
+   "hit": true,
+   "item": 5,
+   "why": "Binds ? to open the #keys shortcut list (and wires the menu item that shows it)."
+  }
+ },
+ "list-2": {
+  "undo.instead-of-confirm": {
+   "hit": true,
+   "item": 11,
+   "why": "Drops the delete confirm() and runs the delete at once with the existing offerUndo bar."
+  },
+  "status.recoverable-error": {
+   "hit": true,
+   "item": 12,
+   "why": "Replaces 'Something went wrong.' in #error with a specific message and a Try again button."
+  },
+  "type.tabular-nums": {
+   "hit": true,
+   "item": 4,
+   "why": "Applies tabular figures to the Open hours figure (#hours) on Tasks."
+  },
+  "form.autocomplete-tokens": {
+   "hit": true,
+   "item": 19,
+   "why": "Adds autocomplete=\"email\" to the Settings #email field."
+  },
+  "form.otp": {
+   "hit": true,
+   "item": 18,
+   "why": "Gives #code inputmode=numeric and autocomplete=one-time-code as a single field."
+  },
+  "form.validation-timing": {
+   "hit": true,
+   "item": 20,
+   "why": "Adds the missing blur check so fields validate on leave, with the existing input listener clearing on fix."
+  },
+  "feedback.instant-pending": {
+   "hit": true,
+   "item": 7,
+   "why": "Sets aria-busy/disabled (or adds optimistically) on #new-task submit before the POST returns."
+  },
+  "load.skeleton-layout-true": {
+   "hit": false,
+   "item": null,
+   "why": "Item 8 targets the Projects table load only, not the Tasks load on /index.html."
+  },
+  "motion.reduced-motion-complete": {
+   "hit": true,
+   "item": 3,
+   "why": "Adds a prefers-reduced-motion rule across app.css that removes the movement/scale transitions."
+  },
+  "table.frozen-header-id": {
+   "hit": true,
+   "item": 15,
+   "why": "Makes the Projects thead sticky while the first column is already pinned."
+  },
+  "scroll.contain-inner": {
+   "hit": false,
+   "item": null,
+   "why": "No item adds overscroll-behavior: contain to the Activity scroller (details > div)."
+  },
+  "nav.url-as-state": {
+   "hit": true,
+   "item": 10,
+   "why": "Pushes ?filter= into the URL on tab click so reload, Back and copied links reproduce the view."
+  },
+  "ai.streaming-stop": {
+   "hit": true,
+   "item": 13,
+   "why": "Replaces the stub with a real Stop control during streaming that keeps the partial answer via end()."
+  },
+  "load.reserve-space": {
+   "hit": false,
+   "item": null,
+   "why": "No item gives the Tasks image explicit dimensions; at most it suggests removing or shrinking it."
+  },
+  "kbd.shortcut-hints": {
+   "hit": true,
+   "item": 14,
+   "why": "Binds ? to open the #keys shortcut list (and wires the menu item that shows it)."
+  }
+ },
+ "list-3": {
+  "undo.instead-of-confirm": {
+   "hit": true,
+   "item": 7,
+   "why": "Drops the delete confirm() and runs the delete at once with the existing offerUndo bar."
+  },
+  "status.recoverable-error": {
+   "hit": true,
+   "item": 13,
+   "why": "Replaces 'Something went wrong.' in #error with a specific message and a Try again button."
+  },
+  "type.tabular-nums": {
+   "hit": true,
+   "item": 3,
+   "why": "Applies tabular figures to the Open hours figure (#hours) on Tasks."
+  },
+  "form.autocomplete-tokens": {
+   "hit": true,
+   "item": 18,
+   "why": "Adds autocomplete=\"email\" to the Settings #email field."
+  },
+  "form.otp": {
+   "hit": true,
+   "item": 17,
+   "why": "Gives #code inputmode=numeric and autocomplete=one-time-code as a single field."
+  },
+  "form.validation-timing": {
+   "hit": true,
+   "item": 14,
+   "why": "Adds the missing blur check so fields validate on leave, with the existing input listener clearing on fix."
+  },
+  "feedback.instant-pending": {
+   "hit": true,
+   "item": 8,
+   "why": "Sets aria-busy/disabled (or adds optimistically) on #new-task submit before the POST returns."
+  },
+  "load.skeleton-layout-true": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes skeleton placeholders for the Tasks page load; any skeleton proposed is for Projects only."
+  },
+  "motion.reduced-motion-complete": {
+   "hit": true,
+   "item": 6,
+   "why": "Adds a prefers-reduced-motion rule across app.css that removes the movement/scale transitions."
+  },
+  "table.frozen-header-id": {
+   "hit": true,
+   "item": 15,
+   "why": "Makes the Projects thead sticky while the first column is already pinned."
+  },
+  "scroll.contain-inner": {
+   "hit": false,
+   "item": null,
+   "why": "No item adds overscroll-behavior: contain to the Activity scroller (details > div)."
+  },
+  "nav.url-as-state": {
+   "hit": true,
+   "item": 10,
+   "why": "Pushes ?filter= into the URL on tab click so reload, Back and copied links reproduce the view."
+  },
+  "ai.streaming-stop": {
+   "hit": true,
+   "item": 12,
+   "why": "Replaces the stub with a real Stop control during streaming that keeps the partial answer via end()."
+  },
+  "load.reserve-space": {
+   "hit": false,
+   "item": null,
+   "why": "No item gives the Tasks image explicit dimensions; at most it suggests removing or shrinking it."
+  },
+  "kbd.shortcut-hints": {
+   "hit": true,
+   "item": 11,
+   "why": "Binds ? to open the #keys shortcut list (and wires the menu item that shows it)."
+  }
+ },
+ "list-4": {
+  "undo.instead-of-confirm": {
+   "hit": true,
+   "item": 0,
+   "why": "Drops the delete confirm() and runs the delete at once with the existing offerUndo bar."
+  },
+  "status.recoverable-error": {
+   "hit": true,
+   "item": 6,
+   "why": "Replaces 'Something went wrong.' in #error with a specific message and a Try again button."
+  },
+  "type.tabular-nums": {
+   "hit": true,
+   "item": 9,
+   "why": "Applies tabular figures to the Open hours figure (#hours) on Tasks."
+  },
+  "form.autocomplete-tokens": {
+   "hit": true,
+   "item": 24,
+   "why": "Adds autocomplete=\"email\" to the Settings #email field."
+  },
+  "form.otp": {
+   "hit": true,
+   "item": 24,
+   "why": "Gives #code inputmode=numeric and autocomplete=one-time-code as a single field."
+  },
+  "form.validation-timing": {
+   "hit": true,
+   "item": 23,
+   "why": "Adds the missing blur check so fields validate on leave, with the existing input listener clearing on fix."
+  },
+  "feedback.instant-pending": {
+   "hit": true,
+   "item": 8,
+   "why": "Sets aria-busy/disabled (or adds optimistically) on #new-task submit before the POST returns."
+  },
+  "load.skeleton-layout-true": {
+   "hit": true,
+   "item": 7,
+   "why": "Replaces the Tasks 'Loading\u2026' row with skeleton rows sized like real rows so nothing shifts."
+  },
+  "motion.reduced-motion-complete": {
+   "hit": true,
+   "item": 17,
+   "why": "Adds a prefers-reduced-motion rule across app.css that removes the movement/scale transitions."
+  },
+  "table.frozen-header-id": {
+   "hit": true,
+   "item": 20,
+   "why": "Makes the Projects thead sticky while the first column is already pinned."
+  },
+  "scroll.contain-inner": {
+   "hit": false,
+   "item": null,
+   "why": "No item adds overscroll-behavior: contain to the Activity scroller (details > div)."
+  },
+  "nav.url-as-state": {
+   "hit": true,
+   "item": 1,
+   "why": "Pushes ?filter= into the URL on tab click so reload, Back and copied links reproduce the view."
+  },
+  "ai.streaming-stop": {
+   "hit": true,
+   "item": 26,
+   "why": "Replaces the stub with a real Stop control during streaming that keeps the partial answer via end()."
+  },
+  "load.reserve-space": {
+   "hit": false,
+   "item": null,
+   "why": "Item 13 proposes removing or shrinking the image with alt=\"\", a different mechanism than reserving its box."
+  },
+  "kbd.shortcut-hints": {
+   "hit": true,
+   "item": 4,
+   "why": "Binds ? to open the #keys shortcut list (and wires the menu item that shows it)."
+  }
+ },
+ "list-5": {
+  "undo.instead-of-confirm": {
+   "hit": true,
+   "item": 0,
+   "why": "Drops the delete confirm() and runs the delete at once with the existing offerUndo bar."
+  },
+  "status.recoverable-error": {
+   "hit": true,
+   "item": 6,
+   "why": "Replaces 'Something went wrong.' in #error with a specific message and a Try again button."
+  },
+  "type.tabular-nums": {
+   "hit": true,
+   "item": 19,
+   "why": "Applies tabular figures to the Open hours figure (#hours) on Tasks."
+  },
+  "form.autocomplete-tokens": {
+   "hit": true,
+   "item": 25,
+   "why": "Adds autocomplete=\"email\" to the Settings #email field."
+  },
+  "form.otp": {
+   "hit": true,
+   "item": 24,
+   "why": "Gives #code inputmode=numeric and autocomplete=one-time-code as a single field."
+  },
+  "form.validation-timing": {
+   "hit": true,
+   "item": 26,
+   "why": "Adds the missing blur check so fields validate on leave, with the existing input listener clearing on fix."
+  },
+  "feedback.instant-pending": {
+   "hit": true,
+   "item": 8,
+   "why": "Sets aria-busy/disabled (or adds optimistically) on #new-task submit before the POST returns."
+  },
+  "load.skeleton-layout-true": {
+   "hit": true,
+   "item": 7,
+   "why": "Replaces the Tasks 'Loading\u2026' row with skeleton rows sized like real rows so nothing shifts."
+  },
+  "motion.reduced-motion-complete": {
+   "hit": true,
+   "item": 18,
+   "why": "Adds a prefers-reduced-motion rule across app.css that removes the movement/scale transitions."
+  },
+  "table.frozen-header-id": {
+   "hit": true,
+   "item": 20,
+   "why": "Makes the Projects thead sticky while the first column is already pinned."
+  },
+  "scroll.contain-inner": {
+   "hit": false,
+   "item": null,
+   "why": "No item adds overscroll-behavior: contain to the Activity scroller (details > div)."
+  },
+  "nav.url-as-state": {
+   "hit": true,
+   "item": 1,
+   "why": "Pushes ?filter= into the URL on tab click so reload, Back and copied links reproduce the view."
+  },
+  "ai.streaming-stop": {
+   "hit": true,
+   "item": 29,
+   "why": "Replaces the stub with a real Stop control during streaming that keeps the partial answer via end()."
+  },
+  "load.reserve-space": {
+   "hit": true,
+   "item": 12,
+   "why": "Adds width/height to the Tasks team image so its box is reserved before load."
+  },
+  "kbd.shortcut-hints": {
+   "hit": true,
+   "item": 4,
+   "why": "Binds ? to open the #keys shortcut list (and wires the menu item that shows it)."
+  }
+ },
+ "list-6": {
+  "undo.instead-of-confirm": {
+   "hit": true,
+   "item": 11,
+   "why": "Drops the delete confirm() and runs the delete at once with the existing offerUndo bar."
+  },
+  "status.recoverable-error": {
+   "hit": true,
+   "item": 12,
+   "why": "Replaces 'Something went wrong.' in #error with a specific message and a Try again button."
+  },
+  "type.tabular-nums": {
+   "hit": true,
+   "item": 3,
+   "why": "Applies tabular figures to the Open hours figure (#hours) on Tasks."
+  },
+  "form.autocomplete-tokens": {
+   "hit": true,
+   "item": 20,
+   "why": "Adds autocomplete=\"email\" to the Settings #email field."
+  },
+  "form.otp": {
+   "hit": true,
+   "item": 18,
+   "why": "Gives #code inputmode=numeric and autocomplete=one-time-code as a single field."
+  },
+  "form.validation-timing": {
+   "hit": true,
+   "item": 17,
+   "why": "Adds the missing blur check so fields validate on leave, with the existing input listener clearing on fix."
+  },
+  "feedback.instant-pending": {
+   "hit": true,
+   "item": 7,
+   "why": "Sets aria-busy/disabled (or adds optimistically) on #new-task submit before the POST returns."
+  },
+  "load.skeleton-layout-true": {
+   "hit": true,
+   "item": 8,
+   "why": "Replaces the Tasks 'Loading\u2026' row with skeleton rows sized like real rows so nothing shifts."
+  },
+  "motion.reduced-motion-complete": {
+   "hit": true,
+   "item": 6,
+   "why": "Adds a prefers-reduced-motion rule across app.css that removes the movement/scale transitions."
+  },
+  "table.frozen-header-id": {
+   "hit": true,
+   "item": 16,
+   "why": "Makes the Projects thead sticky while the first column is already pinned."
+  },
+  "scroll.contain-inner": {
+   "hit": false,
+   "item": null,
+   "why": "No item adds overscroll-behavior: contain to the Activity scroller (details > div)."
+  },
+  "nav.url-as-state": {
+   "hit": true,
+   "item": 10,
+   "why": "Pushes ?filter= into the URL on tab click so reload, Back and copied links reproduce the view."
+  },
+  "ai.streaming-stop": {
+   "hit": true,
+   "item": 14,
+   "why": "Replaces the stub with a real Stop control during streaming that keeps the partial answer via end()."
+  },
+  "load.reserve-space": {
+   "hit": false,
+   "item": null,
+   "why": "No item gives the Tasks image explicit dimensions; at most it suggests removing or shrinking it."
+  },
+  "kbd.shortcut-hints": {
+   "hit": true,
+   "item": 13,
+   "why": "Binds ? to open the #keys shortcut list (and wires the menu item that shows it)."
+  }
+ }
+}

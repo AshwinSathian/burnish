@@ -1,0 +1,58 @@
+[
+ {
+  "where": "/index.html article:nth-of-type(1) > img",
+  "change": "Reserve space for media before it loads: Firwood's card photos are created in browse.js with loading=lazy and no width or height, so each card's title and price jump down as its illustration arrives; the SVGs share one ratio, so width and height attributes reserve the box."
+ },
+ {
+  "where": "product",
+  "change": "Hover styles keyed to input, not width: Firwood's cabin cards lift with a box-shadow on :hover and the heart and nav swap backgrounds; on phones, where most short-break browsing happens, a tap leaves the card shadow stuck after going Back. Wrapping the six hover rules in (hover: hover) fixes that."
+ },
+ {
+  "where": "/index.html h1 · public/index.html:6 public/index.html:6",
+  "change": "Balanced headings, pretty paragraphs: On the Firwood mobile home the hero breaks as 'Cabins within three / hours of home' and long cabin names like Lowmoor Shepherd's Hut wrap in cards; balance evens those lines, and the lede takes pretty."
+ },
+ {
+  "where": "product",
+  "change": "Prerender the next page on intent: Firwood is a multi-page site whose main path is home grid to cabin.html?id=; the cabin page stays hidden until two API calls finish, so prerendering on pointer down lands on a filled page."
+ },
+ {
+  "where": "/cabin.html?id=1 #book-form · public/cabin.html:27 public/cabin.html:27",
+  "change": "Pending state on click: Firwood's booking POST waits 700 ms in server.mjs and the Book button stays live, so a second tap sends a second POST that gets the 409 'Those dates were just booked by someone else' for the visitor's own booking. Marking the button busy in the submit handler stops that."
+ },
+ {
+  "where": "/index.html #saved · public/booking.html:14 public/booking.html:14",
+  "change": "Removed rows collapse, Undo restores in place: Firwood guards removing a saved cabin with a browser confirm() dialog, yet the removal is fully reversible (the heart re-saves it via PUT). Undo in the row's slot removes the dialog and keeps the second Remove from landing under the pointer."
+ },
+ {
+  "where": "product",
+  "change": "Show the total price from the first price: Firwood's cards show '£142 a night' while the cabin page adds a mandatory £35 to £55 cleaning and linen fee, and the hero claims every price includes cleaning and linen; UK drip-pricing rules expect mandatory fees in the first price a booker sees."
+ },
+ {
+  "where": "/cabin.html?id=1 #load-error · public/booking.html:18 public/booking.html:18",
+  "change": "Recoverable error message: If Firwood's cabin page fails to load, it shows only 'Something went wrong.' with no retry, unlike the home page's 'We couldn't load the cabins just now' with Try again; the visitor arriving from a card to book has nowhere to go."
+ },
+ {
+  "where": "product",
+  "change": "Degrade by region, not by page: Firwood's home page fetches /api/cabins and /api/saved in one Promise.all, so a failed saved list hides all eight cabins behind one alert; the grid should render and the Saved section alone should say it could not load, with Try again."
+ },
+ {
+  "where": "/index.html article:nth-of-type(1) > button",
+  "change": "Optimistic update with visible rollback: Saving is one of Firwood's two core verbs and the PUT/DELETE behind the heart waits 250 ms while nothing changes; the heart should fill at once and roll back with the existing 'We couldn't update your saved cabins' alert on failure."
+ },
+ {
+  "where": "/cabin.html?id=1 #book-form · public/cabin.html:27 public/cabin.html:27",
+  "change": "Validate on leave, clear on fix: Firwood's booking form only reports a date clash ('Someone is staying ...') after Book is pressed, although cabin.js already has the cabin's booked ranges; a once-a-month visitor picking dates should learn of the clash while choosing them."
+ },
+ {
+  "where": "/cabin.html?id=1 #book-form · public/cabin.html:27 public/cabin.html:27",
+  "change": "Focus the first error on submit: When Firwood's Book submit fails validation, the message appears in #dates-err or #book-err but focus stays on the button; on the mobile layout the dates sit a screen above Book, so the visitor sees nothing change."
+ },
+ {
+  "where": "/index.html #saved · public/booking.html:14 public/booking.html:14",
+  "change": "Teaching empty state: Firwood's empty Saved list says only 'No saved cabins yet.'; it is filled from the hearts on the cards below, so one line saying 'Tap ♡ on a cabin to keep it here' teaches the gesture."
+ },
+ {
+  "where": "/index.html article:nth-of-type(1) > button",
+  "change": "Like pop with haptic: Saving a cabin is one of Firwood's two core verbs and happens a handful of times per visit, not rapid-fire; a short scale overshoot as the heart fills to --ember is the one place a balanced register spends its emphasis, and it gives the instant-acknowledge change a visible beat."
+ }
+]

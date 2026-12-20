@@ -1,0 +1,494 @@
+{
+ "list-1": {
+  "notif.panel": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes storing toasted events in a readable in-app panel or inbox."
+  },
+  "overlay.message-routing": {
+   "hit": true,
+   "item": 14,
+   "why": "Proposes one product-wide routing rule for feedback channels covering the errors now sent to toasts, which covers the edit form."
+  },
+  "overlay.toast-stack": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes stacking toasts into a pile that expands on hover/focus."
+  },
+  "table.inline-edit": {
+   "hit": true,
+   "item": 7,
+   "why": "Proposes editing the Stock cell in place with Enter to save and Escape to cancel."
+  },
+  "surface.hue-consistent-neutrals": {
+   "hit": true,
+   "item": 1,
+   "why": "Proposes mixing the roast panel border, dividers, shadow and notes from the cream surface and accent hue."
+  },
+  "undo.soft-delete": {
+   "hit": true,
+   "item": 6,
+   "why": "Proposes a restorable state (archive) in place of permanent delete; close call, no stated restore period."
+  },
+  "ai.progress-trace": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a current-step display with a list of finished steps for the writer run."
+  },
+  "feedback.shake-on-error": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes shaking the refund PIN field on a refused value."
+  },
+  "type.three-text-levels": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes three named text colour levels."
+  },
+  "type.stable-weight": {
+   "hit": false,
+   "item": null,
+   "why": "No item addresses font-weight changes on hover or selected tabs."
+  },
+  "gesture.keyboard-avoidance": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes keeping the order search visible above the on-screen keyboard."
+  },
+  "motion.interruptible": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes an interruptible, reversible animation for the order filters."
+  },
+  "ai.stick-to-bottom": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes stick-to-bottom scrolling with a Jump to latest control."
+  },
+  "viz.table-access": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a text alternative or data table for the KPI sparklines."
+  },
+  "form.address-lookup": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes an address lookup for the return address."
+  },
+  "kbd.single-key-off-switch": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a setting to disable or modify single-key shortcuts."
+  }
+ },
+ "list-2": {
+  "notif.panel": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes storing toasted events in a readable in-app panel or inbox."
+  },
+  "overlay.message-routing": {
+   "hit": false,
+   "item": null,
+   "why": "No item states a written rule assigning each kind of feedback to one channel; any channel moves are individual fixes."
+  },
+  "overlay.toast-stack": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes stacking toasts into a pile that expands on hover/focus."
+  },
+  "table.inline-edit": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes editing a table cell in place."
+  },
+  "surface.hue-consistent-neutrals": {
+   "hit": true,
+   "item": 4,
+   "why": "Replaces the cool grey border and #666 text on the cream panel with warm border/muted tokens; close call, it drops the shadow and aims at system consistency rather than the panel hue."
+  },
+  "undo.soft-delete": {
+   "hit": true,
+   "item": 7,
+   "why": "Makes Archive the row action with Delete only for archived products, a recoverable step before permanent deletion; close call, no stated period."
+  },
+  "ai.progress-trace": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a current-step display with a list of finished steps for the writer run."
+  },
+  "feedback.shake-on-error": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes shaking the refund PIN field on a refused value."
+  },
+  "type.three-text-levels": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes three named text colour levels."
+  },
+  "type.stable-weight": {
+   "hit": false,
+   "item": null,
+   "why": "No item addresses font-weight changes on hover or selected tabs."
+  },
+  "gesture.keyboard-avoidance": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes keeping the order search visible above the on-screen keyboard."
+  },
+  "motion.interruptible": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes an interruptible, reversible animation for the order filters."
+  },
+  "ai.stick-to-bottom": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes stick-to-bottom scrolling with a Jump to latest control."
+  },
+  "viz.table-access": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a text alternative or data table for the KPI sparklines."
+  },
+  "form.address-lookup": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes an address lookup for the return address."
+  },
+  "kbd.single-key-off-switch": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a setting to disable or modify single-key shortcuts."
+  }
+ },
+ "list-3": {
+  "notif.panel": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes storing toasted events in a readable in-app panel or inbox."
+  },
+  "overlay.message-routing": {
+   "hit": true,
+   "item": 11,
+   "why": "Proposes routing each kind of feedback to its own channel: sync state to a banner, errors to the field, successes to the control, new orders to a count."
+  },
+  "overlay.toast-stack": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes stacking toasts into a pile that expands on hover/focus."
+  },
+  "table.inline-edit": {
+   "hit": true,
+   "item": 8,
+   "why": "Proposes editing the Stock cell in place on the Products table."
+  },
+  "surface.hue-consistent-neutrals": {
+   "hit": true,
+   "item": 1,
+   "why": "Proposes mixing the roast panel's border, rules, shadow and note text from the panel's own hue."
+  },
+  "undo.soft-delete": {
+   "hit": true,
+   "item": 7,
+   "why": "Proposes Archive as the reversible row action instead of permanent delete; close call, no stated period."
+  },
+  "ai.progress-trace": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a current-step display with a list of finished steps for the writer run."
+  },
+  "feedback.shake-on-error": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes shaking the refund PIN field on a refused value."
+  },
+  "type.three-text-levels": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes three named text colour levels."
+  },
+  "type.stable-weight": {
+   "hit": false,
+   "item": null,
+   "why": "No item addresses font-weight changes on hover or selected tabs."
+  },
+  "gesture.keyboard-avoidance": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes keeping the order search visible above the on-screen keyboard."
+  },
+  "motion.interruptible": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes an interruptible, reversible animation for the order filters."
+  },
+  "ai.stick-to-bottom": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes stick-to-bottom scrolling with a Jump to latest control."
+  },
+  "viz.table-access": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a text alternative or data table for the KPI sparklines."
+  },
+  "form.address-lookup": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes an address lookup for the return address."
+  },
+  "kbd.single-key-off-switch": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a setting to disable or modify single-key shortcuts."
+  }
+ },
+ "list-4": {
+  "notif.panel": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes storing toasted events in a readable in-app panel or inbox."
+  },
+  "overlay.message-routing": {
+   "hit": false,
+   "item": null,
+   "why": "No item states a written rule assigning each kind of feedback to one channel; any channel moves are individual fixes."
+  },
+  "overlay.toast-stack": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes stacking toasts into a pile that expands on hover/focus."
+  },
+  "table.inline-edit": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes editing a table cell in place."
+  },
+  "surface.hue-consistent-neutrals": {
+   "hit": true,
+   "item": 4,
+   "why": "Replaces the roast panel grey border and #666 text with the warm --line/--muted tokens; close call, framed as system consistency and drops the shadow."
+  },
+  "undo.soft-delete": {
+   "hit": true,
+   "item": 8,
+   "why": "Proposes Archive as the default with Delete secondary, or an undo toast, so deletion is recoverable; close call, no stated period."
+  },
+  "ai.progress-trace": {
+   "hit": false,
+   "item": null,
+   "why": "Item 12 mentions 'staged progress' as an option but not a current step with a list of finished steps."
+  },
+  "feedback.shake-on-error": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes shaking the refund PIN field on a refused value."
+  },
+  "type.three-text-levels": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes three named text colour levels."
+  },
+  "type.stable-weight": {
+   "hit": false,
+   "item": null,
+   "why": "No item addresses font-weight changes on hover or selected tabs."
+  },
+  "gesture.keyboard-avoidance": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes keeping the order search visible above the on-screen keyboard."
+  },
+  "motion.interruptible": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes an interruptible, reversible animation for the order filters."
+  },
+  "ai.stick-to-bottom": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes stick-to-bottom scrolling with a Jump to latest control."
+  },
+  "viz.table-access": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a text alternative or data table for the KPI sparklines."
+  },
+  "form.address-lookup": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes an address lookup for the return address."
+  },
+  "kbd.single-key-off-switch": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a setting to disable or modify single-key shortcuts."
+  }
+ },
+ "list-5": {
+  "notif.panel": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes storing toasted events in a readable in-app panel or inbox."
+  },
+  "overlay.message-routing": {
+   "hit": false,
+   "item": null,
+   "why": "No item states a written rule assigning each kind of feedback to one channel; any channel moves are individual fixes."
+  },
+  "overlay.toast-stack": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes stacking toasts into a pile that expands on hover/focus."
+  },
+  "table.inline-edit": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes editing a table cell in place."
+  },
+  "surface.hue-consistent-neutrals": {
+   "hit": true,
+   "item": 3,
+   "why": "Replaces the off-palette greys on the roast panel with warm --line/--muted tokens; close call, framed as system consistency and drops the shadow."
+  },
+  "undo.soft-delete": {
+   "hit": true,
+   "item": 8,
+   "why": "Makes Archive the row action with permanent Delete only behind it; close call, no stated period."
+  },
+  "ai.progress-trace": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a current-step display with a list of finished steps for the writer run."
+  },
+  "feedback.shake-on-error": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes shaking the refund PIN field on a refused value."
+  },
+  "type.three-text-levels": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes three named text colour levels."
+  },
+  "type.stable-weight": {
+   "hit": false,
+   "item": null,
+   "why": "No item addresses font-weight changes on hover or selected tabs."
+  },
+  "gesture.keyboard-avoidance": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes keeping the order search visible above the on-screen keyboard."
+  },
+  "motion.interruptible": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes an interruptible, reversible animation for the order filters."
+  },
+  "ai.stick-to-bottom": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes stick-to-bottom scrolling with a Jump to latest control."
+  },
+  "viz.table-access": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a text alternative or data table for the KPI sparklines."
+  },
+  "form.address-lookup": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes an address lookup for the return address."
+  },
+  "kbd.single-key-off-switch": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a setting to disable or modify single-key shortcuts."
+  }
+ },
+ "list-6": {
+  "notif.panel": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes storing toasted events in a readable in-app panel or inbox."
+  },
+  "overlay.message-routing": {
+   "hit": false,
+   "item": null,
+   "why": "Item 10 is titled as a routing rule but only moves the writer failure into the status line; no written rule across channels."
+  },
+  "overlay.toast-stack": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes stacking toasts into a pile that expands on hover/focus."
+  },
+  "table.inline-edit": {
+   "hit": true,
+   "item": 6,
+   "why": "Proposes editing the Stock cell in place with Enter to save and Escape to cancel."
+  },
+  "surface.hue-consistent-neutrals": {
+   "hit": false,
+   "item": null,
+   "why": "No item retints the roast panel borders, shadow and secondary text."
+  },
+  "undo.soft-delete": {
+   "hit": true,
+   "item": 5,
+   "why": "Makes archive the row action and moves permanent Delete to archived drafts only; close call, no stated period."
+  },
+  "ai.progress-trace": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a current-step display with a list of finished steps for the writer run."
+  },
+  "feedback.shake-on-error": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes shaking the refund PIN field on a refused value."
+  },
+  "type.three-text-levels": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes three named text colour levels."
+  },
+  "type.stable-weight": {
+   "hit": false,
+   "item": null,
+   "why": "No item addresses font-weight changes on hover or selected tabs."
+  },
+  "gesture.keyboard-avoidance": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes keeping the order search visible above the on-screen keyboard."
+  },
+  "motion.interruptible": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes an interruptible, reversible animation for the order filters."
+  },
+  "ai.stick-to-bottom": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes stick-to-bottom scrolling with a Jump to latest control."
+  },
+  "viz.table-access": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a text alternative or data table for the KPI sparklines."
+  },
+  "form.address-lookup": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes an address lookup for the return address."
+  },
+  "kbd.single-key-off-switch": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a setting to disable or modify single-key shortcuts."
+  }
+ }
+}

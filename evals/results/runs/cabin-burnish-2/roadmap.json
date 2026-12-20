@@ -1,0 +1,1201 @@
+{
+ "generated": "2026-12-20T16:23:05.843Z",
+ "profile": {
+  "purpose": "Firwood lists eight UK cabins and lets a visitor pick dates and book one stay, then shows the booking confirmation with an .ics download.",
+  "audience": "Leisure travellers planning a short break, visiting a few times a year; they compare cabins on the home grid, save favourites, and book once.",
+  "frequency": "monthly",
+  "register": "balanced",
+  "platforms": [
+   "web"
+  ],
+  "input": [
+   "pointer",
+   "touch"
+  ],
+  "traits": [
+   "mutations"
+  ],
+  "core_verbs": [
+   {
+    "verb": "book a stay",
+    "surface": "s49"
+   },
+   {
+    "verb": "save a cabin",
+    "surface": "s2"
+   }
+  ],
+  "motion_character": null,
+  "declined": []
+ },
+ "house_rules": [
+  {
+   "topic": "motion",
+   "rule": "Firwood moves nothing but the Save heart's pop; transitions stay colour and shadow fades, and every motion has a reduced-motion swap.",
+   "from": [
+    "p16",
+    "p6",
+    "r34",
+    "r35",
+    "r46"
+   ]
+  },
+  {
+   "topic": "feedback and messages",
+   "rule": "Every write changes its control on the click frame: the heart flips optimistically, Book goes busy; failures say what failed and whether anything was saved or charged, with a retry where retrying helps.",
+   "from": [
+    "p7",
+    "p11",
+    "p12",
+    "p4"
+   ]
+  },
+  {
+   "topic": "forms",
+   "rule": "The booking form reports what it already knows (booked nights, email shape) while the visitor is choosing, keeps submit-time checks for empty fields, and moves focus to the first problem on submit.",
+   "from": [
+    "p9",
+    "p10",
+    "r48",
+    "r47"
+   ]
+  },
+  {
+   "topic": "lists and data",
+   "rule": "Reversible removals take Undo in place, never a confirm() dialog; empty lists say how they get filled.",
+   "from": [
+    "p8",
+    "p14",
+    "r44",
+    "r45",
+    "r50"
+   ]
+  },
+  {
+   "topic": "navigation and state",
+   "rule": "Firwood stays a plain multi-page site: no unload handlers or no-store so bfcache keeps Back instant, and the next cabin page is prerendered on intent before any page transition is added.",
+   "from": [
+    "p5",
+    "r56",
+    "r11"
+   ]
+  },
+  {
+   "topic": "loading",
+   "rule": "Each region loads and fails on its own, and media boxes are sized before bytes arrive; no skeletons or spinners until a real load is measured over a second.",
+   "from": [
+    "p13",
+    "p3",
+    "r42",
+    "r39",
+    "r52"
+   ]
+  },
+  {
+   "topic": "keyboard",
+   "rule": "Keyboard paths get no motion and keep focus where the person acted: Undo receives focus after Remove, the first invalid field after a failed submit.",
+   "from": [
+    "p8",
+    "p10",
+    "r37"
+   ]
+  },
+  {
+   "topic": "emphasis",
+   "rule": "The ember fill belongs to Book and the saved heart only; the first price shown is the all-in price, and no glows, rims or pointer effects decorate the cabin cards.",
+   "from": [
+    "p15",
+    "p16",
+    "r57",
+    "r58",
+    "r59"
+   ]
+  }
+ ],
+ "summary": "Firwood is a small, well-built booking site; most of its gaps are in what happens around the two writes. The first moves are honest pricing (cards and the hero lede omit the £35 to £55 cleaning fee the cabin page adds), a busy Book button so a double tap cannot 409 the visitor's own booking, and a real error with retry on the cabin page. Then: render the grid when /api/saved fails, flip the Save heart at once, check date clashes while choosing, focus the first error, and replace the confirm() on Remove with Undo. Fix first (defects, for loupe): the Saved list's Remove handler has no try/catch, so a failed DELETE leaves an unhandled rejection and stale UI; the mobile cabin screenshot shows the photo and booking card running to the right edge of a 390 px viewport, worth a reflow check. Withdrawn in redteam: the interaction-budget item (same change as optimistic save) and press-scale on Book (the busy state already acknowledges the tap).",
+ "rows": [
+  {
+   "pattern": "load.reserve-space",
+   "verdict": "adopt",
+   "surface": "s28",
+   "form": "attributes",
+   "because": "Firwood's card photos are created in browse.js with loading=lazy and no width or height, so each card's title and price jump down as its illustration arrives; the SVGs share one ratio, so width and height attributes reserve the box.",
+   "why_here": [
+    "s28.reserved_space",
+    "p.platforms"
+   ],
+   "cost": {
+    "a11y": "none; boxes still reflow at 320 px with height:auto",
+    "effort": "S",
+    "risk": "the ratio must match the SVG viewBox"
+   },
+   "depends_on": [],
+   "verify": "Throttle to Slow 3G and scroll the home grid: card text does not move when images load; CLS under 0.1 in a Lighthouse run.",
+   "tier": "foundation",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p3",
+   "step": "foundation",
+   "redteam": {
+    "proposal": "p3",
+    "any_product": "Names browse.js lazy SVG cards with no dimensions.",
+    "subtraction": "Removing loading=lazy would not stop the shift; attributes are the fix.",
+    "cost": "1.4.10 reflow kept by height:auto.",
+    "conflict": "None.",
+    "native": "Browsers derive the ratio once width and height are given.",
+    "kit_trend": "Not on the list.",
+    "outcome": "keep"
+   },
+   "kind": "image",
+   "ids": [
+    "p3"
+   ],
+   "locations": [
+    {
+     "surface": "s28",
+     "where": "u1 article:nth-of-type(1) > img",
+     "file": null
+    }
+   ],
+   "build": "Emit intrinsic `width`/`height` from the image pipeline (or framework image component) on every `<img>`; CSS `img { max-width: 100%; height: auto }`. For unknown-ratio user content, store dimensions on upload. Embeds: wrapper with `aspect-ratio: 16 / 9` or a `min-height`. Fonts: a metric-matched fallback with `size-adjust` limits text shifts too (web.dev).",
+   "support": null
+  },
+  {
+   "pattern": "layout.input-capability-queries",
+   "verdict": "adopt",
+   "surface": "s0",
+   "form": "gated-hover",
+   "because": "Firwood's cabin cards lift with a box-shadow on :hover and the heart and nav swap backgrounds; on phones, where most short-break browsing happens, a tap leaves the card shadow stuck after going Back. Wrapping the six hover rules in (hover: hover) fixes that.",
+   "why_here": [
+    "s0.hover_gated",
+    "s0.hover_rules",
+    "p.input"
+   ],
+   "cost": {
+    "a11y": "none; focus styles stay outside the query",
+    "effort": "S",
+    "risk": "touch laptops lose hover styles, which carry no function here"
+   },
+   "depends_on": [],
+   "verify": "In device emulation with touch, tapping a card and pressing Back shows no lingering shadow; on desktop hover still lifts the card.",
+   "tier": "foundation",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p2",
+   "step": "foundation",
+   "redteam": {
+    "proposal": "p2",
+    "any_product": "Names Firwood's card shadow lift and heart hover on phones.",
+    "subtraction": "Deleting the card shadow hover would also work, but desktop browsers lose the only cue that the whole card is a link; gating keeps it.",
+    "cost": "Focus styles stay outside the query (2.4.7). No upkeep.",
+    "conflict": "None.",
+    "native": "No native equivalent.",
+    "kit_trend": "Not on the list.",
+    "outcome": "keep"
+   },
+   "kind": "product",
+   "ids": [
+    "p2"
+   ],
+   "locations": [
+    {
+     "surface": "s0",
+     "where": "product",
+     "file": null
+    }
+   ],
+   "build": "Move hover rules into the query. Replace the default tap highlight (`-webkit-tap-highlight-color: transparent`) only together with a designed `:active` state (Rauno).",
+   "support": null
+  },
+  {
+   "pattern": "type.balance-pretty",
+   "verdict": "adopt",
+   "surface": "s16",
+   "form": "headings-balance",
+   "because": "On the Firwood mobile home the hero breaks as 'Cabins within three / hours of home' and long cabin names like Lowmoor Shepherd's Hut wrap in cards; balance evens those lines, and the lede takes pretty.",
+   "why_here": [
+    "s16.balanced",
+    "p.purpose"
+   ],
+   "cost": {
+    "a11y": "none, static layout",
+    "effort": "S",
+    "risk": "Firefox ignores pretty; falls back to normal wrapping"
+   },
+   "depends_on": [],
+   "verify": "At 390 px the hero h1 wraps into two lines of similar length and the lede does not end on one word.",
+   "tier": "foundation",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p1",
+   "step": "foundation",
+   "redteam": {
+    "proposal": "p1",
+    "any_product": "Names Firwood's hero line and Lowmoor Shepherd's Hut card title.",
+    "subtraction": "Nothing to remove; it is one CSS rule.",
+    "cost": "No a11y criterion; no upkeep.",
+    "conflict": "None.",
+    "native": "text-wrap is the native feature.",
+    "kit_trend": "Not motion, not on the trend list.",
+    "outcome": "keep"
+   },
+   "kind": "heading",
+   "ids": [
+    "p1"
+   ],
+   "locations": [
+    {
+     "surface": "s16",
+     "where": "u1 h1 · public/index.html:6",
+     "file": "public/index.html:6"
+    }
+   ],
+   "build": "`h1, h2, h3, figcaption, blockquote { text-wrap: balance }` and `p, li { text-wrap: pretty }`, scoped away from editors and streaming regions.",
+   "support": "text-wrap: pretty limited (Chrome 117, Safari 26, no Firefox); balance widely available; checked 2026-12-20 on webstatus.dev; fallback: normal wrapping, no code needed."
+  },
+  {
+   "pattern": "nav.prerender-on-intent",
+   "verdict": "adopt",
+   "surface": "s0",
+   "form": "prerender-conservative",
+   "because": "Firwood is a multi-page site whose main path is home grid to cabin.html?id=; the cabin page stays hidden until two API calls finish, so prerendering on pointer down lands on a filled page.",
+   "why_here": [
+    "p.platforms",
+    "p.purpose"
+   ],
+   "cost": {
+    "a11y": "no visible change",
+    "effort": "S",
+    "risk": "only GET /api/cabins/:id and /booked run, which have no side effects"
+   },
+   "depends_on": [],
+   "verify": "In Chrome DevTools Application > Speculative loads, pressing a card shows cabin.html prerendered and the page appears with the form already filled.",
+   "tier": "foundation",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p5",
+   "step": "foundation",
+   "redteam": {
+    "proposal": "p5",
+    "any_product": "Names Firwood's grid-to-cabin path and the hidden #detail until fetch.",
+    "subtraction": "The alternative is server-rendering the cabin page, a larger change; prerender needs one script tag.",
+    "cost": "No visible change; analytics none exist.",
+    "conflict": "None; enables deferred view transitions later.",
+    "native": "Speculation Rules is the platform feature; Firefox ignores it.",
+    "kit_trend": "Not on the list.",
+    "outcome": "keep"
+   },
+   "kind": "product",
+   "ids": [
+    "p5"
+   ],
+   "locations": [
+    {
+     "surface": "s0",
+     "where": "product",
+     "file": null
+    }
+   ],
+   "build": "`<script type=\"speculationrules\">` with a `where` rule on `href_matches: \"/*\"` and a `not` clause listing logout and other state-changing paths, `eagerness: \"moderate\"`; log the `Sec-Purpose: prefetch;prerender` header server-side; delay view-only analytics until `prerenderingchange` when `document.prerendering` is true (Chrome).",
+   "support": "speculation-rules limited availability (Chrome and Edge since 2023-01-10, Safari 2026-12-14, no Firefox), checked 2026-12-20 on webstatus.dev; fallback: other browsers ignore the rules and navigate normally."
+  },
+  {
+   "pattern": "feedback.instant-pending",
+   "verdict": "adopt",
+   "surface": "s64",
+   "form": "busy-in-place",
+   "because": "Firwood's booking POST waits 700 ms in server.mjs and the Book button stays live, so a second tap sends a second POST that gets the 409 'Those dates were just booked by someone else' for the visitor's own booking. Marking the button busy in the submit handler stops that.",
+   "why_here": [
+    "s64.pending_state",
+    "s64.optimistic",
+    "p.frequency"
+   ],
+   "cost": {
+    "a11y": "4.1.2 aria-busy and aria-disabled on #book; label and width kept",
+    "effort": "S",
+    "risk": "must clear busy on the error path so the visitor can retry"
+   },
+   "depends_on": [],
+   "verify": "With 2 s latency, double-tapping Book sends one POST (Network panel) and the button ignores the second tap; on a forced 500 the button returns to rest with the #book-err text.",
+   "tier": "feel",
+   "grade": "C",
+   "motion": "none",
+   "asserted": false,
+   "id": "p7",
+   "step": "feel",
+   "redteam": {
+    "proposal": "p7",
+    "any_product": "Names the 700 ms POST and the self-inflicted 409 on a double tap.",
+    "subtraction": "No removal does better; the button must stay.",
+    "cost": "4.1.2 aria-busy; error path must re-enable. Upkeep none.",
+    "conflict": "None now that p6 is withdrawn.",
+    "native": "Native disabled would drop focus; aria-disabled keeps it.",
+    "kit_trend": "Not on the list.",
+    "outcome": "keep"
+   },
+   "kind": "async",
+   "ids": [
+    "p7"
+   ],
+   "locations": [
+    {
+     "surface": "s64",
+     "where": "u2 #book-form · public/cabin.html:27",
+     "file": "public/cabin.html:27"
+    }
+   ],
+   "build": "Set the pending flag synchronously before awaiting the request. Lock width with a `min-inline-size` measured at rest. Spinner show-delay 150 to 300 ms and minimum visible 300 to 500 ms (Vercel, both ranges). Re-enable on settle; on failure restore the control and show the error by its cause (status.recoverable-error). Use the app's own disabled and busy tokens.",
+   "support": null
+  },
+  {
+   "pattern": "list.remove-collapse-undo",
+   "verdict": "adapt",
+   "surface": "s37",
+   "form": "undo-in-slot",
+   "adapted": "Replace the window.confirm in browse.js with removal at once; the saved row becomes a same-size 'Removed Fernhollow. Undo' slot whose Undo sends PUT /api/saved/:id, and the slot clears on the next removal or reload.",
+   "because": "Firwood guards removing a saved cabin with a browser confirm() dialog, yet the removal is fully reversible (the heart re-saves it via PUT). Undo in the row's slot removes the dialog and keeps the second Remove from landing under the pointer.",
+   "why_here": [
+    "s37.count_in_container",
+    "p.frequency",
+    "s1.confirm"
+   ],
+   "cost": {
+    "a11y": "4.1.3: announce 'Removed Fernhollow' in a status region; focus moves to Undo",
+    "effort": "S",
+    "risk": "the card heart must re-render to ♡ and back on Undo"
+   },
+   "depends_on": [],
+   "verify": "Click Remove on Fernhollow: no dialog, the slot reads 'Removed Fernhollow. Undo', the card heart shows ♡; Undo restores the row in the same position and the heart to ♥.",
+   "tier": "feel",
+   "grade": "S",
+   "motion": "none",
+   "asserted": false,
+   "id": "p8",
+   "step": "feel",
+   "redteam": {
+    "proposal": "p8",
+    "any_product": "Names Firwood's confirm() on Remove and the PUT that restores.",
+    "subtraction": "This is itself a subtraction: it deletes the confirm dialog.",
+    "cost": "4.1.3 status message; focus to Undo.",
+    "conflict": "Same surface as p14 (Saved list) but different states; no clash.",
+    "native": "No native undo on the web.",
+    "kit_trend": "No motion (undo-in-slot).",
+    "outcome": "keep"
+   },
+   "kind": "list",
+   "ids": [
+    "p8"
+   ],
+   "locations": [
+    {
+     "surface": "s37",
+     "where": "u1 #saved · public/booking.html:14",
+     "file": "public/booking.html:14"
+    }
+   ],
+   "build": "Animate the leaving row with `grid-template-rows: 1fr → 0fr` on a wrapper (grid animation, Baseline widely available) or the Web Animations API on measured height; duration 150 ms (MWG swipe-to-remove under reduced motion) to 300 ms (MWG swipe-to-remove default; the owner's recording shows 200 ms for the last-row collapse). Remove from the DOM on `finish`, not on a timer. Keep the removed item and its index; Undo re-inserts at that index and plays the same animation reversed. Under `prefers-reduced-motion: reduce` drop the height animation and keep the Undo. Use the app's own duration and easing tokens where they exist.",
+   "support": null
+  },
+  {
+   "pattern": "trust.all-in-price",
+   "verdict": "adapt",
+   "surface": "s0",
+   "form": "total-first",
+   "adapted": "Each home card keeps the nightly rate but adds the all-in figure for the default stay the cabin page opens with ('£319 for 2 nights, cleaning included'), and the hero lede is reworded to match what is charged.",
+   "because": "Firwood's cards show '£142 a night' while the cabin page adds a mandatory £35 to £55 cleaning and linen fee, and the hero claims every price includes cleaning and linen; UK drip-pricing rules expect mandatory fees in the first price a booker sees.",
+   "why_here": [
+    "p.purpose",
+    "p.audience"
+   ],
+   "cost": {
+    "a11y": "none",
+    "effort": "S",
+    "risk": "the card total must use the same default dates as cabin.js defaultDates()"
+   },
+   "depends_on": [],
+   "verify": "Every card's all-in figure equals the Total on its cabin page with default dates, and the lede no longer claims cleaning is included in the nightly rate.",
+   "tier": "flow",
+   "grade": "LAW",
+   "motion": "none",
+   "asserted": false,
+   "id": "p15",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p15",
+    "any_product": "Names the £35 to £55 cleaning fee and the hero lede's false claim.",
+    "subtraction": "Deleting the separate fee by folding it into the nightly rate would also work but changes pricing, the owner's call; showing the total is the smaller change. Fixing the lede is a subtraction.",
+    "cost": "No a11y cost.",
+    "conflict": "None.",
+    "native": "No.",
+    "kit_trend": "Not on the list.",
+    "outcome": "keep"
+   },
+   "kind": "product",
+   "ids": [
+    "p15"
+   ],
+   "locations": [
+    {
+     "surface": "s0",
+     "where": "product",
+     "file": null
+    }
+   ],
+   "build": "Compute mandatory fees in the pricing service, not in the last checkout component; render the total on listing, product and cart pages from the same function; show components in a `<details>` breakdown; announce total changes with a polite live region.",
+   "support": null
+  },
+  {
+   "pattern": "status.recoverable-error",
+   "verdict": "adopt",
+   "surface": "s61",
+   "form": "request-failure",
+   "because": "If Firwood's cabin page fails to load, it shows only 'Something went wrong.' with no retry, unlike the home page's 'We couldn't load the cabins just now' with Try again; the visitor arriving from a card to book has nowhere to go.",
+   "why_here": [
+    "s61.error_generic",
+    "s61.error_retry"
+   ],
+   "cost": {
+    "a11y": "4.1.3: keep role=alert; Retry is a real button",
+    "effort": "S",
+    "risk": "a 404 for a bad id needs a different message ('We can't find that cabin') and a link home, not Retry"
+   },
+   "depends_on": [],
+   "verify": "Block /api/cabins/1 in DevTools: the cabin page says what failed and offers Try again, which loads the page once unblocked; /cabin.html?id=99 says the cabin was not found and links to all cabins.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p11",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p11",
+    "any_product": "Names the cabin page's 'Something went wrong.' against the home page's retry.",
+    "subtraction": "None.",
+    "cost": "4.1.3 role=alert kept.",
+    "conflict": "None.",
+    "native": "No native equivalent.",
+    "kit_trend": "Not on the list.",
+    "outcome": "keep"
+   },
+   "kind": "message",
+   "ids": [
+    "p11"
+   ],
+   "locations": [
+    {
+     "surface": "s61",
+     "where": "u2 #load-error · public/booking.html:18",
+     "file": "public/booking.html:18"
+    }
+   ],
+   "build": "Map error classes to messages: validation goes to the field; a 4xx with a known fix names the fix; 5xx and network say \"Couldn't save your changes. Your text is still here.\" with Retry. Retries reuse an idempotency key. On submit, move focus to the error summary (GOV.UK). Write messages as what to do next, in the product's voice.",
+   "support": null
+  },
+  {
+   "pattern": "load.degraded-partial",
+   "verdict": "adopt",
+   "surface": "s0",
+   "form": "region-error",
+   "because": "Firwood's home page fetches /api/cabins and /api/saved in one Promise.all, so a failed saved list hides all eight cabins behind one alert; the grid should render and the Saved section alone should say it could not load, with Try again.",
+   "why_here": [
+    "p.purpose",
+    "s39.error_retry"
+   ],
+   "cost": {
+    "a11y": "4.1.3: each region's error uses its own role=alert",
+    "effort": "S",
+    "risk": "cards' heart state comes from /api/cabins, so the grid still shows saved status"
+   },
+   "depends_on": [],
+   "verify": "Block /api/saved: the eight cabin cards render and only the Saved section shows an error with Try again.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p13",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p13",
+    "any_product": "Names the Promise.all in browse.js start().",
+    "subtraction": "Splitting the calls is the change; nothing to remove.",
+    "cost": "4.1.3 per-region alerts.",
+    "conflict": "None.",
+    "native": "No.",
+    "kit_trend": "Not on the list.",
+    "outcome": "keep"
+   },
+   "kind": "product",
+   "ids": [
+    "p13"
+   ],
+   "locations": [
+    {
+     "surface": "s0",
+     "where": "product",
+     "file": null
+    }
+   ],
+   "build": "Fetch per region (`Promise.allSettled`, separate queries, or streamed Suspense boundaries) instead of one combined request. Wrap each independent panel in its own error boundary with a fallback that names what failed and offers Retry; data errors set per-query error state. Keep header and navigation outside every boundary. Use the app's own message component, not a toast.",
+   "support": null
+  },
+  {
+   "pattern": "load.optimistic",
+   "verdict": "adopt",
+   "surface": "s41",
+   "form": "local-optimistic",
+   "because": "Saving is one of Firwood's two core verbs and the PUT/DELETE behind the heart waits 250 ms while nothing changes; the heart should fill at once and roll back with the existing 'We couldn't update your saved cabins' alert on failure.",
+   "why_here": [
+    "s41.optimistic",
+    "s41.pending_state",
+    "p.core_verbs"
+   ],
+   "cost": {
+    "a11y": "4.1.2 aria-pressed flips with the glyph; 4.1.3 rollback stays announced via role=alert",
+    "effort": "S",
+    "risk": "rapid double taps must not race; ignore taps while one request is in flight"
+   },
+   "depends_on": [],
+   "verify": "With 2 s latency the heart fills on click and the Saved row appears after the reply; offline, the heart reverts to ♡ and the alert shows.",
+   "tier": "flow",
+   "grade": "C",
+   "motion": "none",
+   "asserted": false,
+   "id": "p12",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p12",
+    "any_product": "Names the 250 ms wait on PUT /api/saved in server.mjs and Firwood's existing alert copy.",
+    "subtraction": "None.",
+    "cost": "4.1.2 aria-pressed, 4.1.3 rollback announced.",
+    "conflict": "Replaces p4.",
+    "native": "No native equivalent.",
+    "kit_trend": "No motion.",
+    "outcome": "keep"
+   },
+   "kind": "async",
+   "ids": [
+    "p12"
+   ],
+   "locations": [
+    {
+     "surface": "s41",
+     "where": "u1 article:nth-of-type(1) > button",
+     "file": null
+    }
+   ],
+   "build": "React: `const [optimistic, addOptimistic] = useOptimistic(value, reducer)` called inside `startTransition` or an Action prop, with a `try/catch` that sets an error message. TanStack Query: in `onMutate` cancel in-flight queries, snapshot, write the cache; restore in `onError`; invalidate in `onSettled` (\"Always refetch after error or success\"). Use reducers or updaters, not fixed values, so rapid repeats compute from the latest state (React docs). Keep the server mutation under 500 ms where you can (Vercel). Rollback message near the control, not only a toast.",
+   "support": null
+  },
+  {
+   "pattern": "form.validation-timing",
+   "verdict": "adapt",
+   "surface": "s49",
+   "form": "blur-then-live",
+   "adapted": "Dates: run datesProblem() on every date change (cabin.js already listens for it and holds the booked ranges), so a clash shows as soon as the visitor picks a booked night. Email: validate on blur once typed, then live until fixed. Empty name stays a submit-time check.",
+   "because": "Firwood's booking form only reports a date clash ('Someone is staying ...') after Book is pressed, although cabin.js already has the cabin's booked ranges; a once-a-month visitor picking dates should learn of the clash while choosing them.",
+   "why_here": [
+    "s49.validates_on",
+    "p.frequency",
+    "p.input"
+   ],
+   "cost": {
+    "a11y": "3.3.1: messages stay in #dates-err tied to the inputs with aria-describedby; no focus moves while typing",
+    "effort": "S",
+    "risk": "the empty-date message must not fire while the visitor is mid-choice"
+   },
+   "depends_on": [],
+   "verify": "On Fernhollow pick 15 to 17 Jan 2027: the clash message appears without pressing Book and clears when the dates move off the booked range.",
+   "tier": "flow",
+   "grade": "R",
+   "motion": "none",
+   "asserted": false,
+   "id": "p9",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p9",
+    "any_product": "Names datesProblem() and the booked ranges cabin.js already fetches.",
+    "subtraction": "None better.",
+    "cost": "3.3.1; no focus theft while typing.",
+    "conflict": "Works with p10, which handles submit.",
+    "native": "Native constraint validation cannot know booked nights.",
+    "kit_trend": "Not on the list.",
+    "outcome": "keep"
+   },
+   "kind": "form",
+   "ids": [
+    "p9"
+   ],
+   "locations": [
+    {
+     "surface": "s49",
+     "where": "u2 #book-form · public/cabin.html:27",
+     "file": "public/cabin.html:27"
+    }
+   ],
+   "build": "Track touched per field; on blur of a touched, non-empty field run the check and set `aria-invalid=\"true\"` plus an `aria-describedby` message next to the field; once a field is invalid, run the check on `input` and clear as soon as it passes. In react-hook-form the nearest mode is `mode: 'onTouched'` (first check on blur, then on every change); it also flags an empty required field on blur, so in long forms leave the required rule to submit. Elsewhere use the library's equivalent. Server checks (username taken) debounce and show nothing until the reply. Keep the submit-time pass (form.focus-first-error) for the fields never visited.",
+   "support": null
+  },
+  {
+   "pattern": "form.focus-first-error",
+   "verdict": "adopt",
+   "surface": "s49",
+   "form": "focus-field",
+   "because": "When Firwood's Book submit fails validation, the message appears in #dates-err or #book-err but focus stays on the button; on the mobile layout the dates sit a screen above Book, so the visitor sees nothing change.",
+   "why_here": [
+    "s49.validates_on",
+    "p.input"
+   ],
+   "cost": {
+    "a11y": "3.3.1, 4.1.3: focus moves to the first invalid field, message linked by aria-describedby",
+    "effort": "S",
+    "risk": "none"
+   },
+   "depends_on": [],
+   "verify": "At 390 px, clear the name and press Book: focus lands on Your name and a screen reader reads its message.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p10",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p10",
+    "any_product": "Names Firwood's mobile layout where dates sit a screen above Book.",
+    "subtraction": "None.",
+    "cost": "3.3.1, 4.1.3.",
+    "conflict": "None.",
+    "native": "novalidate is set on the form, so the browser's own focus is off; this restores it.",
+    "kit_trend": "Not on the list.",
+    "outcome": "keep"
+   },
+   "kind": "form",
+   "ids": [
+    "p10"
+   ],
+   "locations": [
+    {
+     "surface": "s49",
+     "where": "u2 #book-form · public/cabin.html:27",
+     "file": "public/cabin.html:27"
+    }
+   ],
+   "build": "On failed submit, collect invalid fields in DOM order and call `.focus()` on the first (or on the summary with `tabindex=\"-1\"`); rely on `scroll-margin-top` from the app's sticky-header height so the field is not hidden (layout.anchor-offset). For server round trips, render the summary and set `document.title = \"Error: \" + title`.",
+   "support": null
+  },
+  {
+   "pattern": "start.teaching-empty",
+   "verdict": "adopt",
+   "surface": "s37",
+   "form": "pull-tip",
+   "because": "Firwood's empty Saved list says only 'No saved cabins yet.'; it is filled from the hearts on the cards below, so one line saying 'Tap ♡ on a cabin to keep it here' teaches the gesture.",
+   "why_here": [
+    "s37.empty_state",
+    "p.audience"
+   ],
+   "cost": {
+    "a11y": "the ♡ glyph needs a text equivalent in the sentence ('the heart')",
+    "effort": "S",
+    "risk": "none"
+   },
+   "depends_on": [],
+   "verify": "Remove both saved cabins: the Saved section reads the tip instead of the bare line.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p14",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p14",
+    "any_product": "Names Firwood's 'No saved cabins yet.' and the hearts that fill it.",
+    "subtraction": "It replaces a line rather than adding one.",
+    "cost": "Heart glyph needs words beside it.",
+    "conflict": "None with p8.",
+    "native": "No.",
+    "kit_trend": "Not on the list.",
+    "outcome": "keep"
+   },
+   "kind": "list",
+   "ids": [
+    "p14"
+   ],
+   "locations": [
+    {
+     "surface": "s37",
+     "where": "u1 #saved · public/booking.html:14",
+     "file": "public/booking.html:14"
+    }
+   ],
+   "build": "Branch on \"loaded and zero items\", never on length alone. The empty state replaces the list chrome (Carbon: a table's headers and footer do not show). Copy names the object the product uses (\"No invoices yet\"), not \"data\". Reuse the app's existing create action and button styles; no new illustration set unless the product already has one.",
+   "support": null
+  },
+  {
+   "pattern": "fl.like-pop",
+   "verdict": "adopt",
+   "surface": "s2",
+   "form": "pop",
+   "because": "Saving a cabin is one of Firwood's two core verbs and happens a handful of times per visit, not rapid-fire; a short scale overshoot as the heart fills to --ember is the one place a balanced register spends its emphasis, and it gives the instant-acknowledge change a visible beat.",
+   "why_here": [
+    "p.core_verbs",
+    "s2.count_in_container",
+    "p.input"
+   ],
+   "values_from": [
+    "--ember"
+   ],
+   "cost": {
+    "a11y": "2.3.3: no scale under prefers-reduced-motion, the glyph swap alone remains; 4.1.2 aria-pressed already set",
+    "effort": "S",
+    "risk": "only on save, never on unsave, and not on the Remove button"
+   },
+   "depends_on": [
+    "load.optimistic"
+   ],
+   "verify": "Tapping an empty heart fills it with one overshoot of about 200 ms; unsaving swaps without a pop; with reduced motion the swap is instant.",
+   "tier": "signature",
+   "grade": "S",
+   "motion": "micro",
+   "asserted": false,
+   "id": "p16",
+   "step": "signature",
+   "redteam": {
+    "proposal": "p16",
+    "any_product": "Names save as Firwood's core verb and --ember.",
+    "subtraction": "Removing it costs nothing functional; kept as the single budgeted flourish.",
+    "cost": "2.3.3 reduced-motion swap.",
+    "conflict": "Depends on p12 so the pop happens on the click frame.",
+    "native": "No native pop on web.",
+    "kit_trend": "1 of budget 1 signature; save only, not a bounce kit on every control.",
+    "outcome": "keep"
+   },
+   "kind": "button",
+   "ids": [
+    "p16"
+   ],
+   "locations": [
+    {
+     "surface": "s2",
+     "where": "u1 article:nth-of-type(1) > button",
+     "file": null
+    }
+   ],
+   "build": "Scale keyframes 1 → about 1.2 → 1 on the icon only (`scale` property), inside the app's short token; the peak value is unsourced, keep it below the point where the icon collides with its count. Call `navigator.vibrate?.(10–20)` inside the click handler (MDN: needs sticky user activation; no effect where unsupported); the pulse length is unsourced, keep it under the visual pop. Native: `UIImpactFeedbackGenerator(style: .light)` on iOS, `HapticFeedbackConstants` on Android. Pop only on like, not unlike.",
+   "support": "Vibration API limited (Chrome, Edge, Chrome Android; no Safari or Firefox), checked 2026-12-20 on webstatus.dev; fallback: the pop form with no vibration"
+  }
+ ],
+ "off_catalogue": [],
+ "rejected": [
+  {
+   "id": "r1",
+   "pattern": "adaptive.foldables",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r2",
+   "pattern": "surface.dark-rim-light",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r3",
+   "pattern": "surface.hue-consistent-neutrals",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r4",
+   "pattern": "surface.banding-avoidance",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r5",
+   "pattern": "type.proximity-grouping",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r6",
+   "pattern": "layout.container-queries",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r7",
+   "pattern": "layout.logical-properties",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r8",
+   "pattern": "feedback.button-to-progress",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r9",
+   "pattern": "feedback.sound-restraint",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r10",
+   "pattern": "motion.css-springs",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r11",
+   "pattern": "nav.directional-transitions",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r12",
+   "pattern": "nav.large-title-collapse",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r13",
+   "pattern": "overlay.interest-hovercard",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r14",
+   "pattern": "start.permission-priming",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r15",
+   "pattern": "form.save-status",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r16",
+   "pattern": "form.forgiving-formats",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r17",
+   "pattern": "load.long-job-survives",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r18",
+   "pattern": "nav.peek-split-view",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r19",
+   "pattern": "nav.remember-last-choice",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r20",
+   "pattern": "overlay.selection-toolbar",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r21",
+   "pattern": "notif.granular",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r22",
+   "pattern": "notif.panel",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r23",
+   "pattern": "fl.card-swipe-stack",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r24",
+   "pattern": "fl.accordion-strips",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r25",
+   "pattern": "fl.avatar-fan",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r26",
+   "pattern": "motion.masked-reveal",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r27",
+   "pattern": "type.three-text-levels",
+   "surface": "s24",
+   "reason": "cost-exceeds-gain",
+   "because": "Firwood's screens carry only a title, one line of meta and a price; --ink and --soft already de-emphasise the area, sleeps and rating line, and a third level would have nothing to hold."
+  },
+  {
+   "id": "r28",
+   "pattern": "type.text-box-trim",
+   "surface": "s42",
+   "reason": "evidence-thin",
+   "because": "In the Firwood screenshots the Book and Remove labels sit centred in their pills; there is no visible low-sitting label to correct."
+  },
+  {
+   "id": "r29",
+   "pattern": "type.stable-weight",
+   "surface": "s14",
+   "reason": "no-surface",
+   "because": "Firwood's two nav links have no selected state and hover changes only the --mist background, so no weight ever changes."
+  },
+  {
+   "id": "r30",
+   "pattern": "layout.safe-areas",
+   "surface": "s0",
+   "reason": "no-surface",
+   "because": "Firwood sets no viewport-fit=cover and has no fixed bars; the booking form turns static under 760 px, so the insets would be 0."
+  },
+  {
+   "id": "r31",
+   "pattern": "surface.alpha-borders",
+   "surface": "s59",
+   "reason": "conflict",
+   "because": "Firwood has one white surface, and the bordered element is the Guests select, a control boundary that needs its measured #c9cfcc border for 3:1."
+  },
+  {
+   "id": "r32",
+   "pattern": "surface.image-edge-outline",
+   "surface": "s28",
+   "reason": "no-surface",
+   "because": "Firwood's cabin pictures are saturated SVG illustrations that sit inside bordered cards or bordered saved rows; none bleed into the white page."
+  },
+  {
+   "id": "r33",
+   "pattern": "surface.theme-color-chrome",
+   "surface": "s0",
+   "reason": "cost-exceeds-gain",
+   "because": "Firwood's header is the same white as the page and there is no dark theme, so the browser's default chrome already matches."
+  },
+  {
+   "id": "r34",
+   "pattern": "motion.tokens",
+   "surface": "s0",
+   "reason": "cost-exceeds-gain",
+   "because": "Firwood has two transition durations (150 ms and 200 ms colour/shadow fades); a token file would be ceremony for that census."
+  },
+  {
+   "id": "r35",
+   "pattern": "motion.reduced-motion-complete",
+   "surface": "s0",
+   "reason": "no-surface",
+   "because": "Nothing in Firwood travels or scales: its two transitions are background and box-shadow fades, which reduced motion does not ask to remove."
+  },
+  {
+   "id": "r36",
+   "pattern": "list.no-dead-zones",
+   "surface": "s38",
+   "reason": "conflict",
+   "because": "Firwood's cabins are separate bordered cards in a 24 px gap grid; the gap is the separation between cards, not a menu to scan."
+  },
+  {
+   "id": "r37",
+   "pattern": "gesture.keyboard-avoidance",
+   "surface": "s48",
+   "reason": "native-does-it",
+   "because": "Firwood's booking form turns position: static under 760 px and has no fixed bottom bar, so the browser's own scroll-into-view keeps the Email field visible; the Book button is reached by scrolling the page, as in the mobile screenshot."
+  },
+  {
+   "id": "r38",
+   "pattern": "feedback.press-scale",
+   "surface": "s2",
+   "reason": "conflict",
+   "because": "Firwood's Save hearts repeat on all eight cards; their acknowledgement is the instant glyph flip proposed under load.interaction-budget, and a scale on eight identical buttons is the uniform squish loupe flags."
+  },
+  {
+   "id": "r39",
+   "pattern": "feedback.anti-flicker-guard",
+   "surface": "s40",
+   "reason": "evidence-thin",
+   "because": "Firwood's GET routes answer straight from memory in server.mjs with no wait; load_ms=1500 reflects the crawl, not the data, and there is no loading indicator to guard."
+  },
+  {
+   "id": "r40",
+   "pattern": "feedback.confirm-on-control",
+   "surface": "s42",
+   "reason": "conflict",
+   "because": "Firwood's Book submit navigates to booking.html, whose 'You're booked' page is the confirmation."
+  },
+  {
+   "id": "r41",
+   "pattern": "list.empty-transition",
+   "surface": "s37",
+   "reason": "cost-exceeds-gain",
+   "because": "Emptying Firwood's Saved list is not anyone's goal; the plain 'No saved cabins yet.' text is enough."
+  },
+  {
+   "id": "r42",
+   "pattern": "load.skeleton-layout-true",
+   "surface": "s63",
+   "reason": "evidence-thin",
+   "because": "Firwood's cabin and list JSON come from memory with no server wait; there is no measured 1 to 10 s load to cover, and prerender-on-intent already targets the cabin page's empty first paint."
+  },
+  {
+   "id": "r43",
+   "pattern": "load.blur-up",
+   "surface": "s28",
+   "reason": "cost-exceeds-gain",
+   "because": "Firwood's cabin pictures are small local SVG illustrations, not photographs over the network; once load.reserve-space holds their box there is little wait to fill."
+  },
+  {
+   "id": "r44",
+   "pattern": "gesture.hold-to-confirm",
+   "surface": "s1",
+   "reason": "conflict",
+   "because": "Removing a saved cabin in Firwood is reversible with one tap of the heart; undo, proposed for the Saved list, is the right guard, not a hold."
+  },
+  {
+   "id": "r45",
+   "pattern": "gesture.slide-to-confirm",
+   "surface": "s1",
+   "reason": "conflict",
+   "because": "Firwood's Remove is reversible and used with a pointer as often as touch; undo replaces any confirmation step."
+  },
+  {
+   "id": "r46",
+   "pattern": "surface.press-elevation",
+   "surface": "s42",
+   "reason": "conflict",
+   "because": "Firwood's Book button takes press-scale; one press language per button, and the flat ember pill has no raised resting state."
+  },
+  {
+   "id": "r47",
+   "pattern": "form.paste-friendly",
+   "surface": "s47",
+   "reason": "no-surface",
+   "because": "Firwood's name and email fields already allow paste and carry autocomplete=name and autocomplete=email; there are no identifiers to normalise."
+  },
+  {
+   "id": "r48",
+   "pattern": "form.typeable-dates",
+   "surface": "s44",
+   "reason": "native-does-it",
+   "because": "Firwood books near-term stays, the case where a picker-first field fits, and its native input type=date already accepts typed dates on desktop."
+  },
+  {
+   "id": "r49",
+   "pattern": "undo.tiered-guard",
+   "surface": "s1",
+   "reason": "no-surface",
+   "because": "Firwood's only destructive action is un-saving a cabin, which is fully reversible; there is no tier 2 or 3 action to grade."
+  },
+  {
+   "id": "r50",
+   "pattern": "undo.soft-delete",
+   "surface": "s1",
+   "reason": "cost-exceeds-gain",
+   "because": "A saved cabin in Firwood is one heart tap away from being saved again; a trash view would be heavier than the thing it protects."
+  },
+  {
+   "id": "r51",
+   "pattern": "status.offline-queue",
+   "surface": "s0",
+   "reason": "conflict",
+   "because": "Firwood's write that matters is a dated booking, contested inventory that must not be queued offline; the heart alone would not justify an outbox."
+  },
+  {
+   "id": "r52",
+   "pattern": "load.wait-ladder",
+   "surface": "s40",
+   "reason": "evidence-thin",
+   "because": "Firwood's GET routes return from memory; there is no field latency to choose an indicator from."
+  },
+  {
+   "id": "r53",
+   "pattern": "load.optimistic",
+   "surface": "s64",
+   "reason": "conflict",
+   "because": "Firwood's booking POST can be refused with a 409 for contested dates; showing 'booked' before the server agrees would be a false done."
+  },
+  {
+   "id": "r54",
+   "pattern": "load.stale-while-revalidate",
+   "surface": "s40",
+   "reason": "frequency",
+   "because": "Firwood is visited a few times a year and its nightly prices and availability should be fresh on each visit; there is no warm cache worth showing."
+  },
+  {
+   "id": "r55",
+   "pattern": "start.contextual-tips",
+   "surface": "s0",
+   "reason": "cost-exceeds-gain",
+   "because": "Firwood is three screens with one form; the teaching line in the empty Saved list is the only tip it needs."
+  },
+  {
+   "id": "r56",
+   "pattern": "nav.back-restores",
+   "surface": "s0",
+   "reason": "native-does-it",
+   "because": "Firwood is a plain multi-page site with no unload listeners and no no-store header in server.mjs, so the browser's back-forward cache already restores the home grid and its scroll position."
+  },
+  {
+   "id": "r57",
+   "pattern": "fl.magnetic-button",
+   "surface": "s42",
+   "reason": "register",
+   "because": "Firwood's Book button sits in a booking form on phones as often as desktops; pulling the button toward the cursor fights the visitor's aim in the one place they must hit it."
+  },
+  {
+   "id": "r58",
+   "pattern": "fl.mouse-spotlight",
+   "surface": "s36",
+   "reason": "conflict",
+   "because": "Firwood is a light theme with eight cards that already lift on hover, and its emphasis budget goes to the Save heart."
+  },
+  {
+   "id": "r59",
+   "pattern": "fl.border-glow",
+   "surface": "s36",
+   "reason": "register",
+   "because": "On Firwood's white page a coloured rim on the cabin cards would read as a selection state, and nothing here is selectable."
+  },
+  {
+   "id": "r60",
+   "pattern": "fl.card-flip",
+   "surface": "s36",
+   "reason": "conflict",
+   "because": "Firwood's cards open the cabin page on click; a back face would hide price or facts and add a second action to the same card."
+  },
+  {
+   "id": "r61",
+   "pattern": "load.interaction-budget",
+   "surface": "s0",
+   "reason": "withdrawn",
+   "because": "Names the Save heart, but it is the same change as p12."
+  },
+  {
+   "id": "r62",
+   "pattern": "feedback.press-scale",
+   "surface": "s42",
+   "reason": "withdrawn",
+   "because": "Names the Book button, but p7 already changes it on the click frame."
+  }
+ ]
+}

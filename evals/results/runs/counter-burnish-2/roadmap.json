@@ -1,0 +1,1520 @@
+{
+ "generated": "2026-12-20T16:23:32.225Z",
+ "profile": {
+  "purpose": "Counter is an equities trading desk: a live quote blotter, an order ticket, and a positions/open-orders view with cancel controls.",
+  "audience": "Active traders who keep it open through the session and place, watch and cancel orders many times a day.",
+  "frequency": "daily",
+  "register": "utilitarian",
+  "platforms": [
+   "web"
+  ],
+  "input": [
+   "pointer",
+   "keyboard"
+  ],
+  "traits": [
+   "mutations",
+   "records"
+  ],
+  "core_verbs": [
+   {
+    "verb": "send an order",
+    "surface": "s39"
+   },
+   {
+    "verb": "scan live quotes",
+    "surface": "s24"
+   }
+  ],
+  "motion_character": null,
+  "declined": []
+ },
+ "house_rules": [
+  {
+   "topic": "motion",
+   "rule": "Counter keeps motion to near zero: no press scales, glides, rolls or page transitions on its blotter, ticket or positions, and the one existing transition goes instant under reduced motion.",
+   "from": [
+    "p3",
+    "r39",
+    "r44",
+    "r46",
+    "r55",
+    "r50"
+   ]
+  },
+  {
+   "topic": "feedback and messages",
+   "rule": "Every write and every failed read says so in place: Send order goes busy on click, and the feed, quote panel and orders status name what failed and offer Retry; no toasts.",
+   "from": [
+    "p6",
+    "p11",
+    "p12",
+    "p13",
+    "r43"
+   ]
+  },
+  {
+   "topic": "forms",
+   "rule": "The order ticket stays one dense page, defaults from the symbol's last trade, normalises typed amounts and checks quantity and price on leaving the field; drafts are never restored.",
+   "from": [
+    "p15",
+    "p16",
+    "p17",
+    "r56"
+   ]
+  },
+  {
+   "topic": "lists and data",
+   "rule": "Prices and quantities use tabular figures with fixed decimals, headers stay pinned, and no table search guesses near-miss tickers.",
+   "from": [
+    "p1",
+    "p2",
+    "p10",
+    "r59"
+   ]
+  },
+  {
+   "topic": "navigation and state",
+   "rule": "The blotter's view and filter live in the URL, the last view is remembered, and Back restores the page then refreshes live quotes.",
+   "from": [
+    "p9",
+    "p19",
+    "p20",
+    "p5"
+   ]
+  },
+  {
+   "topic": "loading",
+   "rule": "Never show cached or offline prices as live: stale data is marked with its time and writes are disabled with the reason; first loads show static placeholders in final geometry.",
+   "from": [
+    "p14",
+    "p7",
+    "p8",
+    "r42"
+   ]
+  },
+  {
+   "topic": "keyboard",
+   "rule": "Every shortcut is listed in a ? help sheet generated from the registry and never fires while typing in the filter or ticket.",
+   "from": [
+    "p18"
+   ]
+  },
+  {
+   "topic": "emphasis",
+   "rule": "Colour emphasis is reserved for buy, sell and errors; no glows, gradients or raised buttons on Counter's flat dark desk.",
+   "from": [
+    "r52",
+    "r24",
+    "r35"
+   ]
+  }
+ ],
+ "summary": "Counter is a utilitarian trading desk (blotter, ticket, positions). The upgrades that fit it are about trust in live data and order safety, not polish: a pending state on Send order so a slow send is not sent twice, an offline/stale-price state that disables writes, in-place errors with Retry on the quote feed, quote panel and cancels, tabular figures and a pinned header on the blotter, field-level checks and amount normalising on the ticket, a shortcut help sheet for its 48 shortcuts, and URL/back-forward state for the blotter view. Motion and decorative patterns were rejected on frequency and register grounds.",
+ "rows": [
+  {
+   "pattern": "type.tabular-nums",
+   "verdict": "adopt",
+   "surface": "s24",
+   "form": "table-figures",
+   "because": "Counter's blotter is 40 rows of bid/ask/last/volume that tick in place and stack in columns; without tabular figures the digits jitter on every quote update and decimal points do not line up across rows.",
+   "why_here": [
+    "s24.tabular",
+    "s24.rows",
+    "p.purpose"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "none, static",
+    "effort": "S",
+    "risk": "check the body face has a tnum feature"
+   },
+   "depends_on": [],
+   "verify": "In the blotter, compute style of a Bid cell shows font-variant-numeric: tabular-nums; decimal points align vertically across all 40 rows and do not shift when a quote ticks.",
+   "tier": "foundation",
+   "grade": "C",
+   "motion": "none",
+   "asserted": false,
+   "id": "p1",
+   "step": "foundation",
+   "redteam": {
+    "proposal": "p1",
+    "any_product": "Names Counter's 40-row ticking blotter; would not fit a product without live price columns.",
+    "subtraction": "No removal helps; the jitter comes from proportional figures.",
+    "cost": "No a11y criterion; check the face has tnum.",
+    "conflict": "None; p2 covers other tables.",
+    "native": "Not native; needs font-variant-numeric.",
+    "kit_trend": "Static, no motion, not a trend.",
+    "outcome": "keep"
+   },
+   "kind": "table",
+   "ids": [
+    "p1",
+    "p2"
+   ],
+   "locations": [
+    {
+     "surface": "s24",
+     "where": "u1 #blotter · public/blotter.js:3",
+     "file": "public/blotter.js:3"
+    },
+    {
+     "surface": "s25",
+     "where": "u1 #fills · public/blotter.js:116",
+     "file": "public/blotter.js:116"
+    }
+   ],
+   "also": [
+    {
+     "id": "p2",
+     "surface": "s25",
+     "because": "Counter's recent fills and the positions and open orders tables stack quantities and prices in columns that should align on the decimal point.",
+     "verify": "Fills, positions and open orders numeric cells compute font-variant-numeric: tabular-nums and their decimals line up."
+    }
+   ],
+   "build": "Use `font-variant-numeric`, not `font-feature-settings: \"tnum\"`, which overrides every other feature (loupe craft). Fix decimals with `Intl.NumberFormat` `minimumFractionDigits` so alignment does not depend on the data.",
+   "support": null
+  },
+  {
+   "pattern": "nav.prerender-on-intent",
+   "verdict": "adopt",
+   "surface": "s0",
+   "form": "prefetch-moderate",
+   "because": "Counter is a three-page MPA where the next click is predictable: a symbol link in the blotter or positions goes to ticket.html?sym=, which has no side effect on GET.",
+   "why_here": [
+    "p.platforms",
+    "p.purpose"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "no visible change",
+    "effort": "S",
+    "risk": "exclude any /api path"
+   },
+   "depends_on": [],
+   "verify": "In Chrome DevTools Application > Speculative loads, hovering a blotter symbol for 200 ms shows ticket.html?sym=… prefetched; clicking it loads from prefetch cache.",
+   "tier": "foundation",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p5",
+   "step": "foundation",
+   "redteam": {
+    "proposal": "p5",
+    "any_product": "Names Counter's blotter->ticket.html?sym= path, which is side-effect free.",
+    "subtraction": "None.",
+    "cost": "No visible change; exclude /api paths; analytics must check document.prerendering.",
+    "conflict": "Pairs with p19 (back/forward) without conflict.",
+    "native": "Chromium and Safari support speculation rules; others ignore.",
+    "kit_trend": "Invisible.",
+    "outcome": "keep"
+   },
+   "kind": "product",
+   "ids": [
+    "p5"
+   ],
+   "locations": [
+    {
+     "surface": "s0",
+     "where": "product",
+     "file": null
+    }
+   ],
+   "build": "`<script type=\"speculationrules\">` with a `where` rule on `href_matches: \"/*\"` and a `not` clause listing logout and other state-changing paths, `eagerness: \"moderate\"`; log the `Sec-Purpose: prefetch;prerender` header server-side; delay view-only analytics until `prerenderingchange` when `document.prerendering` is true (Chrome).",
+   "support": "speculation-rules limited availability (Chrome and Edge since 2023-01-10, Safari 2026-12-14, no Firefox), checked 2026-12-20 on webstatus.dev; fallback: other browsers ignore the rules and navigate normally."
+  },
+  {
+   "pattern": "motion.reduced-motion-complete",
+   "verdict": "adopt",
+   "surface": "s0",
+   "form": "instant",
+   "because": "Counter's one transition has no reduced-motion rule; on a screen traders stare at all session the instant form is a one-line media query.",
+   "why_here": [
+    "s0.reduced_motion",
+    "s0.motion_count"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "2.3.3 met",
+    "effort": "S",
+    "risk": "none"
+   },
+   "depends_on": [],
+   "verify": "Emulate prefers-reduced-motion: reduce; the one transition in Counter's CSS resolves to no duration while its state change still shows.",
+   "tier": "foundation",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p3",
+   "step": "foundation",
+   "redteam": {
+    "proposal": "p3",
+    "any_product": "Counter has exactly one transition; the rule is one media query.",
+    "subtraction": "Removing the transition would also do; the media query keeps it for those who want it.",
+    "cost": "2.3.3 met; upkeep: any new transition gets its reduced form.",
+    "conflict": "None.",
+    "native": "Browser does not do it.",
+    "kit_trend": "No motion added.",
+    "outcome": "keep"
+   },
+   "kind": "product",
+   "ids": [
+    "p3"
+   ],
+   "locations": [
+    {
+     "surface": "s0",
+     "where": "product",
+     "file": null
+    }
+   ],
+   "build": "Write motion inside `@media (prefers-reduced-motion: no-preference)` so the default is still (opt-in), or override inside `@media (prefers-reduced-motion: reduce)`. Point both at the same tokens (`motion.tokens`) so one rule sets durations to the reduced values. In JS read `matchMedia('(prefers-reduced-motion: reduce)')` and listen for `change`; in SwiftUI `@Environment(\\.accessibilityReduceMotion)`; on Android check the animator duration scale (Settings > Accessibility > Remove animations sets it to 0). For view transitions, set `animation: none` or a fade on `::view-transition-*` under `reduce`. Keep loading indicators: WCAG 2.2.2 treats a preload animation not shown in parallel with content as essential.",
+   "support": null
+  },
+  {
+   "pattern": "feedback.instant-pending",
+   "verdict": "adopt",
+   "surface": "s57",
+   "form": "busy-in-place",
+   "because": "Counter's order ticket posts to /api/orders with no pending state, so a trader cannot tell a slow send from a dropped click and may send the same order twice; Send order should go aria-busy and ignore further presses the moment it is clicked.",
+   "why_here": [
+    "s57.pending_state",
+    "s57.optimistic",
+    "p.frequency"
+   ],
+   "values_from": [
+    "--accent",
+    "--muted"
+   ],
+   "cost": {
+    "a11y": "4.1.3 announce the outcome once via #ticket-status",
+    "effort": "S",
+    "risk": "server should take an idempotency key so a retry is not a second order"
+   },
+   "depends_on": [],
+   "verify": "Throttle to slow 3G and click Send order twice quickly: one POST /api/orders is sent, the button shows aria-busy=true and keeps its width, and #ticket-status announces the result once.",
+   "tier": "feel",
+   "grade": "C",
+   "motion": "none",
+   "asserted": false,
+   "id": "p6",
+   "step": "feel",
+   "redteam": {
+    "proposal": "p6",
+    "any_product": "Names Counter's POST /api/orders and the double-order risk.",
+    "subtraction": "Nothing to remove; the gap is a missing state.",
+    "cost": "4.1.3 announce once via #ticket-status; server idempotency key advised.",
+    "conflict": "Supersedes p4; no clash with p15/p16 (validation runs before pending).",
+    "native": "Native form submit gives no pending state for fetch.",
+    "kit_trend": "No motion.",
+    "outcome": "keep"
+   },
+   "kind": "async",
+   "ids": [
+    "p6"
+   ],
+   "locations": [
+    {
+     "surface": "s57",
+     "where": "u2 #ticket · public/ticket.html:21",
+     "file": "public/ticket.html:21"
+    }
+   ],
+   "build": "Set the pending flag synchronously before awaiting the request. Lock width with a `min-inline-size` measured at rest. Spinner show-delay 150 to 300 ms and minimum visible 300 to 500 ms (Vercel, both ranges). Re-enable on settle; on failure restore the control and show the error by its cause (status.recoverable-error). Use the app's own disabled and busy tokens.",
+   "support": null
+  },
+  {
+   "pattern": "load.skeleton-layout-true",
+   "verdict": "adopt",
+   "surface": "s28",
+   "form": "static-matched",
+   "because": "Counter is a multi-page app and every navigation back to the blotter waits about 1.5 s on /api/quotes with nothing drawn; static rows in the table's own geometry keep the 40-row layout in place so the header and filter do not jump when quotes land.",
+   "why_here": [
+    "s28.skeleton",
+    "s28.load_ms",
+    "p.frequency"
+   ],
+   "values_from": [
+    "--row",
+    "--line",
+    "--panel"
+   ],
+   "cost": {
+    "a11y": "4.1.3 aria-busy on the table, status when loaded",
+    "effort": "M",
+    "risk": "skeleton rows must track column changes"
+   },
+   "depends_on": [],
+   "verify": "Throttle /api/quotes to 1.5 s and load index.html: the blotter shows muted placeholder rows with the real column widths, no animation, and no layout shift (CLS 0) when quotes replace them.",
+   "tier": "feel",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p7",
+   "step": "feel",
+   "redteam": {
+    "proposal": "p7",
+    "any_product": "Names the 1.5 s /api/quotes wait on every blotter navigation.",
+    "subtraction": "p19 (bfcache) removes the wait on Back; skeleton still covers first load and reload.",
+    "cost": "4.1.3 aria-busy; upkeep: skeleton rows track column changes.",
+    "conflict": "None; static form, no shimmer.",
+    "native": "Not native.",
+    "kit_trend": "Static placeholders, no shimmer, not a trend.",
+    "outcome": "keep"
+   },
+   "kind": "async",
+   "ids": [
+    "p7",
+    "p8"
+   ],
+   "locations": [
+    {
+     "surface": "s28",
+     "where": "u1 body · public/blotter.js:110",
+     "file": "public/blotter.js:110"
+    },
+    {
+     "surface": "s90",
+     "where": "u3 body · public/blotter.js:110",
+     "file": "public/blotter.js:110"
+    }
+   ],
+   "also": [
+    {
+     "id": "p8",
+     "surface": "s90",
+     "because": "Counter's positions page waits the same 1.5 s on /api/positions before the tiles and tables fill; matched placeholders keep the tiles and table rows in place.",
+     "verify": "Throttle /api/positions and load positions.html: tiles and tables show static placeholders in final geometry and swap with CLS 0."
+    }
+   ],
+   "build": "Build the skeleton from the real component with data stubbed (same grid, same line heights, text lines at realistic widths, image boxes with the real `aspect-ratio`), not a generic `<Skeleton/>`. Hide it from assistive tech (`aria-hidden`) and set `aria-busy=\"true\"` on the container. Show only after a short delay and keep it at least a minimum time (Vercel: show-delay 150 to 300 ms, minimum 300 to 500 ms) so it never flashes. Handoff crossfade 100 ms (NN/g simple feedback) to 200 ms (Rauno's interaction ceiling). Pulse or shimmer inside `prefers-reduced-motion: no-preference`. Use the app's own surface and radius tokens.",
+   "support": null
+  },
+  {
+   "pattern": "status.offline-queue",
+   "verdict": "adapt",
+   "surface": "s0",
+   "form": "read-only-offline",
+   "adapted": "No write queue: when the connection drops Counter marks every quote and the net liq as stale and disables Send order and Cancel with the reason, since a queued order on stale prices is the danger the pattern's Avoid names for trading.",
+   "because": "Counter is a live trading desk; if the connection drops the blotter keeps showing the last prices as if they were live and Send order still looks usable.",
+   "why_here": [
+    "p.traits",
+    "p.platforms",
+    "p.frequency"
+   ],
+   "values_from": [
+    "--muted",
+    "--sell"
+   ],
+   "cost": {
+    "a11y": "4.1.3 banner announced once; disabled controls keep an explanation",
+    "effort": "M",
+    "risk": "must recover cleanly when the connection returns"
+   },
+   "depends_on": [],
+   "verify": "Set DevTools to Offline on index.html and ticket.html: a banner says Counter is offline and prices are stale as of the last update, quote cells dim, and Send order and Cancel are disabled with that reason; going back online restores them.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p14",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p14",
+    "any_product": "Names Counter's live quotes, net liq and Send order going on as if live while offline.",
+    "subtraction": "No removal; the danger is a missing state.",
+    "cost": "4.1.3 banner once; disabled controls explain why; M effort.",
+    "conflict": "Must agree with p11/p12 messages; one stale style for all.",
+    "native": "navigator.onLine and online/offline events are native and are the trigger.",
+    "kit_trend": "No motion.",
+    "outcome": "keep"
+   },
+   "kind": "product",
+   "ids": [
+    "p14"
+   ],
+   "locations": [
+    {
+     "surface": "s0",
+     "where": "product",
+     "file": null
+    }
+   ],
+   "build": "Outbox in IndexedDB with an idempotency key per write; replay in order; mark items pending until acknowledged. Treat `navigator.onLine` as a hint (true means a network interface exists, not that the server is reachable) and confirm with the failed request itself.",
+   "support": "background-sync limited (Chromium only), checked 2026-12-20 on webstatus.dev; fallback: flush the outbox on the `online` event and on next app load"
+  },
+  {
+   "pattern": "status.recoverable-error",
+   "verdict": "adopt",
+   "surface": "s56",
+   "form": "request-failure",
+   "because": "On Counter's ticket page nothing is shown when /api/account or the quote request fails, so a trader could price an order off a Last quote that never refreshed; the quote panel should say it failed and offer Retry.",
+   "why_here": [
+    "s56.error_generic",
+    "s56.error_retry"
+   ],
+   "values_from": [
+    "--sell",
+    "--muted"
+   ],
+   "cost": {
+    "a11y": "4.1.3 role=status on the region",
+    "effort": "S",
+    "risk": "keep the stale quote visibly marked, not blanked"
+   },
+   "depends_on": [],
+   "verify": "Block /api/account and the quote request in DevTools and load ticket.html?sym=ALDN: the Last quote panel states the request failed, the As of time is marked stale, and a Retry button refetches.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p11",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p11",
+    "any_product": "Names the ticket's Last quote panel and the risk of pricing off a stale quote.",
+    "subtraction": "None; today nothing is shown.",
+    "cost": "4.1.3 role=status; keep stale data marked not blank.",
+    "conflict": "Shares message styling with p12, p13, p14.",
+    "native": "Not native.",
+    "kit_trend": "No motion.",
+    "outcome": "keep"
+   },
+   "kind": "message",
+   "ids": [
+    "p11",
+    "p12",
+    "p13"
+   ],
+   "locations": [
+    {
+     "surface": "s56",
+     "where": "u2 body",
+     "file": null
+    },
+    {
+     "surface": "s27",
+     "where": "u1 #feed-status · public/blotter.js:5",
+     "file": "public/blotter.js:5"
+    },
+    {
+     "surface": "s89",
+     "where": "u3 #orders-status · public/positions.html:48",
+     "file": "public/positions.html:48"
+    }
+   ],
+   "also": [
+    {
+     "id": "p12",
+     "surface": "s27",
+     "because": "Counter's blotter feed-status message is generic and has no retry, so when /api/quotes fails a trader sees old prices with no clear cause or way back.",
+     "verify": "Block /api/quotes and load index.html: #feed-status names the quote feed as what failed, says the shown prices are from the last good update, and its Retry button refetches."
+    },
+    {
+     "id": "p13",
+     "surface": "s89",
+     "because": "When a cancel fails on Counter's open orders table, #orders-status has no Retry, and an order the trader meant to pull stays working at the exchange.",
+     "verify": "Make the cancel request for order 1036 return 500: #orders-status says order 1036 is still working and offers Retry, which resends the cancel for 1036 only."
+    }
+   ],
+   "build": "Map error classes to messages: validation goes to the field; a 4xx with a known fix names the fix; 5xx and network say \"Couldn't save your changes. Your text is still here.\" with Retry. Retries reuse an idempotency key. On submit, move focus to the error summary (GOV.UK). Write messages as what to do next, in the product's voice.",
+   "support": null
+  },
+  {
+   "pattern": "table.frozen-header-id",
+   "verdict": "adopt",
+   "surface": "s24",
+   "form": "sticky-header",
+   "because": "Counter's 40-row blotter scrolls inside its own container and the Bid/Ask/Last headers scroll away, so a trader reading row 30 has to count columns to know which number is the ask.",
+   "why_here": [
+    "s24.frozen_header",
+    "s24.rows"
+   ],
+   "values_from": [
+    "--panel",
+    "--line"
+   ],
+   "cost": {
+    "a11y": "none",
+    "effort": "S",
+    "risk": "header background must be opaque --panel so rows do not show through"
+   },
+   "depends_on": [],
+   "verify": "Scroll #blotter-scroll to the last row: the Symbol…Volume header row stays pinned at the top of the scroller with an opaque background.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p10",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p10",
+    "any_product": "Names the blotter scroller and its Bid/Ask/Last headers.",
+    "subtraction": "None.",
+    "cost": "No a11y cost; opaque header background.",
+    "conflict": "None.",
+    "native": "CSS sticky is native and is the form used.",
+    "kit_trend": "Static.",
+    "outcome": "keep"
+   },
+   "kind": "table",
+   "ids": [
+    "p10"
+   ],
+   "locations": [
+    {
+     "surface": "s24",
+     "where": "u1 #blotter · public/blotter.js:3",
+     "file": "public/blotter.js:3"
+    }
+   ],
+   "build": "Give the table a scroll container (`overflow: auto` with a max height) so sticky resolves against it, not the page; sticky resolves against the nearest ancestor with a scrolling mechanism, so a stray `overflow: hidden` on a wrapper silently breaks it (MDN). Opaque background on sticky cells, `z-index` above body cells, the corner cell above both. Set `scroll-padding-top` to the header height and `scroll-padding-inline-start` to the frozen column width (WCAG technique C43). Logical properties so the ID column pins to the right in RTL.",
+   "support": null
+  },
+  {
+   "pattern": "form.validation-timing",
+   "verdict": "adopt",
+   "surface": "s39",
+   "form": "blur-then-live",
+   "because": "Counter's order ticket only validates on submit, so a trader who types a bad quantity or a limit price learns it after pressing Send order; checking quantity and price on leaving the field puts the error beside it before the send.",
+   "why_here": [
+    "s39.validates_on",
+    "p.frequency",
+    "p.input"
+   ],
+   "values_from": [
+    "--sell"
+   ],
+   "cost": {
+    "a11y": "3.3.1 message tied with aria-describedby",
+    "effort": "S",
+    "risk": "do not flag empty fields on first pass"
+   },
+   "depends_on": [],
+   "verify": "On ticket.html type quantity 0 and Tab out: an error appears under Quantity; typing 100 clears it on that keystroke; an untouched empty field shows nothing until submit.",
+   "tier": "flow",
+   "grade": "R",
+   "motion": "none",
+   "asserted": false,
+   "id": "p15",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p15",
+    "any_product": "Names Counter's quantity and limit price fields.",
+    "subtraction": "None.",
+    "cost": "3.3.1, aria-describedby; no error on untouched fields.",
+    "conflict": "Runs with p16 and p17; normalise (p17) before validating.",
+    "native": "Native constraint validation only fires on submit.",
+    "kit_trend": "No motion.",
+    "outcome": "keep"
+   },
+   "kind": "form",
+   "ids": [
+    "p15"
+   ],
+   "locations": [
+    {
+     "surface": "s39",
+     "where": "u2 #ticket · public/ticket.html:21",
+     "file": "public/ticket.html:21"
+    }
+   ],
+   "build": "Track touched per field; on blur of a touched, non-empty field run the check and set `aria-invalid=\"true\"` plus an `aria-describedby` message next to the field; once a field is invalid, run the check on `input` and clear as soon as it passes. In react-hook-form the nearest mode is `mode: 'onTouched'` (first check on blur, then on every change); it also flags an empty required field on blur, so in long forms leave the required rule to submit. Elsewhere use the library's equivalent. Server checks (username taken) debounce and show nothing until the reply. Keep the submit-time pass (form.focus-first-error) for the fields never visited.",
+   "support": null
+  },
+  {
+   "pattern": "form.forgiving-formats",
+   "verdict": "adopt",
+   "surface": "s34",
+   "form": "normalise-on-blur",
+   "because": "Counter's quantity field is typed fast by traders who write 1,000 or 1 000; it should accept the grouping and normalise to 1000 on blur instead of rejecting the order.",
+   "why_here": [
+    "s34.autocomplete_missing",
+    "p.audience",
+    "p.input"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "3.3.1 when the value cannot be parsed",
+    "effort": "S",
+    "risk": "never guess on ambiguous input such as 1.000; reject it with a message"
+   },
+   "depends_on": [],
+   "verify": "Type '1,000' in Quantity and Tab out: the field shows 1000 and the order posts qty 1000; type 'abc': an inline error appears and nothing is sent.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p17",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p17",
+    "any_product": "Names quantity typed as 1,000 by traders.",
+    "subtraction": "None.",
+    "cost": "3.3.1 for unparseable values; ambiguous 1.000 rejected.",
+    "conflict": "Must run before p15 validation.",
+    "native": "type=number rejects commas; not native.",
+    "kit_trend": "No motion.",
+    "outcome": "keep"
+   },
+   "kind": "input",
+   "ids": [
+    "p17"
+   ],
+   "locations": [
+    {
+     "surface": "s34",
+     "where": "u2 #qty · public/ticket.html:37",
+     "file": "public/ticket.html:37"
+    }
+   ],
+   "build": "Remove mask libraries (`react-input-mask`, `IMask`, `cleave`) and strict `pattern=` that rejects punctuation; parse with a library suited to the type (libphonenumber for phones); use `type=\"tel\"` or `inputmode=\"numeric\"` for the keyboard, never `type=\"number\"` for identifiers; tell users the country expectation in the hint, not by rejecting.",
+   "support": null
+  },
+  {
+   "pattern": "form.focus-first-error",
+   "verdict": "adopt",
+   "surface": "s39",
+   "form": "focus-field",
+   "because": "Counter's ticket is driven from the keyboard (Send order has a shortcut); a rejected submit should put focus on the first bad field so the trader can fix it without reaching for the mouse.",
+   "why_here": [
+    "s39.validates_on",
+    "p.input"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "2.4.3 and 3.3.1",
+    "effort": "S",
+    "risk": "low"
+   },
+   "depends_on": [],
+   "verify": "Clear Quantity and press Send order by keyboard: focus lands in Quantity and a screen reader reads its error.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p16",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p16",
+    "any_product": "Names the keyboard-driven ticket.",
+    "subtraction": "None.",
+    "cost": "2.4.3.",
+    "conflict": "With p15.",
+    "native": "Native reportValidity focuses only for native constraints; custom checks need it.",
+    "kit_trend": "No motion.",
+    "outcome": "keep"
+   },
+   "kind": "form",
+   "ids": [
+    "p16"
+   ],
+   "locations": [
+    {
+     "surface": "s39",
+     "where": "u2 #ticket · public/ticket.html:21",
+     "file": "public/ticket.html:21"
+    }
+   ],
+   "build": "On failed submit, collect invalid fields in DOM order and call `.focus()` on the first (or on the summary with `tabindex=\"-1\"`); rely on `scroll-margin-top` from the app's sticky-header height so the field is not hidden (layout.anchor-offset). For server round trips, render the summary and set `document.title = \"Error: \" + title`.",
+   "support": null
+  },
+  {
+   "pattern": "kbd.shortcut-hints",
+   "verdict": "adopt",
+   "surface": "s0",
+   "form": "help-sheet",
+   "because": "Counter registers 48 keyboard shortcuts and shows none of them anywhere, so traders who live in the blotter cannot learn them; ? should open a list generated from the same registry, with hints in the button titles.",
+   "why_here": [
+    "s0.shortcuts",
+    "s0.shortcut_help",
+    "p.input"
+   ],
+   "values_from": [
+    "--panel",
+    "--line",
+    "--muted"
+   ],
+   "cost": {
+    "a11y": "aria-keyshortcuts on each control; ? must not fire while typing in the filter or ticket",
+    "effort": "S",
+    "risk": "list must be generated from the registry or it drifts"
+   },
+   "depends_on": [],
+   "verify": "On each page press ? with focus outside a text field: a dialog lists every registered shortcut for that page; typing ? in the blotter filter types the character instead.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p18",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p18",
+    "any_product": "Names Counter's 48 registered shortcuts with no help anywhere.",
+    "subtraction": "None.",
+    "cost": "aria-keyshortcuts; ? ignored inside text fields; generated from the registry.",
+    "conflict": "None.",
+    "native": "Not native.",
+    "kit_trend": "Not a trend.",
+    "outcome": "keep"
+   },
+   "kind": "product",
+   "ids": [
+    "p18"
+   ],
+   "locations": [
+    {
+     "surface": "s0",
+     "where": "product",
+     "file": null
+    }
+   ],
+   "build": "One registry feeds the key handler, the tooltips, the menus and the help sheet. Detect the platform for ⌘ versus Ctrl. Ignore ? inside inputs, textareas and contenteditable. `aria-keyshortcuts` lists the keys pressed, modifiers first (MDN).",
+   "support": null
+  },
+  {
+   "pattern": "table.saved-views",
+   "verdict": "adopt",
+   "surface": "s24",
+   "form": "url-only",
+   "because": "Counter's blotter has a view tab (All/Watched/Movers) and a symbol filter that live only in page state, so going to the ticket and back, or reloading, drops the trader's Watched view; putting both in the URL makes a bookmark the saved view.",
+   "why_here": [
+    "s24.state_in_url",
+    "p.frequency",
+    "p.audience"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "none",
+    "effort": "S",
+    "risk": "replaceState, not pushState, so Back is not flooded with filter keystrokes"
+   },
+   "depends_on": [],
+   "verify": "Pick Watched and type 'BR' in the filter: the URL becomes index.html?view=watched&q=BR; reload and open it in a new tab, and both show the same filtered rows and the same N of 40 count.",
+   "tier": "flow",
+   "grade": "C",
+   "motion": "none",
+   "asserted": false,
+   "id": "p9",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p9",
+    "any_product": "Names Counter's All/Watched/Movers tab and symbol filter.",
+    "subtraction": "None.",
+    "cost": "No a11y cost; use replaceState for the text filter.",
+    "conflict": "p20 depends on it; URL wins over remembered value.",
+    "native": "Not native.",
+    "kit_trend": "Not a trend.",
+    "outcome": "keep"
+   },
+   "kind": "table",
+   "ids": [
+    "p9"
+   ],
+   "locations": [
+    {
+     "surface": "s24",
+     "where": "u1 #blotter · public/blotter.js:3",
+     "file": "public/blotter.js:3"
+    }
+   ],
+   "build": "Serialise view state (filters, sort, grouping, column set and order, density) to one object; the same object round-trips to the URL query. Saving writes it to a `views` record with scope and owner. Compare the live state to the saved object to show the unsaved marker. Opening a link with temporary filters applies them without saving (Linear's behaviour).",
+   "support": null
+  },
+  {
+   "pattern": "nav.back-restores",
+   "verdict": "adopt",
+   "surface": "s0",
+   "form": "bfcache-eligible",
+   "because": "Counter is a three-page MPA; a trader goes blotter to ticket and back many times a session, and Back should land at the same scroll and filter, then refresh the live quotes on pageshow instead of showing the frozen snapshot.",
+   "why_here": [
+    "p.traits",
+    "s24.state_in_url",
+    "p.frequency"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "none",
+    "effort": "S",
+    "risk": "close and reopen the quote polling or socket on pagehide/pageshow"
+   },
+   "depends_on": [],
+   "verify": "In Chrome DevTools Application > Back/forward cache, test index.html: it is eligible; scroll to row 30, open a ticket, press Back: the blotter is at row 30 and the quotes refresh within one tick.",
+   "tier": "flow",
+   "grade": "R",
+   "motion": "none",
+   "asserted": false,
+   "id": "p19",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p19",
+    "any_product": "Names the blotter->ticket->Back round trip and the need to refresh live quotes on pageshow.",
+    "subtraction": "Removing unload handlers and no-store is itself the change; subtractive.",
+    "cost": "No a11y cost.",
+    "conflict": "Pairs with p5 and p9.",
+    "native": "bfcache is the native mechanism.",
+    "kit_trend": "Invisible.",
+    "outcome": "keep"
+   },
+   "kind": "product",
+   "ids": [
+    "p19"
+   ],
+   "locations": [
+    {
+     "surface": "s0",
+     "where": "product",
+     "file": null
+    }
+   ],
+   "build": "Replace `unload` with `pagehide`; use `no-cache` or `max-age=0` instead of `no-store` where content is not sensitive (web.dev); check `NotRestoredReasons` in the field. In SPAs, key scroll positions by history entry, keep list queries cached across the detail route, and restore focus to the opened row.",
+   "support": null
+  },
+  {
+   "pattern": "nav.remember-last-choice",
+   "verdict": "adopt",
+   "surface": "s0",
+   "form": "per-user",
+   "because": "A Counter trader who works from the Watched tab has to pick it again on every visit to the blotter; the last chosen tab should be the default when the URL names none.",
+   "why_here": [
+    "s15.state_in_url",
+    "p.frequency"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "none",
+    "effort": "S",
+    "risk": "a URL that names a view wins over the remembered one"
+   },
+   "depends_on": [
+    "table.saved-views"
+   ],
+   "verify": "Choose Watched, open positions.html, then click Blotter in the nav: the Watched tab is selected; opening index.html?view=all shows All.",
+   "tier": "flow",
+   "grade": "R",
+   "motion": "none",
+   "asserted": false,
+   "id": "p20",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p20",
+    "any_product": "Names the Watched tab on Counter's blotter.",
+    "subtraction": "None.",
+    "cost": "No a11y cost.",
+    "conflict": "Depends on p9; URL view wins.",
+    "native": "Not native.",
+    "kit_trend": "Not a trend.",
+    "outcome": "keep"
+   },
+   "kind": "product",
+   "ids": [
+    "p20"
+   ],
+   "locations": [
+    {
+     "surface": "s0",
+     "where": "product",
+     "file": null
+    }
+   ],
+   "build": "Store the last value server-side per user (or per user and list) and apply it only when the URL names no value; show the active value in the control; offer Reset; never remember destructive options.",
+   "support": null
+  }
+ ],
+ "off_catalogue": [],
+ "rejected": [
+  {
+   "id": "r1",
+   "pattern": "adaptive.foldables",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r2",
+   "pattern": "surface.dark-rim-light",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r3",
+   "pattern": "surface.hue-consistent-neutrals",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r4",
+   "pattern": "surface.banding-avoidance",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r5",
+   "pattern": "type.proximity-grouping",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r6",
+   "pattern": "layout.container-queries",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r7",
+   "pattern": "layout.logical-properties",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r8",
+   "pattern": "feedback.button-to-progress",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r9",
+   "pattern": "feedback.sound-restraint",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r10",
+   "pattern": "motion.css-springs",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r11",
+   "pattern": "nav.directional-transitions",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r12",
+   "pattern": "nav.shared-element-expand",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r13",
+   "pattern": "nav.large-title-collapse",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r14",
+   "pattern": "start.permission-priming",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r15",
+   "pattern": "form.save-status",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r16",
+   "pattern": "table.differences-only",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r17",
+   "pattern": "load.long-job-survives",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r18",
+   "pattern": "overlay.side-panel-over-modal",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r19",
+   "pattern": "overlay.selection-toolbar",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r20",
+   "pattern": "notif.granular",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r21",
+   "pattern": "notif.panel",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r22",
+   "pattern": "trust.all-in-price",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r23",
+   "pattern": "motion.masked-reveal",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r24",
+   "pattern": "type.hierarchy-roles",
+   "surface": "s18",
+   "reason": "register",
+   "because": "Counter is a dense trading desk; the screenshots already split roles by weight (bold panel titles, small caps labels) at one or two sizes, which is the dense-tool form, and a bigger scale would cost blotter rows."
+  },
+  {
+   "id": "r25",
+   "pattern": "type.line-height-by-size",
+   "surface": "s18",
+   "reason": "evidence-thin",
+   "because": "Every heading on Counter (Blotter, New order, LAST QUOTE) is a single short line; there is no multi-line heading or paragraph whose leading could be wrong."
+  },
+  {
+   "id": "r26",
+   "pattern": "type.tracking-by-size",
+   "surface": "s20",
+   "reason": "evidence-thin",
+   "because": "Counter's caps labels (RECENT FILLS, LAST QUOTE, NET LIQUIDATION) already read as letterspaced in the screenshots and there are no large display headings to tighten."
+  },
+  {
+   "id": "r27",
+   "pattern": "type.three-text-levels",
+   "surface": "s20",
+   "reason": "cost-exceeds-gain",
+   "because": "Counter's census has --text and --muted and the screenshots use them cleanly (muted labels in the quote panel and tile captions); a third level on a dark trading screen risks dropping metadata under 4.5:1."
+  },
+  {
+   "id": "r28",
+   "pattern": "type.balance-pretty",
+   "surface": "s18",
+   "reason": "no-surface",
+   "because": "Counter has no wrapping headings or prose; every heading is one or two words."
+  },
+  {
+   "id": "r29",
+   "pattern": "type.text-box-trim",
+   "surface": "s30",
+   "reason": "evidence-thin",
+   "because": "The Send order, Refresh and Cancel labels on Counter sit centred in the screenshots; there is no visibly low or high label to correct."
+  },
+  {
+   "id": "r30",
+   "pattern": "type.stable-weight",
+   "surface": "s15",
+   "reason": "evidence-thin",
+   "because": "Counter's All/Watched/Movers tabs and top nav mark selection with an underline and colour in the screenshots, not a weight change, so nothing shifts."
+  },
+  {
+   "id": "r31",
+   "pattern": "layout.input-capability-queries",
+   "surface": "s0",
+   "reason": "cost-exceeds-gain",
+   "because": "Counter is a desktop trading desk used with pointer and keyboard; its four hover rules (row highlight) do not hide any action, so gating them buys nothing for this audience."
+  },
+  {
+   "id": "r32",
+   "pattern": "motion.tokens",
+   "surface": "s0",
+   "reason": "cost-exceeds-gain",
+   "because": "Counter has a single transition in its census; a motion token file for one transition is ceremony."
+  },
+  {
+   "id": "r33",
+   "pattern": "overlay.invoker-commands",
+   "surface": "s88",
+   "reason": "cost-exceeds-gain",
+   "because": "Counter's cancel-all dialog already opens and has to run script to send the cancels anyway; moving only the open to commandfor removes little."
+  },
+  {
+   "id": "r34",
+   "pattern": "overlay.find-in-page-collapsed",
+   "surface": "s15",
+   "reason": "no-surface",
+   "because": "Counter's blotter tabs switch a filtered data view, not hidden text panels; find in page opening a tab would change the blotter under the trader."
+  },
+  {
+   "id": "r35",
+   "pattern": "surface.alpha-borders",
+   "surface": "s23",
+   "reason": "evidence-thin",
+   "because": "Counter is one dark theme with one panel colour; its opaque --line borders do not sit over tinted sections, so they do not look pasted on in the screenshots."
+  },
+  {
+   "id": "r36",
+   "pattern": "surface.theme-color-chrome",
+   "surface": "s0",
+   "reason": "cost-exceeds-gain",
+   "because": "Counter is a desktop trading desk where the browser bar is not tinted by theme-color; it matters on mobile and installed apps, which this product is not."
+  },
+  {
+   "id": "r37",
+   "pattern": "i18n.locale-format",
+   "surface": "s21",
+   "reason": "evidence-thin",
+   "because": "Counter shows one consistent house number format across blotter, ticket and positions; for a trading desk a fixed desk format is a deliberate choice and nothing in the evidence shows readers in another locale."
+  },
+  {
+   "id": "r38",
+   "pattern": "scroll.contain-inner",
+   "surface": "s26",
+   "reason": "conflict",
+   "because": "Counter's blotter scroller is a table region sitting above the recent fills panel on the same page, not an overlay; when a trader reaches the last of the 40 rows the wheel should carry on to the fills, which is the case the pattern's Avoid names."
+  },
+  {
+   "id": "r39",
+   "pattern": "feedback.press-scale",
+   "surface": "s30",
+   "reason": "frequency",
+   "because": "Counter's Send order is pressed with every order and has a keyboard shortcut; the gate keeps motion off it, and the pending state carries the acknowledgement instead."
+  },
+  {
+   "id": "r40",
+   "pattern": "feedback.press-scale",
+   "surface": "s1",
+   "reason": "frequency",
+   "because": "The watch star repeats 40 times down Counter's blotter and is keyboard-reached; a squish on a constant row control is noise."
+  },
+  {
+   "id": "r41",
+   "pattern": "feedback.press-scale",
+   "surface": "s60",
+   "reason": "register",
+   "because": "Counter is a flat utilitarian desk with one transition in total; a scale on the per-row Cancel buttons adds motion where the order row's state change is the real feedback."
+  },
+  {
+   "id": "r42",
+   "pattern": "feedback.anti-flicker-guard",
+   "surface": "s28",
+   "reason": "conflict",
+   "because": "Counter's measured loads sit at 1500 ms on every page, above the band where a show-delay helps; the delay would only add dead time before the blotter appears."
+  },
+  {
+   "id": "r43",
+   "pattern": "feedback.confirm-on-control",
+   "surface": "s30",
+   "reason": "frequency",
+   "because": "Orders are sent many times a session on Counter's ticket and the ticket already has an inline status line (s54) beside the form for the outcome; a check on the button would repeat it."
+  },
+  {
+   "id": "r44",
+   "pattern": "feedback.selection-glide",
+   "surface": "s15",
+   "reason": "frequency",
+   "because": "Counter's All/Watched/Movers tabs have a keyboard shortcut; the keyboard path stays an instant jump, which is what they do now."
+  },
+  {
+   "id": "r45",
+   "pattern": "feedback.selection-glide",
+   "surface": "s16",
+   "reason": "no-surface",
+   "because": "Counter's top nav switches between separate documents (index, ticket, positions); there is no shared indicator on one page to glide."
+  },
+  {
+   "id": "r46",
+   "pattern": "feedback.number-roll",
+   "surface": "s21",
+   "reason": "frequency",
+   "because": "Counter's net liq and day P&L are marked from live quotes and change more than once a second; rolling digits on them would never settle."
+  },
+  {
+   "id": "r47",
+   "pattern": "overlay.dialog-light-dismiss",
+   "surface": "s88",
+   "reason": "conflict",
+   "because": "Counter's only dialog confirms cancelling all open orders at the exchange; a destructive confirmation must be left by an explicit choice, not a stray backdrop click."
+  },
+  {
+   "id": "r48",
+   "pattern": "overlay.interest-hovercard",
+   "surface": "s61",
+   "reason": "cost-exceeds-gain",
+   "because": "On Counter every symbol link already sits in a row that shows its quote (bid/ask/last in the blotter, mark in positions); a preview card would repeat that row for an M-effort polyfill that only Chromium supports natively."
+  },
+  {
+   "id": "r49",
+   "pattern": "overlay.search-expand",
+   "surface": "s14",
+   "reason": "frequency",
+   "because": "Filtering the blotter is how a Counter trader finds a symbol; it is already an always-visible field, which is the right form for a frequent search."
+  },
+  {
+   "id": "r50",
+   "pattern": "motion.top-layer-enter-exit",
+   "surface": "s88",
+   "reason": "register",
+   "because": "Counter is utilitarian with one transition in the product; the cancel-all confirmation should appear and close at once."
+  },
+  {
+   "id": "r51",
+   "pattern": "motion.stage-focus-dim",
+   "surface": "s88",
+   "reason": "evidence-thin",
+   "because": "No screenshot shows Counter's cancel-all dialog open, so there is no evidence its backdrop is missing or too faint."
+  },
+  {
+   "id": "r52",
+   "pattern": "surface.press-elevation",
+   "surface": "s30",
+   "reason": "register",
+   "because": "Counter's buttons are flat in a flat dark desk; one raised Send order would break the system and it is pressed many times a day."
+  },
+  {
+   "id": "r53",
+   "pattern": "surface.scrollability-hints",
+   "surface": "s26",
+   "reason": "conflict",
+   "because": "Counter's blotter scroller is a table with a visible desktop scrollbar; fades over price cells would cost legibility at the edges, which the pattern's Avoid names."
+  },
+  {
+   "id": "r54",
+   "pattern": "list.partial-update",
+   "surface": "s24",
+   "reason": "evidence-thin",
+   "because": "Counter's blotter filter and tabs run client-side over 40 rows and the count (40 of 40) updates in place; there is no full-page blank to fix."
+  },
+  {
+   "id": "r55",
+   "pattern": "nav.cross-document-transitions",
+   "surface": "s0",
+   "reason": "frequency",
+   "because": "Traders move between Counter's blotter, ticket and positions many times a session; the gate keeps page navigation instant."
+  },
+  {
+   "id": "r56",
+   "pattern": "gesture.hold-to-confirm",
+   "surface": "s59",
+   "reason": "conflict",
+   "because": "Counter's cancel-all is keyboard-reached and already confirms in a dialog; a timed hold would block the keyboard path and add friction to a routine desk action."
+  },
+  {
+   "id": "r57",
+   "pattern": "gesture.hold-to-confirm",
+   "surface": "s60",
+   "reason": "frequency",
+   "because": "Cancelling a single working order is routine on Counter's open-orders table; a hold on each row Cancel would slow a trader every time."
+  },
+  {
+   "id": "r58",
+   "pattern": "layout.actions-on-tab",
+   "surface": "s0",
+   "reason": "register",
+   "because": "Counter is a utilitarian desk with several panels per page; its Refresh and Cancel-all already sit in plain panel header rows, which is what a trader expects."
+  },
+  {
+   "id": "r59",
+   "pattern": "table.columns-persisted",
+   "surface": "s24",
+   "reason": "cost-exceeds-gain",
+   "because": "Counter's blotter has nine fixed quote columns every trader reads the same way; there is no second role that needs a different subset."
+  },
+  {
+   "id": "r60",
+   "pattern": "table.inline-edit",
+   "surface": "s87",
+   "reason": "evidence-thin",
+   "because": "Counter's open orders table offers only Cancel; nothing in the evidence shows an order-amend endpoint that an inline price or quantity edit would call."
+  },
+  {
+   "id": "r61",
+   "pattern": "table.density-toggle",
+   "surface": "s24",
+   "reason": "cost-exceeds-gain",
+   "because": "Counter's tables are already set compact for desk use (40 rows fit one desktop screen in the screenshot); a comfortable mode serves no one in this audience."
+  },
+  {
+   "id": "r62",
+   "pattern": "table.virtualise-findable",
+   "surface": "s24",
+   "reason": "cost-exceeds-gain",
+   "because": "Counter's blotter holds 40 rows, under the size where render skipping pays."
+  },
+  {
+   "id": "r63",
+   "pattern": "table.paging-model",
+   "surface": "s24",
+   "reason": "no-surface",
+   "because": "Counter shows every row of each table at once (40 quotes, 12 positions, 6 orders); there is no long result set to page."
+  },
+  {
+   "id": "r64",
+   "pattern": "table.mobile-labels",
+   "surface": "s24",
+   "reason": "evidence-thin",
+   "because": "Counter is a desktop trading desk; nothing shows traders reaching the blotter on a phone."
+  },
+  {
+   "id": "r65",
+   "pattern": "start.sample-data",
+   "surface": "s0",
+   "reason": "conflict",
+   "because": "Counter holds real positions and orders; a sample row could be mistaken for a real trade, which the pattern's Avoid names."
+  },
+  {
+   "id": "r66",
+   "pattern": "start.contextual-tips",
+   "surface": "s0",
+   "reason": "frequency",
+   "because": "Counter's traders use it all session; tips on a blotter they read all day would be interruptions."
+  },
+  {
+   "id": "r67",
+   "pattern": "search.autocomplete",
+   "surface": "s14",
+   "reason": "conflict",
+   "because": "Counter's filter narrows a 40-symbol blotter in place, the small set the pattern's Avoid names; the rows themselves are the suggestions."
+  },
+  {
+   "id": "r68",
+   "pattern": "search.recents",
+   "surface": "s14",
+   "reason": "cost-exceeds-gain",
+   "because": "Typing two letters of a ticker already filters Counter's 40 rows; recent queries would save nothing."
+  },
+  {
+   "id": "r69",
+   "pattern": "search.scope",
+   "surface": "s14",
+   "reason": "cost-exceeds-gain",
+   "because": "Counter's filter searches one kind of record and its placeholder already names the scope (Filter symbol or name)."
+  },
+  {
+   "id": "r70",
+   "pattern": "search.zero-results",
+   "surface": "s14",
+   "reason": "evidence-thin",
+   "because": "No screen shows Counter's blotter with a filter that matched nothing, so there is no evidence the empty case is broken."
+  },
+  {
+   "id": "r71",
+   "pattern": "search.typo-tolerance",
+   "surface": "s14",
+   "reason": "conflict",
+   "because": "Counter filters on exact tickers; a one-edit match on a four-letter ticker is a different instrument, which a trader must never be steered to."
+  },
+  {
+   "id": "r72",
+   "pattern": "undo.instead-of-confirm",
+   "surface": "s60",
+   "reason": "conflict",
+   "because": "Counter sends cancels to the exchange at once; a cancelled order cannot be restored, so an Undo would promise what the exchange does not offer."
+  },
+  {
+   "id": "r73",
+   "pattern": "undo.soft-delete",
+   "surface": "s60",
+   "reason": "no-surface",
+   "because": "A cancelled order on Counter is gone at the exchange; there is no record to keep in a trash."
+  },
+  {
+   "id": "r74",
+   "pattern": "form.draft-recovery-guard",
+   "surface": "s39",
+   "reason": "conflict",
+   "because": "A restored Counter order draft would carry a limit price from an older market; bringing it back after a reload is a risk, and the ticket is short enough to retype."
+  },
+  {
+   "id": "r75",
+   "pattern": "form.paste-friendly",
+   "surface": "s31",
+   "reason": "evidence-thin",
+   "because": "Nothing on Counter's ticket blocks paste (autocomplete_missing is 0 on every field) and no field takes a formatted identifier."
+  },
+  {
+   "id": "r76",
+   "pattern": "form.one-thing-per-page",
+   "surface": "s39",
+   "reason": "conflict",
+   "because": "Counter's ticket is expert, daily order entry, the case the pattern's Avoid names; one dense form is faster."
+  },
+  {
+   "id": "r77",
+   "pattern": "form.smart-defaults",
+   "surface": "s39",
+   "reason": "cost-exceeds-gain",
+   "because": "Counter's ticket already defaults well in the screenshots: symbol from the link, quantity 100, limit price at the last trade (12.00 for ALDN, 49.73 for BRKS)."
+  },
+  {
+   "id": "r78",
+   "pattern": "kbd.command-palette",
+   "surface": "s0",
+   "reason": "cost-exceeds-gain",
+   "because": "Counter has three pages and a handful of actions; its 48 shortcuts first need to be discoverable, which the shortcut help sheet answers at a fraction of the cost."
+  },
+  {
+   "id": "r79",
+   "pattern": "kbd.single-key-off-switch",
+   "surface": "s0",
+   "reason": "evidence-thin",
+   "because": "The evidence shows Counter has 48 shortcuts but not whether any are single printable keys; check that before adding a setting."
+  },
+  {
+   "id": "r80",
+   "pattern": "kbd.layout-aware",
+   "surface": "s0",
+   "reason": "evidence-thin",
+   "because": "Counter's venues (XLON, XPAR, XAMS) hint at traders on non-QWERTY layouts, but nothing shows whether its shortcuts match on event.code; check the registry first."
+  },
+  {
+   "id": "r81",
+   "pattern": "load.wait-ladder",
+   "surface": "s28",
+   "reason": "cost-exceeds-gain",
+   "because": "Counter's loads all measure about 1.5 s for whole screens, and the matched skeleton already proposed for the blotter and positions is the rung the ladder picks."
+  },
+  {
+   "id": "r82",
+   "pattern": "load.optimistic",
+   "surface": "s57",
+   "reason": "conflict",
+   "because": "An order sent from Counter's ticket goes to the exchange; showing it as placed before the server confirms would be a false done on money."
+  },
+  {
+   "id": "r83",
+   "pattern": "load.stale-while-revalidate",
+   "surface": "s28",
+   "reason": "conflict",
+   "because": "Counter shows live prices; a cached blotter painted as current would mislead a trader, the case the pattern's Avoid names."
+  },
+  {
+   "id": "r84",
+   "pattern": "load.degraded-partial",
+   "surface": "s0",
+   "reason": "cost-exceeds-gain",
+   "because": "The request-failure errors already proposed for Counter's feed status, quote panel and orders status put each failure in its own region; a separate region framework would repeat that."
+  },
+  {
+   "id": "r85",
+   "pattern": "nav.url-as-state",
+   "surface": "s15",
+   "reason": "cost-exceeds-gain",
+   "because": "Putting Counter's blotter tab and filter in the URL is already the table.saved-views url-only row; a second row would build the same change."
+  },
+  {
+   "id": "r86",
+   "pattern": "nav.recents-pins",
+   "surface": "s0",
+   "reason": "cost-exceeds-gain",
+   "because": "Counter's watch star and Watched tab already are pins for symbols, and the three pages fit the top nav."
+  },
+  {
+   "id": "r87",
+   "pattern": "overlay.back-closes",
+   "surface": "s88",
+   "reason": "no-surface",
+   "because": "Counter's cancel-all dialog is a small desktop confirmation, not a full-screen overlay people read as a new view; Escape and its own buttons close it."
+  },
+  {
+   "id": "r88",
+   "pattern": "load.interaction-budget",
+   "surface": "s0",
+   "reason": "withdrawn",
+   "because": "Names Send order and the watch star."
+  }
+ ]
+}

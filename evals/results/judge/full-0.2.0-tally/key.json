@@ -1,0 +1,198 @@
+{
+ "opportunities": [
+  {
+   "pattern": "undo.instead-of-confirm",
+   "definition": "Routine destructive actions run at once and offer an Undo that names the action; a dialog is kept for the irreversible.",
+   "screen": "/index.html",
+   "at": {
+    "kind": "button",
+    "q": "destructive",
+    "files": [
+     "public/tasks.js"
+    ]
+   },
+   "id": "undo.instead-of-confirm"
+  },
+  {
+   "pattern": "status.recoverable-error",
+   "definition": "An error message sits by its cause, says what happened and how to fix it in plain words, keeps the person's input, and offers Retry when the cause is transient.",
+   "screen": "/index.html",
+   "at": {
+    "kind": "message",
+    "sel": "#error",
+    "files": [
+     "public/tasks.js"
+    ]
+   },
+   "id": "status.recoverable-error"
+  },
+  {
+   "pattern": "type.tabular-nums",
+   "definition": "Numbers that update in place or stack in columns use equal-width figures, so values do not jitter and digits line up.",
+   "screen": "/index.html",
+   "at": {
+    "kind": "number",
+    "sel": "#hours",
+    "files": [
+     "public/app.css"
+    ]
+   },
+   "id": "type.tabular-nums"
+  },
+  {
+   "pattern": "form.autocomplete-tokens",
+   "definition": "Every field of a known purpose carries the right `autocomplete` token, `type` and `inputmode`, so browsers and password managers fill it and phones show the right keyboard.",
+   "screen": "/settings.html",
+   "at": {
+    "kind": "input",
+    "sel": "#email",
+    "files": [
+     "public/settings.html"
+    ]
+   },
+   "id": "form.autocomplete-tokens"
+  },
+  {
+   "pattern": "form.otp",
+   "definition": "A one-time code is a single input with `type=\"text\" inputmode=\"numeric\" autocomplete=\"one-time-code\"`, so the OS offers the code from SMS or mail and paste works.",
+   "screen": "/settings.html",
+   "at": {
+    "kind": "input",
+    "q": "code",
+    "sel": "#code",
+    "files": [
+     "public/settings.html"
+    ]
+   },
+   "id": "form.otp"
+  },
+  {
+   "pattern": "form.validation-timing",
+   "definition": "A field is checked when the user leaves it (or when a fixed-length field reaches its length), and an error already shown clears on the keystroke that fixes it.",
+   "screen": "/settings.html",
+   "at": {
+    "kind": "form",
+    "sel": "#account",
+    "files": [
+     "public/settings.js"
+    ]
+   },
+   "id": "form.validation-timing"
+  },
+  {
+   "pattern": "feedback.instant-pending",
+   "definition": "A control that starts a server write switches to a pending state in the click handler itself, not when the reply arrives.",
+   "screen": "/index.html",
+   "at": {
+    "kind": "async",
+    "q": "mutation",
+    "sel": "#new-task",
+    "files": [
+     "public/tasks.js"
+    ]
+   },
+   "id": "feedback.instant-pending"
+  },
+  {
+   "pattern": "load.skeleton-layout-true",
+   "definition": "A full-screen or container load shows placeholders with the real content's geometry, and each placeholder is replaced by its content in the same box with no blank frame and no layout shift.",
+   "screen": "/index.html",
+   "at": {
+    "kind": "async",
+    "q": "load",
+    "files": [
+     "public/index.html"
+    ]
+   },
+   "id": "load.skeleton-layout-true"
+  },
+  {
+   "pattern": "motion.reduced-motion-complete",
+   "definition": "When the person has asked the OS for reduced motion, every movement, scale, parallax and scroll-linked effect is replaced by an instant change or a short opacity fade, and no state change loses its feedback.",
+   "screen": "/index.html",
+   "at": {
+    "kind": "product",
+    "files": [
+     "public/app.css"
+    ]
+   },
+   "id": "motion.reduced-motion-complete"
+  },
+  {
+   "pattern": "table.frozen-header-id",
+   "definition": "The header row stays pinned while the table scrolls vertically, and the identifying first column stays pinned while it scrolls horizontally.",
+   "screen": "/projects.html",
+   "at": {
+    "kind": "table",
+    "files": [
+     "public/app.css"
+    ]
+   },
+   "id": "table.frozen-header-id"
+  },
+  {
+   "pattern": "scroll.contain-inner",
+   "definition": "Scroll containers inside the page (chat logs, dialogs, drawers, side panels, dropdown lists) stop scroll from chaining to the page when they hit their end, with `overscroll-behavior: contain`.",
+   "screen": "/index.html",
+   "at": {
+    "kind": "scroller",
+    "sel": "details > div",
+    "files": [
+     "public/app.css"
+    ]
+   },
+   "id": "scroll.contain-inner"
+  },
+  {
+   "pattern": "nav.url-as-state",
+   "definition": "Filters, sort, page, active tab and selected item live in the URL query, so sharing, reloading and Back and Forward reproduce the view.",
+   "screen": "/index.html",
+   "at": {
+    "kind": "tabs",
+    "files": [
+     "public/tasks.js"
+    ]
+   },
+   "id": "nav.url-as-state"
+  },
+  {
+   "pattern": "ai.streaming-stop",
+   "definition": "Output renders as it arrives, a Stop control sits where Send was for the whole generation, and stopping keeps what was produced, marked as stopped.",
+   "screen": "/assistant.html",
+   "at": {
+    "kind": "ai",
+    "files": [
+     "public/assistant.html"
+    ]
+   },
+   "id": "ai.streaming-stop"
+  },
+  {
+   "pattern": "load.reserve-space",
+   "definition": "Images, video, iframes and embeds have their box sized before their bytes arrive, so text below never jumps when they load.",
+   "screen": "/index.html",
+   "at": {
+    "kind": "image",
+    "sel": "img",
+    "files": [
+     "public/index.html"
+    ]
+   },
+   "id": "load.reserve-space"
+  },
+  {
+   "pattern": "kbd.shortcut-hints",
+   "definition": "Each action with a shortcut shows it where the action lives, in its tooltip and menu item, and ? opens the full list for the current page.",
+   "screen": "/index.html",
+   "at": {
+    "kind": "product",
+    "files": [
+     "public/index.html",
+     "public/app.js"
+    ]
+   },
+   "id": "kbd.shortcut-hints"
+  }
+ ],
+ "decoys": []
+}

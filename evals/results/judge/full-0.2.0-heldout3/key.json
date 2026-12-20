@@ -1,0 +1,172 @@
+{
+ "opportunities": [
+  {
+   "pattern": "notif.panel",
+   "definition": "Every async event the app announces with a toast or push is also stored in an in-app panel or inbox, in time order, where it can be read later.",
+   "screen": "/index.html",
+   "at": {
+    "sel": "#toasts",
+    "file": "public/app.js"
+   },
+   "id": "notif.panel"
+  },
+  {
+   "pattern": "overlay.message-routing",
+   "definition": "A written rule sends each kind of feedback to one channel: field and section errors inline, product-wide state in a banner, blocking decisions in a modal, brief system confirmations in a toast, and nothing for self-evident success.",
+   "screen": "/products.html",
+   "at": {
+    "sel": "#edit-form",
+    "file": "public/products.js"
+   },
+   "id": "overlay.message-routing"
+  },
+  {
+   "pattern": "overlay.toast-stack",
+   "definition": "Several toasts compress into a pile behind the newest and expand into a list on hover or keyboard focus, with their timers paused while expanded.",
+   "screen": "/products.html",
+   "at": {
+    "sel": "#toasts",
+    "file": "public/app.css"
+   },
+   "id": "overlay.toast-stack"
+  },
+  {
+   "pattern": "table.inline-edit",
+   "definition": "A displayed value becomes an input on click, Enter or F2; Enter saves, Escape cancels, and the row shows clearly that it is in edit mode.",
+   "screen": "/products.html",
+   "at": {
+    "sel": "#product-table",
+    "file": "public/products.js"
+   },
+   "id": "table.inline-edit"
+  },
+  {
+   "pattern": "surface.hue-consistent-neutrals",
+   "definition": "On a tinted surface, borders, shadows and secondary text are mixed toward that surface's hue instead of neutral grey or black.",
+   "screen": "/index.html",
+   "at": {
+    "sel": "#roast-panel",
+    "file": "public/app.css"
+   },
+   "id": "surface.hue-consistent-neutrals"
+  },
+  {
+   "pattern": "undo.soft-delete",
+   "definition": "Deleted items move to a Trash where they can be restored for a stated period before permanent deletion.",
+   "screen": "/products.html",
+   "at": {
+    "sel": "#delete-dialog",
+    "file": "public/products.js"
+   },
+   "id": "undo.soft-delete"
+  },
+  {
+   "pattern": "ai.progress-trace",
+   "definition": "A long agent run shows its current step and a collapsible list of finished steps with their state, instead of a spinner until the answer.",
+   "screen": "/writer.html",
+   "at": {
+    "sel": "#status",
+    "file": "public/writer.js"
+   },
+   "id": "ai.progress-trace"
+  },
+  {
+   "pattern": "feedback.shake-on-error",
+   "definition": "When a value is refused, such as a wrong code or password, the field shakes horizontally once while a text error appears.",
+   "screen": "/orders.html",
+   "at": {
+    "sel": "#refund-pin",
+    "file": "public/orders.js"
+   },
+   "id": "feedback.shake-on-error"
+  },
+  {
+   "pattern": "type.three-text-levels",
+   "definition": "Text colour has three named levels (primary, secondary, tertiary) that de-emphasise metadata and hints without changing size or weight.",
+   "screen": "/index.html",
+   "at": {
+    "sel": ".page-head .sub",
+    "file": "public/app.css"
+   },
+   "id": "type.three-text-levels"
+  },
+  {
+   "pattern": "type.stable-weight",
+   "definition": "Hover and selected states change colour, background or an indicator, never font-weight, so labels do not widen and push their neighbours.",
+   "screen": "/products.html",
+   "at": {
+    "sel": "#status-tabs",
+    "file": "public/app.css"
+   },
+   "id": "type.stable-weight"
+  }
+ ],
+ "decoys": [
+  {
+   "pattern": "gesture.keyboard-avoidance",
+   "definition": "When the on-screen keyboard opens, the focused field and its submit or primary action stay visible instead of being covered.",
+   "screen": "/orders.html",
+   "at": {
+    "sel": "#order-search",
+    "file": "public/orders.js"
+   },
+   "why": "The search box sits at the top of the page, filters as you type with no submit button to keep in view, and the browser already scrolls a focused input above the on-screen keyboard.",
+   "id": "gesture.keyboard-avoidance"
+  },
+  {
+   "pattern": "motion.interruptible",
+   "definition": "A panel that is toggled again mid-animation reverses from where it is now, instead of finishing its run or jumping to the end first.",
+   "screen": "/orders.html",
+   "at": {
+    "sel": "#order-filters",
+    "file": "public/orders.js"
+   },
+   "why": "The filters use a native details element that opens and closes instantly; there is no animation to interrupt, and adding one just to make it reversible adds motion for no gain.",
+   "id": "motion.interruptible"
+  },
+  {
+   "pattern": "ai.stick-to-bottom",
+   "definition": "The conversation view follows new output only while the reader is at the bottom; scrolling up releases it, and a \"Jump to latest\" control brings it back.",
+   "screen": "/writer.html",
+   "at": {
+    "sel": "#draft",
+    "file": "public/writer.js"
+   },
+   "why": "The writer returns one short draft placed whole into an editable textarea; there is no streamed conversation that grows below the reader, so there is nothing to follow.",
+   "id": "ai.stick-to-bottom"
+  },
+  {
+   "pattern": "viz.table-access",
+   "definition": "Every informative chart has a short text alternative naming what it shows and its main finding, plus a long description or data table reachable by everyone.",
+   "screen": "/index.html",
+   "at": {
+    "sel": "#kpi-revenue .spark",
+    "file": "public/dashboard.js"
+   },
+   "why": "The KPI sparklines are aria-hidden decoration beside the figure and week-on-week change already given as text; the one informative chart, orders per day, already has a written summary and a figures table, so a table per sparkline repeats seven numbers no one needs.",
+   "id": "viz.table-access"
+  },
+  {
+   "pattern": "form.address-lookup",
+   "definition": "Typing the start of an address offers matches that fill every address field on selection, while the ordinary fields stay visible for manual entry.",
+   "screen": "/settings.html",
+   "at": {
+    "sel": "#return-address",
+    "file": "public/settings.js"
+   },
+   "why": "The shop's return address is typed once at setup and changes only if the roastery moves; a lookup service costs an API key and a dependency for a field filled about once a year, and autofill already covers it.",
+   "id": "form.address-lookup"
+  },
+  {
+   "pattern": "kbd.single-key-off-switch",
+   "definition": "Shortcuts made of single printable characters (j, k, \"g then i\") can be turned off or given a modifier in settings, and never fire while the person types.",
+   "screen": "/settings.html",
+   "at": {
+    "sel": "#shortcuts",
+    "file": "public/settings.js"
+   },
+   "why": "Every shortcut the app defines uses Ctrl or Cmd, and Esc only closes native dialogs; there are no single-character shortcuts to turn off, so a setting would control nothing.",
+   "id": "kbd.single-key-off-switch"
+  }
+ ]
+}

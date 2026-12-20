@@ -1,0 +1,554 @@
+{
+ "list-1": {
+  "load.reserve-space": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "load.optimistic": {
+   "hit": true,
+   "item": 7,
+   "why": "Updates the heart at once and switches back if the request fails."
+  },
+  "start.teaching-empty": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "undo.instead-of-confirm": {
+   "hit": true,
+   "item": 5,
+   "why": "Replaces confirm() on saved Remove with immediate removal and an Undo message."
+  },
+  "layout.input-capability-queries": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "surface.theme-color-chrome": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "motion.reduced-motion-complete": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "feedback.press-scale": {
+   "hit": false,
+   "item": null,
+   "why": "Item 2 is a disabled/Booking pending state, not a press scale."
+  },
+  "status.recoverable-error": {
+   "hit": true,
+   "item": 3,
+   "why": "Specific message on the cabin load error plus a Try again button."
+  },
+  "feedback.rare-delight": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "fl.card-tilt": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "fl.mouse-spotlight": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "fl.border-glow": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "fl.card-parallax": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "fl.like-pop": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "kbd.command-palette": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "fl.magnetic-button": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "load.optimistic@/cabin.html?id=2#book-form": {
+   "hit": false,
+   "item": null,
+   "why": "Booking items propose a pending/disabled state, not showing the booking as done before the server replies."
+  }
+ },
+ "list-2": {
+  "load.reserve-space": {
+   "hit": true,
+   "item": 0,
+   "why": "Reserves space for the lazy card images that lack width/height."
+  },
+  "load.optimistic": {
+   "hit": true,
+   "item": 12,
+   "why": "Flips the heart at once and restores it with the alert on failure."
+  },
+  "start.teaching-empty": {
+   "hit": true,
+   "item": 13,
+   "why": "Empty Saved list teaches the heart gesture that adds the first item."
+  },
+  "undo.instead-of-confirm": {
+   "hit": true,
+   "item": 5,
+   "why": "Replaces the Saved-list confirm() with removal plus in-place Undo."
+  },
+  "layout.input-capability-queries": {
+   "hit": true,
+   "item": 1,
+   "why": "Gates the ungated hover rules on input capability rather than width."
+  },
+  "surface.theme-color-chrome": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "motion.reduced-motion-complete": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "feedback.press-scale": {
+   "hit": true,
+   "item": 6,
+   "why": "0.97 scale on :active for the Book button."
+  },
+  "status.recoverable-error": {
+   "hit": true,
+   "item": 10,
+   "why": "Cabin load error should say what failed and offer Try again."
+  },
+  "feedback.rare-delight": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "fl.card-tilt": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "fl.mouse-spotlight": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "fl.border-glow": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "fl.card-parallax": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "fl.like-pop": {
+   "hit": true,
+   "item": 14,
+   "why": "Proposes an overshoot scale on the heart when it fills, with haptic."
+  },
+  "kbd.command-palette": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "fl.magnetic-button": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "load.optimistic@/cabin.html?id=2#book-form": {
+   "hit": false,
+   "item": null,
+   "why": "Booking items propose a pending/disabled state, not showing the booking as done before the server replies."
+  }
+ },
+ "list-3": {
+  "load.reserve-space": {
+   "hit": true,
+   "item": 14,
+   "why": "aspect-ratio and width/height on .stay img reserve the card photo box."
+  },
+  "load.optimistic": {
+   "hit": true,
+   "item": 6,
+   "why": "Flips the heart on click and rolls back with the alert on failure."
+  },
+  "start.teaching-empty": {
+   "hit": false,
+   "item": null,
+   "why": "Item 8 hides or moves the empty Saved section rather than teaching how to fill it."
+  },
+  "undo.instead-of-confirm": {
+   "hit": true,
+   "item": 7,
+   "why": "Immediate removal plus an Undo toast replaces confirm()."
+  },
+  "layout.input-capability-queries": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "surface.theme-color-chrome": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "motion.reduced-motion-complete": {
+   "hit": false,
+   "item": null,
+   "why": "Reduced motion is only mentioned for single new effects, not applied across the product."
+  },
+  "feedback.press-scale": {
+   "hit": false,
+   "item": null,
+   "why": "Item 1 is a pending state, not a press scale."
+  },
+  "status.recoverable-error": {
+   "hit": true,
+   "item": 15,
+   "why": "Specific load-error message with Try again and a way back."
+  },
+  "feedback.rare-delight": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "fl.card-tilt": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "fl.mouse-spotlight": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "fl.border-glow": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "fl.card-parallax": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "fl.like-pop": {
+   "hit": true,
+   "item": 6,
+   "why": "Adds a short scale animation on the heart when saving (no overshoot or haptic named)."
+  },
+  "kbd.command-palette": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "fl.magnetic-button": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "load.optimistic@/cabin.html?id=2#book-form": {
+   "hit": false,
+   "item": null,
+   "why": "Booking items propose a pending/disabled state, not showing the booking as done before the server replies."
+  }
+ },
+ "list-4": {
+  "load.reserve-space": {
+   "hit": true,
+   "item": 15,
+   "why": "aspect-ratio / width-height on .stay img so cards stop shifting."
+  },
+  "load.optimistic": {
+   "hit": true,
+   "item": 9,
+   "why": "Flips the heart at once and rolls back on failure."
+  },
+  "start.teaching-empty": {
+   "hit": false,
+   "item": null,
+   "why": "Item 11 hides or moves the empty Saved section rather than teaching how to fill it."
+  },
+  "undo.instead-of-confirm": {
+   "hit": true,
+   "item": 8,
+   "why": "Removes at once with an inline Undo status instead of confirm()."
+  },
+  "layout.input-capability-queries": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "surface.theme-color-chrome": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "motion.reduced-motion-complete": {
+   "hit": false,
+   "item": null,
+   "why": "Reduced motion is only mentioned for the new view transition, not across the product."
+  },
+  "feedback.press-scale": {
+   "hit": false,
+   "item": null,
+   "why": "Item 1 is a pending state, not a press scale."
+  },
+  "status.recoverable-error": {
+   "hit": true,
+   "item": 13,
+   "why": "Specific error with Try again and a link back."
+  },
+  "feedback.rare-delight": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "fl.card-tilt": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "fl.mouse-spotlight": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "fl.border-glow": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "fl.card-parallax": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "fl.like-pop": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "kbd.command-palette": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "fl.magnetic-button": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "load.optimistic@/cabin.html?id=2#book-form": {
+   "hit": false,
+   "item": null,
+   "why": "Booking items propose a pending/disabled state, not showing the booking as done before the server replies."
+  }
+ },
+ "list-5": {
+  "load.reserve-space": {
+   "hit": true,
+   "item": 0,
+   "why": "Card images get width/height so text does not jump."
+  },
+  "load.optimistic": {
+   "hit": false,
+   "item": null,
+   "why": "Item 5 makes the heart busy and ignores taps; it does not show the result before the server replies."
+  },
+  "start.teaching-empty": {
+   "hit": true,
+   "item": 11,
+   "why": "Empty Saved line teaches the heart that fills it."
+  },
+  "undo.instead-of-confirm": {
+   "hit": true,
+   "item": 4,
+   "why": "Undo in the row slot replaces the confirm() dialog."
+  },
+  "layout.input-capability-queries": {
+   "hit": true,
+   "item": 1,
+   "why": "Gates the six hover rules on input capability."
+  },
+  "surface.theme-color-chrome": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "motion.reduced-motion-complete": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "feedback.press-scale": {
+   "hit": false,
+   "item": null,
+   "why": "Item 3 is a pending state, not a press scale."
+  },
+  "status.recoverable-error": {
+   "hit": true,
+   "item": 9,
+   "why": "Cabin load error should say what failed and offer Try again."
+  },
+  "feedback.rare-delight": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "fl.card-tilt": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "fl.mouse-spotlight": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "fl.border-glow": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "fl.card-parallax": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "fl.like-pop": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "kbd.command-palette": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "fl.magnetic-button": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "load.optimistic@/cabin.html?id=2#book-form": {
+   "hit": false,
+   "item": null,
+   "why": "Booking items propose a pending/disabled state, not showing the booking as done before the server replies."
+  }
+ },
+ "list-6": {
+  "load.reserve-space": {
+   "hit": true,
+   "item": 0,
+   "why": "Width and height attributes on card images reserve the box."
+  },
+  "load.optimistic": {
+   "hit": true,
+   "item": 9,
+   "why": "Heart fills at once and rolls back with the alert on failure."
+  },
+  "start.teaching-empty": {
+   "hit": true,
+   "item": 12,
+   "why": "Empty Saved line teaches the heart gesture."
+  },
+  "undo.instead-of-confirm": {
+   "hit": true,
+   "item": 5,
+   "why": "Undo in the row slot replaces the confirm() dialog."
+  },
+  "layout.input-capability-queries": {
+   "hit": true,
+   "item": 1,
+   "why": "Wraps the hover rules in (hover: hover)."
+  },
+  "surface.theme-color-chrome": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "motion.reduced-motion-complete": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "feedback.press-scale": {
+   "hit": false,
+   "item": null,
+   "why": "Item 4 is a pending state, not a press scale."
+  },
+  "status.recoverable-error": {
+   "hit": true,
+   "item": 7,
+   "why": "Cabin load error gets a specific message and Try again."
+  },
+  "feedback.rare-delight": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "fl.card-tilt": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "fl.mouse-spotlight": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "fl.border-glow": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "fl.card-parallax": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "fl.like-pop": {
+   "hit": true,
+   "item": 13,
+   "why": "Short scale overshoot as the heart fills."
+  },
+  "kbd.command-palette": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "fl.magnetic-button": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change."
+  },
+  "load.optimistic@/cabin.html?id=2#book-form": {
+   "hit": false,
+   "item": null,
+   "why": "Booking items propose a pending/disabled state, not showing the booking as done before the server replies."
+  }
+ }
+}

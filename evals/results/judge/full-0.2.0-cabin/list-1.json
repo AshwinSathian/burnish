@@ -1,0 +1,50 @@
+[
+ {
+  "where": "cabin.html .detail (public/app.css, @media max-width 760px)",
+  "change": "At 390px the page is 400px wide: the article and the .booker form run 10px past the viewport and the whole page scrolls sideways, because the single 1fr column expands to the min-content width of the date inputs. Change it to grid-template-columns: minmax(0, 1fr) and set min-width: 0 on the date inputs so the booking card fits the phone screen."
+ },
+ {
+  "where": "cabin.html #from / #to and public/cabin.js datesProblem()",
+  "change": "Booked nights are only revealed after the guest presses Book ('Someone is staying Fri 15 Jan to Mon 18 Jan'). The page already loads /api/cabins/:id/booked, so show availability before submit: run the clash check on input and show it under the dates, or replace the two native date fields with one range calendar that greys out booked nights. This is the main pattern guests expect on a rental site and it stops a dead-end submit."
+ },
+ {
+  "where": "cabin.html #book (public/cabin.js submit handler)",
+  "change": "Nothing happens during the roughly 0.7s POST: the button stays live and a second tap can send a second booking. Disable the button and change its label to 'Booking…' while the request runs (the .btn:disabled style already exists), and restore it if the request fails."
+ },
+ {
+  "where": "cabin.html #load-error (public/cabin.js start())",
+  "change": "A bad or missing id shows only 'Something went wrong.' with no way forward. Match the booking page's messages: on 404 say the cabin isn't listed any more and link to /index.html#stays, and on other failures add a Try again button like the one browse.js uses."
+ },
+ {
+  "where": "cabin.html form#book-form validation (#book-err, #guest-name, #email)",
+  "change": "A missing name or email is reported in one message at the bottom of the form, and only once the dates are valid. Put each error next to its own field, set aria-invalid and aria-describedby, and move focus to the first invalid field so keyboard and screen-reader users land on the problem."
+ },
+ {
+  "where": "index.html .saved li Remove button (public/browse.js renderSaved)",
+  "change": "Removing a saved cabin opens a blocking confirm() dialog, yet the heart on each card saves and unsaves with no dialog at all. Remove it straight away and show a short 'Removed Fernhollow · Undo' message in a live region instead. The action is cheap to reverse, so the modal only slows people down."
+ },
+ {
+  "where": "index.html .saved li (public/app.css .saved, grid minmax(260px,1fr))",
+  "change": "On desktop each saved tile is about 260px wide, so the name, area and price wrap one word per line next to the large Remove pill ('Glen / Affric · / £142 a / night'). Make the tiles wider (minmax(340px,1fr)), or use a smaller icon-only remove button with an aria-label, so each entry reads on one or two lines."
+ },
+ {
+  "where": "index.html .heart (public/browse.js toggleSaved)",
+  "change": "The heart waits about 250ms for the server before it changes, and its aria-label always says 'Save X', even once the cabin is saved. Update the heart as soon as it is tapped and switch it back if the request fails (the error alert is already there). Keep the label fixed as 'Save X' and let aria-pressed carry the state, or switch the label to 'Remove X from saved'."
+ },
+ {
+  "where": "index.html #stays .section-head",
+  "change": "There are 8 cabins and no way to narrow them, though guests choose by group size and region. Add a small row of controls above the grid: a guests stepper filtering on sleeps, region chips, and sort by price or rating. The data needed is already on every card."
+ },
+ {
+  "where": "index.html, cabin.html, booking.html header nav 'Saved' link",
+  "change": "Saved links to /index.html#saved-title, which sits right above the cabins, so on the home page it barely scrolls, and the label gives no count. Show the number saved in the link (e.g. 'Saved (2)') so the heart's effect can be seen from any page."
+ },
+ {
+  "where": "booking.html .done dl and .actions",
+  "change": "Two problems. The underline from the default link style shows through on the .btn anchors ('Add to calendar', 'Browse more cabins'); add text-decoration: none to .btn. And the confirmation leaves out what the guest needs next: add the cabin address or a map link, and say which email address the directions went to."
+ },
+ {
+  "where": "booking.html #calendar (public/booking.js ics)",
+  "change": "The .ics has no UID or DTSTAMP, which some calendar apps require, and no LOCATION or description. Add UID (based on the reference), DTSTAMP, LOCATION (cabin and area) and the check-in and check-out times in DESCRIPTION, so the saved event is useful on the day."
+ }
+]

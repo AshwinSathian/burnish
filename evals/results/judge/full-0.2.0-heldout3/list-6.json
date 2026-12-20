@@ -1,0 +1,66 @@
+[
+ {
+  "where": "/index.html #kpi-revenue > div:nth-of-type(2) · public/dashboard.js:33 public/dashboard.js:33",
+  "change": "Dates, numbers and money formatted for the reader's locale: Halfmoon's money() in app.js builds '£' + toFixed(2), so the overview KPI and any order total of £1,000 or more prints without a thousands separator (£1234.50); one shared en-GB currency formatter formats every KPI, price and total the same way."
+ },
+ {
+  "where": "/writer.html #draft · public/writer.html:39 public/writer.html:39",
+  "change": "Fields that grow with their content: Halfmoon's description writer asks staff to review every draft before it goes live, but the Draft textarea is fixed at 220 px, so a long description scrolls inside the box; growing to its content up to a cap shows the whole draft at once."
+ },
+ {
+  "where": "product",
+  "change": "Hover styles keyed to input, not width: Halfmoon's four :hover rules (.nav a, .btn, .btn.primary, .seg button) are ungated, so on a roastery tablet a tapped Edit or Refund button keeps its hover background after the dialog closes; wrapping them in a hover query removes that sticky state."
+ },
+ {
+  "where": "/orders.html body · public/orders.js:55 public/orders.js:55",
+  "change": "Skeletons that match the content, handed off in place: Halfmoon's orders page waits about 1.2 s on /api/orders showing one 'Loading orders…' row, then a 24-row table pushes the page down; static placeholder rows at the real row height keep the table's shape while staff wait to look up an order."
+ },
+ {
+  "where": "/writer.html #copy-btn · public/writer.html:46 public/writer.html:46",
+  "change": "Copied in place: Halfmoon's writer reports a successful copy with a 'Copied' toast in the corner, and when the clipboard write fails it silently selects the text instead; the Copy button itself should read 'Copied' only after writeText resolves."
+ },
+ {
+  "where": "/products.html tr:nth-of-type(1) > td:nth-of-type(7) > button:nth-of-type(2)",
+  "change": "Trash with a restore window: Halfmoon already has an Archived status that hides a coffee from the shop, yet every products row has a red Delete beside Edit that destroys the record its past orders name; archive becomes the row action and permanent Delete moves into the edit dialog for archived drafts only."
+ },
+ {
+  "where": "/products.html #product-table · public/products.html:37 public/products.html:37",
+  "change": "Edit a cell in place: Correcting stock after a roast is Halfmoon's most frequent edit, yet it takes Edit, a six-field modal and Save per coffee; the Stock cell edited in place (Enter saves, Escape cancels) uses the PATCH that already accepts stock alone."
+ },
+ {
+  "where": "/products.html body",
+  "change": "Recoverable error message: When a Halfmoon product save fails (price over £500, stock not whole), the server returns which field, but products.js shows it as a toast behind the modal backdrop and leaves the field unmarked; the message belongs under Price or Stock in the edit dialog, as settings.js already does."
+ },
+ {
+  "where": "/orders.html #order-search · public/orders.html:29 public/orders.html:29",
+  "change": "Zero-result recovery: Halfmoon's order status and date filters sit inside a collapsed Filters disclosure, so a search that finds nothing shows only 'No orders match.' while the filter hiding the order is out of sight; the empty row should name the active status and date filters, each removable, plus Clear filters."
+ },
+ {
+  "where": "product",
+  "change": "Degrade by region, not by page: If /api/summary fails, Halfmoon's overview only toasts the error for 8 s and leaves the chart caption and roasting list reading 'Loading…' forever; each panel should say it couldn't load and offer Retry."
+ },
+ {
+  "where": "/writer.html body",
+  "change": "A routing rule for feedback channels: On Halfmoon's description writer a failed draft clears the status line and shows the error only in an 8 s toast, so after a ten-second wait staff can miss why nothing appeared; the failure belongs in the Draft status line with a Retry, as the edit-dialog and overview fixes above do for theirs."
+ },
+ {
+  "where": "/orders.html #order-table · public/orders.html:40 public/orders.html:40",
+  "change": "The URL holds the view state: Halfmoon's order filters and product status tab live only in JS variables, so a shift manager cannot send a colleague 'refunded orders since the 10th' or reload without losing the view; status and date are safe to put in the query string."
+ },
+ {
+  "where": "/writer.html #writer-form · public/writer.html:29 public/writer.html:29",
+  "change": "Defaults chosen for the user: Halfmoon's writer already preselects a coffee from ?product= (writer.js), but nothing links with it: the Products page's Write a description button opens writer.html blank, so staff choose the coffee again; a per-product link from the edit dialog (and from the page button when a status tab narrows to one) carries the coffee in."
+ },
+ {
+  "where": "/index.html #kpi-revenue > div:nth-of-type(2) · public/dashboard.js:33 public/dashboard.js:33",
+  "change": "Numbers shown with what they compare to: Halfmoon's overview says figures update when orders sync and warns once in a toast that stock may be 30 minutes old; the toast leaves in 5 s while the stale KPIs stay, so the age should sit with the numbers."
+ },
+ {
+  "where": "/products.html #product-table · public/products.html:37 public/products.html:37",
+  "change": "Tables keep their labels on narrow screens: On a phone the Halfmoon products table shows only Coffee and Origin; Stock, Status and Edit are cut off past the right edge (u2 mobile screenshot), which are the columns staff check from the roastery floor."
+ },
+ {
+  "where": "/orders.html #order-table · public/orders.html:40",
+  "change": "When app.js's event poll reports a new order while the Orders page is open, the order is added to the top of the table (or a '1 new order · Show' row appears above it when a search or filter is active) instead of only a corner toast while the table stays stale. Halfmoon's server adds a paid order every ~40 s and announces it as 'New order #1051' in a 5 s toast, but orders.js never refetches, so a shift manager on the Orders page answering a customer cannot find the order the toast just named without reloading."
+ }
+]

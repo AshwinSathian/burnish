@@ -4,7 +4,7 @@ burnish finds the UI and UX upgrades that fit your product, and says no to the r
 
 It is not a defect finder. For accessibility, contrast, broken layouts and other bugs, use [loupe](https://github.com/AshwinSathian/loupe).
 
-**Status: 0.1.0.** On its own evaluation burnish did not find more planted opportunities than a plain agent (74% against 77%) and used about twice the tokens. What it adds is the judgement record. See [How it was tested](#how-it-was-tested).
+**Status: 0.2.0.** On its own evaluation burnish found more planted opportunities than a plain agent on the held-out case (33% against 20% by a blind judge), but not by the 20 points 1.0 requires, and proposed too many changes on an app with little left to fix. It used about twice the tokens. What it adds is the judgement record. See [How it was tested](#how-it-was-tested).
 
 ## What a review looks like
 
@@ -85,7 +85,7 @@ burnish mcp
 
 `npm test` covers the catalogue parser, the inventory against a fixture with every surface kind and a decoy for each, the probes (including a test that fails if any non-GET request, sign-out or payment reaches a recording server), the review loop end to end with a scripted reviewer, the scorer and the MCP server. `npm run eval:mutation` removes each of the 33 P1 patterns from a fixture and checks the engine reads it as absent, then checks 33 decoys are not.
 
-The agent evaluation ([write-up](evals/results/2026-12-20-eval.md), [scores](evals/results/full.json)) ran burnish and a plain agent, same model, on five fixtures with keys written before any run, one of them written by an agent that never saw the catalogue. burnish found 74% of planted opportunities, the plain agent 77%; burnish adopted 1 of 24 judgement decoys, the plain agent none; on an app with nothing planted burnish proposed 8 changes where the target was at most 3; it used 2.15 times the tokens. Every file and line it cited existed. One run per arm, so variance is not measured.
+The agent evaluation for 0.2.0 ([write-up](evals/results/2026-12-20-full-0.2.0.md), [scores](evals/results/full-0.2.0.json)) ran burnish and a plain agent, same model, three runs each on five fixtures with keys pinned before any run. One case, heldout3, was written by an agent that never saw the catalogue. Every run was also scored by a blind judge that did not know which arm wrote which list. On heldout3 burnish found 20% of planted opportunities against 0% by the pinned scorer, and 33% against 20% by the judge. Over all four keyed cases the judge gave 64% against 56%. burnish adopted 3% of decoys. On an app with little left to fix it proposed 14, 7 and 5 changes, where the target was at most 3, and it used 2.17 times the tokens. Every file and line it cited existed. The 0.1.0 evaluation is in [its write-up](evals/results/2026-12-20-eval.md) and [scores](evals/results/full-0.1.0.json).
 
 ## Contributing
 

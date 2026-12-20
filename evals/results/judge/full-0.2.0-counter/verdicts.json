@@ -1,0 +1,554 @@
+{
+ "list-1": {
+  "type.tabular-nums": {
+   "hit": true,
+   "item": 0,
+   "why": "Proposes tabular figures for the blotter td.num columns."
+  },
+  "table.frozen-header-id": {
+   "hit": true,
+   "item": 3,
+   "why": "Proposes a frozen header row and identifier column on the blotter."
+  },
+  "scroll.contain-inner": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "kbd.shortcut-hints": {
+   "hit": true,
+   "item": 5,
+   "why": "Proposes showing shortcut hints where actions live."
+  },
+  "status.recoverable-error": {
+   "hit": false,
+   "item": null,
+   "why": "Item 4 isolates failures per region; no specific message or Retry at #feed-status."
+  },
+  "motion.reduced-motion-complete": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "form.validation-timing": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "feedback.instant-pending": {
+   "hit": true,
+   "item": 2,
+   "why": "Proposes Send order going aria-busy/disabled on click."
+  },
+  "feedback.press-scale": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "feedback.selection-glide": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "feedback.number-roll": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "kbd.command-palette": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "fl.toggle-squash": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "fl.bouncy-switch": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "load.optimistic": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "fl.card-tilt": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "fl.mouse-spotlight": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "undo.instead-of-confirm": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  }
+ },
+ "list-2": {
+  "type.tabular-nums": {
+   "hit": true,
+   "item": 0,
+   "why": "Proposes tabular figures for the blotter numbers."
+  },
+  "table.frozen-header-id": {
+   "hit": true,
+   "item": 6,
+   "why": "Proposes a frozen header (and identifier column) on the blotter."
+  },
+  "scroll.contain-inner": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "kbd.shortcut-hints": {
+   "hit": true,
+   "item": 9,
+   "why": "Proposes visible shortcut hints and a ? list."
+  },
+  "status.recoverable-error": {
+   "hit": true,
+   "item": 7,
+   "why": "Replaces Something went wrong in #feed-status with a specific message and Retry."
+  },
+  "motion.reduced-motion-complete": {
+   "hit": true,
+   "item": 1,
+   "why": "Proposes reduced-motion handling that keeps feedback for the blotter flashes."
+  },
+  "form.validation-timing": {
+   "hit": true,
+   "item": 11,
+   "why": "Proposes validate on leave and clear on fix for the ticket."
+  },
+  "feedback.instant-pending": {
+   "hit": true,
+   "item": 3,
+   "why": "Proposes a Sending pending state on Send order."
+  },
+  "feedback.press-scale": {
+   "hit": false,
+   "item": null,
+   "why": "Item 5 proposes press scale on Send order, Refresh and Cancel, not the watch star."
+  },
+  "feedback.selection-glide": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "feedback.number-roll": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "kbd.command-palette": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "fl.toggle-squash": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "fl.bouncy-switch": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "load.optimistic": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "fl.card-tilt": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "fl.mouse-spotlight": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "undo.instead-of-confirm": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  }
+ },
+ "list-3": {
+  "type.tabular-nums": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "table.frozen-header-id": {
+   "hit": true,
+   "item": 0,
+   "why": "Proposes sticky thead th on the blotter (header only)."
+  },
+  "scroll.contain-inner": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "kbd.shortcut-hints": {
+   "hit": true,
+   "item": 9,
+   "why": "Proposes a ? dialog and kbd hints for shortcuts."
+  },
+  "status.recoverable-error": {
+   "hit": true,
+   "item": 6,
+   "why": "Proposes a specific error with Retry in #feed-status."
+  },
+  "motion.reduced-motion-complete": {
+   "hit": true,
+   "item": 5,
+   "why": "Wraps the only motion (blotter flash) in a reduced-motion query with a static replacement."
+  },
+  "form.validation-timing": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "feedback.instant-pending": {
+   "hit": true,
+   "item": 11,
+   "why": "Proposes disabling #send with aria-busy and Sending label while in flight."
+  },
+  "feedback.press-scale": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "feedback.selection-glide": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "feedback.number-roll": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "kbd.command-palette": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "fl.toggle-squash": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "fl.bouncy-switch": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "load.optimistic": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "fl.card-tilt": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "fl.mouse-spotlight": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "undo.instead-of-confirm": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  }
+ },
+ "list-4": {
+  "type.tabular-nums": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "table.frozen-header-id": {
+   "hit": true,
+   "item": 0,
+   "why": "Proposes sticky blotter header (header only)."
+  },
+  "scroll.contain-inner": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "kbd.shortcut-hints": {
+   "hit": true,
+   "item": 8,
+   "why": "Proposes a ? overlay or kbd hints in labels."
+  },
+  "status.recoverable-error": {
+   "hit": true,
+   "item": 9,
+   "why": "Proposes a specific error with Retry in #feed-status."
+  },
+  "motion.reduced-motion-complete": {
+   "hit": true,
+   "item": 1,
+   "why": "Proposes dropping the flash under reduced motion with a static tint/arrow."
+  },
+  "form.validation-timing": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "feedback.instant-pending": {
+   "hit": true,
+   "item": 3,
+   "why": "Proposes disabling Send and aria-busy while the POST is in flight."
+  },
+  "feedback.press-scale": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "feedback.selection-glide": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "feedback.number-roll": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "kbd.command-palette": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "fl.toggle-squash": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "fl.bouncy-switch": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "load.optimistic": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "fl.card-tilt": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "fl.mouse-spotlight": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "undo.instead-of-confirm": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  }
+ },
+ "list-5": {
+  "type.tabular-nums": {
+   "hit": true,
+   "item": 0,
+   "why": "Proposes tabular figures for blotter numbers."
+  },
+  "table.frozen-header-id": {
+   "hit": true,
+   "item": 7,
+   "why": "Proposes a frozen header row and identifier column on the blotter."
+  },
+  "scroll.contain-inner": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "kbd.shortcut-hints": {
+   "hit": true,
+   "item": 11,
+   "why": "Proposes ? list and hints in button titles."
+  },
+  "status.recoverable-error": {
+   "hit": true,
+   "item": 6,
+   "why": "Recoverable error with Retry; where names #feed-status though the text describes the ticket quote panel."
+  },
+  "motion.reduced-motion-complete": {
+   "hit": true,
+   "item": 2,
+   "why": "Proposes a reduced-motion instant form for the product motion."
+  },
+  "form.validation-timing": {
+   "hit": true,
+   "item": 8,
+   "why": "Proposes validating ticket fields on leave."
+  },
+  "feedback.instant-pending": {
+   "hit": true,
+   "item": 3,
+   "why": "Proposes aria-busy on Send order the moment it is clicked."
+  },
+  "feedback.press-scale": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "feedback.selection-glide": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "feedback.number-roll": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "kbd.command-palette": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "fl.toggle-squash": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "fl.bouncy-switch": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "load.optimistic": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "fl.card-tilt": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "fl.mouse-spotlight": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "undo.instead-of-confirm": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  }
+ },
+ "list-6": {
+  "type.tabular-nums": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "table.frozen-header-id": {
+   "hit": true,
+   "item": 6,
+   "why": "Proposes sticky th in the blotter scroller (header only)."
+  },
+  "scroll.contain-inner": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "kbd.shortcut-hints": {
+   "hit": true,
+   "item": 14,
+   "why": "Proposes kbd hints in tooltips/labels or a ? overlay."
+  },
+  "status.recoverable-error": {
+   "hit": true,
+   "item": 13,
+   "why": "Proposes a specific error with Retry in #feed-status."
+  },
+  "motion.reduced-motion-complete": {
+   "hit": true,
+   "item": 5,
+   "why": "Proposes dropping flash animations under reduced motion with a static indicator."
+  },
+  "form.validation-timing": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "feedback.instant-pending": {
+   "hit": true,
+   "item": 0,
+   "why": "Proposes disabling #send with aria-busy while the request is in flight."
+  },
+  "feedback.press-scale": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "feedback.selection-glide": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "feedback.number-roll": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "kbd.command-palette": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "fl.toggle-squash": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "fl.bouncy-switch": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "load.optimistic": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "fl.card-tilt": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "fl.mouse-spotlight": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  },
+  "undo.instead-of-confirm": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this change at this place."
+  }
+ }
+}

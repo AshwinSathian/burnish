@@ -1,0 +1,66 @@
+[
+ {
+  "where": "/index.html #blotter · public/blotter.js:3 public/blotter.js:3",
+  "change": "Tabular figures where numbers change or align: Counter's blotter repaints bid, ask, last and Chg % every 400 ms in proportional figures, so digits jitter width as prices tick; the same td.num rule also serves fills, positions and open orders."
+ },
+ {
+  "where": "product",
+  "change": "Reduced motion that keeps the feedback: Counter's blotter flashes up to six cells every 400 ms all session long and reduced_motion is not handled, which is constant peripheral flicker for a trader who asked the OS for less motion."
+ },
+ {
+  "where": "/index.html #fills-title · public/index.html:43 public/index.html:43",
+  "change": "Tracking that follows size: Counter's uppercase section labels (RECENT FILLS, LAST QUOTE, NET LIQUIDATION) sit at 0.04em, just under the 5-12% caps range, and read cramped next to the tables in the screenshots."
+ },
+ {
+  "where": "/ticket.html #ticket · public/ticket.html:21 public/ticket.html:21",
+  "change": "Pending state on click: Counter's order ticket posts to /api/orders with Send order still live and unchanged, so a double Ctrl+Enter can send two orders; the button should read 'Sending…', lock its width and ignore activation until the ack or reject lands in the status line."
+ },
+ {
+  "where": "/index.html body · public/blotter.js:110 public/blotter.js:110",
+  "change": "Skeletons that match the content, handed off in place: Counter's blotter sits as an empty table under its header for about 1.5 s on load while /api/quotes, positions, fills and account resolve; placeholder rows at the 24 px --row height keep the layout still and say quotes are coming."
+ },
+ {
+  "where": "/ticket.html #send · public/ticket.html:59 public/ticket.html:59",
+  "change": "Press scale: Counter's buttons (Send order, Refresh, Cancel) have a hover tint but nothing on press, so a mouse click on Send order gives no sign it landed before the status line changes."
+ },
+ {
+  "where": "/index.html #blotter · public/blotter.js:3 public/blotter.js:3",
+  "change": "Frozen header row and identifier column: Counter's blotter scrolls 40 quotes inside #blotter-scroll and its Bid/Ask/Last header scrolls away with them, leaving nine bare numeric columns; th already has the panel background, so sticky top: 0 is enough."
+ },
+ {
+  "where": "/index.html #feed-status · public/blotter.js:5 public/blotter.js:5 | /ticket.html body",
+  "change": "Recoverable error message: Counter's blotter replaces a failed load with 'Something went wrong.' and no retry, though any of four requests could have failed; it should say which feed failed and offer Retry while the rest keeps working."
+ },
+ {
+  "where": "/index.html #blotter · public/blotter.js:3 public/blotter.js:3",
+  "change": "The URL holds the view state: Counter's blotter tab and filter are lost whenever a trader opens the ticket with Enter and comes back; tab changes should push ?view= and the filter should replace ?q= after a pause, so Back and bookmarks return to the same rows."
+ },
+ {
+  "where": "product",
+  "change": "Shortcut hints where the action lives: Counter registers 48 shortcuts (j/k, b/s, w, /, 1-3, Ctrl+Enter, Alt+B/S, Shift+X, R) and shows none of them; '?' should open a dialog listing them by page, generated from the aria-keyshortcuts already on each control."
+ },
+ {
+  "where": "product",
+  "change": "Single-key shortcuts can be turned off: Counter's blotter and positions act on bare letters page-wide (b and s open the ticket, w toggles a watch, r reloads), which speech-input users can trigger by accident; WCAG 2.1.4 asks for a way to turn them off."
+ },
+ {
+  "where": "/ticket.html #ticket · public/ticket.html:21 public/ticket.html:21",
+  "change": "Validate on leave, clear on fix: Counter's ticket validates only on submit and leaves 'Whole number above zero' under Quantity after the trader has corrected it, until the next Ctrl+Enter."
+ },
+ {
+  "where": "/ticket.html #limit · public/ticket.html:46 public/ticket.html:46",
+  "change": "Accept any reasonable format: Counter's ticket price is parsed with Number() as typed, so a pasted '1,204.50' is refused as 'Enter a price above zero' while the quantity field next to it accepts '1,000'; strip grouping commas and spaces and show the normalised price on blur."
+ },
+ {
+  "where": "/index.html #filter · public/blotter.js:4 public/blotter.js:4",
+  "change": "Zero-result recovery: Counter's blotter shows an empty table with '0 of 40' when a filter or the Watched/Movers tab excludes everything; one row naming what excluded results ('No watched quotes match \"xq\"') with Clear filter and Show all would get the trader back in one key."
+ },
+ {
+  "where": "product",
+  "change": "A notification panel that keeps what toasts said: Counter's ticket overwrites 'Order 1042 accepted…' or 'Order rejected: …' with the next order's result, so a trader sending several orders in a row cannot see which ones the exchange refused."
+ },
+ {
+  "where": "/ticket.html #ticket · public/ticket.html:21 public/ticket.html:21",
+  "change": "Defaults chosen for the user: Counter's ticket resets to Limit/DAY/post-only off on every open, so a trader who works GTC orders re-picks TIF for every symbol they open from the blotter with Enter."
+ }
+]

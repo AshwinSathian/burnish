@@ -1,0 +1,7 @@
+{
+ "case": "tally",
+ "arm": "burnish",
+ "n": 2,
+ "model": "opus-5.5",
+ "tokens": 208674
+}

@@ -1,0 +1,38 @@
+[
+ {
+  "where": "/index.html #blotter · public/blotter.js:3 public/blotter.js:3",
+  "change": "Tabular figures where numbers change or align: Counter's quote blotter repaints six rows every 400 ms and its Bid, Ask, Last and Chg columns are td.num without tabular-nums, so live prices change width as they tick; the same td.num rule serves the fills, positions and open-orders tables."
+ },
+ {
+  "where": "product",
+  "change": "Browser chrome matches the page: Counter's header bar is #161d24 with no theme-color or color-scheme declared, so a phone browser frames the dark trading screen in a light bar and native controls default to light."
+ },
+ {
+  "where": "/ticket.html #ticket · public/ticket.html:21 public/ticket.html:21",
+  "change": "Pending state on click: Counter's order ticket POSTs /api/orders with no pending state and does not ignore a second Ctrl+Enter, so a trader on a slow reply can send the same order twice; Send order should go aria-disabled and aria-busy until the ack or reject lands in #ticket-status."
+ },
+ {
+  "where": "/index.html #blotter · public/blotter.js:3 public/blotter.js:3",
+  "change": "Frozen header row and identifier column: Counter's 40-row quote blotter scrolls inside #blotter-scroll and its Bid, Ask, Last, Chg % header scrolls away, so a trader reading prices low in the list loses which column is bid and which is ask."
+ },
+ {
+  "where": "product",
+  "change": "Degrade by region, not by page: Counter's blotter waits on quotes, positions, fills and account in one Promise.all, so a failed fills or account request also leaves the quote blotter empty; the quote table should load on its own and only the failed panel should say so."
+ },
+ {
+  "where": "product",
+  "change": "Shortcut hints where the action lives: Counter registers 48 shortcuts (J/K, B/S, W, 1-3, /, R, Shift+X, Alt+1..3, Ctrl+Enter) and declares them in aria-keyshortcuts, but nothing on screen tells a trader they exist."
+ },
+ {
+  "where": "product",
+  "change": "Single-key shortcuts can be turned off: Counter's blotter acts on bare letters page-wide (B and S open an order ticket, W toggles the watchlist), so a speech-input user or a stray keystroke can trigger them; WCAG 2.1.4 asks for a way to turn them off."
+ },
+ {
+  "where": "product",
+  "change": "Remember the last choice: Counter's Alt+1 and Blotter nav link open a fresh /index.html, which always starts on All, so a trader who works from Watched presses 2 on every return."
+ },
+ {
+  "where": "/ticket.html #limit · public/ticket.html:46 public/ticket.html:46",
+  "change": "Accept any reasonable format: Counter's Price field passes its raw text to Number(), so a price pasted from another platform as '1,234.50' fails with 'Enter a price above zero' while the same paste into Quantity works."
+ }
+]

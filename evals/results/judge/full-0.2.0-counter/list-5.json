@@ -1,0 +1,62 @@
+[
+ {
+  "where": "/index.html #blotter · public/blotter.js:3 public/blotter.js:3 | /index.html #fills · public/blotter.js:116 public/blotter.js:116",
+  "change": "Tabular figures where numbers change or align: Counter's blotter is 40 rows of bid/ask/last/volume that tick in place and stack in columns; without tabular figures the digits jitter on every quote update and decimal points do not line up across rows."
+ },
+ {
+  "where": "product",
+  "change": "Prerender the next page on intent: Counter is a three-page MPA where the next click is predictable: a symbol link in the blotter or positions goes to ticket.html?sym=, which has no side effect on GET."
+ },
+ {
+  "where": "product",
+  "change": "Reduced motion that keeps the feedback: Counter's one transition has no reduced-motion rule; on a screen traders stare at all session the instant form is a one-line media query."
+ },
+ {
+  "where": "/ticket.html #ticket · public/ticket.html:21 public/ticket.html:21",
+  "change": "Pending state on click: Counter's order ticket posts to /api/orders with no pending state, so a trader cannot tell a slow send from a dropped click and may send the same order twice; Send order should go aria-busy and ignore further presses the moment it is clicked."
+ },
+ {
+  "where": "/index.html body · public/blotter.js:110 public/blotter.js:110 | /positions.html body · public/blotter.js:110 public/blotter.js:110",
+  "change": "Skeletons that match the content, handed off in place: Counter is a multi-page app and every navigation back to the blotter waits about 1.5 s on /api/quotes with nothing drawn; static rows in the table's own geometry keep the 40-row layout in place so the header and filter do not jump when quotes land."
+ },
+ {
+  "where": "product",
+  "change": "Offline state with queued writes: Counter is a live trading desk; if the connection drops the blotter keeps showing the last prices as if they were live and Send order still looks usable."
+ },
+ {
+  "where": "/ticket.html body | /index.html #feed-status · public/blotter.js:5 public/blotter.js:5 | /positions.html #orders-status · public/positions.html:48 public/positions.html:48",
+  "change": "Recoverable error message: On Counter's ticket page nothing is shown when /api/account or the quote request fails, so a trader could price an order off a Last quote that never refreshed; the quote panel should say it failed and offer Retry."
+ },
+ {
+  "where": "/index.html #blotter · public/blotter.js:3 public/blotter.js:3",
+  "change": "Frozen header row and identifier column: Counter's 40-row blotter scrolls inside its own container and the Bid/Ask/Last headers scroll away, so a trader reading row 30 has to count columns to know which number is the ask."
+ },
+ {
+  "where": "/ticket.html #ticket · public/ticket.html:21 public/ticket.html:21",
+  "change": "Validate on leave, clear on fix: Counter's order ticket only validates on submit, so a trader who types a bad quantity or a limit price learns it after pressing Send order; checking quantity and price on leaving the field puts the error beside it before the send."
+ },
+ {
+  "where": "/ticket.html #qty · public/ticket.html:37 public/ticket.html:37",
+  "change": "Accept any reasonable format: Counter's quantity field is typed fast by traders who write 1,000 or 1 000; it should accept the grouping and normalise to 1000 on blur instead of rejecting the order."
+ },
+ {
+  "where": "/ticket.html #ticket · public/ticket.html:21 public/ticket.html:21",
+  "change": "Focus the first error on submit: Counter's ticket is driven from the keyboard (Send order has a shortcut); a rejected submit should put focus on the first bad field so the trader can fix it without reaching for the mouse."
+ },
+ {
+  "where": "product",
+  "change": "Shortcut hints where the action lives: Counter registers 48 keyboard shortcuts and shows none of them anywhere, so traders who live in the blotter cannot learn them; ? should open a list generated from the same registry, with hints in the button titles."
+ },
+ {
+  "where": "/index.html #blotter · public/blotter.js:3 public/blotter.js:3",
+  "change": "Saved, named views of a table: Counter's blotter has a view tab (All/Watched/Movers) and a symbol filter that live only in page state, so going to the ticket and back, or reloading, drops the trader's Watched view; putting both in the URL makes a bookmark the saved view."
+ },
+ {
+  "where": "product",
+  "change": "Back restores position and state: Counter is a three-page MPA; a trader goes blotter to ticket and back many times a session, and Back should land at the same scroll and filter, then refresh the live quotes on pageshow instead of showing the frozen snapshot."
+ },
+ {
+  "where": "product",
+  "change": "Remember the last choice: A Counter trader who works from the Watched tab has to pick it again on every visit to the blotter; the last chosen tab should be the default when the URL names none."
+ }
+]

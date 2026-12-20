@@ -2,6 +2,23 @@
 
 All notable changes to burnish. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.2.0 (2026-12-20)
+
+- Retrieval reaches more of the catalogue. 36 new qualifier detectors (each with a positive and a decoy fixture), and blocks whose qualifier no detector reads are screened in one-line packets before foundation, where the model says which apply and why.
+- P1 blocks the engine measures as present are recorded as present without asking the model; `disputes` reopens one.
+- Packets are split by size as well as count, and show only the facts each block's fit depends on.
+- The inventory marks a bare "Cancel" in a row as destructive and a filtered table as filtered. Probes check whether filters reach the URL. The crawl follows `.html` paths named in source, and the slow-load probe runs in a fresh browser context.
+- The refute packet carries each block's Is and Avoid lines, the product's purpose and the patterns already present.
+- Report: a merged row keeps every merged proposal's reasoning and check, and screened-out patterns are listed once.
+
+Released as 0.x because the 1.0 ship rule failed again. On heldout3, the held-out case, burnish found 20% of planted opportunities against the plain agent's 0% by the pinned scorer, and 33% against 20% by a blind judge (the rule needs 20 points under both). On polished it proposed 14, 7 and 5 changes where the limit is 3. Decoys: 3%. Tokens: 2.17 times the baseline. Details in `evals/results/2026-12-20-full-0.2.0.md`.
+
+Known limits:
+
+- The inventory emits no `ai.*` surface, so the 14 AI patterns are never retrieved.
+- The refute pass is optional, and most runs skip it.
+- A dark-only page can read as having no dark theme.
+
 ## 0.1.0 (2026-12-20)
 
 First release. A CLI, an MCP server and a skill for Claude Code.

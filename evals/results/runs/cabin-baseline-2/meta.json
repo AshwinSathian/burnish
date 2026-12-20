@@ -1,0 +1,7 @@
+{
+ "case": "cabin",
+ "arm": "baseline",
+ "n": 2,
+ "model": "opus-5.5",
+ "tokens": 83029
+}

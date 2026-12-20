@@ -1,0 +1,90 @@
+[
+ {
+  "where": "index.html #kpi-stock (Low-stock coffees card), dashboard.js",
+  "change": "Make the low-stock card a link to products.html filtered to active coffees under the threshold, and list the coffee names in the card (only a few will match). A bare '2' tells the roaster something needs attention but not what. Today they have to scan 16 stock numbers by hand on Products."
+ },
+ {
+  "where": "index.html .kpi .delta (hard-coded '+11% on last week', '+24%', '+16 this week'), dashboard.js",
+  "change": "Work the deltas out from /api/summary data and show a down arrow and a different colour when a figure falls. The text is fixed in the HTML, so it says 'up' whatever the numbers do. A figure that never changes teaches people to ignore it."
+ },
+ {
+  "where": "dashboard.js toast('Storefront sync is running behind…', 'warn') on index.html",
+  "change": "Show the sync delay as a banner that stays above the KPI cards, with the time of the last sync, for as long as syncDelayed is true. A toast that disappears after 5 s is the wrong place for a state that changes how reliable the stock figures on screen are."
+ },
+ {
+  "where": "app.css .roast / index.html #roast-panel",
+  "change": "Restyle the roast panel with the shared .card tokens (--line border, no drop shadow, --muted text in place of #666 and #d6d6d6). It is the only element with a shadow, a grey border and off-palette greys, so it looks pasted in from another app. If it needs to stand out, a tint of --accent on the day column does that and stays in the system."
+ },
+ {
+  "where": "index.html #orders-chart rect.bar (dashboard.js chart())",
+  "change": "Give each bar a <title> (or a hover/focus label) with the date and order count, and mark today. The chart has no y-axis, so you can only read exact numbers by opening 'Show figures'. The comparison against last week is the reason the chart exists."
+ },
+ {
+  "where": "products.html #status-tabs and orders.html #order-search / #order-filters",
+  "change": "Put the active status filter, search text and date filter in the URL (?status=draft&q=…) and read them back on load. Then Back, refresh and shared links keep the view, and the overview can link straight to a filtered list."
+ },
+ {
+  "where": "products.html #status-tabs buttons",
+  "change": "Add counts to the tabs (On sale 10, Drafts 3, Archived 1) so the catalogue's status is visible without clicking each one."
+ },
+ {
+  "where": "products.html #product-table td.num (Stock column), products.js render()",
+  "change": "Mark stock against the shop's low-stock threshold: 'Out of stock' when it is 0 and a warning tint when it is under the threshold. Colombia Huila is On sale with 0 bags and nothing calls attention to it. Making Price and Stock sortable column headers would also let the roaster put the lowest stock first."
+ },
+ {
+  "where": "products.html [data-delete] row button and #delete-dialog",
+  "change": "Make Archive the row action and put permanent Delete behind it, either in the edit dialog or only on archived products. The app already has an Archived status, yet the most prominent row action is an irreversible delete in red on every row, right next to Edit. If Delete stays, offer an Undo toast in place of the confirmation dialog."
+ },
+ {
+  "where": "products.html #edit-dialog (#f-price, #f-stock), products.js submit handler",
+  "change": "Show server validation errors next to the field that failed, using the 'field' value the API already returns, with aria-invalid, as settings.js does. Today 'Price must be between £0.01 and £500' arrives as a toast while the dialog stays open with no field marked. Also give the inputs type=number with min/step so the browser rules out bad values before submit."
+ },
+ {
+  "where": "products.html #edit-dialog Description field and page-head a.btn.primary 'Write a description'",
+  "change": "Add a 'Draft with writer' link beside the Description textarea (and on each row) that opens writer.html?product=<id>. writer.js already preselects from ?product=, but nothing uses it, so the header button always opens the writer with no coffee chosen."
+ },
+ {
+  "where": "writer.html #apply-btn 'Use on product page', writer.js",
+  "change": "Before overwriting, show the product's current description, or ask for confirmation when it isn't empty. Once saved, the toast should link to the product. As it stands, one click silently replaces whatever copy is there."
+ },
+ {
+  "where": "writer.html #write-btn / #status during the ~9 s generation",
+  "change": "Add a Cancel button (AbortController on the fetch). Keep the previous draft visible and editable while the new one is written, rather than disabling the textarea. If the backend allows it, stream the text in as it is written. Nine seconds behind a disabled form and a spinner, with no way out, is a long time."
+ },
+ {
+  "where": "writer.html #draft and settings.html #settings-form",
+  "change": "Track unsaved changes: show a 'Not saved' note by the Save button and warn on beforeunload when a generated draft hasn't been used or copied, or settings have been edited. Clicking a nav link today throws away a draft that took ten seconds to make."
+ },
+ {
+  "where": "orders.html details#order-filters",
+  "change": "Put Status and 'Placed on or after' in the toolbar next to search, with Status as a segmented control matching the Products tabs, instead of inside a collapsed <details>. There are only two filters, and while it is collapsed nothing shows that a filter is narrowing the list. At minimum, show the active-filter count on the summary and add a Clear button."
+ },
+ {
+  "where": "orders.html #order-table, app.js poll()",
+  "change": "When a 'New order' event arrives, update the open Orders list (or show a 'New orders, show them' bar above the table), and link the toast to the order. Today the toast announces #1051 but the table won't show it until a reload."
+ },
+ {
+  "where": "orders.html and products.html .table-wrap at 390 px width",
+  "change": "On narrow screens, stack each row as a card or keep the first column sticky. Measured at 390 px, the orders table is 802 px wide inside a 356 px box, so Total, Status and the Refund button are off-screen with no sign the table scrolls."
+ },
+ {
+  "where": "all pages header .nav at 390 px width",
+  "change": "On small screens, scroll the aria-current link into view on load, or wrap the nav onto two lines. The nav is 499 px inside a 358 px box, so on Orders and Settings the current page is cut off at the right edge with no scroll cue."
+ },
+ {
+  "where": "orders.js and products.js date cells (o.placed, p.updated)",
+  "change": "Show dates as '19 Dec' or 'Sat 19 Dec' with Intl.DateTimeFormat('en-GB'), and use relative text ('today', 'yesterday') for recent orders, keeping the ISO date in a <time datetime> attribute. Raw 2026-12-19 strings are slower to read in a list sorted by recency."
+ },
+ {
+  "where": "app.js toast() for kind 'error'",
+  "change": "Keep error toasts until they are dismissed and announce them with role=alert (the shared region is role=status). Make the × button at least 24×24 px. Right now save failures vanish after 8 s, possibly before the user has read them."
+ },
+ {
+  "where": "settings.html #return-address fields, settings.js",
+  "change": "Mark Address line 1, Town or city and Postcode as required and show an error under each missing field. The server rejects any of the three with a single message attached to line 1, so a missing postcode is reported under the wrong field."
+ },
+ {
+  "where": "settings.html section[aria-labelledby=kb-h] (Keyboard shortcuts card)",
+  "change": "Move the shortcut list into a help dialog that '?' opens on any page, and put the hint next to the action it belongs to (the writer already does this). A permanent half-width card on Settings is a place nobody looks while working, and it pushes the form into a narrow column."
+ }
+]

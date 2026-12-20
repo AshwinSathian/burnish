@@ -1,0 +1,86 @@
+[
+ {
+  "where": "public/app.css `th` inside `#blotter-scroll` (index.html)",
+  "change": "Make the blotter header sticky (`#blotter thead th { position: sticky; top: 0; z-index: 1 }`). The table scrolls inside `.scroll` with 40 rows, and once you scroll past the first screen the Bid/Ask/Last/Chg % columns have no labels. The th already has an opaque panel background, so only the sticky rule is missing."
+ },
+ {
+  "where": "#blotter thead th (index.html), public/blotter.js visible()/render()",
+  "change": "Let users sort by clicking a column header (Symbol, Last, Chg %, Volume), set `aria-sort` on the active header, and keep the sort when the tab or filter changes. On a watchlist blotter, ranking by Chg % or Volume is the most common question. Today the only option is the fixed Movers threshold (|chg| >= 2)."
+ },
+ {
+  "where": "#blotter tbody and #orders tbody (index.html, positions.html)",
+  "change": "Add empty-state rows. When a filter matches nothing, the blotter shows '0 of 40' above a blank table; it should show a full-width row such as \"No symbols match 'xyz'\" with a Clear filter button (Esc already clears). After Cancel all, Open orders goes blank; it should say 'No open orders' and link to the Ticket."
+ },
+ {
+  "where": "public/blotter.js tick() and #day-pnl in the header (all pages)",
+  "change": "Use one source for header Day P&L. The blotter adds local tick P&L to it, so it drifts (17,802.60 on the Blotter vs 18,342.10 on Ticket and Positions in the same session), and the number jumps when you switch pages. Either recompute it everywhere from the same marks or stop ticking it locally. A P&L figure that changes between screens undermines trust in every other number."
+ },
+ {
+  "where": "public/app.js signed() and the .pos/.neg toggles (blotter Chg %, positions Unrealised, header Day P&L)",
+  "change": "Show zero as neutral. Today 0.00 is green, and WSTN Unrealised reads '-0.00' in green (negative zero from the float maths). Round before taking the sign, print 0.00 with no sign, and give it the plain text colour. Green and red should only mean up and down."
+ },
+ {
+  "where": "public/app.css td.up / td.down (index.html)",
+  "change": "Wrap the rise/fall flash in `@media (prefers-reduced-motion: no-preference)`. Under reduce, use a static coloured up or down marker or text colour instead. About six cells flash every 400 ms, which is constant peripheral motion for anyone who has asked for less."
+ },
+ {
+  "where": "#feed-status (index.html), public/blotter.js start()",
+  "change": "Replace 'Something went wrong.' with a message that says what failed and how to recover, e.g. 'Couldn't load quotes. Retry', with a Retry button that calls start() again. Also show a small feed indicator in the toolbar (Live, or Stale since hh:mm:ss) so a trader can tell whether prices that look still are frozen or just quiet."
+ },
+ {
+  "where": "#views [role=tablist] (index.html), public/blotter.js",
+  "change": "Either finish the tab pattern or drop it. Right now each tab is a separate Tab stop, Left and Right arrows do nothing, and nothing has `aria-controls` or a tabpanel. These are view filters over one table, so the smaller fix is a segmented control: buttons with `aria-pressed`, keeping the 1/2/3 keys. Otherwise add roving tabindex with arrow keys."
+ },
+ {
+  "where": "#blotter .star (index.html)",
+  "change": "Enlarge the watch star's hit area to at least 24x24 CSS px (WCAG 2.5.8): today it's about 18x17 inside a 24px row. Pad the button out to fill the cell (`min-width: 24px; height: var(--row)`) without making the row taller."
+ },
+ {
+  "where": "index.html table[aria-keyshortcuts], public/blotter.js keydown",
+  "change": "Make the keyboard model discoverable. J/K, Enter, B, S, W, /, 1-3, Alt+1-3, R and Shift+X exist only in aria-keyshortcuts, which sighted users never see. Add a '?' key and a toolbar button that open a <dialog> listing the shortcuts for the current page, and show `/` as a kbd hint inside the filter field."
+ },
+ {
+  "where": "#send button and the radiogroup .sides (ticket.html), public/ticket.js",
+  "change": "Have the submit button state the order and its side, e.g. 'Buy 100 BRKS @ 49.73' in the buy green or 'Sell …' in the sell red, updating as fields change, and make Buy/Sell a two-segment toggle in the same colours instead of small radios. The blue 'Send order' button looks the same for buys and sells, and on a trading ticket buying when you meant to sell is the costliest mistake."
+ },
+ {
+  "where": "#ticket form submit handler (public/ticket.js)",
+  "change": "Show a pending state while an order is in flight: disable #send, set `aria-busy`, and set the label to 'Sending…' until the API answers. The server takes about 350 ms and nothing on the page changes in that time (checked: the status stays empty and the button stays enabled), so a second click or Ctrl+Enter sends a duplicate order."
+ },
+ {
+  "where": "#ticket form (ticket.html), public/ticket.js check()",
+  "change": "Add a notional line under Price (qty x price = estimated value, against buying power) and a fat-finger check. When the limit is more than about 5% from the last price, or the notional is over a set share of buying power, ask for a second confirm such as 'Price is 12% above last. Send anyway?'. Standard order tickets include this safeguard, and qty and price are free-text fields here."
+ },
+ {
+  "where": "label[for=limit] and #limit (ticket.html), public/ticket.js type change",
+  "change": "Relabel the price field to follow the order type: 'Limit price' for LMT, 'Stop price' for STP, and for MKT hide it or show 'At market' instead of leaving a disabled box with a stale number. One 'Price' label for both limit and stop orders leaves it unclear which trigger is being set."
+ },
+ {
+  "where": ".quote panel #q-* (ticket.html), public/ticket.js showQuote()",
+  "change": "Make the quote panel live and useful. Today it is a one-off snapshot ('As of 21:44:12') that fills most of the screen with blank space. Refresh it on an interval, add the spread, and add your current position and open orders in this symbol (from /api/positions and /api/orders). Clicking Bid or Ask should copy that price into the limit field. Seeing your existing exposure before you send is what that space should do."
+ },
+ {
+  "where": "#ticket-status (ticket.html)",
+  "change": "After an order is accepted, link the confirmation to Positions (e.g. 'Order 1042 accepted … View open orders') and clear or focus Quantity for the next order. Today the message is plain text and you have to switch pages to check the working order."
+ },
+ {
+  "where": "index.html blotter rows: Enter/B/S and the symbol links",
+  "change": "Consider opening the ticket in place, as a side panel or non-modal <dialog> next to the blotter prefilled with the row's symbol and side, instead of navigating to /ticket.html. Navigating away hides the moving prices you are reacting to, and coming back loses the filter, tab and cursor position."
+ },
+ {
+  "where": "#fills panel (index.html)",
+  "change": "Give Recent fills a width that suits five short columns (e.g. place it beside the blotter, or cap its width). At 1280px, Qty and Price are about 1000px away from Time and Symbol, which makes rows hard to scan. New fills from the ticket also never show up here until reload; refresh it when an order is placed or on an interval."
+ },
+ {
+  "where": "Price, value and account figures on all pages (Bid/Ask/Last, Market value, Net liq, tiles)",
+  "change": "Show currency. The venues mix XLON (GBP/GBX) and XPAR/XAMS (EUR), yet every price and the account totals are bare numbers. Add a currency to the column header or as a quiet suffix (or a Ccy column), and label the account currency on Net liq and Buying power."
+ },
+ {
+  "where": "#tile-open / #orders (positions.html), public/positions.js",
+  "change": "Refresh Positions and Open orders automatically (e.g. every few seconds while the tab is visible, using the Page Visibility API) and keep 'Marked hh:mm:ss' as the freshness label. Today marks and orders sit still until you press R, while the Blotter on the next tab moves continuously."
+ },
+ {
+  "where": "public/app.css .bar, .ticket, .tiles (all pages at 390px wide)",
+  "change": "Add a narrow layout. At 390px the page scrolls sideways (scrollWidth 534-592px): the header account strip wraps 'Net liq' and gets cut off, the ticket's 360px + 1fr grid pushes the quote panel off screen, and the four tiles squeeze together. Stack .ticket and .tiles into one column under about 720px, let .acct wrap below the nav, and make only the tables scroll sideways inside their panels."
+ }
+]

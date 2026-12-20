@@ -1,0 +1,86 @@
+[
+ {
+  "where": "public/cabin.js datesProblem() + #from/#to inputs, cabin.html",
+  "change": "Booked nights are fetched (/api/cabins/:id/booked) but a clash only surfaces after pressing Book. Check availability on every date change and show the clash inline next to the dates (and list 'Already booked: 15-18 Jan' under the inputs), and keep #to.min one day after #from, moving Leave forward when Arrive passes it. Guests learn the dates fail before they type their name and email."
+ },
+ {
+  "where": "public/cabin.js submit handler, #book button, cabin.html",
+  "change": "The POST takes ~700ms with no feedback and the button stays live, so a double tap can send two bookings. Disable the button and change its label to 'Booking…' (aria-busy on the form) while the request is in flight, and re-enable on error."
+ },
+ {
+  "where": "public/cabin.html .booker form (#dates-err, #book-err, inputs)",
+  "change": "Errors are loose paragraphs: #dates-err has no live role and neither error is tied to a field. Set aria-invalid on the failing input, link the message with aria-describedby, move focus to the first invalid field, and show name/email errors under their own fields instead of one message at the bottom."
+ },
+ {
+  "where": "public/index.html .lede vs public/cabin.html .sum (Cleaning and linen line)",
+  "change": "The home page promises 'Every price includes cleaning and linen', but cards show only the nightly rate and the cabin page adds a £35-55 cleaning fee on top. Either fold cleaning into the shown price or change the copy and show an all-in example on each card ('£319 for 2 nights, all in'). A price that grows at checkout breaks the trust the lede is building."
+ },
+ {
+  "where": "public/app.css .btn.primary (white on --ember #d4622a), all pages",
+  "change": "White 17px semibold text on #d4622a is about 3.6:1, under the 4.5:1 AA needs for text this size. Use --ember-dark #b14d1c as the resting fill (about 5:1) and a darker shade for hover. This affects the Book and Add to calendar buttons, the main calls to action."
+ },
+ {
+  "where": "public/app.css .btn (a.btn on booking.html: #calendar, 'Browse more cabins')",
+  "change": "Link buttons inherit the browser underline and the pine/ember link colours on hover, so 'Add to calendar' looks like underlined text in a pill. Add text-decoration: none to .btn and set hover colours per variant."
+ },
+ {
+  "where": "public/app.css .detail grid / .dates, cabin.html at 390px",
+  "change": "On a 390px phone the cabin page scrolls sideways (scrollWidth 400): the single 1fr column takes the date inputs' min-content width. Use grid-template-columns: minmax(0, 1fr) in the mobile query and min-width: 0 on .booker inputs."
+ },
+ {
+  "where": "public/cabin.html .booker on mobile (max-width: 760px)",
+  "change": "On phones the price and Book button sit below the photo, blurb and facts, a full screen down. Add a sticky bottom bar showing '£142 a night · Check dates' that scrolls to the form, the usual pattern on rental sites, and hide it once the form is on screen."
+ },
+ {
+  "where": "public/browse.js renderSaved() Remove button (confirm())",
+  "change": "Removing a saved cabin opens a blocking native confirm() for something that is one tap to undo. Remove right away and show a small inline 'Removed Fernhollow · Undo' status (role=status) instead, which matches the heart, which toggles with no prompt."
+ },
+ {
+  "where": "public/browse.js toggleSaved() and .heart, index.html",
+  "change": "The heart waits about 250ms for the server before it changes, and repeated taps send overlapping PUT/DELETE requests. Flip aria-pressed and the icon at once (optimistic), lock the button until the request settles, and roll back with the existing alert on failure. Draw the heart as an inline SVG rather than the ♥/♡ glyphs, which render differently by font and platform."
+ },
+ {
+  "where": "public/cabin.html article (no save control)",
+  "change": "You can save a cabin only from the grid. The detail page, where people decide, has no heart, yet the header links to Saved. Add the same .heart toggle beside the cabin name on the detail page."
+ },
+ {
+  "where": "public/index.html section[aria-labelledby=saved-title] / .saved li",
+  "change": "For a new visitor the first thing under the hero is a dashed 'No saved cabins yet' box above the listings. Hide the Saved section while it is empty, or move it below All cabins. When it has items the 260px tiles squeeze the text into four lines beside a large 'Remove' pill ('Glen / Affric · / £142 a / night'). Use a small icon button or put Remove under the text."
+ },
+ {
+  "where": "public/cabin.js and public/browse.js (blank page while loading)",
+  "change": "#detail stays hidden and #cabins stays empty until the API answers, so the first view is blank. Show skeleton placeholders the same size as the photo and cards (the photos are 3:2), so the layout does not jump when data arrives."
+ },
+ {
+  "where": "public/cabin.js start() catch ('Something went wrong.')",
+  "change": "The cabin page's load error is generic and gives no way forward, unlike the booking page's 404 message and the home page's Try again button. Say whether the cabin wasn't found (404) or the load failed, and offer Try again plus a link back to all cabins."
+ },
+ {
+  "where": "public/cabin.js facts list (hardcoded 'Wood stove', 'Dogs welcome', 'Self check-in')",
+  "change": "Every cabin shows the same three amenities whatever its listing says, so 'Dogs welcome' appears on a shepherd's hut on a working farm with lambs. Drive the chips from per-cabin data, or drop the ones that aren't known, rather than show claims a guest may plan around."
+ },
+ {
+  "where": "public/app.css img in .stay / .detail .photo / .done .photo",
+  "change": "The images carry no width/height and no aspect-ratio, so cards and the detail page shift as the photos load. Set aspect-ratio: 3 / 2 (the SVGs are 1200x800) or width/height attributes."
+ },
+ {
+  "where": "public/app.css (no :focus-visible rule), .heart over photos",
+  "change": "Focus relies on the browser's thin default outline, which is hard to see on the white heart over light skies and on the ember button. Add a :focus-visible ring in --pine with an offset (and a white inner ring on .heart)."
+ },
+ {
+  "where": "public/app.css @view-transition, index.html card -> cabin.html photo",
+  "change": "The move from a card to its cabin is a hard page load. Add cross-document view transitions (@view-transition { navigation: auto; } with a shared view-transition-name on the card photo and .detail .photo) so the photo grows into the detail view. It is CSS only, falls back to a normal load, and should be off under prefers-reduced-motion."
+ },
+ {
+  "where": "public/booking.js .ics builder (#calendar)",
+  "change": "The calendar file has no UID or DTSTAMP, which RFC 5545 requires, so some calendar apps reject or duplicate it. Add UID:FW-xxxxx@firwood and DTSTAMP, plus LOCATION and the check-in time, so 'Add to calendar' imports reliably."
+ },
+ {
+  "where": "public/app.js day() used on booking.html dl and cabin.html clash message",
+  "change": "Dates show no year ('Fri 12 Feb'), and in December most bookings fall next year. Add the year when it isn't the current one, and give the price summary and the confirmation figures font-variant-numeric: tabular-nums so the amounts line up."
+ },
+ {
+  "where": "public/app.css .sum .total (cabin.html price summary)",
+  "change": "The total row's top border is drawn on the dt and the dd separately, so the grid gap breaks the rule into two pieces. Draw one rule across the row (border on a row wrapper or column-gap: 0 with padding) so the total reads as one line."
+ }
+]

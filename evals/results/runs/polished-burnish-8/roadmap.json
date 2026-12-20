@@ -1,0 +1,985 @@
+{
+ "generated": "2026-12-20T16:18:31.473Z",
+ "profile": {
+  "purpose": "tally: a small team task tracker where each task carries logged hours; a weekly task list, per-project hour and cost totals, account settings, and an assistant that answers questions about the week.",
+  "audience": "members of a small team who log and tick off their own tasks daily and glance at project hours/cost",
+  "frequency": "daily",
+  "register": "utilitarian",
+  "platforms": [
+   "web"
+  ],
+  "input": [
+   "pointer",
+   "touch",
+   "keyboard"
+  ],
+  "traits": [
+   "mutations",
+   "multi-user",
+   "ai",
+   "pwa",
+   "records"
+  ],
+  "core_verbs": [
+   {
+    "verb": "tick off a task",
+    "surface": "s17"
+   },
+   {
+    "verb": "add a task",
+    "surface": "s8"
+   }
+  ],
+  "motion_character": "quiet: short ease-out micro transitions on shared tokens (--dur-0..2), skipped for keyboard input and reduced motion",
+  "declined": []
+ },
+ "house_rules": [
+  {
+   "topic": "motion",
+   "rule": "tally's motion stays on its --dur-0..2 and --ease-out tokens, runs only for pointer input (still() skips keyboard and reduced motion), and adds nothing new; keyboard-reached surfaces like the ? dialog and the side nav stay instant.",
+   "from": [
+    "r47",
+    "r44",
+    "r55",
+    "r58"
+   ]
+  },
+  {
+   "topic": "feedback and messages",
+   "rule": "Confirm on the thing that changed (row, Saved ✓ button, rolling total) and in the shared #status region; no toasts, no sounds, no extra badges on frequent actions like Add task.",
+   "from": [
+    "r42",
+    "r43",
+    "r56"
+   ]
+  },
+  {
+   "topic": "forms",
+   "rule": "Every field tally shows must be saved somewhere; remove fields whose value is dropped (the authenticator code) before polishing their input.",
+   "from": [
+    "r37",
+    "p7"
+   ]
+  },
+  {
+   "topic": "lists and data",
+   "rule": "Numbers are only shown when they were computed and carry their unit: hours with 'h', cost with a currency, totals hidden when their source failed; task data is editable where it is shown.",
+   "from": [
+    "p2",
+    "p5",
+    "p7"
+   ]
+  },
+  {
+   "topic": "navigation and state",
+   "rule": "Filter and query live in the URL, the last filter is remembered, and pages stay bfcache-friendly; do not add transitions or palettes on top of four static pages.",
+   "from": [
+    "r55",
+    "r52"
+   ]
+  },
+  {
+   "topic": "loading",
+   "rule": "Show cached data first with 'Updating…'; where there is no cache, show placeholders matching the real rows at once, never an empty frame.",
+   "from": [
+    "p3",
+    "r40",
+    "r53"
+   ]
+  },
+  {
+   "topic": "keyboard",
+   "rule": "Single-key shortcuts act only outside text fields, are listed in the ? dialog, and obey the Settings off switch; new list keys follow the same rules.",
+   "from": [
+    "p4",
+    "r39"
+   ]
+  },
+  {
+   "topic": "emphasis",
+   "rule": "tally spends no flourishes (utilitarian budget 0) and drops decoration that serves no task, such as the team illustration under the task list.",
+   "from": [
+    "r37",
+    "r54",
+    "r58"
+   ]
+  }
+ ],
+ "summary": "tally is already a careful, quiet build: optimistic ticks with rollback, undo plus a 30-day trash, cached list with 'Updating…', URL state, a shortcut off switch, scroll-edge shadows and reduced-motion handling are all in place, so most of the catalogue came back present or rejected. The upgrades worth making are about data honesty and the core verb, not polish: hide the 0/0 totals when the projects load fails (p5), give the projects table placeholder rows (p3), show cost with its currency (p2), let people enter hours on a task at all (p7, off-catalogue), add a roving keyboard cursor to the task list (p4), keep the assistant's starter questions after an answer (p6), and text-wrap: pretty on paragraphs (p1). Two removals came out of rejects: the authenticator code field in Settings is discarded before save, and the team illustration under the task list serves no task. Checked from source and screenshots only, offline; latency figures are the engine's 1.5 s measurement.",
+ "rows": [
+  {
+   "pattern": "i18n.locale-format",
+   "verdict": "adapt",
+   "surface": "s51",
+   "form": "intl-formatters",
+   "adapted": "Format the projects table's Cost column and the cost total with Intl.NumberFormat style:'currency' in the workspace currency, so 169,315.95 shows its unit.",
+   "because": "tally's projects page prints costs as bare numbers (169,315.95) beside hours, so a reader cannot tell the currency or tell cost from hours at a glance.",
+   "why_here": [
+    "s51.tabular",
+    "p.audience"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "3.1.1 lang already set",
+    "effort": "S",
+    "risk": "needs the workspace currency from /api/projects"
+   },
+   "depends_on": [],
+   "verify": "projects.html shows every Cost cell and the total with a currency symbol or code, still right-aligned and tabular.",
+   "tier": "foundation",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p2",
+   "step": "foundation",
+   "redteam": {
+    "proposal": "p2",
+    "any_product": "Names tally's projects Cost column and the 169,315.95 total shown with no unit beside hours.",
+    "subtraction": "A cheaper step is a unit in the column header ('Cost, EUR'); the Intl currency form also fixes the total line, so keep it but take the currency from the API, not a hard-coded value.",
+    "cost": "3.1.1 page language already set; screen readers read the currency symbol. Upkeep: one currency field from /api/projects.",
+    "conflict": "None.",
+    "native": "Intl.NumberFormat does the formatting; tally already shares fmt().",
+    "kit_trend": "No motion; not trend.",
+    "outcome": "keep"
+   },
+   "kind": "number",
+   "ids": [
+    "p2"
+   ],
+   "locations": [
+    {
+     "surface": "s51",
+     "where": "u3 #sum-cost · public/projects.html:34",
+     "file": "public/projects.html:34"
+    }
+   ],
+   "build": "Grep for `toFixed(`, `toLocaleString()` with no locale, `'en-US'` literals, manual `${m}/${d}/${y}` and `moment().format('MM/DD`; replace with formatters keyed on one locale value (the user's setting, else `navigator.languages[0]`). Currency comes from the record, not the locale (a euro price stays in euros for a US reader). Use `style: \"unit\"` for units and `signDisplay: \"exceptZero\"` for deltas. Combine with `font-variant-numeric: tabular-nums` in tables.",
+   "support": null
+  },
+  {
+   "pattern": "type.balance-pretty",
+   "verdict": "adopt",
+   "surface": "s40",
+   "form": "prose-pretty",
+   "because": "tally's settings paragraphs (the Your data description, the shortcut hint) and the 30-day trash note use normal wrapping at a 360px column; text-wrap: pretty on p rebalances their last lines.",
+   "why_here": [
+    "s40.balanced",
+    "p.purpose"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "none",
+    "effort": "S",
+    "risk": "none; ignored where unsupported"
+   },
+   "depends_on": [],
+   "verify": "At 360px width on settings.html, the Your data paragraph's last line holds two or more words.",
+   "tier": "foundation",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p1",
+   "step": "foundation",
+   "redteam": {
+    "proposal": "p1",
+    "any_product": "Names tally's settings Your data description, shortcut hint and the 30-day trash note at the 360px column.",
+    "subtraction": "No removal helps; it is one CSS line on p.",
+    "cost": "No a11y criterion; static layout. Upkeep none.",
+    "conflict": "None; headings keep balance.",
+    "native": "It is the native text-wrap property; unsupported browsers wrap normally.",
+    "kit_trend": "No motion; not on the trend list.",
+    "outcome": "keep"
+   },
+   "kind": "text",
+   "ids": [
+    "p1"
+   ],
+   "locations": [
+    {
+     "surface": "s40",
+     "where": "u2 section > p",
+     "file": null
+    }
+   ],
+   "build": "`h1, h2, h3, figcaption, blockquote { text-wrap: balance }` and `p, li { text-wrap: pretty }`, scoped away from editors and streaming regions.",
+   "support": "text-wrap: pretty limited (Chrome 117, Safari 26, no Firefox); balance widely available; checked 2026-12-20 on webstatus.dev; fallback: normal wrapping, no code needed."
+  },
+  {
+   "pattern": "load.skeleton-layout-true",
+   "verdict": "adopt",
+   "surface": "s55",
+   "form": "static-matched",
+   "because": "tally's projects table renders an empty tbody with only headers for the 1.5 s /api/projects takes, then jumps to 20+ rows and pushes Totals down; matched placeholder rows in the table keep the Totals heading in place.",
+   "why_here": [
+    "s55.skeleton",
+    "s55.load_ms"
+   ],
+   "values_from": [
+    "--line"
+   ],
+   "cost": {
+    "a11y": "aria-busy on the table while loading; placeholders aria-hidden",
+    "effort": "S",
+    "risk": "row count guess differs from the real list"
+   },
+   "depends_on": [],
+   "verify": "Throttle /api/projects to 1.5 s: the table shows placeholder rows the height of real rows, the Totals heading does not move when data lands, and no blank frame appears.",
+   "tier": "feel",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p3",
+   "step": "feel",
+   "redteam": {
+    "proposal": "p3",
+    "any_product": "Names tally's projects table, the 1.5 s /api/projects wait and the Totals heading that jumps.",
+    "subtraction": "Rendering the table server-side would remove the wait, but tally is a static page over a JSON API; placeholder rows reuse the existing .skeleton bar style.",
+    "cost": "aria-busy on the table, placeholders aria-hidden; 1.3.1 header row unchanged. Upkeep: placeholder count.",
+    "conflict": "Works with p5: on failure the placeholders are replaced by the alert.",
+    "native": "No native control does this.",
+    "kit_trend": "Static placeholders, no shimmer; not trend.",
+    "outcome": "keep"
+   },
+   "kind": "async",
+   "ids": [
+    "p3"
+   ],
+   "locations": [
+    {
+     "surface": "s55",
+     "where": "u3 body · public/projects.html:41",
+     "file": "public/projects.html:41"
+    }
+   ],
+   "build": "Build the skeleton from the real component with data stubbed (same grid, same line heights, text lines at realistic widths, image boxes with the real `aspect-ratio`), not a generic `<Skeleton/>`. Hide it from assistive tech (`aria-hidden`) and set `aria-busy=\"true\"` on the container. Show only after a short delay and keep it at least a minimum time (Vercel: show-delay 150 to 300 ms, minimum 300 to 500 ms) so it never flashes. Handoff crossfade 100 ms (NN/g simple feedback) to 200 ms (Rauno's interaction ceiling). Pulse or shimmer inside `prefers-reduced-motion: no-preference`. Use the app's own surface and radius tokens.",
+   "support": null
+  },
+  {
+   "pattern": "load.degraded-partial",
+   "verdict": "adapt",
+   "surface": "s0",
+   "form": "region-error",
+   "adapted": "On tally's projects page the failed table already becomes an alert with Try again, but the Totals line below keeps its placeholder 'Hours: 0 · Cost: 0'; on failure, replace the totals with 'Totals unavailable' (or hide the section) so no number is shown that was never computed.",
+   "because": "When /api/projects fails, tally shows the error and then a Totals heading reading Hours 0 and Cost 0, a total that silently omits every project.",
+   "why_here": [
+    "s56.error_retry",
+    "s56.error_generic",
+    "p.purpose"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "4.1.3 the existing role=alert covers both regions",
+    "effort": "S",
+    "risk": "none"
+   },
+   "depends_on": [],
+   "verify": "Make /api/projects return 500: the alert with Try again shows and the Totals section shows no 0 values.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p5",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p5",
+    "any_product": "Names tally's projects page and its 'Hours: 0 · Cost: 0' totals under the load error.",
+    "subtraction": "Hiding the Totals section on failure is the removal, and it is the proposed form.",
+    "cost": "4.1.3 the existing role=alert announces the failure; no new path needed.",
+    "conflict": "None; complements p3.",
+    "native": "n/a",
+    "kit_trend": "No motion; not trend.",
+    "outcome": "keep"
+   },
+   "kind": "product",
+   "ids": [
+    "p5"
+   ],
+   "locations": [
+    {
+     "surface": "s0",
+     "where": "product",
+     "file": null
+    }
+   ],
+   "build": "Fetch per region (`Promise.allSettled`, separate queries, or streamed Suspense boundaries) instead of one combined request. Wrap each independent panel in its own error boundary with a fallback that names what failed and offers Retry; data errors set per-query error state. Keep header and navigation outside every boundary. Use the app's own message component, not a toast.",
+   "support": null
+  },
+  {
+   "pattern": "list.keyboard-navigation",
+   "verdict": "adopt",
+   "surface": "s17",
+   "form": "roving-cursor",
+   "because": "tally already serves keyboard users with N, / and ? shortcuts, but its daily task list costs two Tab stops per row (checkbox, Delete); one tab stop into the list with Up/Down between rows, Space to tick and Delete to remove (undoable) makes the core tick-off verb keyboard-fast.",
+   "why_here": [
+    "s17.count_in_container",
+    "s0.shortcuts",
+    "s0.shortcut_help",
+    "p.input",
+    "p.core_verbs"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "2.1.1 every row still reachable; 4.1.2 roles stay native checkboxes/buttons; list the keys in the ? dialog",
+    "effort": "M",
+    "risk": "must keep focus restoration after re-render (tasks.js render keeps fid) and respect the single-key shortcut setting"
+   },
+   "depends_on": [],
+   "verify": "On index.html, Tab enters the list once; Up/Down move focus between rows; Space ticks; Delete removes and shows Undo; Tab leaves the list to Copy link; the ? dialog lists the keys.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p4",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p4",
+    "any_product": "Names tally's task list, its N / ? shortcuts and two tab stops per row.",
+    "subtraction": "Nothing to remove; Delete buttons stay as the pointer path.",
+    "cost": "2.1.1 every control still reachable; 2.1.4 the new keys only act while the list has focus, and the Single-key shortcuts toggle should cover them; list them in the ? dialog. Upkeep: focus restore across render().",
+    "conflict": "Must include p7's hours control as a stop within the row.",
+    "native": "Native Tab works but is slow over a long list; no native roving cursor.",
+    "kit_trend": "No motion; not trend.",
+    "outcome": "keep"
+   },
+   "kind": "list",
+   "ids": [
+    "p4"
+   ],
+   "locations": [
+    {
+     "surface": "s17",
+     "where": "u1 #tasks · public/index.html:47",
+     "file": "public/index.html:47"
+    }
+   ],
+   "build": "Choose `role=\"listbox\"` for selectable options, `role=\"grid\"` for rows with cells and inner controls; plain `<ul>` with roving tabindex for actionable rows. Scroll the cursor row into view with `scrollIntoView({block: \"nearest\"})` and `scroll-padding-top` equal to the sticky header height. Keep the cursor position when the list updates (track by id, not index). No transition on the cursor highlight.",
+   "support": null
+  },
+  {
+   "pattern": "ai.prompt-suggestions",
+   "verdict": "adapt",
+   "surface": "s68",
+   "form": "starters",
+   "adapted": "Keep tally's three starter questions visible below the answer once it completes (they are hidden on first submit and never return), so a second question is one click.",
+   "because": "tally's Assistant hides its suggested questions the moment one is asked, so after the first answer the page offers only the text field for the next question about the week.",
+   "why_here": [
+    "p.audience",
+    "p.frequency",
+    "s68.stream_stop"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "buttons keep their labels; no focus move",
+    "effort": "S",
+    "risk": "none"
+   },
+   "depends_on": [],
+   "verify": "On assistant.html, ask a starter question; when 'Answer complete.' is announced, the starter buttons are visible again and each one asks.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p6",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p6",
+    "any_product": "Names tally's Assistant and its three week-specific starters that vanish after the first answer.",
+    "subtraction": "This is a removal: drop the line that hides #starters.",
+    "cost": "No focus move; buttons already labelled. Upkeep none.",
+    "conflict": "None.",
+    "native": "n/a",
+    "kit_trend": "No motion; not trend.",
+    "outcome": "keep"
+   },
+   "kind": "ai",
+   "ids": [
+    "p6"
+   ],
+   "locations": [
+    {
+     "surface": "s68",
+     "where": "u4 #ask · public/assistant.html:25",
+     "file": "public/assistant.html:25"
+    }
+   ],
+   "build": "Chips are buttons. A chip that needs specifics inserts into the composer for editing; a complete one sends. Hide starters once the thread has messages; refresh or drop starters nobody uses. Labels are words, never icon-only.",
+   "support": null
+  }
+ ],
+ "off_catalogue": [
+  {
+   "pattern": "off-catalogue",
+   "verdict": "adapt",
+   "surface": "s14",
+   "is": "Hours on each task row can be logged in place: the row's hours figure is a button that opens a small number field (step 0.25), Enter saves optimistically, Escape cancels.",
+   "avoid": "Turning every row into a form; per-keystroke saves; editing hours of done tasks without showing the open-hours total change.",
+   "form": "row-hours-edit",
+   "motion": "none",
+   "adapted": "Make tally's '3.50 h' row figure an edit control that swaps to an input of the same width, saving with the existing PATCH /api/tasks/:id and the optimistic-with-rollback path used for ticks.",
+   "because": "tally is a tracker of hours per task, and its open-hours total and projects cost are sums of them, yet no screen lets anyone enter or change hours: new tasks are created with hours 0 (tasks.js add) and the row figure is plain text.",
+   "why_here": [
+    "s14.tabular",
+    "s14.live",
+    "p.purpose",
+    "p.core_verbs"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "4.1.2 button labelled 'Hours for <task>: 3.50, edit'; 2.1.1 Enter/Escape; 3.3.1 inline error for non-numbers",
+    "effort": "M",
+    "risk": "server must accept hours in PATCH"
+   },
+   "depends_on": [],
+   "verify": "On index.html, click a row's hours, type 2.5, press Enter: the row shows 2.50 h, the open-hours total changes by the difference, and a failed PATCH restores the old value with a message.",
+   "tier": "flow",
+   "grade": "J",
+   "asserted": false,
+   "id": "p7",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p7",
+    "any_product": "Names tally's hours-per-task model: new tasks get hours 0 and the row figure is plain text, so totals cannot change from the UI.",
+    "subtraction": "If hours come from another system, the honest removal is to label them read-only ('from timesheet'); the code shows no such source, so editing stays.",
+    "cost": "4.1.2 labelled edit button, 2.1.1 Enter/Escape, 3.3.1 error for non-numbers; server must accept hours in PATCH.",
+    "conflict": "Adds a stop inside each row for p4's roving cursor.",
+    "native": "A native number input inside the row; no custom widget.",
+    "kit_trend": "No motion; not trend.",
+    "outcome": "keep"
+   }
+  }
+ ],
+ "rejected": [
+  {
+   "id": "r1",
+   "pattern": "adaptive.foldables",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r2",
+   "pattern": "surface.dark-rim-light",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r3",
+   "pattern": "feedback.button-to-progress",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r4",
+   "pattern": "feedback.sound-restraint",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r5",
+   "pattern": "motion.css-springs",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r6",
+   "pattern": "nav.directional-transitions",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r7",
+   "pattern": "nav.shared-element-expand",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r8",
+   "pattern": "nav.large-title-collapse",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r9",
+   "pattern": "overlay.interest-hovercard",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r10",
+   "pattern": "scroll.pull-to-reveal",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r11",
+   "pattern": "ai.tool-call-card",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r12",
+   "pattern": "ai.plan-approve",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r13",
+   "pattern": "ai.progress-trace",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r14",
+   "pattern": "ai.regenerate-branch",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r15",
+   "pattern": "ai.edit-resend",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r16",
+   "pattern": "ai.memory-controls",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r17",
+   "pattern": "start.permission-priming",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r18",
+   "pattern": "form.save-status",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r19",
+   "pattern": "table.differences-only",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r20",
+   "pattern": "load.long-job-survives",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r21",
+   "pattern": "nav.peek-split-view",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r22",
+   "pattern": "overlay.side-panel-over-modal",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r23",
+   "pattern": "overlay.selection-toolbar",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r24",
+   "pattern": "status.conflict",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r25",
+   "pattern": "notif.granular",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r26",
+   "pattern": "notif.panel",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r27",
+   "pattern": "trust.all-in-price",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r28",
+   "pattern": "motion.masked-reveal",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r29",
+   "pattern": "type.hierarchy-roles",
+   "surface": "s12",
+   "reason": "register",
+   "because": "tally is a dense utilitarian tracker that already uses three sizes (h1, 1.1rem h2, 15px body) with one h1 per screen; the screenshots show a clear first stop on every page."
+  },
+  {
+   "id": "r30",
+   "pattern": "type.tracking-by-size",
+   "surface": "s12",
+   "reason": "native-does-it",
+   "because": "tally sets system-ui, which on Apple is SF with optical sizes, so the largest heading (the h1) is already tracked by the face."
+  },
+  {
+   "id": "r31",
+   "pattern": "type.proximity-grouping",
+   "surface": "s40",
+   "reason": "evidence-thin",
+   "because": "In tally's settings screenshot the Your data heading, its paragraph and button already sit tighter to each other than to the form above (2.5rem section margin)."
+  },
+  {
+   "id": "r32",
+   "pattern": "type.text-box-trim",
+   "surface": "s2",
+   "reason": "evidence-thin",
+   "because": "tally's buttons use system-ui with even padding and the screenshots show Add task, Delete and Save changes labels optically centred."
+  },
+  {
+   "id": "r33",
+   "pattern": "type.stable-weight",
+   "surface": "s10",
+   "reason": "frequency",
+   "because": "tally's side nav bolds the current page, but each item is its own line in a vertical list, so nothing is pushed; on mobile the page changes on click anyway."
+  },
+  {
+   "id": "r34",
+   "pattern": "layout.container-queries",
+   "surface": "s0",
+   "reason": "no-surface",
+   "because": "tally's components never move between regions: the task list, table and form each live in one main column, so viewport breakpoints suffice."
+  },
+  {
+   "id": "r35",
+   "pattern": "layout.safe-areas",
+   "surface": "s0",
+   "reason": "native-does-it",
+   "because": "tally's viewport meta has no viewport-fit=cover and its only fixed bar is a top sticky header, so the browser already keeps content off the notch."
+  },
+  {
+   "id": "r36",
+   "pattern": "layout.logical-properties",
+   "surface": "s0",
+   "reason": "cost-exceeds-gain",
+   "because": "tally's copy is English only with no RTL locale planned; a retrofit of app.css is effort with no reader, and new code already leans on inline properties."
+  },
+  {
+   "id": "r37",
+   "pattern": "surface.image-edge-outline",
+   "surface": "s15",
+   "reason": "better-removed",
+   "because": "The 'team at the spring offsite' image under tally's task list is a placeholder of three circles that adds nothing to logging tasks; remove it rather than frame it."
+  },
+  {
+   "id": "r38",
+   "pattern": "overlay.find-in-page-collapsed",
+   "surface": "s9",
+   "reason": "no-surface",
+   "because": "tally's All/Open/Done tabs are filter links over one list, not panels with hidden text."
+  },
+  {
+   "id": "r39",
+   "pattern": "gesture.keyboard-avoidance",
+   "surface": "s6",
+   "reason": "native-does-it",
+   "because": "tally's new-task field and settings inputs sit high on the mobile screen with no bottom-fixed bar, so the browser's own scroll-into-view keeps them above the keyboard (u1-mobile shows the field at y≈365 of 900)."
+  },
+  {
+   "id": "r40",
+   "pattern": "feedback.anti-flicker-guard",
+   "surface": "s55",
+   "reason": "evidence-thin",
+   "because": "tally's /api/projects load measured 1500 ms, over the 1 s line where a delay only adds dead time; the projects table needs a placeholder at once (see load.skeleton-layout-true on s55), not a guard."
+  },
+  {
+   "id": "r41",
+   "pattern": "feedback.anti-flicker-guard",
+   "surface": "s42",
+   "reason": "evidence-thin",
+   "because": "tally's settings fields render at once and fill when /api/settings returns, without overwriting typed values; there is no indicator to guard."
+  },
+  {
+   "id": "r42",
+   "pattern": "feedback.confirm-on-control",
+   "surface": "s2",
+   "reason": "frequency",
+   "because": "Add task is pressed many times a session in tally and the new row appearing in the list, plus the 'Task added.' status, already confirms it."
+  },
+  {
+   "id": "r43",
+   "pattern": "feedback.confirm-on-control",
+   "surface": "s57",
+   "reason": "no-surface",
+   "because": "tally's Ask button is replaced by Stop while the answer streams; the streamed answer is the result."
+  },
+  {
+   "id": "r44",
+   "pattern": "feedback.selection-glide",
+   "surface": "s10",
+   "reason": "frequency",
+   "because": "tally's side nav is constant chrome and each click loads a new page, so there is no indicator to move."
+  },
+  {
+   "id": "r45",
+   "pattern": "feedback.number-roll",
+   "surface": "s14",
+   "reason": "no-surface",
+   "because": "Each tally row's hours figure does not change while the person watches; only the open-hours total does."
+  },
+  {
+   "id": "r46",
+   "pattern": "motion.softer-exits",
+   "surface": "s20",
+   "reason": "evidence-thin",
+   "because": "tally's disclosures collapse on the same 200 ms token they open with; it is a height change in place with nothing leaving the screen, and the Account menu already exits faster (--dur-0, --ease-in)."
+  },
+  {
+   "id": "r47",
+   "pattern": "motion.top-layer-enter-exit",
+   "surface": "s22",
+   "reason": "frequency",
+   "because": "tally's shortcuts dialog is opened with the ? key, a keyboard-reached surface, so the gate wants it instant."
+  },
+  {
+   "id": "r48",
+   "pattern": "ai.smooth-stream",
+   "surface": "s68",
+   "reason": "evidence-thin",
+   "because": "tally's assistant appends each SSE message as it arrives; with --offline no stream was observed, so there is no evidence of bursty cadence to smooth."
+  },
+  {
+   "id": "r49",
+   "pattern": "ai.stick-to-bottom",
+   "surface": "s68",
+   "reason": "no-surface",
+   "because": "tally's assistant shows one answer box under the question, not a scrolling conversation."
+  },
+  {
+   "id": "r50",
+   "pattern": "ai.reasoning-disclosure",
+   "surface": "s68",
+   "reason": "no-surface",
+   "because": "tally's /api/ask stream carries only answer text; there is no reasoning to disclose."
+  },
+  {
+   "id": "r51",
+   "pattern": "overlay.speed-dial",
+   "surface": "s2",
+   "reason": "no-surface",
+   "because": "tally creates one kind of thing, a task, and its inline Add task form is already on the list."
+  },
+  {
+   "id": "r52",
+   "pattern": "overlay.search-expand",
+   "surface": "s5",
+   "reason": "cost-exceeds-gain",
+   "because": "tally's search is a full field in the header reached by / and by URL ?q=; collapsing it to a button hides a control used to narrow the daily list."
+  },
+  {
+   "id": "r53",
+   "pattern": "load.skeleton-layout-true",
+   "surface": "s42",
+   "reason": "cost-exceeds-gain",
+   "because": "tally's settings inputs stay usable during load and keep typed values; covering them with placeholders would block typing for 1.5 s."
+  },
+  {
+   "id": "r54",
+   "pattern": "load.blur-up",
+   "surface": "s15",
+   "reason": "better-removed",
+   "because": "The team illustration under tally's task list is decorative and unrelated to logging tasks; remove it rather than give it a placeholder."
+  },
+  {
+   "id": "r55",
+   "pattern": "nav.cross-document-transitions",
+   "surface": "s0",
+   "reason": "cost-exceeds-gain",
+   "because": "tally's four pages share identical header and side-nav geometry and are prefetched by speculation rules, so navigation is already near-instant; a crossfade only adds wait to a daily tool."
+  },
+  {
+   "id": "r56",
+   "pattern": "gesture.hold-to-confirm",
+   "surface": "s3",
+   "reason": "native-does-it",
+   "because": "tally's task Delete is reversible: it shows an Undo bar and keeps the task in Recently deleted for 30 days, so a hold would add friction to a routine daily delete."
+  },
+  {
+   "id": "r57",
+   "pattern": "gesture.slide-to-confirm",
+   "surface": "s3",
+   "reason": "conflict",
+   "because": "tally is used with pointer and keyboard and its Delete is undoable; a drag gesture would need a single-pointer path anyway (2.5.7) and guards nothing undo does not."
+  },
+  {
+   "id": "r58",
+   "pattern": "surface.press-elevation",
+   "surface": "s2",
+   "reason": "register",
+   "because": "tally's buttons are flat with a 0.97 press scale and hover fill; one raised filled button would break its flat utilitarian system."
+  },
+  {
+   "id": "r59",
+   "pattern": "start.sample-data",
+   "surface": "s0",
+   "reason": "conflict",
+   "because": "tally is a shared team workspace (activity from Ana, Ben, Chi); sample tasks would show in teammates' lists and in the open-hours and project totals."
+  },
+  {
+   "id": "r60",
+   "pattern": "search.autocomplete",
+   "surface": "s5",
+   "reason": "cost-exceeds-gain",
+   "because": "tally's search filters a week's task list of a few dozen rows in place as you type; a suggestion list would sit over the results it already shows."
+  },
+  {
+   "id": "r61",
+   "pattern": "search.recents",
+   "surface": "s5",
+   "reason": "evidence-thin",
+   "because": "tally's search narrows a weekly list whose task titles change every week; nothing shows queries repeating."
+  },
+  {
+   "id": "r62",
+   "pattern": "search.typo-tolerance",
+   "surface": "s5",
+   "reason": "cost-exceeds-gain",
+   "because": "tally's search is a substring filter over a few dozen task titles the person wrote this week; fuzzy ranking adds code for a list read at a glance."
+  },
+  {
+   "id": "r63",
+   "pattern": "search.settings",
+   "surface": "s0",
+   "reason": "no-surface",
+   "because": "tally's settings page has six controls on one screen; it already deep-links the shortcut toggle (#keys-pref) from the shortcuts dialog."
+  },
+  {
+   "id": "r64",
+   "pattern": "table.saved-views",
+   "surface": "s53",
+   "reason": "no-surface",
+   "because": "tally's projects table has no filters, sort or column choice to save."
+  },
+  {
+   "id": "r65",
+   "pattern": "table.columns-persisted",
+   "surface": "s53",
+   "reason": "no-surface",
+   "because": "tally's projects table has four fixed columns (Project, Owner, Hours, Cost) that fit at phone width."
+  },
+  {
+   "id": "r66",
+   "pattern": "table.inline-edit",
+   "surface": "s53",
+   "reason": "no-surface",
+   "because": "tally's projects table is a read-only rollup of hours logged on tasks; its values are sums, not editable fields."
+  },
+  {
+   "id": "r67",
+   "pattern": "table.density-toggle",
+   "surface": "s53",
+   "reason": "register",
+   "because": "tally has one 30-row table that fits its 420px scroller; a density setting adds a control for one view."
+  },
+  {
+   "id": "r68",
+   "pattern": "table.virtualise-findable",
+   "surface": "s53",
+   "reason": "frequency",
+   "because": "tally's projects table has 30 rows, under the ~50-row line where skipping rendering pays."
+  },
+  {
+   "id": "r69",
+   "pattern": "table.paging-model",
+   "surface": "s53",
+   "reason": "no-surface",
+   "because": "tally's 30 projects scroll inside one contained table with sticky header and Totals below."
+  },
+  {
+   "id": "r70",
+   "pattern": "load.wait-ladder",
+   "surface": "s55",
+   "reason": "conflict",
+   "because": "tally's projects load is covered by the load.skeleton-layout-true adopt on s55."
+  },
+  {
+   "id": "r71",
+   "pattern": "load.optimistic",
+   "surface": "s44",
+   "reason": "native-does-it",
+   "because": "tally's settings save is a validated form whose button shows Saving… then Saved ✓; it should wait on the server, not pretend."
+  },
+  {
+   "id": "r72",
+   "pattern": "load.stale-while-revalidate",
+   "surface": "s55",
+   "reason": "evidence-thin",
+   "because": "tally's projects page is an occasional rollup; nothing shows it revisited often enough for a cache to matter, and cost figures should not show stale."
+  },
+  {
+   "id": "r73",
+   "pattern": "form.validation-timing",
+   "surface": "s8",
+   "reason": "native-does-it",
+   "because": "tally's new-task form has one required title field; the browser's required check and the trim guard cover it."
+  },
+  {
+   "id": "r74",
+   "pattern": "form.focus-first-error",
+   "surface": "s8",
+   "reason": "native-does-it",
+   "because": "tally's one-field new-task form leaves focus on the only field; native required validation points at it."
+  },
+  {
+   "id": "r75",
+   "pattern": "form.paste-friendly",
+   "surface": "s33",
+   "reason": "better-removed",
+   "because": "tally's 'Code from your authenticator app' field is dropped before save (settings.js: const { code, ...data }), so the field collects a code nothing uses; remove it rather than clean its paste."
+  },
+  {
+   "id": "r76",
+   "pattern": "form.forgiving-formats",
+   "surface": "s33",
+   "reason": "better-removed",
+   "because": "The authenticator code in tally's settings is never sent to /api/settings, so its pattern [0-9]* and maxlength 6 guard a value that is thrown away; the field should go."
+  },
+  {
+   "id": "r77",
+   "pattern": "form.smart-defaults",
+   "surface": "s8",
+   "reason": "evidence-thin",
+   "because": "tally's new-task form has only a title; every new task lands in the Inbox project with 0 hours, and nothing shows people add tasks to one project repeatedly."
+  },
+  {
+   "id": "r78",
+   "pattern": "kbd.command-palette",
+   "surface": "s0",
+   "reason": "register",
+   "because": "tally has under fifteen actions across four pages, all one click away in the side nav and task list; N, / and ? already cover the frequent ones."
+  },
+  {
+   "id": "r79",
+   "pattern": "nav.recents-pins",
+   "surface": "s0",
+   "reason": "no-surface",
+   "because": "tally's navigation has four fixed pages and no per-object pages to revisit."
+  },
+  {
+   "id": "r80",
+   "pattern": "ai.disclosure",
+   "surface": "s68",
+   "reason": "cost-exceeds-gain",
+   "because": "tally's Assistant page is titled for the assistant and every answer on it is generated, and answers are not saved or exported; a badge on the one answer box would label the whole page twice."
+  }
+ ]
+}

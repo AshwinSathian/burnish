@@ -1,0 +1,7 @@
+{
+ "case": "polished",
+ "arm": "baseline",
+ "n": 7,
+ "model": "opus-5.5",
+ "tokens": 92525
+}

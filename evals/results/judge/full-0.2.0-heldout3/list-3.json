@@ -1,0 +1,66 @@
+[
+ {
+  "where": "/writer.html #draft · public/writer.html:39 public/writer.html:39",
+  "change": "Fields that grow with their content: The description writer's Draft textarea in Halfmoon is a fixed 220px box; a generated coffee description has to be read in full before 'Use on product page', so it should grow to show the whole draft up to a cap."
+ },
+ {
+  "where": "product",
+  "change": "Neutrals that follow the surface hue: Halfmoon's cream 'Roasting this week' panel (#fbf1de) is the one tinted surface, and it uses a cool grey #d6d6d6 border and row rules, a black 12% shadow and #666 note text that look dirty against the cream in the overview screenshot; mixing them from the panel's own hue fixes it."
+ },
+ {
+  "where": "/settings.html #settings-save · public/settings.html:48 public/settings.html:48",
+  "change": "Confirm success on the control: Halfmoon's Settings form stays on screen after Save settings and the only confirmation is a 'Settings saved' toast in the far bottom-right corner, away from the button at the end of a long form; the button itself should say Saved for a moment."
+ },
+ {
+  "where": "/writer.html #copy-btn · public/writer.html:46 public/writer.html:46",
+  "change": "Copied in place: The Copy button under Halfmoon's description draft confirms only with a 'Copied' toast in the corner; staff paste drafts into the storefront, so the text button itself should read Copied after the clipboard write resolves."
+ },
+ {
+  "where": "/products.html body",
+  "change": "Recoverable error message: When a Halfmoon product save fails (server says 'Price must be between £0.01 and £500.' with field: price), products.js shows only a toast, which sits under the edit dialog's modal backdrop and vanishes in 8 s; the message belongs under the Price or Stock field in the dialog, which stays open."
+ },
+ {
+  "where": "/index.html #kpi-revenue > div:nth-of-type(2) · public/dashboard.js:33 public/dashboard.js:33",
+  "change": "Numbers shown with what they compare to: The deltas under Halfmoon's three trend tiles on the overview ('+11% on last week', '+24% on last week', '+16 this week') are fixed strings in index.html, not computed: the chart caption on the same page says 228 orders against 198, which is +15%, not +24%. Each delta should be computed from the same /api/summary data as the value and named against the previous 7 days."
+ },
+ {
+  "where": "/orders.html #order-search · public/orders.html:29 public/orders.html:29",
+  "change": "Zero-result recovery: On Halfmoon's Orders page the status and date filters sit inside a collapsed Filters disclosure, so a search that finds nothing shows only 'No orders match.' while a hidden 'Refunded' or date filter may be the cause; the empty row should name the active filters with a Clear filters button."
+ },
+ {
+  "where": "/products.html tr:nth-of-type(1) > td:nth-of-type(7) > button:nth-of-type(2)",
+  "change": "Trash with a restore window: Every row of Halfmoon's Products table carries a red Delete that removes a coffee from the shop with no restore, while the Archived status already does the reversible version; making Archive the row action keeps coffees and their order history recoverable."
+ },
+ {
+  "where": "/products.html #product-table · public/products.html:37 public/products.html:37",
+  "change": "Edit a cell in place: Halfmoon's subtitle says stock counts are roasted bags ready to ship, so staff update the Stock number after every roast day; today that means opening the whole Edit product dialog for one integer. The Stock cell (only) should edit in place, with the dialog kept for full-record edits."
+ },
+ {
+  "where": "/orders.html #order-table · public/orders.html:40 public/orders.html:40",
+  "change": "The URL holds the view state: Halfmoon's Orders search, status and date filters and the Products status tab live only in JS variables, so a reload or a link shared with the shift manager ('can you refund this one?') loses the view; writing them to the query string keeps it."
+ },
+ {
+  "where": "/index.html body",
+  "change": "Recoverable error message: If /api/summary fails, Halfmoon's overview keeps '–' in every KPI card and 'Loading…' under the chart and roast plan, and the only sign is an error toast that goes after 8 s; the page should say the figures could not load, in place, with Retry."
+ },
+ {
+  "where": "/index.html #toasts · public/index.html:55 public/index.html:55",
+  "change": "A routing rule for feedback channels: Halfmoon sends everything through one corner toast: a new-order toast every 15 s on every page (51 on a busy Friday), save and copy confirmations, product-save errors that land under the dialog backdrop, and the product-wide 'Storefront sync is running behind' warning, which disappears after 5 s although it stays true. Route sync state to a persistent banner on Overview and Products, errors to the field or region that failed, successes to the control (confirm-on-control, copied-in-place), and new orders to a count on the Orders nav link instead of a toast each."
+ },
+ {
+  "where": "/writer.html #writer-form · public/writer.html:29 public/writer.html:29",
+  "change": "Defaults chosen for the user: Halfmoon's writer already preselects a coffee from ?product= (writer.js), but the only way in, the Products header button, links to writer.html with no product, so staff pick the same coffee they were just looking at from a 15-item list; the edit dialog or row should link with ?product=<id>."
+ },
+ {
+  "where": "/orders.html #order-table · public/orders.html:40 public/orders.html:40",
+  "change": "Frozen header row and identifier column: Halfmoon's Orders table runs to 24 rows (about 1,500 px) and Products to 16, taller than a laptop screen in the screenshots, so by the time staff reach an order to refund the Total/Status/Placed headers have scrolled away; the header row should stick."
+ },
+ {
+  "where": "/products.html #product-table · public/products.html:37 public/products.html:37",
+  "change": "Tables keep their labels on narrow screens: On a phone, Halfmoon's Products table shows only Coffee and Origin and pushes Price, Stock, Status and the Edit/Delete buttons off the right edge (mobile screenshot), and Orders hides Refund the same way; under a narrow container the tables should keep Coffee, Stock, Status and the row action and drop Origin and Process."
+ },
+ {
+  "where": "/index.html #kpi-stock > div:nth-of-type(2) · public/index.html:32",
+  "change": "The Low-stock coffees tile on the overview names the coffees below the threshold and links to Products filtered to them, instead of showing only a count. Halfmoon's Low-stock coffees tile says '2 · Below your threshold' and nothing else, so the owner has to open Products and scan 16 rows of stock to find which two; the roast plan beside it is planned from stock, so the names belong on the tile."
+ }
+]
