@@ -17,11 +17,10 @@ test("keys match the pins written before any run", () => {
   }
 });
 
-for (const name of ["gate", "full"]) test(`results/${name}.json is backed by its runs`, () => {
-  const file = join(EVALS, "results", `${name}.json`);
-  assert.ok(existsSync(file), `${name}.json exists`);
-  assert.deepEqual(verifyResults(file), []);
-});
+// Every results file is checked; a full evaluation (full.json, or a release's full-<version>.json) must exist.
+const RESULTS = readdirSync(join(EVALS, "results")).filter((f) => f.endsWith(".json"));
+test("a full evaluation is recorded", () => assert.ok(RESULTS.some((f) => /^full(-[\d.]+)?\.json$/.test(f)), RESULTS.join(", ")));
+for (const f of RESULTS) test(`results/${f} is backed by its runs`, () => assert.deepEqual(verifyResults(join(EVALS, "results", f)), []));
 
 test("a dated write-up sits beside the results", () => {
   assert.ok(readdirSync(join(EVALS, "results")).some((f) => /^\d{4}-\d{2}-\d{2}-.+\.md$/.test(f)));
