@@ -15,7 +15,7 @@ for (const fixture of ["tally", "counter", "cabin"]) {
     const s = await serve(fixture);
     try {
       const out = mkdtempSync(join(tmpdir(), `burnish-${fixture}-`));
-      let r = await start({ urls: [`${s.url}/index.html`], source: s.root, crawl: 4, out, offline: true });
+      let r = await start({ urls: [`${s.url}/index.html`], source: s.root, crawl: 8, out, offline: true });
       const sizes = [];
       for (let i = 0; ; i++) {
         assert.ok(i < 60, "too many packets");

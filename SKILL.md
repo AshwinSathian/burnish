@@ -33,7 +33,7 @@ Use the first that works.
 2. Answer each packet with one JSON object: `burnish review step <dir> --findings <file.json>`. The packet shows the exact shape. Steps: `profile`, `scout`, `foundation`, `feel`, `flow`, `signature`, `redteam`; tier steps may come as several packets. A refusal lists what to fix; resend the whole packet.
 3. **profile:** confirm purpose, audience, register, traits, and name at most two core verbs with their surface ids. Correct frequencies and triggers the engine guessed wrong; each change is printed.
 4. **scout:** open 3 to 5 peers in the category and record mechanisms, not looks, for pages you opened this run. Submit up to 8 new patterns as full blocks; the engine fetches their sources and grades them by host. No web access: send `{"step": "scout", "skipped": "…"}`.
-5. **Tier steps:** open the screenshots (`view_image` or the file path) before judging layout and type; send `"saw_images": true`. Confirm measured `present` patterns briefly; spend your effort on the absent ones.
+5. **Tier steps:** open the screenshots (`view_image` or the file path) before judging layout and type; send `"saw_images": true`. Patterns measured present on every surface are recorded by the engine and listed in one line; send `disputes` for a wrong reading. Spend your effort on the absent and unknown ones.
 6. **redteam:** answer the six questions per proposal, order the survivors, write house rules under the fixed topics citing ids, and the summary.
 7. For a whole app, run `burnish review refute <dir>`; give the packets to a fresh subagent that has not seen your reasoning, and record its verdicts with `--verdicts`.
 8. `burnish review report <dir>` writes `report.md` and `roadmap.json`. Show the user the report unchanged and the path.

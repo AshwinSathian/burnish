@@ -15,8 +15,11 @@ import { keyOf } from "./build-case.mjs";
 const EVALS = fileURLToPath(new URL(".", import.meta.url));
 const ROOT = join(EVALS, "..");
 const TERMS = JSON.parse(readFileSync(join(EVALS, "terms.json"), "utf8"));
-export const MIN_RUNS = { gate: 1, full: 1 };
-export const GATE_CASES = { gate: ["tally", "counter"], full: ["tally", "counter", "cabin", "polished", "heldout"] };
+// gate: the 0.1.0 early gate. gate1: the 1.0 gate on the second held-out case and the rebuilt control.
+// full: the 1.0 evaluation, three runs per arm (RESEARCH.md §9.3).
+export const MIN_RUNS = { gate: 1, "full-0.1.0": 1, gate1: 1, full: 3 };
+export const GATE_CASES = { gate: ["tally", "counter"], gate1: ["heldout2", "polished"], full: ["tally", "counter", "cabin", "polished", "heldout2"], "full-0.1.0": ["tally", "counter", "cabin", "polished", "heldout"] };
+const HELDOUT = "heldout2";
 const OUTPUT = { burnish: "roadmap.json", baseline: "findings.json" };
 const sha = (p) => createHash("sha256").update(readFileSync(p)).digest("hex");
 const read = (p) => JSON.parse(readFileSync(p, "utf8"));
@@ -83,13 +86,13 @@ const pct = (a, b) => (b ? Math.round((100 * a) / b) : null);
 export function summarize(name, dirs, { caseDirs = {} } = {}) {
   const runs = dirs.map((d) => ({ ...scoreRun(d), dir: relative(ROOT, d) }));
   const arm = (a, cases) => runs.filter((r) => r.arm === a && (!cases || cases.includes(r.case)));
-  const recall = (a) => { const rs = arm(a, ["tally", "counter", "cabin", "heldout"]); return pct(rs.reduce((n, r) => n + r.found.length, 0), rs.reduce((n, r) => n + r.opportunities, 0)); };
+  const recall = (a) => { const rs = arm(a, ["tally", "counter", "cabin", "heldout", "heldout2"]); return pct(rs.reduce((n, r) => n + r.found.length, 0), rs.reduce((n, r) => n + r.opportunities, 0)); };
   const decoyRate = (a) => { const rs = arm(a).filter((r) => r.decoys); return pct(rs.reduce((n, r) => n + r.adoptedDecoys.length, 0), rs.reduce((n, r) => n + r.decoys, 0)); };
   const tokens = (a) => arm(a).reduce((n, r) => n + (r.tokens || 0), 0);
   const h3 = arm("burnish").map((r) => ({ run: r.dir, unresolved: caseDirs[r.case] ? citationsResolve(join(ROOT, r.dir), caseDirs[r.case]) : null }));
   const forms = arm("burnish").flatMap((r) => r.keyedForms);
   const polished = arm("burnish", ["polished"]);
-  const heldB = arm("burnish", ["heldout"]), heldN = arm("baseline", ["heldout"]);
+  const heldB = arm("burnish", [HELDOUT]), heldN = arm("baseline", [HELDOUT]);
   const heldRecall = (rs) => pct(rs.reduce((n, r) => n + r.found.length, 0), rs.reduce((n, r) => n + r.opportunities, 0));
   const H = {
     H1: { claim: "burnish recall at least 20 points above baseline", burnish: recall("burnish"), baseline: recall("baseline") },
@@ -106,10 +109,18 @@ export function summarize(name, dirs, { caseDirs = {} } = {}) {
   H.H5.pass = H.H5.baseline > 0 ? H.H5.burnish <= 2 * H.H5.baseline : null;
   H.H6.pass = forms.length ? forms.filter((f) => f.want === f.got).length * 3 >= forms.length * 2 : null;
   const out = { name, at: new Date().toISOString(), runs_per_arm: Math.min(...["burnish", "baseline"].flatMap((a) => GATE_CASES[name].map((c) => arm(a, [c]).length))), hypotheses: H, runs };
-  if (name === "full") {
+  // run-to-run overlap: mean pairwise Jaccard of the opportunities found, per case and arm
+  const jac = (a, b) => { const u = new Set([...a, ...b]); return u.size ? [...a].filter((x) => b.includes(x)).length / u.size : 1; };
+  out.overlap = {};
+  for (const a of ["burnish", "baseline"]) for (const c of GATE_CASES[name]) {
+    const rs = arm(a, [c]); if (rs.length < 2) continue;
+    const pairs = rs.flatMap((r, i) => rs.slice(i + 1).map((q) => jac(r.found, q.found)));
+    out.overlap[`${c}/${a}`] = Math.round((100 * pairs.reduce((n, x) => n + x, 0)) / pairs.length);
+  }
+  if (name !== "gate") {
     const hb = heldRecall(heldB), hn = heldRecall(heldN);
     const hd = heldB.filter((r) => r.decoys);
-    out.ship_rule = { claim: "H1, H2 and H4 hold on the held-out fixture", heldout_recall: { burnish: hb, baseline: hn }, heldout_decoy_rate: pct(hd.reduce((n, r) => n + r.adoptedDecoys.length, 0), hd.reduce((n, r) => n + r.decoys, 0)) };
+    out.ship_rule = { claim: `H1, H2 and H4 hold on the held-out fixture (${HELDOUT})`, heldout_recall: { burnish: hb, baseline: hn }, heldout_decoy_rate: pct(hd.reduce((n, r) => n + r.adoptedDecoys.length, 0), hd.reduce((n, r) => n + r.decoys, 0)) };
     out.ship_rule.pass = hb != null && hn != null && hb - hn >= 20 && out.ship_rule.heldout_decoy_rate != null && out.ship_rule.heldout_decoy_rate <= 10 && H.H4.pass === true;
   }
   return out;

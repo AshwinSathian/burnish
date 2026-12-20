@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today · Hollins &amp; Pike Field</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">Hollins &amp; Pike <small>Field</small></a>
+  <nav class="tabbar" aria-label="Main">
+    <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Today</a>
+    <a href="stock.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg>Van stock</a>
+    <a href="reports.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Reports</a>
+  </nav>
+</header>
+<main id="today">
+  <div class="page-head">
+    <div>
+      <h1>Today’s visits</h1>
+      <p class="sub" id="day-line">&nbsp;</p>
+    </div>
+  </div>
+  <p class="weather" id="weather"></p>
+  <ol class="job-list" id="jobs" aria-live="polite"></ol>
+</main>
+<script type="module">
+import { api, esc, chip, fmtDate } from "./app.js";
+
+const jobsEl = document.getElementById("jobs");
+
+api("/api/weather")
+  .then((w) => { document.getElementById("weather").textContent = `${w.summary}, ${w.temp}°C`; })
+  .catch(() => { document.getElementById("weather").textContent = "Weather unavailable."; });
+
+try {
+  const [labels, day] = await Promise.all([api("/api/labels"), api("/api/jobs")]);
+  const byKey = Object.fromEntries(labels.map((l) => [l.key, l]));
+  const left = day.jobs.filter((j) => j.status !== "Done").length;
+  document.getElementById("day-line").textContent = `${day.engineer} · ${fmtDate(day.date)} · ${left} of ${day.jobs.length} to go`;
+  jobsEl.innerHTML = day.jobs.map((j) => `
+    <li><a class="job-card${j.status === "Done" ? " done" : ""}" href="job.html?id=${j.id}">
+      <span class="time">${esc(j.time)}</span>
+      <span class="who">${esc(j.customer)}</span>
+      ${chip(byKey[j.label])}
+      <span class="where">${esc(j.address)}</span>
+    </a></li>`).join("");
+} catch (e) {
+  jobsEl.innerHTML = `<li class="card">Couldn’t load today’s visits. ${esc(e.message)} <a href="index.html">Reload</a></li>`;
+}
+</script>
+</body>
+</html>

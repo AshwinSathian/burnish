@@ -157,7 +157,7 @@ Verified: 2026-12-20
 
 ### list.partial-update · Only the list region updates on filter
 Tier: feel · Grade: S · P2
-Surfaces: list.filtered
+Surfaces: list.filtered, table.filtered
 Platforms: web
 Is: When a filter, sort or page changes, only the results region shows a pending state (dimmed, `aria-busy`) and swaps in place, while the page, filter controls and scroll position stay put.
 Fit: Filtered lists and search results on the web where today the whole page blanks or a full-screen spinner replaces everything. The owner's recording shows the list region dimming and updating while the page holds. Keeping the old results visible while pending tells people the filter registered and keeps their place. MDN: `aria-busy="true"` tells assistive technology to wait until the update completes.

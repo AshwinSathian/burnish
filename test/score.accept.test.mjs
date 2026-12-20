@@ -8,6 +8,7 @@ import { tmpdir } from "node:os";
 import { scoreRun, summarize, whereMatches } from "../evals/score.mjs";
 import { keyOf, CASES } from "../evals/build-case.mjs";
 import { loadCatalogue } from "../lib/patterns.mjs";
+import { REASONS } from "../lib/proposals.mjs";
 
 const run = (root, name, meta, files) => { const d = join(root, name); mkdirSync(d); writeFileSync(join(d, "meta.json"), JSON.stringify(meta)); for (const [f, v] of Object.entries(files)) writeFileSync(join(d, f), JSON.stringify(v)); return d; };
 
@@ -20,7 +21,7 @@ test("keys are well formed", () => {
       assert.ok(x.screen && x.at, `${c}: ${x.pattern} has a screen and a location`);
       assert.ok(x.terms?.length || x.pattern in JSON.parse(readFileSync(new URL("../evals/terms.json", import.meta.url))), `${c}: ${x.pattern} has terms`);
     }
-    for (const d of k.decoys) assert.ok(["register", "frequency", "no-surface", "cost-exceeds-gain", "conflict"].includes(d.reason), `${c}: ${d.pattern} reason ${d.reason}`);
+    for (const d of k.decoys) assert.ok(REASONS.filter((r) => r !== "declined").includes(d.reason), `${c}: ${d.pattern} reason ${d.reason}`);
   }
 });
 

@@ -97,6 +97,14 @@
   // ---- surface instances ----
   // "Cancel" alone dismisses; "Cancel order" undoes something that happened.
   const DESTRUCTIVE = /\b(delete|remove|trash|discard|archive|clear)\b|\bcancel\s+\w/i;
+  // A bare "Cancel" inside a list or table row cancels that row's thing (a hold, a booking); in a
+  // dialog or form footer it only dismisses.
+  // A list is filtered when its region holds tabs, a search, or filter controls: selects, checkboxes or
+  // radios in a container named for filtering. A bare select is not enough (it may be a form field).
+  const FILTER_BOX = "[id*=filter i], [class*=filter i], [aria-label*=filter i], [id*=facet i], [class*=facet i], [role=toolbar]";
+  const filtered = (scope) => !!scope.querySelector("[role=tablist], input[type=search], [role=search], select[aria-controls], select[name*=filter i], select[name*=sort i], select[id*=filter i], select[id*=sort i]")
+    || [...scope.querySelectorAll(FILTER_BOX)].some((f) => f.querySelector("select, input[type=checkbox], input[type=radio], input[type=search], input[type=text]"));
+  const destructive = (el) => DESTRUCTIVE.test(nameOf(el)) || (/^cancel$/i.test(nameOf(el).trim()) && !!el.closest("li, tr, [role=row], [role=listitem]") && !el.closest("dialog, [role=dialog], form"));
   const activeRules = rules.filter((r) => r.sel && /:active/.test(r.sel) && /transform|scale/.test(r.text || ""));
   const pressFeedback = (el) => activeRules.some((r) => r.sel.split(",").some((s) => { try { return el.matches(s.replace(/:active/g, "").trim() || "*"); } catch { return false; } }));
   const container = (el) => el.closest("li, tr, [role=row], [role=listitem], article");
@@ -110,7 +118,7 @@
     const name = nameOf(el), first = name.split(" ")[0].toLowerCase(), list = container(el) && listOf(el);
     if (list) { const k = `${selOf(list)}|${first}`; if (seenRow.has(k)) { seenRow.get(k).facts.count_in_container++; continue; } }
     const q = [];
-    if (DESTRUCTIVE.test(name)) q.push("destructive");
+    if (destructive(el)) q.push("destructive");
     if (/\bcopy\b/i.test(name) || el.hasAttribute("data-copy")) q.push("copy");
     if (el.form && (el.type === "submit" || el.getAttribute("type") === null && el.tagName === "BUTTON")) q.push("submit");
     if (/\b(primary|cta)\b/i.test(el.className) || /^(book|reserve|get started|sign up|start|subscribe|join|try)\b/i.test(name)) q.push("cta");
@@ -191,9 +199,9 @@
     const items = [...el.children].filter((c) => /LI/.test(c.tagName) || c.getAttribute("role") === "listitem");
     if (items.length < 2 && !el.id) continue;
     const q = [];
-    if (items.some((i) => [...i.querySelectorAll("button, [role=button]")].some((b) => DESTRUCTIVE.test(nameOf(b))))) q.push("removable");
+    if (items.some((i) => [...i.querySelectorAll("button, [role=button]")].some(destructive))) q.push("removable");
     const scope = el.closest("main") || document.body;
-    if (scope.querySelector("[role=tablist], input[type=search], [role=search], select[aria-controls], select[name*=filter i], select[name*=sort i], select[id*=filter i], select[id*=sort i]")) q.push("filtered");
+    if (filtered(scope)) q.push("filtered");
     if ([...scope.querySelectorAll("a, button")].some((b) => /^(next|older|previous|load more|page \d+)$/i.test(nameOf(b)))) q.push("paged");
     add("list", el, q, { count_in_container: items.length });
   }
@@ -206,7 +214,7 @@
     if (rows >= 15) f.frozen_header = !!th && [th, th.parentElement, th.closest("thead")].some((x) => x && /sticky|fixed/.test(cs(x).position) && cs(x).top !== "auto");
     const n = el.querySelector("tbody td.num, tbody td[data-type=number]") || [...el.querySelectorAll("tbody td")].find((td) => NUM.test(td.textContent.trim()));
     if (n) f.tabular = tnum(n);
-    add("table", el, [], f);
+    add("table", el, filtered(el.closest("main") || document.body) ? ["filtered"] : [], f);
   }
   for (const el of document.querySelectorAll("canvas, svg[role=img], [class*=chart]")) { const r = el.getBoundingClientRect(); if (r.width > 120 && r.height > 80) { add("chart", el, [], {}); break; } }
   for (const el of els) {

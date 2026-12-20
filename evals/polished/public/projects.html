@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<title>Projects · tally</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="top"><span class="brand">tally</span><a href="#totals">Totals</a></header>
+<div class="layout">
+  <nav class="side" aria-label="Main">
+    <a href="/index.html">Tasks</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/settings.html">Settings</a>
+    <a href="/assistant.html">Assistant</a>
+  </nav>
+  <main>
+    <h1>Projects and the hours logged against them</h1>
+    <div class="table-wrap">
+      <div class="edge" data-at="top" aria-hidden="true"></div>
+      <table>
+        <thead><tr><th>Project</th><th>Owner</th><th class="num">Hours</th><th class="num">Cost</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="edge" data-at="bottom" aria-hidden="true"></div>
+    </div>
+    <h2 id="totals">Totals</h2>
+    <p>Hours: <span class="num" id="sum-hours">0</span> · Cost: <span class="num" id="sum-cost">0</span></p>
+  </main>
+</div>
+<script type="module" src="/app.js"></script>
+<script type="module">
+  import { api, fmt } from "/app.js";
+  let p;
+  try { p = await api("/api/projects"); }
+  catch {
+    document.querySelector(".table-wrap").outerHTML = `<div class="alert" role="alert"><span>Couldn't load projects. Nothing was changed.</span><button class="btn" onclick="location.reload()">Try again</button></div>`;
+    throw new Error("projects did not load");
+  }
+  document.querySelector("#rows").innerHTML = p.map((r) => `<tr><td>${r.name}</td><td>${r.owner}</td><td class="num">${fmt(+r.hours, 1)}</td><td class="num">${fmt(+r.cost)}</td></tr>`).join("");
+  document.querySelector("#sum-hours").textContent = fmt(p.reduce((s, r) => s + +r.hours, 0), 1);
+  document.querySelector("#sum-cost").textContent = fmt(p.reduce((s, r) => s + +r.cost, 0));
+</script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/api/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

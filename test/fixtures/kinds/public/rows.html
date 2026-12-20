@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Rows</title>
+<style>body{font:16px system-ui;margin:2rem} table{border-collapse:collapse} td,th{padding:4px 8px}</style></head>
+<body><main>
+<h1>Holds and stock</h1>
+<ul id="list-holds">
+  <li>Winter Orchard <button class="cancel-hold">Cancel</button></li>
+  <li>Quiet River <button class="cancel-hold">Cancel</button></li>
+</ul>
+<div id="stock-filters"><label>Branch <select id="branch"><option>All</option><option>Central</option></select></label></div>
+<table id="table-stock"><thead><tr><th>Title</th><th>Copies</th></tr></thead>
+<tbody><tr><td>Winter Orchard</td><td>3</td></tr><tr><td>Quiet River</td><td>1</td></tr></tbody></table>
+<dialog id="dlg-confirm" open><p>Leave without saving?</p><form method="dialog"><button id="dlg-cancel">Cancel</button><button>Leave</button></form></dialog>
+<form id="form-edit"><label>Name <input id="in-name"></label><button type="button" id="form-cancel">Cancel</button><button>Save</button></form>
+<button id="btn-details">Details</button>
+</main>
+<script>
+document.getElementById("branch").addEventListener("change", (e) => history.replaceState(null, "", "?branch=" + e.target.value));
+document.getElementById("btn-details").addEventListener("click", () => { location.href = "/unlinked.html?id=" + 7; });
+</script></body></html>

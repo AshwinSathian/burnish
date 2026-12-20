@@ -4,7 +4,7 @@ Contents: nav.url-as-state, nav.back-restores, nav.real-links, nav.breadcrumbs-h
 
 ### nav.url-as-state · The URL holds the view state
 Tier: flow · Grade: V · P1
-Surfaces: list.filtered, list.paged, tabs
+Surfaces: list.filtered, list.paged, table.filtered, tabs
 Platforms: web
 Is: Filters, sort, page, active tab and selected item live in the URL query, so sharing, reloading and Back and Forward reproduce the view.
 Fit: Dashboards, admin lists, search and commerce listings, and any view people send to a colleague or come back to. Vercel: "Persist state in the URL so share, refresh, Back/Forward navigation work", and deep-link "Filters, tabs, pagination, expanded panels, anytime `useState` is used". Baymard: each filter or sort change is perceived as a new view, so Back should step through them.

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visit · Hollins &amp; Pike Field</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">Hollins &amp; Pike <small>Field</small></a>
+  <nav class="tabbar" aria-label="Main">
+    <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Today</a>
+    <a href="stock.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg>Van stock</a>
+    <a href="reports.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Reports</a>
+  </nav>
+</header>
+<main id="visit">
+  <p class="sub"><a href="index.html">← Today’s visits</a></p>
+  <div class="job-head" style="margin:8px 0 20px">
+    <div>
+      <h1 id="job-title">Loading visit…</h1>
+      <p class="meta" id="job-meta"></p>
+    </div>
+    <div class="menu-wrap">
+      <button class="btn quiet" id="more" aria-haspopup="menu" aria-expanded="false" aria-controls="more-menu">More</button>
+      <ul class="menu" id="more-menu" role="menu" hidden>
+        <li role="none"><a role="menuitem" id="m-call" href="#">Call customer</a></li>
+        <li role="none"><a role="menuitem" id="m-map" href="#" target="_blank" rel="noopener">Directions</a></li>
+        <li role="none"><a role="menuitem" href="stock.html">Check van stock</a></li>
+        <li role="none"><button role="menuitem" type="button" id="m-print">Print job sheet</button></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="stack">
+      <section class="card stack" aria-labelledby="h-notes">
+        <h2 id="h-notes">Notes from the office</h2>
+        <p class="job-notes" id="notes"></p>
+        <dl class="facts" id="facts"></dl>
+      </section>
+
+      <section class="card" aria-labelledby="h-checks">
+        <h2 id="h-checks">Safety checks</h2>
+        <p class="sub">Tick each check as you complete it, in whatever order suits the appliance.</p>
+        <ol class="checks" id="checks"></ol>
+      </section>
+
+      <section class="card" aria-labelledby="h-readings">
+        <h2 id="h-readings">Flue gas analyser</h2>
+        <p class="sub" id="analyser-status">Analyser not connected.</p>
+        <div class="readings" id="readings" role="log" aria-label="Analyser readings"></div>
+        <p style="margin-top:12px"><button class="btn quiet" id="analyser" type="button">Start reading</button></p>
+      </section>
+    </div>
+
+    <div class="stack">
+      <section class="card" aria-labelledby="h-msgs">
+        <h2 id="h-msgs">Messages with office</h2>
+        <div class="thread" id="thread" role="log" aria-label="Messages"></div>
+        <form class="send" id="send-form">
+          <label for="msg" class="sr" style="position:absolute;left:-9999px">Message</label>
+          <input id="msg" name="text" autocomplete="off" placeholder="Message the office">
+          <button class="btn" type="submit">Send</button>
+        </form>
+        <p class="form-error" id="send-error" hidden></p>
+      </section>
+
+      <section class="card" aria-labelledby="h-parts">
+        <h2 id="h-parts">Parts for this visit</h2>
+        <ul class="parts" id="parts-used"></ul>
+      </section>
+
+      <section class="card" aria-labelledby="h-done">
+        <h2 id="h-done">Finish visit</h2>
+        <p class="sub" style="margin-bottom:12px">Completing sends the job sheet and safety record to the office.</p>
+        <div class="complete-row">
+          <button class="btn" id="complete" type="button">Complete visit</button>
+          <span id="complete-msg" aria-live="polite"></span>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<script type="module">
+import { api, esc, chip } from "./app.js";
+
+const id = new URLSearchParams(location.search).get("id") || "4181";
+const $ = (s) => document.getElementById(s);
+
+const more = $("more"), menu = $("more-menu");
+function setMenu(open) { menu.hidden = !open; more.setAttribute("aria-expanded", open); if (open) menu.querySelector("a,button").focus(); }
+more.addEventListener("click", (e) => { e.stopPropagation(); setMenu(menu.hidden); });
+document.addEventListener("click", (e) => { if (!menu.hidden && !menu.contains(e.target)) setMenu(false); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) { setMenu(false); more.focus(); } });
+$("m-print").addEventListener("click", () => { setMenu(false); print(); });
+
+function renderMsgs(list) {
+  $("thread").innerHTML = list.map((m) => `
+    <div class="msg${m.from === "You" ? " mine" : ""}"><div class="by">${esc(m.from)} · ${esc(m.at)}</div>${esc(m.text)}</div>`).join("");
+  $("thread").scrollTop = $("thread").scrollHeight;
+}
+
+try {
+  const [job, labels] = await Promise.all([api(`/api/jobs/${id}`), api("/api/labels")]);
+  const label = labels.find((l) => l.key === job.label);
+  document.title = `${job.customer} · Hollins & Pike Field`;
+  $("job-title").textContent = job.customer;
+  $("job-meta").innerHTML = `${esc(job.time)} · ${esc(job.address)} ${chip(label)}`;
+  $("notes").textContent = job.notes;
+  $("facts").innerHTML = `
+    <dt>Appliance</dt><dd>${esc(job.appliance)}</dd>
+    <dt>Phone</dt><dd><a href="tel:${esc(job.phone.replace(/\s/g, ""))}">${esc(job.phone)}</a></dd>
+    <dt>Last visits</dt><dd>${job.history.map(esc).join(", ")}</dd>`;
+  $("m-call").href = `tel:${job.phone.replace(/\s/g, "")}`;
+  $("m-map").href = `https://www.openstreetmap.org/search?query=${encodeURIComponent(job.address)}`;
+
+  $("checks").innerHTML = Object.entries(job.checks).map(([name, done], i) => `
+    <li><input type="checkbox" id="c${i}" data-check="${esc(name)}"${done ? " checked" : ""}><label for="c${i}">${esc(name)}</label></li>`).join("");
+  $("checks").addEventListener("change", async (e) => {
+    const box = e.target;
+    box.disabled = true;
+    try { await api(`/api/jobs/${id}/checks`, { method: "POST", body: { check: box.dataset.check, done: box.checked } }); }
+    catch { box.checked = !box.checked; }
+    box.disabled = false;
+  });
+
+  $("parts-used").innerHTML = job.parts.length
+    ? job.parts.map((p) => `<li><a href="stock.html?q=${encodeURIComponent(p.code)}">${esc(p.name)}</a> <span class="code">${esc(p.code)}</span></li>`).join("")
+    : `<li class="sub" style="list-style:none;margin-left:-18px">No parts allocated.</li>`;
+
+  renderMsgs(job.messages);
+  if (job.status === "Done") { $("complete").disabled = true; $("complete-msg").textContent = "Completed."; }
+} catch (e) {
+  $("job-title").textContent = "Visit not found";
+  $("job-meta").textContent = e.message;
+}
+
+$("send-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const input = $("msg"), text = input.value.trim();
+  if (!text) return;
+  const btn = e.submitter; btn.disabled = true; $("send-error").hidden = true;
+  try {
+    const msg = await api(`/api/jobs/${id}/messages`, { method: "POST", body: { text } });
+    input.value = "";
+    const div = document.createElement("div");
+    div.className = "msg mine";
+    div.innerHTML = `<div class="by">You · ${esc(msg.at)}</div>${esc(msg.text)}`;
+    $("thread").append(div);
+    $("thread").scrollTop = $("thread").scrollHeight;
+  } catch (err) { $("send-error").textContent = err.message; $("send-error").hidden = false; }
+  btn.disabled = false;
+});
+
+let reading = false;
+$("analyser").addEventListener("click", async () => {
+  if (reading) return;
+  reading = true;
+  $("analyser").disabled = true;
+  $("readings").textContent = "";
+  $("analyser-status").textContent = "Reading from analyser…";
+  let since = 0, finished = false;
+  while (!finished) {
+    try {
+      const r = await api(`/api/jobs/${id}/readings?since=${since}`);
+      for (const x of r.readings) {
+        const row = document.createElement("div");
+        row.innerHTML = `<time>${esc(x.at)}</time>${esc(x.text)}`;
+        $("readings").append(row);
+      }
+      $("readings").scrollTop = $("readings").scrollHeight;
+      since += r.readings.length;
+      finished = r.finished;
+    } catch (err) { $("analyser-status").textContent = `Analyser stopped: ${err.message}`; break; }
+  }
+  if (finished) $("analyser-status").textContent = `${since} readings recorded.`;
+  $("analyser").disabled = false;
+  $("analyser").textContent = "Take new reading";
+  reading = false;
+});
+
+$("complete").addEventListener("click", async () => {
+  const btn = $("complete"), out = $("complete-msg");
+  btn.disabled = true; out.textContent = "Sending…"; out.className = "";
+  try { await api(`/api/jobs/${id}/complete`, { method: "POST" }); out.textContent = "Completed. Job sheet sent to the office."; }
+  catch (err) { out.textContent = err.message; out.className = "form-error"; btn.disabled = false; }
+});
+</script>
+</body>
+</html>

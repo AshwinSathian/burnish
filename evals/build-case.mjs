@@ -1,5 +1,5 @@
 // Builds one eval case into a folder an arm can be pointed at, with nothing in it that names a
-// pattern: node evals/build-case.mjs <tally|polished|counter|cabin|heldout> <dest>
+// pattern: node evals/build-case.mjs <tally|polished|counter|cabin|heldout|heldout2> <dest>
 // tally applies the operators its key lists, in order, to one copy of the tally fixture.
 import { cpSync, readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -7,16 +7,18 @@ import { fileURLToPath } from "node:url";
 import { readOperator, FIXTURES } from "./mutate.mjs";
 
 const EVALS = fileURLToPath(new URL(".", import.meta.url));
-export const CASES = { tally: "tally", polished: "tally", counter: "counter", cabin: "cabin", heldout: null };
-export const keyOf = (c) => JSON.parse(readFileSync(c === "heldout" ? join(EVALS, "heldout", "key.json") : join(EVALS, "keys", `${c}.json`), "utf8"));
+// heldout, heldout2 and polished live under evals/ (their own folders); the rest are test fixtures.
+export const CASES = { tally: "tally", polished: null, counter: "counter", cabin: "cabin", heldout: null, heldout2: null };
+const OWN = new Set(["heldout", "heldout2"]);
+export const keyOf = (c) => JSON.parse(readFileSync(OWN.has(c) ? join(EVALS, c, "key.json") : join(EVALS, "keys", `${c}.json`), "utf8"));
 
 export function buildCase(name, dest) {
   if (!(name in CASES)) throw new Error(`unknown case ${name}; cases: ${Object.keys(CASES).join(", ")}`);
   dest = resolve(dest);
   if (existsSync(dest)) throw new Error(`${dest} exists`);
   mkdirSync(dest, { recursive: true });
-  const src = name === "heldout" ? join(EVALS, "heldout") : join(FIXTURES, CASES[name]);
-  cpSync(src, dest, { recursive: true, filter: (p) => !/key\.json$/.test(p) });
+  const src = CASES[name] ? join(FIXTURES, CASES[name]) : join(EVALS, name);
+  cpSync(src, dest, { recursive: true, filter: (p) => !/(key\.json|BUILT\.md)$/.test(p) });
   if (name === "tally") {
     for (const o of keyOf("tally").opportunities) {
       for (const e of readOperator(o.pattern).edits) {

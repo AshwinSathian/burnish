@@ -1,7 +1,7 @@
 # burnish 1.0: UI upgrade audit judged for fit
 
 Status: approved · Tier: full · Baseline: none (new repo) · Updated: 2026-12-20
-Now: S1 to S20 built; checks green; eval recorded (ship rule failed, released as 0.1.0). Next: fix the held-out retrieval gaps against a new held-out fixture, then run three runs per arm.
+Now: 0.1.0 released (ship rule failed). Working S21 to S25 toward 1.0, owner's request of 2026-12-20. Next: S21.
 
 Read `RESEARCH.md` beside this file before any slice: the judgement model (§4), the engine (§5), the catalogue format (§6), scouting (§7), safeguards (§8), the eval design (§9) and what is unverified (§10). `research/04-seed-index.md` is the pattern list. Read `~/Documents/Personal/loupe` for the engine this copies (`lib/checks.mjs`, `lib/findings.mjs`, `lib/review.mjs`, `lib/states.mjs`, `lib/runner.mjs`, `lib/mcp.mjs`, `test/skill.test.mjs`) and the Log of `~/Documents/Personal/plumb/docs/plans/plumb-1/PLAN.md` for how the second copy departed from its plan.
 
@@ -188,6 +188,33 @@ Goal: every `Support` field rechecked against webstatus.dev; README that opens w
 Touch: `README.md (new)`, `CONTRIBUTING.md (new)`, `CHANGELOG.md (new)`, `LICENSE (new)`, `.github/workflows/ci.yml (new)`, `.github/workflows/publish.yml (new)`, `test/readme.accept.test.mjs (new)`
 Checks: C34, C35
 - Risk: the README drifts from the CLI. Detect: the test runs each documented command with `--help`. Fallback: generate the command list.
+
+### S21: Smaller packets [todo]
+Goal: the model reads and answers less without losing a verdict. A candidate measured `present` on every surface it is retrieved for is recorded `present` by the engine, citing the presence facts, and shown as one line the model may dispute; instance lines show only the facts the block's `Fit-facts` names; packets split by size as well as count. The packet test runs at the default crawl of 8 screens, where 0.1.0 produced a 60,535-character `feel` packet over the 60,000 cap.
+Touch: `lib/review.mjs`, `lib/retrieve.mjs`, `lib/proposals.mjs`, `test/review.e2e.test.mjs`, `test/proposals.accept.test.mjs`, `test/helpers.mjs`, `SKILL.md`
+Checks: C10, C9, C33
+- Risk: an engine-recorded `present` is wrong. Detect: the mutation eval (every planted pattern reads `absent`). Fallback: the model disputes it with `disputes`, which reopens the candidate in full.
+
+### S22: Retrieval gaps found in the 0.1.0 eval [todo]
+Goal: the three misses the write-up traced to the engine, each fixed in general and tested on the `kinds` fixture with a decoy, never on a held-out case: a bare "Cancel" inside a list or table row is destructive (a "Cancel" in a dialog or form footer is not); a list driven by filter controls (a search box, selects or checkboxes in a form or toolbar tied to it) is `filtered`; the crawl also visits same-origin pages the source names (HTML files and `href`/`location` strings) when `--source` is given.
+Touch: `scripts/inventory.js`, `lib/scan.mjs`, `test/fixtures/kinds/`, `test/inventory.accept.test.mjs`, `test/scan.e2e.test.mjs`
+Checks: C4, C6, C5
+
+### S23: Fixtures that meet their spec, and a second held-out case [todo]
+Goal: `polished` as §9.1 defines it (tally with nearly every fitting pattern built), built by a fresh agent from the catalogue's own `Fit` and `Avoid` fields, which lists what it built and what it judged not to fit; and `heldout2`, written by a fresh agent from pattern ids, names and `Is` lines only, for 10 opportunities and 6 decoys drawn by a seeded shuffle (seed `burnish-heldout-2`) from the web blocks of the foundation, feel and flow tiers, in a domain unlike the other fixtures. Keys pinned in `evals/keys.sha256` before any run.
+Touch: `evals/polished/ (new)`, `evals/heldout2/ (new)`, `evals/build-case.mjs`, `evals/keys.sha256`, `evals/check-keys.mjs`
+Checks: C12
+
+### S24: Evaluation for 1.0 [todo]
+Goal: three runs per arm per case on tally, counter, cabin, polished and heldout2 (the 0.1.0 baseline runs on unchanged fixtures count), `MIN_RUNS.full = 3`, run-to-run overlap and duplicate rate recorded, and a dated write-up. A gate runs first: one run per arm on heldout2 and polished; if the ship rule plainly fails there, stop and report before the remaining runs.
+Touch: `evals/score.mjs`, `evals/results/`, `test/score.accept.test.mjs`, `test/eval-layout.accept.test.mjs`
+Checks: C12, C31
+- Risk: the baseline finds over 80% of heldout2, so H1's 20-point margin cannot be met by any tool. Detect: the gate. Fallback: report it and leave the ship rule to the owner; the rule is not changed by the builder.
+
+### S25: Release [todo]
+Goal: 1.0.0 if the ship rule holds, else the next 0.x with the results stated; CHANGELOG, README results, memory; publish through `publish.yml` on a GitHub release.
+Touch: `package.json`, `CHANGELOG.md`, `README.md`, `docs/plans/burnish-1/PLAN.md`
+Checks: C31, C34
 
 ## Log
 

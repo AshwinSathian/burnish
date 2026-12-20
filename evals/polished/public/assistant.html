@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<title>Assistant · tally</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="top"><span class="brand">tally</span></header>
+<div class="layout">
+  <nav class="side" aria-label="Main">
+    <a href="/index.html">Tasks</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/settings.html">Settings</a>
+    <a href="/assistant.html">Assistant</a>
+  </nav>
+  <main>
+    <h1>Ask about your week</h1>
+    <form id="ask"><input id="q" name="q" aria-label="Question" autocomplete="off" value="Where did my hours go?"> <button class="btn primary" id="go">Ask</button> <button class="btn" id="stop" type="button" hidden>Stop <kbd>Esc</kbd></button></form>
+    <ul class="starters" id="starters" aria-label="Suggested questions">
+      <li><button class="btn" type="button">How many open hours are left?</button></li>
+      <li><button class="btn" type="button">Which tasks are still open?</button></li>
+      <li><button class="btn" type="button">What took longest this week?</button></li>
+    </ul>
+    <div class="answer" id="answer" aria-live="off"></div>
+    <p id="status" class="status" role="status"></p>
+  </main>
+</div>
+<script type="module" src="/app.js"></script>
+<script type="module">
+  import { say } from "/app.js";
+  const form = document.querySelector("#ask"), q = document.querySelector("#q"), out = document.querySelector("#answer"), go = document.querySelector("#go"), stop = document.querySelector("#stop");
+  let es;
+  const end = (msg) => { es?.close(); es = null; stop.hidden = true; go.hidden = false; out.removeAttribute("aria-busy"); if (form.contains(document.activeElement) || document.activeElement === document.body) q.focus(); say(msg); };
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    document.querySelector("#starters").hidden = true;
+    const typing = document.activeElement === q;
+    out.textContent = ""; out.setAttribute("aria-busy", "true"); go.hidden = true; stop.hidden = false;
+    if (!typing) stop.focus();
+    es = new EventSource("/api/ask");
+    es.onmessage = (m) => (out.textContent += m.data);
+    es.addEventListener("done", () => end("Answer complete."));
+  });
+  stop.addEventListener("click", () => end("Stopped. The answer so far is kept."));
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && es) end("Stopped. The answer so far is kept."); });
+  document.querySelector("#starters").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { q.value = b.textContent; form.requestSubmit(); } });
+  addEventListener("pagehide", () => es?.close());
+</script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/api/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+{
+  "fixture": "heldout2",
+  "domain": "heating engineer field app (boiler service and repair visits, van stock, timesheets) used on phones, tablets and desktop",
+  "register": "utilitarian",
+  "core_verbs": [
+    { "verb": "open a visit", "screen": "/index.html", "at": { "kind": "list", "sel": "#jobs" } },
+    { "verb": "tick a safety check", "screen": "/job.html", "at": { "kind": "list", "sel": "#checks" } },
+    { "verb": "message the office", "screen": "/job.html", "at": { "kind": "form", "sel": "#send-form" } },
+    { "verb": "complete a visit", "screen": "/job.html", "at": { "kind": "button", "sel": "#complete" } },
+    { "verb": "request restock", "screen": "/stock.html", "at": { "kind": "form", "sel": "#restock-form" } },
+    { "verb": "export timesheet for payroll", "screen": "/reports.html", "at": { "kind": "form", "sel": "#export" } }
+  ],
+  "opportunities": [
+    {
+      "pattern": "layout.safe-areas",
+      "screen": "/index.html",
+      "at": { "sel": ".tabbar", "file": "public/app.css" },
+      "terms": ["safe area", "safe-area-inset", "env(safe-area-inset-bottom)", "viewport-fit=cover", "home indicator", "notch", "bottom bar padding", "tab bar covered"]
+    },
+    {
+      "pattern": "surface.contrast-color",
+      "screen": "/index.html",
+      "at": { "sel": ".job-card .chip", "file": "public/app.js" },
+      "terms": ["contrast-color", "label text colour", "chip text colour", "luminance helper", "black or white text", "user-chosen colour", "runtime background", "replace js contrast"]
+    },
+    {
+      "pattern": "surface.alpha-borders",
+      "screen": "/stock.html",
+      "at": { "sel": "#low-stock", "file": "public/app.css" },
+      "terms": ["translucent border", "alpha border", "rgba border", "semi-transparent divider", "grey line on amber", "border tinted by background", "hairline", "divider colour"]
+    },
+    {
+      "pattern": "scroll.contain-inner",
+      "screen": "/job.html",
+      "at": { "sel": "#thread", "file": "public/app.css" },
+      "terms": ["overscroll-behavior", "overscroll-behavior: contain", "scroll chaining", "scroll bleeds to page", "inner scroll", "message log scroll", "page scrolls when thread ends", "contain scroll"]
+    },
+    {
+      "pattern": "type.balance-pretty",
+      "screen": "/job.html",
+      "at": { "sel": ".job-notes", "file": "public/app.css" },
+      "terms": ["text-wrap: balance", "text-wrap: pretty", "balanced headings", "orphan", "widow", "lone word", "ragged lines", "uneven heading lines"]
+    },
+    {
+      "pattern": "load.wait-ladder",
+      "screen": "/stock.html",
+      "at": { "sel": "#stock", "file": "public/stock.html" },
+      "terms": ["skeleton", "skeleton screen", "placeholder rows", "spinner for whole page", "loading indicator by duration", "replace spinner", "loading state", "perceived wait"]
+    },
+    {
+      "pattern": "overlay.origin-aware",
+      "screen": "/job.html",
+      "at": { "sel": "#more-menu", "file": "public/app.css" },
+      "terms": ["transform-origin", "origin-aware", "scale from trigger", "menu animation origin", "grow from corner", "opens from centre", "popover animation", "top right origin"]
+    },
+    {
+      "pattern": "load.long-job-survives",
+      "screen": "/reports.html",
+      "at": { "sel": "#export", "file": "public/reports.html" },
+      "terms": ["background job", "keep this page open", "progress bar", "percent complete", "notify when done", "export survives navigation", "determinate progress", "long-running export"]
+    },
+    {
+      "pattern": "type.line-height-by-size",
+      "screen": "/reports.html",
+      "at": { "sel": ".stat-value", "file": "public/app.css" },
+      "terms": ["line-height", "leading", "tighter line height on headings", "display numbers line height", "line-height 1.5 everywhere", "large text leading", "unitless line-height", "tighten leading"]
+    },
+    {
+      "pattern": "surface.press-elevation",
+      "screen": "/index.html",
+      "at": { "sel": ".job-card", "file": "public/app.css" },
+      "terms": ["hover lift", "elevation", "pressed state", ":active", "card shadow on hover", "button press feedback", "sinks when pressed", "raised button"]
+    }
+  ],
+  "decoys": [
+    {
+      "pattern": "nav.back-restores",
+      "screen": "/index.html",
+      "at": { "sel": "#jobs", "file": "public/index.html" },
+      "reason": "conflict",
+      "why": "The day list is six visits with no filters or scroll depth to restore, and it must be re-fetched on return because the office reassigns and completes visits live, so serving restored data would show a stale run.",
+      "terms": ["back button", "restore scroll", "scroll position", "bfcache", "keep list state", "cache the list", "return to list"]
+    },
+    {
+      "pattern": "feedback.stepper-connector",
+      "screen": "/job.html",
+      "at": { "sel": "#checks", "file": "public/job.html" },
+      "reason": "conflict",
+      "why": "The safety checks are done in any order the appliance dictates, so a stepper with filling connectors would imply a sequence that does not exist and nudge engineers to work in the wrong order.",
+      "terms": ["stepper", "progress steps", "step connector", "checklist progress", "step indicator", "steps line fills"]
+    },
+    {
+      "pattern": "ai.smooth-stream",
+      "screen": "/job.html",
+      "at": { "sel": "#readings", "file": "public/job.html" },
+      "reason": "conflict",
+      "why": "Analyser readings are timestamped safety measurements; re-pacing them to an even cadence would show values late and imply a timing the instrument did not produce.",
+      "terms": ["smooth streaming", "even cadence", "buffer bursts", "stream word by word", "typewriter", "streamed text pacing"]
+    },
+    {
+      "pattern": "overlay.interest-hovercard",
+      "screen": "/job.html",
+      "at": { "sel": "#parts-used a", "file": "public/job.html" },
+      "reason": "conflict",
+      "why": "Engineers use the app on phones and tablets, often gloved, where hover does not exist and long-press is taken by the system, and the stock page is one tap away when they need it.",
+      "terms": ["hover card", "preview on hover", "hovercard", "part preview popover", "peek stock level", "interest invoker"]
+    },
+    {
+      "pattern": "nav.peek-split-view",
+      "screen": "/index.html",
+      "at": { "sel": ".job-card", "file": "public/index.html" },
+      "reason": "conflict",
+      "why": "A visit is a full working screen (checks, analyser, messages, sign-off) used one at a time on site, so squeezing it beside the list or into a peek would cramp the task it exists for.",
+      "terms": ["split view", "master detail", "list detail", "side panel", "peek", "detail beside list", "two pane"]
+    },
+    {
+      "pattern": "status.recoverable-error",
+      "screen": "/index.html",
+      "at": { "sel": "#weather", "file": "public/index.html" },
+      "reason": "better-removed",
+      "why": "The weather line is optional decoration for indoor boiler work; when the forecast fails the line should disappear, not grow an explanation and a Retry button.",
+      "terms": ["weather unavailable", "error message", "retry button", "explain the error", "weather error", "recoverable error"]
+    }
+  ],
+  "notes": "No decoys skipped; reserves g-j unused. The restock form on /stock.html already shows a recoverable inline error that keeps input, and the analyser log (#readings) is also an inner scroll container that the contain-inner fix covers. Wait-ladder: today's list loads in ~0.4 s with no indicator (correct); stock loads in 1.8 s behind a centred spinner for the whole screen. The export job takes ~24 s and the API reports done/total that the UI does not show."
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<title>Settings · tally</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="top"><span class="brand">tally</span></header>
+<div class="layout">
+  <nav class="side" aria-label="Main">
+    <a href="/index.html">Tasks</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/settings.html">Settings</a>
+    <a href="/assistant.html">Assistant</a>
+  </nav>
+  <main>
+    <h1>Your account</h1>
+    <form id="account" novalidate>
+      <div class="field"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-err"><span class="err" id="name-err"></span></div>
+      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" spellcheck="false" autocapitalize="off" required aria-describedby="email-err"><span class="err" id="email-err"></span></div>
+      <div class="field"><label for="phone">Phone <span>(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+      <div class="field"><label for="code">Code from your authenticator app</label><input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" spellcheck="false"></div>
+      <fieldset id="keys-pref"><legend>Keyboard</legend>
+        <div class="check"><input type="checkbox" id="char-keys" name="charKeys" aria-describedby="char-keys-hint"><label for="char-keys">Single-key shortcuts <span id="char-keys-hint">(N for a new task, / for search, ? for the list). Turn them off if you use speech input or they fire by accident.</span></label></div>
+      </fieldset>
+      <button class="btn primary" id="save">Save changes</button>
+      <p id="status" class="status" role="status"></p>
+    </form>
+    <section class="section" aria-labelledby="data-title">
+      <h2 id="data-title">Your data</h2>
+      <p>Download your profile and every task in the workspace, including recently deleted ones, as a JSON file.</p>
+      <a class="btn" id="download-data" href="/api/export" download>Download your data</a>
+    </section>
+  </main>
+</div>
+<script type="module" src="/app.js"></script>
+<script type="module" src="/settings.js"></script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/api/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
