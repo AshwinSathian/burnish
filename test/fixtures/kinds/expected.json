@@ -21,7 +21,7 @@
     { "kind": "icon", "sel": "#icon-logo" },
     { "kind": "image", "sel": "#img-hero" },
     { "kind": "image", "q": "embed", "sel": "#img-embed" },
-    { "kind": "card", "sel": "#card-3" },
+    { "kind": "card", "sel": "#card-1" },
     { "kind": "surface", "sel": "#surface-panel" },
     { "kind": "list", "q": "removable", "sel": "#list-tasks" },
     { "kind": "table", "sel": "#table-data" },

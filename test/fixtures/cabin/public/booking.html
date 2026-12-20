@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booked · Firwood</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/index.html">Firwood</a>
+  <nav aria-label="Main">
+    <a href="/index.html#stays">Cabins</a>
+    <a href="/index.html#saved-title">Saved</a>
+  </nav>
+</header>
+<main>
+  <div id="load-error" class="alert" role="alert"></div>
+  <div class="done" id="done" hidden>
+    <h1 id="headline">You're booked</h1>
+    <p class="lede" id="sub"></p>
+    <img class="photo" id="photo" alt="">
+    <dl>
+      <dt>Cabin</dt><dd id="d-cabin"></dd>
+      <dt>Arrive</dt><dd id="d-from"></dd>
+      <dt>Leave</dt><dd id="d-to"></dd>
+      <dt>Guests</dt><dd id="d-guests"></dd>
+      <dt>Total</dt><dd id="d-total"></dd>
+      <dt>Reference</dt><dd id="d-ref"></dd>
+    </dl>
+    <div class="actions">
+      <a class="btn primary" id="calendar" download="firwood-stay.ics">Add to calendar</a>
+      <a class="btn quiet" href="/index.html">Browse more cabins</a>
+    </div>
+  </div>
+</main>
+<script type="module" src="/booking.js"></script>
+</body>
+</html>

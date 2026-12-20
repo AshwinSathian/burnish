@@ -82,6 +82,8 @@
   if (durations.size) productQ.push("motion-census", "motion-any");
   if (sticky.length && anchors.length) productQ.push("anchor");
   if (keyshortcuts) productQ.push("shortcut");
+  // A page that marks a finished goal (a booking confirmed, an order placed) is a milestone.
+  if ([...document.querySelectorAll("h1, [role=status]")].some((h) => shown(h) && /\b(confirmed|you('|\u2019)re (all )?set|booked|order placed|all done|thank you)\b/i.test(h.innerText))) productQ.push("milestone");
   const census = {
     durations: Object.fromEntries([...durations].sort((a, b) => b[1] - a[1]).slice(0, 12)),
     easings: Object.fromEntries([...easings].sort((a, b) => b[1] - a[1]).slice(0, 8)),
@@ -93,7 +95,8 @@
   };
 
   // ---- surface instances ----
-  const DESTRUCTIVE = /\b(delete|remove|trash|discard|archive|clear)\b/i;
+  // "Cancel" alone dismisses; "Cancel order" undoes something that happened.
+  const DESTRUCTIVE = /\b(delete|remove|trash|discard|archive|clear)\b|\bcancel\s+\w/i;
   const activeRules = rules.filter((r) => r.sel && /:active/.test(r.sel) && /transform|scale/.test(r.text || ""));
   const pressFeedback = (el) => activeRules.some((r) => r.sel.split(",").some((s) => { try { return el.matches(s.replace(/:active/g, "").trim() || "*"); } catch { return false; } }));
   const container = (el) => el.closest("li, tr, [role=row], [role=listitem], article");
@@ -110,6 +113,8 @@
     if (DESTRUCTIVE.test(name)) q.push("destructive");
     if (/\bcopy\b/i.test(name) || el.hasAttribute("data-copy")) q.push("copy");
     if (el.form && (el.type === "submit" || el.getAttribute("type") === null && el.tagName === "BUTTON")) q.push("submit");
+    if (/\b(primary|cta)\b/i.test(el.className) || /^(book|reserve|get started|sign up|start|subscribe|join|try)\b/i.test(name)) q.push("cta");
+    if ((el.hasAttribute("aria-pressed") || /heart|like|fav/i.test(el.className)) && /\b(like|favou?rite|heart|save|star)\b/i.test(name + " " + el.className)) q.push("like");
     add("button", el, q, { press_feedback: pressFeedback(el), transition: transition(el), shortcut: el.hasAttribute("aria-keyshortcuts") || el.hasAttribute("accesskey"), count_in_container: 1 });
     if (list) seenRow.set(`${selOf(list)}|${first}`, out[out.length - 1]);
   }
@@ -140,7 +145,7 @@
   }
   for (const el of document.querySelectorAll('[role=tablist]')) {
     const tabs = el.querySelectorAll("[role=tab]");
-    add("tabs", el, tabs.length <= 4 && /segment/i.test(el.className + el.getAttribute("aria-label")) ? ["segmented"] : [], { count_in_container: tabs.length });
+    add("tabs", el, tabs.length <= 4 && /segment/i.test(el.className + el.getAttribute("aria-label")) ? ["segmented"] : [], { count_in_container: tabs.length, shortcut: !!el.querySelector("[aria-keyshortcuts], [accesskey]") });
   }
   for (const el of document.querySelectorAll("nav, [role=navigation]")) {
     const items = [...el.querySelectorAll("a, button, [role=link], [role=menuitem], [role=tab]")].filter(shown);
@@ -177,7 +182,8 @@
     const s = cs(el); if (s.borderTopLeftRadius === "0px" || (s.boxShadow === "none" && s.borderTopWidth === "0px") || !el.parentElement || !shown(el)) continue;
     if (el.matches("button, input, a, li, ul, ol, table, dialog, [role=menu], [popover], header, nav, form, details, .tabs, [role=tablist]") || el.querySelectorAll("*").length < 3) continue;
     const sibs = [...el.parentElement.children].filter((c) => c.className === el.className);
-    if (sibs.length >= 2 && el.querySelector("h2, h3, h4, strong")) cards.set(el.parentElement, el); else if (s.boxShadow !== "none" && !cards.has(el)) add("surface", el, [], {});
+    // A card repeats; a panel holding a table is a section. The first card of a group stands for it.
+    if (sibs.length >= 2 && el.querySelector("h2, h3, h4, strong") && !el.querySelector("table")) { if (!cards.has(el.parentElement)) cards.set(el.parentElement, el); } else if (s.boxShadow !== "none" && !cards.has(el)) add("surface", el, [], {});
   }
   for (const el of cards.values()) add("card", el, [], { count_in_container: el.parentElement.children.length });
   for (const el of document.querySelectorAll("ul, ol, [role=list]")) {
@@ -187,7 +193,7 @@
     const q = [];
     if (items.some((i) => [...i.querySelectorAll("button, [role=button]")].some((b) => DESTRUCTIVE.test(nameOf(b))))) q.push("removable");
     const scope = el.closest("main") || document.body;
-    if (scope.querySelector("[role=tablist], input[type=search], select, [role=search]")) q.push("filtered");
+    if (scope.querySelector("[role=tablist], input[type=search], [role=search], select[aria-controls], select[name*=filter i], select[name*=sort i], select[id*=filter i], select[id*=sort i]")) q.push("filtered");
     if ([...scope.querySelectorAll("a, button")].some((b) => /^(next|older|previous|load more|page \d+)$/i.test(nameOf(b)))) q.push("paged");
     add("list", el, q, { count_in_container: items.length });
   }

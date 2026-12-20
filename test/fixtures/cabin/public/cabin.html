@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabin · Firwood</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/index.html">Firwood</a>
+  <nav aria-label="Main">
+    <a href="/index.html#stays">Cabins</a>
+    <a href="/index.html#saved-title">Saved</a>
+  </nav>
+</header>
+<main>
+  <div id="load-error" class="alert" role="alert"></div>
+  <div class="detail" id="detail" hidden>
+    <article>
+      <img class="photo" id="photo" alt="">
+      <h1 id="name"></h1>
+      <p class="where" id="where"></p>
+      <p id="blurb"></p>
+      <ul class="facts" id="facts"></ul>
+    </article>
+    <form class="booker" id="book-form" novalidate>
+      <p class="rate"><strong id="rate"></strong> a night</p>
+      <div class="dates">
+        <label>Arrive <input type="date" id="from" name="from" required></label>
+        <label>Leave <input type="date" id="to" name="to" required></label>
+      </div>
+      <p class="err" id="dates-err"></p>
+      <label>Guests <select id="guests" name="guests"></select></label>
+      <label>Your name <input id="guest-name" name="name" autocomplete="name" required></label>
+      <label>Email <input id="email" name="email" type="email" autocomplete="email" required></label>
+      <dl class="sum">
+        <dt id="sum-nights"></dt><dd id="sum-stay"></dd>
+        <dt>Cleaning and linen</dt><dd id="sum-clean"></dd>
+        <dt class="total">Total</dt><dd class="total" id="sum-total"></dd>
+      </dl>
+      <button class="btn primary" id="book" type="submit">Book</button>
+      <p class="err" id="book-err" role="alert"></p>
+    </form>
+  </div>
+</main>
+<script type="module" src="/cabin.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Positions · Counter</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="bar">
+  <span class="brand">Counter</span>
+  <nav aria-label="Pages">
+    <a href="/index.html" aria-keyshortcuts="Alt+1">Blotter</a>
+    <a href="/ticket.html" aria-keyshortcuts="Alt+2">Ticket</a>
+    <a href="/positions.html" aria-keyshortcuts="Alt+3">Positions</a>
+  </nav>
+  <div class="acct">Net liq <output id="net-liq" class="figure">–</output> Day P&amp;L <output id="day-pnl" class="figure">–</output></div>
+</header>
+<main>
+  <div class="tiles">
+    <section class="tile" id="tile-liq"><h2>Net liquidation</h2><p class="big figure" id="t-liq">–</p><p class="sub">Cash plus marked positions</p></section>
+    <section class="tile" id="tile-upnl"><h2>Unrealised P&amp;L</h2><p class="big figure" id="t-upnl">–</p><p class="sub">Against average cost</p></section>
+    <section class="tile" id="tile-bp"><h2>Buying power</h2><p class="big figure" id="t-bp">–</p><p class="sub">At 2× margin</p></section>
+    <section class="tile" id="tile-open"><h2>Open orders</h2><p class="big figure" id="t-open">–</p><p class="sub">Working at the exchange</p></section>
+  </div>
+  <section class="panel" aria-labelledby="pos-title">
+    <div class="toolbar">
+      <h1 id="pos-title">Positions</h1>
+      <span class="muted" id="marked">Marked –</span>
+      <span class="spacer"></span>
+      <button class="btn" id="refresh" aria-keyshortcuts="R">Refresh</button>
+    </div>
+    <table id="positions">
+      <thead><tr><th scope="col">Symbol</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Avg cost</th><th scope="col" class="num">Mark</th><th scope="col" class="num">Market value</th><th scope="col" class="num">Unrealised</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+  <section class="panel" aria-labelledby="orders-title">
+    <div class="toolbar">
+      <h2 id="orders-title">Open orders</h2>
+      <span class="spacer"></span>
+      <button class="btn danger" id="cancel-all" aria-keyshortcuts="Shift+X">Cancel all open orders</button>
+    </div>
+    <table id="orders">
+      <thead><tr><th scope="col">Order</th><th scope="col">Symbol</th><th scope="col">Side</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Filled</th><th scope="col">Type</th><th scope="col" class="num">Price</th><th scope="col">TIF</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p id="orders-status" role="status" class="muted" style="margin: 6px 8px"></p>
+  </section>
+</main>
+<dialog id="cancel-dialog" aria-labelledby="cancel-title">
+  <h2 id="cancel-title">Cancel all open orders?</h2>
+  <p id="cancel-body">Cancels go to the exchange at once. Orders that are cancelled can't be brought back; you would have to enter them again and lose their place in the queue.</p>
+  <form method="dialog" class="actions">
+    <button class="btn" value="keep" autofocus>Keep orders</button>
+    <button class="btn danger" value="cancel">Cancel all</button>
+  </form>
+</dialog>
+<script type="module" src="/positions.js"></script>
+</body>
+</html>

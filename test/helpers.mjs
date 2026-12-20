@@ -12,7 +12,7 @@ export async function serve(name) {
   const { makeServer } = await import(join(root, "server.mjs"));
   const srv = makeServer(root);
   await new Promise((d) => srv.listen(0, "127.0.0.1", d));
-  return { root, url: `http://127.0.0.1:${srv.address().port}`, close: () => new Promise((d) => srv.close(d)) };
+  return { root, srv, url: `http://127.0.0.1:${srv.address().port}`, close: () => new Promise((d) => srv.close(d)) };
 }
 
 const state = (dir) => JSON.parse(readFileSync(join(dir, "state.json"), "utf8"));
@@ -37,6 +37,7 @@ export function scriptedAnswer(dir, { coreVerb = "s1" } = {}) {
   let adopted = st.ledger.proposals.some((p) => p.pattern !== "off-catalogue");
   for (const id of ids) {
     const b = byId.get(id);
+    if (!b) { verdicts.push({ pattern: id, verdict: "reject", reason: "cost-exceeds-gain", because: "Scripted test: a scouted pattern this run does not take up." }); continue; }
     const pres = ev.presence.filter((p) => p.pattern === id);
     const present = pres.find((p) => p.state === "present");
     if (present) { verdicts.push({ pattern: id, verdict: "present", surface: present.instance, evidence: [`${present.instance}.${Object.keys(present.facts)[0]}`] }); continue; }
@@ -51,8 +52,8 @@ export function scriptedAnswer(dir, { coreVerb = "s1" } = {}) {
     verdicts.push({ pattern: id, verdict: "reject", surface: inst?.id, reason: b.tier === "signature" ? "register" : "cost-exceeds-gain", because: "Scripted test: the tracker does not need this now." });
   }
   if (st.step === "flow" && !st.ledger.proposals.some((p) => p.pattern === "off-catalogue")) {
-    const list = ev.instances.find((i) => i.kind === "list");
-    if (list) verdicts.push({ pattern: "off-catalogue", verdict: "adapt", surface: list.id, form: "inline-count", motion: "none", is: "The list header shows how many open tasks the current filter holds.", avoid: "Lists with one or two rows.", because: "Filters on this tracker change the task list without saying how many tasks remain open.", adapted: "Count sits beside the tabs.", why_here: [`${list.id}.count_in_container`, "p.frequency"], cost: { effort: "S" }, depends_on: [], verify: "Switch filter; the count changes with the list." });
+    const list = ev.instances.find((i) => i.kind === "list" && Object.keys(i.facts).length);
+    if (list) verdicts.push({ pattern: "off-catalogue", verdict: "adapt", surface: list.id, form: "inline-count", motion: "none", is: "The list header shows how many open tasks the current filter holds.", avoid: "Lists with one or two rows.", because: "Filters on this tracker change the task list without saying how many tasks remain open.", adapted: "Count sits beside the tabs.", why_here: [`${list.id}.${Object.keys(list.facts)[0]}`, "p.frequency"], cost: { effort: "S" }, depends_on: [], verify: "Switch filter; the count changes with the list." });
   }
   return { step: st.step, saw_images: false, verdicts };
 }

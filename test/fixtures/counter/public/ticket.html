@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket · Counter</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="bar">
+  <span class="brand">Counter</span>
+  <nav aria-label="Pages">
+    <a href="/index.html" aria-keyshortcuts="Alt+1">Blotter</a>
+    <a href="/ticket.html" aria-keyshortcuts="Alt+2">Ticket</a>
+    <a href="/positions.html" aria-keyshortcuts="Alt+3">Positions</a>
+  </nav>
+  <div class="acct">Net liq <output id="net-liq" class="figure">–</output> Day P&amp;L <output id="day-pnl" class="figure">–</output></div>
+</header>
+<main class="ticket">
+  <section class="panel" aria-labelledby="ticket-title">
+    <form id="ticket" novalidate aria-keyshortcuts="Control+Enter">
+      <h1 id="ticket-title">New order</h1>
+      <div class="field">
+        <label for="sym">Symbol</label>
+        <input id="sym" name="sym" list="symbols" required autocomplete="off" spellcheck="false" value="ALDN" aria-describedby="sym-err">
+        <span class="err" id="sym-err"></span>
+      </div>
+      <div class="field">
+        <span class="muted" id="side-label">Side</span>
+        <div class="sides" role="radiogroup" aria-labelledby="side-label">
+          <label><input type="radio" name="side" value="buy" checked aria-keyshortcuts="Alt+B"> Buy</label>
+          <label><input type="radio" name="side" value="sell" aria-keyshortcuts="Alt+S"> Sell</label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="qty">Quantity</label>
+        <input id="qty" name="qty" inputmode="numeric" required value="100" aria-describedby="qty-err">
+        <span class="err" id="qty-err"></span>
+      </div>
+      <div class="field">
+        <label for="type">Type</label>
+        <select id="type" name="type"><option value="LMT">Limit</option><option value="MKT">Market</option><option value="STP">Stop</option></select>
+      </div>
+      <div class="field">
+        <label for="limit">Price</label>
+        <input id="limit" name="limit" inputmode="decimal" required aria-describedby="limit-err">
+        <span class="err" id="limit-err"></span>
+      </div>
+      <div class="field">
+        <label for="tif">Time in force</label>
+        <select id="tif" name="tif"><option>DAY</option><option>GTC</option><option>IOC</option></select>
+      </div>
+      <div class="field">
+        <span></span>
+        <label class="switch"><input type="checkbox" role="switch" id="post-only" name="postOnly"> Post only</label>
+      </div>
+      <div class="field">
+        <span></span>
+        <button class="btn go" id="send" type="submit" aria-keyshortcuts="Control+Enter">Send order</button>
+      </div>
+      <p id="ticket-status" role="status"></p>
+    </form>
+  </section>
+  <section class="panel quote" aria-labelledby="quote-title">
+    <h2 id="quote-title">Last quote</h2>
+    <dl>
+      <dt>Name</dt><dd id="q-name">–</dd>
+      <dt>Bid</dt><dd id="q-bid" class="figure">–</dd>
+      <dt>Ask</dt><dd id="q-ask" class="figure">–</dd>
+      <dt>Last</dt><dd id="q-last" class="figure">–</dd>
+      <dt>As of</dt><dd id="q-time">–</dd>
+    </dl>
+  </section>
+</main>
+<datalist id="symbols"></datalist>
+<script type="module" src="/ticket.js"></script>
+</body>
+</html>
