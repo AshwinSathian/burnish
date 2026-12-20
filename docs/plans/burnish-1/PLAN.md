@@ -220,6 +220,26 @@ Checks: C4, C5, C10
 Goal: `evals/heldout3`, written like heldout2 (seed `burnish-heldout-3`, the pool without patterns keyed in heldout or heldout2), key pinned before any run; the gate (`gate2`: heldout3 and polished, one run per arm, pinned scorer and blind judge); then S24's full runs on tally, counter, cabin, polished and heldout3 if it holds.
 Touch: `evals/heldout3/ (new)`, `evals/keys.sha256`, `evals/build-case.mjs`, `evals/score.mjs`, `evals/results/`
 
+### S28: Refute is a step, not an option [todo]
+Goal: `review report` refuses until the refute pass is recorded; SKILL.md makes it a numbered step done by a fresh subagent that sees only the refute packet (or by the reviewer reading only that packet when no subagent tool exists). Evidence: in the 0.2.0 runs the one run that refuted struck 5 of 14 proposals; 14 runs skipped it.
+Touch: `lib/review.mjs`, `SKILL.md`, `test/refute.accept.test.mjs`, `test/full-loop.e2e.test.mjs`
+
+### S29: Surfaces no detector emitted [todo]
+Goal: the inventory emits the `ai.*` kinds the AI blocks name (stream, chat, agent, answers, prompt, memory, output, tools), `input.refused`, and reads a dark-only page as having a dark theme; each with a positive and a decoy fixture.
+Touch: `scripts/inventory.js`, `rules/facts.json`, `test/fixtures/kinds/`, `test/qualifiers.accept.test.mjs`
+
+### S30: polished calibrated by the baseline only [todo]
+Goal: build into `evals/polished` every change that at least two of the three 0.2.0 baseline runs (polished-baseline-6, -7, -8) name on the same surface. Only baseline output decides, so burnish's own proposals never shape its control. Record each in `BUILT.md`; check in Chromium.
+Touch: `evals/polished/`
+
+### S31: Fourth held-out case [todo]
+Goal: `evals/heldout4`, written like heldout3 by an agent that sees pattern names and Is lines only (seed `burnish-heldout-4`, the pool without patterns keyed in earlier held-out cases), key pinned before any run. heldout3 shaped S28 and S29, so it is no longer held out.
+Touch: `evals/heldout4/ (new)`, `evals/keys.sha256`, `evals/build-case.mjs`, `evals/score.mjs`
+
+### S32: Gate and full evaluation for 1.0 [todo]
+Goal: the run brief says plainly that the app's source folder may be read. Gate (`gate3`: heldout4 and polished, one run per arm, pinned scorer and blind judge); if it holds, three runs per arm on tally, counter, cabin, polished and heldout4 as `full`. The ship rule is unchanged: H1, H2 and H4 on heldout4 under both the pinned scorer and the blind judge.
+Touch: `evals/score.mjs`, `evals/results/`
+
 ### S25: Release [todo]
 Goal: 1.0.0 if the ship rule holds, else the next 0.x with the results stated; CHANGELOG, README results, memory; publish through `publish.yml` on a GitHub release.
 Touch: `package.json`, `CHANGELOG.md`, `README.md`, `docs/plans/burnish-1/PLAN.md`
@@ -249,3 +269,4 @@ Checks: C31, C34
 - 2026-12-20: S27 gate2 (`evals/results/gate2.json`, judge in `evals/results/judge/gate2-heldout3/`). heldout3 recall: pinned scorer burnish 3/10 vs baseline 0/10, blind judge 6/10 vs 0/10, no decoys adopted by either arm. Polished: 11 items, so H4 fails again (earlier runs 8 and 5; the baseline gave 16). Tokens 2.28× on heldout3, 2.44× on polished.
 - 2026-12-20: Written after reading gate2 and before changing the polished fixture or the engine. Two polished findings were checked: whether polished is free of real gaps, and why the refute pass withdrew nothing (11 stands, 1 unsure in run 3). (1) Fixture correction rule, fixed now and not revisited: a gap is built into `evals/polished` if at least two of the three polished runs so far (burnish-2, burnish-3, baseline-2, both arms counted alike) name the same change on the same surface. That gives four: the task row toggles only from its 13 px checkbox; settings swallows a failed `/api/settings` load (`catch(() => {})`); a search with no results gives no way to add the task; the settings fields sit at uneven gaps because some reserve an empty error line. Nothing else in polished changes. The key gains no opportunities and the fixture is re-pinned. (2) The refute packet showed the refuter each proposal without the block's Avoid line or what the app already does, so it had nothing to refute against. It now carries the block's Is and Avoid, the app's purpose and the patterns recorded as already present, and names when a proposal falls. Every run of the full evaluation is fresh for burnish. The baseline is rerun on polished; earlier baseline runs on unchanged fixtures are reused.
 - 2026-12-20: Full evaluation after S27 (`evals/results/2026-12-20-full-0.2.0.md`). The ship rule fails: heldout3 recall 20% vs 0% by the pinned scorer, 33% vs 20% by the judge; polished 14, 7 and 5 items. Released as 0.2.0. Six polished runs made on a copy where the gate2 correction had turned open task titles grey were discarded and rerun. Causes traced: 14 of 15 burnish runs skipped the optional refute pass; the inventory emits no `ai.*` kind and no `input.refused`; a dark-only app read `dark_theme=false`; two runs read the brief as forbidding the app's source. heldout3 has now shaped fixes, so it is no longer held out; the next attempt needs a new held-out case.
+- 2026-12-20: Written before any S28 to S32 work. The owner asked for 1.0 as planned, with no change to the ship rule. S28 to S32 added from the 0.2.0 causes. Two rules fixed now: polished is changed only by what the 0.2.0 baseline runs agree on (S30), and the gate and full runs use heldout4, never heldout3.
