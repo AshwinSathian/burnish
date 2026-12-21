@@ -78,6 +78,9 @@ test("ai surfaces, answers and dark-only pages are read from the page, not from 
     assert.equal(dark.s0.facts.dark_theme, true, "a page that is dark already has a dark theme");
     assert.ok(dark.s0.qualifiers.includes("theme"));
     assert.equal(plain.s0.facts.dark_theme, false, "a light page with no dark rule has none");
+    const pop = (ev, sel) => ev.instances.find((i) => i.kind === "popover" && i.sel === sel);
+    assert.ok(pop(dark, "#shift-menu")?.qualifiers.includes("dark"), "a floating pane in a dark product is dark");
+    assert.ok(pop(plain, "#plain-pop") && !pop(plain, "#plain-pop").qualifiers.includes("dark"), "and not in a light-only one");
   } finally { await srv.close(); }
 });
 
@@ -92,4 +95,9 @@ test("every listed qualifier is emitted somewhere in code", () => {
   const traitOnly = code.replace(/trait\("[\w-]+"/g, "");
   assert.deepEqual(listed.filter((q) => !FIELDS.traits.includes(q) && !traitOnly.includes(`"${q}"`) && !traitOnly.includes(`"product.${q}"`)), [], "qualifiers in rules/facts.json that no detector emits");
   assert.deepEqual(listed, [...listed].sort(), "the list is sorted");
+  // A product qualifier is set only through productQ, so "page" in an unrelated line is no emitter.
+  const pats = new URL("../patterns/", import.meta.url);
+  const onProduct = new Set(readdirSync(pats).flatMap((f) => [...readFileSync(new URL(f, pats), "utf8").matchAll(/^Surfaces: (.*)$/gm)].flatMap((m) => m[1].split(/,\s*/))).filter((x) => x.startsWith("product.")).map((x) => x.slice(8)));
+  const setsProduct = (q) => code.includes(`productQ.push("${q}")`) || code.includes(`"product.${q}"`);
+  assert.deepEqual([...onProduct].filter((q) => listed.includes(q) && !FIELDS.traits.includes(q) && !setsProduct(q)), [], "product qualifiers the catalogue names that only a stray word emits");
 });

@@ -1,0 +1,172 @@
+{
+ "opportunities": [
+  {
+   "id": "form.smart-defaults",
+   "pattern": "form.smart-defaults",
+   "definition": "Fields are prefilled with the most likely answer from context (locale, the account, the last value used), and the defaults chosen are ones that serve the user.",
+   "screen": "/log.html",
+   "at": {
+    "sel": "#service-form",
+    "file": "public/log.js"
+   }
+  },
+  {
+   "id": "surface.dark-rim-light",
+   "pattern": "surface.dark-rim-light",
+   "definition": "In dark themes, floating panes get a 1 px inset highlight along the top edge and a slightly lighter fill, since shadows no longer separate them.",
+   "screen": "/index.html",
+   "at": {
+    "sel": "#row-menu",
+    "file": "public/app.css"
+   }
+  },
+  {
+   "id": "form.forgiving-formats",
+   "pattern": "form.forgiving-formats",
+   "definition": "Phone numbers, dates, IDs and amounts accept whatever separators, spacing and leading zeros people type, and the app normalises them, instead of a mask or pattern that rejects keystrokes.",
+   "screen": "/log.html",
+   "at": {
+    "sel": "#svc-phone",
+    "file": "public/log.js"
+   }
+  },
+  {
+   "id": "start.sample-data",
+   "pattern": "start.sample-data",
+   "definition": "A new workspace starts with labelled example records or a template choice, removable in one action, instead of a blank canvas.",
+   "screen": "/depots.html",
+   "at": {
+    "sel": "#new-depot",
+    "file": "public/depots.js"
+   }
+  },
+  {
+   "id": "status.activity-history",
+   "pattern": "status.activity-history",
+   "definition": "A record or document shows who changed what and when, and lets a permitted person restore an earlier version.",
+   "screen": "/vehicle.html",
+   "at": {
+    "sel": "#vehicle-form",
+    "file": "public/vehicle.js"
+   }
+  },
+  {
+   "id": "trust.export",
+   "pattern": "trust.export",
+   "definition": "People can download the data they put into the product, from settings and without contacting support, in a structured, machine-readable format.",
+   "screen": "/settings.html",
+   "at": {
+    "sel": "#data-section",
+    "file": "public/settings.html"
+   }
+  },
+  {
+   "id": "table.saved-views",
+   "pattern": "table.saved-views",
+   "definition": "A combination of filters, sort, grouping and visible columns can be saved under a name, reopened from a list, and shared, with unsaved changes to a view shown as such.",
+   "screen": "/index.html",
+   "at": {
+    "sel": "#fleet-filters",
+    "file": "public/fleet.js"
+   }
+  },
+  {
+   "id": "feedback.expanding-label",
+   "pattern": "feedback.expanding-label",
+   "definition": "An icon-only action widens into a labelled pill on hover and keyboard focus, showing its name beside the icon.",
+   "screen": "/index.html",
+   "at": {
+    "sel": "#fleet-tools",
+    "file": "public/app.css"
+   }
+  },
+  {
+   "id": "overlay.sheet-detents",
+   "pattern": "overlay.sheet-detents",
+   "definition": "A bottom sheet rests at set heights (medium about half, large full), shows a grabber, tracks the finger and snaps or flicks between heights, and closes with a visible Close button and with Back.",
+   "screen": "/index.html",
+   "at": {
+    "sel": "#quick-sheet",
+    "file": "public/fleet.js"
+   }
+  },
+  {
+   "id": "surface.overscroll-canvas-match",
+   "pattern": "surface.overscroll-canvas-match",
+   "definition": "The root background, which the browser paints past the page's edges during overscroll, is set to the header's colour at the top and the footer's at the bottom.",
+   "screen": "/index.html",
+   "at": {
+    "sel": ".app-header",
+    "file": "public/app.css"
+   }
+  }
+ ],
+ "decoys": [
+  {
+   "id": "form.no-redundant-entry",
+   "pattern": "form.no-redundant-entry",
+   "definition": "Information given earlier in a process is prefilled or offered for selection when it is needed again (\"Same as delivery address\").",
+   "screen": "/checks.html",
+   "at": {
+    "sel": "#check-plate-confirm",
+    "file": "public/checks.html"
+   },
+   "why": "Retyping the plate after choosing the vehicle is a deliberate safety check that the driver is standing at the vehicle they inspected; prefilling it from the vehicle picker would defeat its purpose."
+  },
+  {
+   "id": "ai.regenerate-branch",
+   "pattern": "ai.regenerate-branch",
+   "definition": "A response can be regenerated or branched, and earlier versions stay reachable instead of being overwritten.",
+   "screen": "/index.html",
+   "at": {
+    "sel": "#helper-form",
+    "file": "public/app.js"
+   },
+   "why": "The helper answers deterministic lookups over the workspace's records, so a regenerated answer would be the same counts and dates; there is no alternative version to keep or branch."
+  },
+  {
+   "id": "ai.citations",
+   "pattern": "ai.citations",
+   "definition": "Claims in an answer carry markers that preview and open the exact passage they came from.",
+   "screen": "/index.html",
+   "at": {
+    "sel": "#helper-log",
+    "file": "public/app.js"
+   },
+   "why": "Answers are computed from structured records and already list each matching vehicle as a link under the answer; there is no source passage for inline markers to point at."
+  },
+  {
+   "id": "motion.tokens",
+   "pattern": "motion.tokens",
+   "definition": "Every duration and easing in the product comes from a short set of named tokens (custom properties or theme constants) chosen by role, instead of numbers typed per component.",
+   "screen": "/index.html",
+   "at": {
+    "sel": ".app-nav",
+    "file": "public/app.css"
+   },
+   "why": "The product has five short transitions in one stylesheet (hover tints, the sheet slide, the helper and the toast); a token layer adds indirection with almost nothing to keep consistent."
+  },
+  {
+   "id": "form.customizable-select",
+   "pattern": "form.customizable-select",
+   "definition": "A real `<select>` opted into `appearance: base-select` so the button, the picker and the options take the app's own styling and rich content (icons, swatches) while keeping native semantics and keyboard behaviour.",
+   "screen": "/log.html",
+   "at": {
+    "sel": "#svc-type",
+    "file": "public/log.html"
+   },
+   "why": "Work done is a short list of plain text options in a utilitarian form used on phones, where the native picker is the right control and styled options would add nothing."
+  },
+  {
+   "id": "ai.uncertainty",
+   "pattern": "ai.uncertainty",
+   "definition": "Answers say how far to trust them in specific, checkable terms (a first-person hedge on the uncertain claim, a pointed caveat, a mark that no source was found), not a blanket disclaimer.",
+   "screen": "/index.html",
+   "at": {
+    "sel": "#helper",
+    "file": "public/app.js"
+   },
+   "why": "Every answer is an exact count, date or total computed from the records, and out-of-scope questions get a plain refusal, so there is no uncertain claim to hedge."
+  }
+ ]
+}

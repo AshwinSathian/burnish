@@ -1,0 +1,78 @@
+[
+ {
+  "where": "/depots.html button:nth-of-type(1) > span:nth-of-type(2)",
+  "change": "Dates, numbers and money formatted for the reader's locale: Fleetbook's Settings let a workspace choose Ireland, EUR and kilometres, but app.js hard-codes en-GB, vehicle.js appends ' mi' to every odometer reading, the fleet mileage column has no unit, and the Ask answer for spend hard-codes '£'; an Irish depot sees miles and pounds whatever it picked."
+ },
+ {
+  "where": "/checks.html body · public/checks.js:21 public/checks.js:21",
+  "change": "Skeletons that match the content, handed off in place: On Fleetbook's walkaround check page (and Log a service) the Vehicle select sits enabled but empty for about 1.5 s, so a driver who taps it in the yard sees only 'Choose a vehicle' and nothing to pick, and if the call fails nothing ever says why."
+ },
+ {
+  "where": "/settings.html #invite-form · public/settings.html:40 public/settings.html:40",
+  "change": "Pending state on click: Fleetbook's Send invite button has no pending state at all during its 0.5-0.9 s POST; a second click sends the same email again and comes back as 'That person is already in this workspace', which reads as a failure of the first invite."
+ },
+ {
+  "where": "/index.html #quick-sheet · public/index.html:60 public/index.html:60",
+  "change": "Bottom sheet with detents, grabber and real exits: On a phone, tapping a Fleetbook fleet row opens the vehicle quick-look sheet at 62vh with no visible Close button; it closes only by tapping the backdrop strip or Escape, and Android Back leaves the page. A Close button and Back closing the sheet give the depot lead an obvious way out."
+ },
+ {
+  "where": "/index.html #fleet-table · public/index.html:29 public/index.html:29",
+  "change": "Only the list region updates on filter: Pressing Refresh on Fleetbook's fleet table replaces all 26 rows with 'Loading vehicles…' for 1-1.8 s, so the depot lead loses their place and the filtered view; keeping the rows dimmed with aria-busy until the new list arrives keeps them visible."
+ },
+ {
+  "where": "/checks.html #check-form · public/checks.html:13 public/checks.html:13",
+  "change": "Defaults chosen for the user: A Fleetbook driver retypes their own name into the walkaround check every morning, while all six checks (tyres, lights, mirrors, fluids, brakes, load security) arrive already ticked OK, so a check can be submitted without one item being looked at. The roadworthiness record should hold the driver's answer, and the name is the value worth carrying over."
+ },
+ {
+  "where": "/log.html #service-form · public/log.html:13 public/log.html:13",
+  "change": "Defaults chosen for the user: Fleetbook's Log a service starts with an empty Date of service and a required Currency set to 'Choose…' with EUR first, though the Harbour Logistics workspace is set to GBP and most services are logged the day they happen; defaulting the date to today and the currency to the workspace currency removes two required choices from every entry."
+ },
+ {
+  "where": "/checks.html #check-form · public/checks.html:13 public/checks.html:13",
+  "change": "Validate on leave, clear on fix: On Fleetbook's walkaround check the driver learns the typed registration does not match the chosen vehicle only after Submit, from a server error at the bottom of the form; checks.js already has every vehicle's registration from /api/vehicles, so the plate field can be compared on leaving it (ignoring case and spaces, as the server does) and the mismatch shown beside the field."
+ },
+ {
+  "where": "/log.html #svc-cost · public/log.html:29 public/log.html:29",
+  "change": "Accept any reasonable format: Fleetbook's Cost field drops any keystroke that is not a digit or dot, so typing '£1,240.00' from a garage invoice silently becomes '1240.00' only if typed carefully, while a pasted '£1,240.00' passes the keystroke filter and then fails the pattern with 'Cost: check the format.'; the phone field likewise strips the spaces of '0117 496 0381'. Accepting the text and normalising currency symbols, commas and spaces on blur fits how invoices are copied in."
+ },
+ {
+  "where": "/log.html body",
+  "change": "Recoverable error message: On Fleetbook's Log a service and Walkaround check pages a failed /api/vehicles leaves the Vehicle select empty and the recent list on 'Loading…' forever with no message, so a driver in the yard cannot tell whether to wait or retry; the fleet page already shows the cause and Try again in place, and these pages should do the same in the select's region."
+ },
+ {
+  "where": "/index.html #toast · public/app.js:61 public/app.js:61",
+  "change": "A routing rule for feedback channels: Fleetbook sends four failures to its 3.2 s toast: a failed status change from the fleet row menu, a failed vehicle save, 'Vehicle not found', and a failed workspace save. A depot lead who looks away misses that the van was not marked off road. Moving each to the place that failed (the row, the form's footer beside 'Last saved', the page heading, the Settings form) and keeping the toast for confirmations fixes it without a notification system."
+ },
+ {
+  "where": "/vehicle.html?id=15 #vehicle-form · public/vehicle.html:17 public/vehicle.html:17",
+  "change": "Conflicting edits are caught and shown: Fleetbook's vehicle record is edited by the fleet manager, depot leads and mechanics, but vehicle.js sends every field from the form on save, so a mechanic correcting mileage silently restores the old status or notes a depot lead changed minutes earlier. Sending only the fields this person changed, and checking updatedAt so a clash on the same field is shown with who saved it, stops the silent overwrite."
+ },
+ {
+  "where": "/index.html #fleet-table · public/index.html:29 public/index.html:29",
+  "change": "The URL holds the view state: Fleetbook's fleet filters (search, depot, status, type) and sort live only in page state, so a depot lead who filters to 'Cardiff Docks, Service due' loses it on reload or when returning through the '← Fleet' link, and cannot bookmark or send that view; writing them to the query with replaceState keeps the view and leaves Back usable."
+ },
+ {
+  "where": "/index.html #fleet-table · public/index.html:29 public/index.html:29",
+  "change": "Frozen header row and identifier column: Fleetbook's fleet table runs 26 rows past the first screen on a laptop (u1 is about 1700 px tall), and below the fold the Mileage, Next MOT and Next service columns hold bare dates and numbers with no header in view; pinning the header row keeps each date tied to its column."
+ },
+ {
+  "where": "/log.html #service-form · public/log.html:13 public/log.html:13",
+  "change": "Keep drafts, warn before losing them: Logging a service on Fleetbook means copying a garage invoice into nine fields; the Cancel link, the header nav and the Ask panel's vehicle links all leave the page and drop what was typed without a word. A beforeunload guard only while the form is dirty keeps the fleet manager from losing a half-entered invoice."
+ },
+ {
+  "where": "/index.html body · public/depots.js:40 public/depots.js:40",
+  "change": "Show cached data, refresh in the background, say so: Every return to Fleetbook's fleet page (after each vehicle record, after each logged service) blanks the table to 'Loading vehicles…' for 1-1.8 s; rendering the last list kept for this tab at once and refreshing it in place, with the count line reading 'Updating…' until the fresh list lands, keeps the 26 rows in view."
+ },
+ {
+  "where": "product",
+  "change": "Degrade by region, not by page: Fleetbook's vehicle page loads the depot list and the vehicle in one Promise.all, so if only /api/depots fails the heading reads 'Vehicle not found' and the record never fills, which tells a depot lead the van is gone; loading them separately lets the record and service history render with only the Depot select showing a retry."
+ },
+ {
+  "where": "/index.html #helper-form · public/app.js:59 public/app.js:59",
+  "change": "Prompt suggestions and follow-ups: Fleetbook's Ask panel only answers six kinds of question (MOTs due, off road, services due, spend, vehicle counts, walkaround defects) and falls back to a help line for anything else; four chips written as those questions ('Which MOTs are due soon?', 'Which vehicles are off road?', 'What have we spent this year?', 'Any defects on recent checks?') show a depot lead what works instead of the prose list."
+ },
+ {
+  "where": "product",
+  "change": "Export your data: Fleetbook's 'Your data' section tells Harbour Logistics to email support and wait two working days for a copy of its own vehicle, service and walkaround records, which include drivers' names; a Settings action that downloads them as CSV lets the account owner take the records without asking."
+ }
+]

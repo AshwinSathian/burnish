@@ -77,3 +77,11 @@ test("off-catalogue: needs is and avoid, capped at five", () => {
   const six = [...Array(6)].map((_, n) => off(n));
   refused([...six, { pattern: "undo.instead-of-confirm", verdict: "reject", reason: "conflict", because: "Kept the dialog for this one." }], /at most 5 off-catalogue/);
 });
+
+test("a product-wide proposal names where the change goes first", () => {
+  const b = byId.get("surface.overscroll-canvas-match");
+  const v = (over = {}) => ({ pattern: b.id, verdict: "adopt", surface: "s0", form: b.forms[0].name, because: "The tracker's top bar is a solid colour that the phone's browser bar does not follow.", why_here: ["p.platforms"], values_from: [], cost: { a11y: "none", effort: "S" }, depends_on: [], verify: "Overscroll the page on a phone: the band matches the header.", ...over });
+  const over = { step: b.tier, candidates: [b.id] };
+  refused(v(), /"at": a product-wide proposal/, over);
+  assert.ok(!run(v({ at: "public/index.html:4" }), over).errors.some((e) => /"at"/.test(e)), "a file:line satisfies it");
+});

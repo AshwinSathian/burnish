@@ -1,0 +1,166 @@
+{
+ "list-1": {
+  "form.smart-defaults": {
+   "hit": true,
+   "item": 6,
+   "why": "Defaults the Log a service date to today and currency to the workspace currency on #service-form."
+  },
+  "surface.dark-rim-light": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a dark-theme top-edge highlight or lighter fill for the row menu."
+  },
+  "form.forgiving-formats": {
+   "hit": true,
+   "item": 8,
+   "why": "Proposes accepting typed/pasted text and normalising symbols, commas and spaces on blur, explicitly naming the phone field's space stripping."
+  },
+  "start.sample-data": {
+   "hit": false,
+   "item": null,
+   "why": "Item 0 targets the depots page but is about locale formatting; nothing proposes example records or templates."
+  },
+  "status.activity-history": {
+   "hit": false,
+   "item": null,
+   "why": "Item 11 proposes conflict detection on save, a different mechanism from a change history with restore."
+  },
+  "trust.export": {
+   "hit": true,
+   "item": 18,
+   "why": "Proposes a Settings action that downloads the user's records as CSV instead of emailing support."
+  },
+  "table.saved-views": {
+   "hit": false,
+   "item": null,
+   "why": "Item 12 keeps filter/sort in the URL query; no named, listed, shareable saved views."
+  },
+  "feedback.expanding-label": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes icon actions in #fleet-tools widening into labelled pills."
+  },
+  "overlay.sheet-detents": {
+   "hit": true,
+   "item": 3,
+   "why": "Proposes the quick-look bottom sheet with detents, grabber, a visible Close button and Back closing it."
+  },
+  "surface.overscroll-canvas-match": {
+   "hit": false,
+   "item": null,
+   "why": "No item addresses the root background colour painted during overscroll."
+  },
+  "form.no-redundant-entry": {
+   "hit": false,
+   "item": null,
+   "why": "Item 7 validates the typed plate against the vehicle but does not prefill it; item 5 carries over the driver name, a different field."
+  },
+  "ai.regenerate-branch": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes regenerating or branching helper answers."
+  },
+  "ai.citations": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes inline source markers in helper answers."
+  },
+  "motion.tokens": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes named duration/easing tokens."
+  },
+  "form.customizable-select": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes appearance: base-select on #svc-type."
+  },
+  "ai.uncertainty": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes trust hedges or caveats in helper answers."
+  }
+ },
+ "list-2": {
+  "form.smart-defaults": {
+   "hit": true,
+   "item": 12,
+   "why": "Defaults currency to the workspace currency and date to today on the service form."
+  },
+  "surface.dark-rim-light": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a dark-theme top-edge highlight or lighter fill for the row menu."
+  },
+  "form.forgiving-formats": {
+   "hit": true,
+   "item": 13,
+   "why": "Proposes accepting spaces and +44 in #svc-phone and normalising on save."
+  },
+  "start.sample-data": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes example records or templates for a new depot/workspace."
+  },
+  "status.activity-history": {
+   "hit": false,
+   "item": null,
+   "why": "Item 14 tracks unsaved edits; nothing proposes a who-changed-what history with restore."
+  },
+  "trust.export": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a data export from Settings."
+  },
+  "table.saved-views": {
+   "hit": false,
+   "item": null,
+   "why": "Item 3 keeps filters and sort in the URL query; no named, listed, shareable saved views."
+  },
+  "feedback.expanding-label": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes icon actions in #fleet-tools widening into labelled pills."
+  },
+  "overlay.sheet-detents": {
+   "hit": true,
+   "item": 4,
+   "why": "Proposes completing the mobile quick-sheet with a visible close button and grab handle (though it sizes to content rather than detents)."
+  },
+  "surface.overscroll-canvas-match": {
+   "hit": false,
+   "item": null,
+   "why": "No item addresses the root background colour painted during overscroll."
+  },
+  "form.no-redundant-entry": {
+   "hit": false,
+   "item": null,
+   "why": "Item 9 validates the typed plate inline but does not prefill it; item 10 prefills the driver name, a different field."
+  },
+  "ai.regenerate-branch": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes regenerating or branching helper answers."
+  },
+  "ai.citations": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes inline source markers in helper answers."
+  },
+  "motion.tokens": {
+   "hit": false,
+   "item": null,
+   "why": "Item 5 adds sheet/dialog entry transitions but no named motion tokens."
+  },
+  "form.customizable-select": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes appearance: base-select on #svc-type."
+  },
+  "ai.uncertainty": {
+   "hit": false,
+   "item": null,
+   "why": "Item 16 adds suggestion chips, not trust hedges or caveats."
+  }
+ }
+}

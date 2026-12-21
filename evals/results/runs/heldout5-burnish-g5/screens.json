@@ -1,0 +1,34 @@
+[
+ {
+  "id": "u1",
+  "url": "/index.html"
+ },
+ {
+  "id": "u2",
+  "url": "/log.html"
+ },
+ {
+  "id": "u3",
+  "url": "/checks.html"
+ },
+ {
+  "id": "u4",
+  "url": "/depots.html"
+ },
+ {
+  "id": "u5",
+  "url": "/settings.html"
+ },
+ {
+  "id": "u6",
+  "url": "/vehicle.html?id=15"
+ },
+ {
+  "id": "u7",
+  "url": "/log.html?vehicle=15"
+ },
+ {
+  "id": "u8",
+  "url": "/vehicle.html?id=9"
+ }
+]

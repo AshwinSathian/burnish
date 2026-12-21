@@ -52,7 +52,7 @@ export function scriptedAnswer(dir, { coreVerb = "s1" } = {}) {
     const inst = [ev.s0, ...ev.instances].find((i) => b.surfaces.some((s) => { const [base, q] = s.split("."); return base === i.kind && (!q || (i.qualifiers || []).includes(q)); }));
     if (!adopted && st.step === "foundation" && !["type.hierarchy-roles", "layout.optical-alignment", "surface.layered-shadows"].includes(id) && pf && still && inst && !b.unverified) {
       adopted = true;
-      verdicts.push({ pattern: id, verdict: "adopt", surface: inst.id, form: still.name, because: `The tracker's ${inst.kind} surface would gain this, and the profile says the product is used ${st.profile.frequency}.`, why_here: [pf], cost: { effort: "S", risk: "none" }, depends_on: [], verify: "Open the screen and check the change is there." });
+      verdicts.push({ pattern: id, verdict: "adopt", surface: inst.id, ...(inst.id === "s0" ? { at: "public/index.html:1" } : {}), form: still.name, because: `The tracker's ${inst.kind} surface would gain this, and the profile says the product is used ${st.profile.frequency}.`, why_here: [pf], cost: { effort: "S", risk: "none" }, depends_on: [], verify: "Open the screen and check the change is there." });
       continue;
     }
     verdicts.push({ pattern: id, verdict: "reject", surface: inst?.id, reason: b.tier === "signature" ? "register" : "cost-exceeds-gain", because: "Scripted test: the tracker does not need this now." });

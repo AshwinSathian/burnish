@@ -58,7 +58,7 @@ Verified: 2026-12-20
 
 ### i18n.locale-format · Dates, numbers and money formatted for the reader's locale
 Tier: foundation · Grade: V · P2
-Surfaces: number, product.date
+Surfaces: number, input.date
 Platforms: web, ios, android, desktop
 Is: Dates, times, numbers, currency, units, lists and relative times are formatted by the platform's locale APIs (`Intl.*` on the web) from one app-wide locale, never by string concatenation or a hard-coded pattern.
 Fit: Any product read by people in more than one locale, including English-only products used outside the US, where "03/04" means two different days. Vercel: "Format dates, times, numbers, delimiters, & currencies for the user's locale", and "display currency with either 0 or 2 decimal places, never mix both". MDN shows the stakes: the same number is "123.456,789" in de-DE and "1,23,456.789" in en-IN.

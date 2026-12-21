@@ -21,7 +21,7 @@ Verified: 2026-12-20
 
 ### surface.dark-rim-light · Rim light on dark floating panes
 Tier: foundation · Grade: S · P2
-Surfaces: surface.elevated-dark
+Surfaces: popover.dark, dialog.dark, menu.dark, sheet.dark, surface.dark
 Platforms: web, desktop
 Is: In dark themes, floating panes get a 1 px inset highlight along the top edge and a slightly lighter fill, since shadows no longer separate them.
 Fit: Menus, popovers, dialogs and command palettes over a dark page, where the pane's edge disappears into the background (owner's list, O29). Apple's dark mode uses the same idea with fills: "base" colours recede and "elevated" colours are brighter, "making foreground interfaces appear to advance".
@@ -132,7 +132,7 @@ Verified: 2026-12-20
 
 ### surface.overscroll-canvas-match · Overscroll area matches the edges
 Tier: foundation · Grade: S · P2
-Surfaces: product.page
+Surfaces: product
 Platforms: web
 Is: The root background, which the browser paints past the page's edges during overscroll, is set to the header's colour at the top and the footer's at the bottom.
 Fit: Pages with a coloured header or footer viewed with touch or a trackpad, where the bounce shows a white or body-coloured band (owner's list, O25). The CSS spec explains why: the root element's background "becomes the canvas background" and covers the entire canvas, and the body's background is used only when the root's is transparent.

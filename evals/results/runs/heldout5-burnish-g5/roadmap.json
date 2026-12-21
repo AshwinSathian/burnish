@@ -1,0 +1,1898 @@
+{
+ "generated": "2026-12-21T03:49:31.055Z",
+ "profile": {
+  "purpose": "Fleetbook: a maintenance log for Harbour Logistics' small fleet of 26 vans, trucks and cars across 3 depots. Tracks each vehicle's status, MOT and service due dates, logs completed services with cost, and records drivers' daily walkaround checks; an Ask panel answers questions from the workspace's records.",
+  "audience": "Fleet manager and depot leads (desk, daily, scanning the fleet table and logging services) plus mechanics and drivers (drivers submit a walkaround check on a phone in the yard before the first journey of the day).",
+  "frequency": "daily",
+  "register": "utilitarian",
+  "platforms": [
+   "web"
+  ],
+  "input": [
+   "pointer",
+   "touch"
+  ],
+  "traits": [
+   "mutations",
+   "multi-user",
+   "ai",
+   "multi-locale",
+   "records"
+  ],
+  "core_verbs": [
+   {
+    "verb": "log a completed service against a vehicle",
+    "surface": "s60"
+   },
+   {
+    "verb": "submit the daily walkaround check",
+    "surface": "s97"
+   }
+  ],
+  "motion_character": null,
+  "declined": []
+ },
+ "house_rules": [
+  {
+   "topic": "motion",
+   "rule": "Fleetbook moves nothing: colour and opacity changes only, under 150 ms, and no open, close or travel animation on menus, dialogs, sheets or page changes. The one allowed micro form is dimming a list region while it reloads.",
+   "from": [
+    "p9",
+    "r56",
+    "r60",
+    "r49",
+    "r50"
+   ]
+  },
+  {
+   "topic": "feedback and messages",
+   "rule": "Errors stay where the failure happened (the row, the field, the form footer, the region) until resolved; the toast only confirms successes the person cannot already see. Every write button shows its pending label from the click.",
+   "from": [
+    "p24",
+    "p19",
+    "p22",
+    "p6",
+    "r57"
+   ]
+  },
+  {
+   "topic": "forms",
+   "rule": "Defaults come from the workspace and the person's own last entry, never from a guess about the answer: safety checks start unanswered. Accept what people copy from invoices and normalise it on blur; check what can be checked locally before submit, and keep what was typed when leaving or failing.",
+   "from": [
+    "p15",
+    "p14",
+    "p13",
+    "p11",
+    "p12",
+    "r55"
+   ]
+  },
+  {
+   "topic": "lists and data",
+   "rule": "The fleet table stays a single, fully loaded, sortable table of every vehicle: no paging, virtualising, density or column options at this size. Keep its header in view, keep rows on screen while refreshing, and show numbers and units in the workspace's own locale.",
+   "from": [
+    "p18",
+    "p9",
+    "p21",
+    "p5",
+    "r42"
+   ]
+  },
+  {
+   "topic": "navigation and state",
+   "rule": "Anything that changes which vehicles are shown lives in the URL; links back to the fleet return to that URL. Saves send only the fields the person changed, so two people on one vehicle do not overwrite each other.",
+   "from": [
+    "p16",
+    "p20",
+    "r54"
+   ]
+  },
+  {
+   "topic": "loading",
+   "rule": "Every load names itself in its region ('Loading vehicles…') and ends in content or an in-place error with Try again; a returning page shows its last data while it refreshes.",
+   "from": [
+    "p10",
+    "p19",
+    "p21",
+    "r57"
+   ]
+  },
+  {
+   "topic": "keyboard",
+   "rule": "Every overlay has a visible Close and closes on Escape and Back; keyboard and pointer paths stay instant, with no shortcut layer added for a five-page tool.",
+   "from": [
+    "p8",
+    "r55"
+   ]
+  },
+  {
+   "topic": "emphasis",
+   "rule": "Fleetbook spends no emphasis budget: status badges carry the only colour on the table, one primary button per page, and no signature flourish anywhere.",
+   "from": [
+    "r40",
+    "r37",
+    "r51"
+   ]
+  }
+ ],
+ "summary": "Fleetbook (Harbour Logistics' fleet maintenance log) is a sound utilitarian tool; the upgrades worth making are in its two core tasks and its failure paths, not its look. First, the daily walkaround check: stop pre-ticking all six items OK, remember the driver's name, and catch a wrong registration before submit. Second, Log a service: default date and currency, accept invoice-style amounts, and guard a half-typed form. Third, failures: errors now vanish in a 3.2 s toast or never show (empty vehicle selects, 'Vehicle not found' when only depots failed); move them in place with retry, and stop vehicle saves overwriting other people's fields. Then fleet-table state in the URL, a sticky header, and no blank reload on return. Motion, type and surface patterns were rejected for this register.",
+ "rows": [
+  {
+   "pattern": "i18n.locale-format",
+   "verdict": "adapt",
+   "surface": "s135",
+   "form": "intl-formatters",
+   "adapted": "Take the locale, currency and distance unit from Fleetbook's own workspace settings (country GB/IE, currency GBP/EUR, distance mi/km) instead of the browser, and route every figure through one set of formatters built from them.",
+   "because": "Fleetbook's Settings let a workspace choose Ireland, EUR and kilometres, but app.js hard-codes en-GB, vehicle.js appends ' mi' to every odometer reading, the fleet mileage column has no unit, and the Ask answer for spend hard-codes '£'; an Irish depot sees miles and pounds whatever it picked.",
+   "why_here": [
+    "p.traits",
+    "p.audience",
+    "s135.tabular"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "3.1.1: html lang follows the workspace locale (en-GB or en-IE)",
+    "effort": "M",
+    "risk": "stored mileage is in one unit; converting for display needs the unit recorded with each reading"
+   },
+   "depends_on": [],
+   "verify": "Set Settings to Ireland, EUR, Kilometres; the vehicle page service list, fleet mileage column and an Ask spend answer show km and EUR.",
+   "tier": "foundation",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p5",
+   "step": "foundation",
+   "redteam": {
+    "proposal": "p5",
+    "any_product": "Names the Ireland/EUR/km settings and hard-coded ' mi' and '£' in Fleetbook.",
+    "subtraction": "Removing the unused distance/country settings is the alternative, but Ireland is offered, so formatting must honour it.",
+    "cost": "3.1.1 lang; upkeep: one formatter module.",
+    "conflict": "Overlaps p13 on currency parsing; both read the workspace currency.",
+    "native": "Intl does the formatting; the gap is using the workspace's choice.",
+    "kit_trend": "Not a trend.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "Settings stores country IE, currency EUR and distance km (server.mjs workspace, settings.html:26-28) but nothing reads them: app.js fmtDate/fmtMoney hard-code en-GB, vehicle.js:32 appends a literal ' mi', fleet.js:42 uses toLocaleString('en-GB') and the Ask spend answer hard-codes '£' (server.mjs:92)."
+   },
+   "kind": "number",
+   "ids": [
+    "p5"
+   ],
+   "locations": [
+    {
+     "surface": "s135",
+     "where": "u4 button:nth-of-type(1) > span:nth-of-type(2)",
+     "file": null
+    }
+   ],
+   "build": "Grep for `toFixed(`, `toLocaleString()` with no locale, `'en-US'` literals, manual `${m}/${d}/${y}` and `moment().format('MM/DD`; replace with formatters keyed on one locale value (the user's setting, else `navigator.languages[0]`). Currency comes from the record, not the locale (a euro price stays in euros for a US reader). Use `style: \"unit\"` for units and `signDisplay: \"exceptZero\"` for deltas. Combine with `font-variant-numeric: tabular-nums` in tables.",
+   "support": null
+  },
+  {
+   "pattern": "load.skeleton-layout-true",
+   "verdict": "adapt",
+   "surface": "s113",
+   "form": "static-matched",
+   "adapted": "No skeleton blocks: the vehicle select itself is disabled with a 'Loading vehicles…' option until /api/vehicles returns, then enabled with the list in place; on failure the option says the list could not load with a retry.",
+   "because": "On Fleetbook's walkaround check page (and Log a service) the Vehicle select sits enabled but empty for about 1.5 s, so a driver who taps it in the yard sees only 'Choose a vehicle' and nothing to pick, and if the call fails nothing ever says why.",
+   "why_here": [
+    "s113.load_ms",
+    "s113.skeleton",
+    "p.core_verbs"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "4.1.2: disabled state and option text are announced; no motion",
+    "effort": "S",
+    "risk": "none"
+   },
+   "depends_on": [],
+   "verify": "Throttle to slow 3G and open checks.html on a phone: the Vehicle select reads 'Loading vehicles…' and is disabled until the list arrives; block /api/vehicles and an error with retry appears.",
+   "tier": "feel",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p10",
+   "step": "feel",
+   "redteam": {
+    "proposal": "p10",
+    "any_product": "Names Fleetbook's empty Vehicle select during its 1.5 s load on the check page.",
+    "subtraction": "None.",
+    "cost": "Disabled state announced.",
+    "conflict": "Narrowed to the loading state only: the failure message is p19's.",
+    "native": "Native select has no loading state.",
+    "kit_trend": "Not a trend.",
+    "outcome": "narrow",
+    "surface": [
+     "s113"
+    ],
+    "verify": "Throttle to slow 3G and open checks.html on a phone: the Vehicle select is disabled and reads 'Loading vehicles…' until the list arrives, then is enabled."
+   },
+   "surfaces": [
+    "s113"
+   ],
+   "refute": {
+    "verdict": "stands",
+    "because": "checks.js:21 fills the Vehicle select only after /api/vehicles returns (1-1.8 s) and has no catch, so the select reads 'Choose a vehicle' with no options and gives no sign it is still loading; the adapted disabled 'Loading vehicles…' option fills the same box and avoids the skeleton caveats."
+   },
+   "kind": "async",
+   "ids": [
+    "p10"
+   ],
+   "locations": [
+    {
+     "surface": "s113",
+     "where": "u3 body · public/checks.js:21",
+     "file": "public/checks.js:21"
+    }
+   ],
+   "build": "Build the skeleton from the real component with data stubbed (same grid, same line heights, text lines at realistic widths, image boxes with the real `aspect-ratio`), not a generic `<Skeleton/>`. Hide it from assistive tech (`aria-hidden`) and set `aria-busy=\"true\"` on the container. Show only after a short delay and keep it at least a minimum time (Vercel: show-delay 150 to 300 ms, minimum 300 to 500 ms) so it never flashes. Handoff crossfade 100 ms (NN/g simple feedback) to 200 ms (Rauno's interaction ceiling). Pulse or shimmer inside `prefers-reduced-motion: no-preference`. Use the app's own surface and radius tokens.",
+   "support": null
+  },
+  {
+   "pattern": "feedback.instant-pending",
+   "verdict": "adopt",
+   "surface": "s191",
+   "form": "label-swap",
+   "because": "Fleetbook's Send invite button has no pending state at all during its 0.5-0.9 s POST; a second click sends the same email again and comes back as 'That person is already in this workspace', which reads as a failure of the first invite.",
+   "why_here": [
+    "s191.pending_state",
+    "p.frequency"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "4.1.2: aria-busy on the button while sending; status text announced through the existing toast region",
+    "effort": "S",
+    "risk": "none"
+   },
+   "depends_on": [],
+   "verify": "Throttle the network, click Send invite twice quickly: one POST is sent and the button reads 'Sending…' until it returns.",
+   "tier": "feel",
+   "grade": "C",
+   "motion": "none",
+   "asserted": false,
+   "id": "p6",
+   "step": "feel",
+   "redteam": {
+    "proposal": "p6",
+    "any_product": "Names Fleetbook's Send invite and its 409 on a double click.",
+    "subtraction": "None; the button needs a pending state.",
+    "cost": "4.1.2 aria-busy.",
+    "conflict": "None.",
+    "native": "Native disabled covers part of it.",
+    "kit_trend": "Not a trend.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "The invite submit handler (settings.js:31-40) never disables or relabels the button while POST /api/members takes 500-900 ms, so a double click sends two requests, the second of which comes back 409."
+   },
+   "kind": "async",
+   "ids": [
+    "p6"
+   ],
+   "locations": [
+    {
+     "surface": "s191",
+     "where": "u5 #invite-form · public/settings.html:40",
+     "file": "public/settings.html:40"
+    }
+   ],
+   "build": "Set the pending flag synchronously before awaiting the request. Lock width with a `min-inline-size` measured at rest. Spinner show-delay 150 to 300 ms and minimum visible 300 to 500 ms (Vercel, both ranges). Re-enable on settle; on failure restore the control and show the error by its cause (status.recoverable-error). Use the app's own disabled and busy tokens.",
+   "support": null
+  },
+  {
+   "pattern": "overlay.sheet-detents",
+   "verdict": "adopt",
+   "surface": "s39",
+   "form": "fixed-sheet",
+   "because": "On a phone, tapping a Fleetbook fleet row opens the vehicle quick-look sheet at 62vh with no visible Close button; it closes only by tapping the backdrop strip or Escape, and Android Back leaves the page. A Close button and Back closing the sheet give the depot lead an obvious way out.",
+   "why_here": [
+    "p.platforms",
+    "p.input"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "2.1.1 and 4.1.2: a labelled Close button as first focusable element; focus returns to the row",
+    "effort": "S",
+    "risk": "Back handling through history state must not double-navigate"
+   },
+   "depends_on": [],
+   "verify": "At 390 px width tap a fleet row: the sheet shows a Close button that closes it, and the device Back closes the sheet instead of leaving the fleet page.",
+   "tier": "feel",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p8",
+   "step": "feel",
+   "redteam": {
+    "proposal": "p8",
+    "any_product": "Names Fleetbook's 62vh quick-look sheet with no Close button.",
+    "subtraction": "None; a missing exit.",
+    "cost": "2.1.1, focus return.",
+    "conflict": "Covers overlay.back-closes on the same sheet.",
+    "native": "Modal dialog Escape exists, but phones have no Escape.",
+    "kit_trend": "Not a trend.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "#quick-sheet is a fixed 62vh dialog opened only at <=760 px for a short glance at one vehicle over the fleet list, which matches the Fit; it has no Close button, grabber or drag (index.html:60-67, fleet.js:64 closes only on a backdrop click)."
+   },
+   "kind": "sheet",
+   "ids": [
+    "p8"
+   ],
+   "locations": [
+    {
+     "surface": "s39",
+     "where": "u1 #quick-sheet · public/index.html:60",
+     "file": "public/index.html:60"
+    }
+   ],
+   "build": "Native sheet first. On the web: set `translateY` directly on the element during drag, not through a CSS variable (Emil); on release `transform 0.5s cubic-bezier(0.32, 0.72, 0, 1)` (Vaul, taken from Ionic) or the app's large-surface token; snap points in px where inputs must stay visible (Emil); close past about one third of the height (owner O27) or on velocity above about 0.5 px/ms (owner O27); start a drag only when the inner content's `scrollTop` is 0, with a 100 ms lock after reaching the top (Emil); ignore extra touches; handle touch and pen only (owner); `overscroll-behavior: contain` on the content (Vercel); keep the sheet above the keyboard from `visualViewport` resize.",
+   "support": null
+  },
+  {
+   "pattern": "list.partial-update",
+   "verdict": "adopt",
+   "surface": "s35",
+   "form": "dim-in-place",
+   "because": "Pressing Refresh on Fleetbook's fleet table replaces all 26 rows with 'Loading vehicles…' for 1-1.8 s, so the depot lead loses their place and the filtered view; keeping the rows dimmed with aria-busy until the new list arrives keeps them visible.",
+   "why_here": [
+    "s35.state_in_url",
+    "s35.rows"
+   ],
+   "values_from": [
+    "--muted"
+   ],
+   "cost": {
+    "a11y": "4.1.3: aria-busy on the table region and the existing count line updated once on arrival",
+    "effort": "S",
+    "risk": "stale rows must not be clickable while pending (pointer-events: none)"
+   },
+   "depends_on": [],
+   "verify": "Filter to Cardiff Docks, press Refresh: the filtered rows stay visible at reduced opacity until the reload completes, then update in place.",
+   "tier": "feel",
+   "grade": "S",
+   "motion": "micro",
+   "asserted": false,
+   "id": "p9",
+   "step": "feel",
+   "redteam": {
+    "proposal": "p9",
+    "any_product": "Names Fleetbook's Refresh blanking 26 rows.",
+    "subtraction": "Removing the Refresh button is possible, but p21 needs the same pending state for returns.",
+    "cost": "4.1.3 aria-busy; micro opacity only, instant under reduced motion.",
+    "conflict": "Shares the table-pending state with p21.",
+    "native": "No.",
+    "kit_trend": "One micro form on a frequent surface, allowed by the gate.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "Refresh calls load(), which replaces the whole tbody with a 'Loading vehicles…' row for the 1-1.8 s /api/vehicles round trip (fleet.js:16), so the filtered rows vanish instead of dimming in place."
+   },
+   "kind": "table",
+   "ids": [
+    "p9"
+   ],
+   "locations": [
+    {
+     "surface": "s35",
+     "where": "u1 #fleet-table · public/index.html:29",
+     "file": "public/index.html:29"
+    }
+   ],
+   "build": "Wrap the results in a region with `aria-busy=\"true\"` during the request and `false` after; start the dim only after 100 to 300 ms (ours, to avoid flicker on fast responses) and drop requests superseded by a newer filter (AbortController). Keep the filter state in the URL so Back restores it (nav.url-as-state). Announce \"24 results\" once in a status region outside the list.",
+   "support": null
+  },
+  {
+   "pattern": "form.smart-defaults",
+   "verdict": "adapt",
+   "surface": "s97",
+   "form": "last-used",
+   "adapted": "Two changes to the walkaround form's defaults: the Driver field remembers the last name used on this device; and the six check items lose their pre-ticked OK so each must be answered before submit.",
+   "because": "A Fleetbook driver retypes their own name into the walkaround check every morning, while all six checks (tyres, lights, mirrors, fluids, brakes, load security) arrive already ticked OK, so a check can be submitted without one item being looked at. The roadworthiness record should hold the driver's answer, and the name is the value worth carrying over.",
+   "why_here": [
+    "p.frequency",
+    "p.purpose"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "3.3.2: each radiogroup marked required; the first unanswered item is focused on submit",
+    "effort": "S",
+    "risk": "one extra tap per item for drivers; shared yard phones would carry the last driver's name, which stays editable"
+   },
+   "depends_on": [],
+   "verify": "Submit a check as 'Sam Patel', reload: Driver shows Sam Patel; no check item is pre-selected, and submitting with one unanswered focuses that item.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p15",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p15",
+    "any_product": "Names Fleetbook's daily walkaround, pre-ticked OK items and retyped driver name.",
+    "subtraction": "Removing the pre-ticked OK is the main change and is subtractive.",
+    "cost": "3.3.2 required radiogroups.",
+    "conflict": "p11 shares the form; order-independent.",
+    "native": "No.",
+    "kit_trend": "Not a trend.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "checks.js:11 pre-ticks OK on all six safety items, which is exactly the careless-default problem on a roadworthiness check, and the Driver field starts empty on a form the same driver fills in every day."
+   },
+   "kind": "form",
+   "ids": [
+    "p15"
+   ],
+   "locations": [
+    {
+     "surface": "s97",
+     "where": "u3 #check-form · public/checks.html:13",
+     "file": "public/checks.html:13"
+    }
+   ],
+   "build": "Set `defaultValue` from locale (`Intl` and the Accept-Language header), the account record or a per-user last-used store; never default a checkbox that gives consent or adds cost; make every default visible and editable, not hidden in a collapsed section.",
+   "support": null
+  },
+  {
+   "pattern": "form.smart-defaults",
+   "verdict": "adopt",
+   "surface": "s60",
+   "form": "context-default",
+   "because": "Fleetbook's Log a service starts with an empty Date of service and a required Currency set to 'Choose…' with EUR first, though the Harbour Logistics workspace is set to GBP and most services are logged the day they happen; defaulting the date to today and the currency to the workspace currency removes two required choices from every entry.",
+   "why_here": [
+    "p.frequency",
+    "p.purpose"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "none",
+    "effort": "S",
+    "risk": "a back-dated service needs the date changed; the default is visible so that is noticed"
+   },
+   "depends_on": [],
+   "verify": "Open log.html: Date of service shows today and Currency shows the workspace currency (GBP); change Settings to EUR and reload: Currency shows EUR.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p14",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p14",
+    "any_product": "Names Fleetbook's empty date and EUR-first Currency for a GBP workspace.",
+    "subtraction": "Subtractive in part: currency could be removed from the form and taken from the workspace, but foreign garages exist (USD option).",
+    "cost": "None.",
+    "conflict": "p12 dirty-check must ignore defaults.",
+    "native": "No.",
+    "kit_trend": "Not a trend.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "Date of service starts blank and Currency starts on 'Choose…' with EUR listed first (log.html:21,30), although every seeded service is GBP and the workspace currency is GBP; today's date and the workspace currency are the dominant answers."
+   },
+   "kind": "form",
+   "ids": [
+    "p14"
+   ],
+   "locations": [
+    {
+     "surface": "s60",
+     "where": "u2 #service-form · public/log.html:13",
+     "file": "public/log.html:13"
+    }
+   ],
+   "build": "Set `defaultValue` from locale (`Intl` and the Accept-Language header), the account record or a per-user last-used store; never default a checkbox that gives consent or adds cost; make every default visible and editable, not hidden in a collapsed section.",
+   "support": null
+  },
+  {
+   "pattern": "form.validation-timing",
+   "verdict": "adopt",
+   "surface": "s97",
+   "form": "blur-then-live",
+   "because": "On Fleetbook's walkaround check the driver learns the typed registration does not match the chosen vehicle only after Submit, from a server error at the bottom of the form; checks.js already has every vehicle's registration from /api/vehicles, so the plate field can be compared on leaving it (ignoring case and spaces, as the server does) and the mismatch shown beside the field.",
+   "why_here": [
+    "p.frequency",
+    "p.input",
+    "p.core_verbs"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "3.3.1: message tied with aria-describedby and aria-invalid; not announced while typing",
+    "effort": "S",
+    "risk": "server check stays the authority"
+   },
+   "depends_on": [],
+   "verify": "Choose WU18 ACE, type 'wu18ace', tab away: no error. Type 'WU18 ACF', tab away: an inline mismatch message appears under the field and clears on the keystroke that fixes it.",
+   "tier": "flow",
+   "grade": "R",
+   "motion": "none",
+   "asserted": false,
+   "id": "p11",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p11",
+    "any_product": "Names Fleetbook's plate-confirm field and the server's mismatch rule.",
+    "subtraction": "None; the check exists only server-side today.",
+    "cost": "3.3.1, aria-invalid.",
+    "conflict": "Same form as p15; no clash.",
+    "native": "Native pattern cannot compare against another field.",
+    "kit_trend": "Not a trend.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "The plate-confirm field is checked only server-side on submit (server.mjs:182-183 returns 422 after a 600-1000 ms round trip), yet the client already holds every vehicle's reg and could compare it on blur."
+   },
+   "kind": "form",
+   "ids": [
+    "p11"
+   ],
+   "locations": [
+    {
+     "surface": "s97",
+     "where": "u3 #check-form · public/checks.html:13",
+     "file": "public/checks.html:13"
+    }
+   ],
+   "build": "Track touched per field; on blur of a touched, non-empty field run the check and set `aria-invalid=\"true\"` plus an `aria-describedby` message next to the field; once a field is invalid, run the check on `input` and clear as soon as it passes. In react-hook-form the nearest mode is `mode: 'onTouched'` (first check on blur, then on every change); it also flags an empty required field on blur, so in long forms leave the required rule to submit. Elsewhere use the library's equivalent. Server checks (username taken) debounce and show nothing until the reply. Keep the submit-time pass (form.focus-first-error) for the fields never visited.",
+   "support": null
+  },
+  {
+   "pattern": "form.forgiving-formats",
+   "verdict": "adopt",
+   "surface": "s57",
+   "form": "normalise-on-blur",
+   "because": "Fleetbook's Cost field drops any keystroke that is not a digit or dot, so typing '£1,240.00' from a garage invoice silently becomes '1240.00' only if typed carefully, while a pasted '£1,240.00' passes the keystroke filter and then fails the pattern with 'Cost: check the format.'; the phone field likewise strips the spaces of '0117 496 0381'. Accepting the text and normalising currency symbols, commas and spaces on blur fits how invoices are copied in.",
+   "why_here": [
+    "s57.autocomplete_missing",
+    "p.audience",
+    "p.input"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "3.3.1: the normalised value is shown back in the field, not changed silently on submit",
+    "effort": "S",
+    "risk": "a comma used as a decimal separator in EUR invoices must be handled for an Irish workspace"
+   },
+   "depends_on": [],
+   "verify": "Type '£1,240.00' into Cost and tab away: the field shows 1240.00 and the form saves. Paste '0117 496 0381' into Garage phone: it is kept and saved.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p13",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p13",
+    "any_product": "Names Fleetbook's Cost and Garage phone fields and invoice copying.",
+    "subtraction": "Subtractive: delete the beforeinput filter and the phone stripping, then normalise once on blur.",
+    "cost": "3.3.1 visible normalised value.",
+    "conflict": "Reads workspace currency with p5 for comma decimals.",
+    "native": "inputmode stays; native validation cannot normalise.",
+    "kit_trend": "Not a trend.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "log.js:7 strips every non-digit from Garage phone and log.html:26 caps it at maxlength 11, so pasting '0117 496 0381' (the seed data's own format) truncates to 9 digits and fails the pattern; log.js:8-12 blocks '£' and ',' keystrokes in Cost."
+   },
+   "kind": "input",
+   "ids": [
+    "p13"
+   ],
+   "locations": [
+    {
+     "surface": "s57",
+     "where": "u2 #svc-cost · public/log.html:29",
+     "file": "public/log.html:29"
+    }
+   ],
+   "build": "Remove mask libraries (`react-input-mask`, `IMask`, `cleave`) and strict `pattern=` that rejects punctuation; parse with a library suited to the type (libphonenumber for phones); use `type=\"tel\"` or `inputmode=\"numeric\"` for the keyboard, never `type=\"number\"` for identifiers; tell users the country expectation in the hint, not by rejecting.",
+   "support": null
+  },
+  {
+   "pattern": "status.recoverable-error",
+   "verdict": "adopt",
+   "surface": "s76",
+   "form": "request-failure",
+   "because": "On Fleetbook's Log a service and Walkaround check pages a failed /api/vehicles leaves the Vehicle select empty and the recent list on 'Loading…' forever with no message, so a driver in the yard cannot tell whether to wait or retry; the fleet page already shows the cause and Try again in place, and these pages should do the same in the select's region.",
+   "why_here": [
+    "s76.error_generic",
+    "s76.error_retry",
+    "p.core_verbs"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "3.3.1 and 4.1.3: the message is text in the region, announced through role=alert",
+    "effort": "S",
+    "risk": "none"
+   },
+   "depends_on": [],
+   "verify": "Block /api/vehicles and open checks.html and log.html: each shows 'Couldn't load vehicles' with Try again beside the Vehicle field; unblock and press it: the list fills.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p19",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p19",
+    "any_product": "Names Fleetbook's log and check pages that stay on Loading forever.",
+    "subtraction": "None.",
+    "cost": "3.3.1, role=alert.",
+    "conflict": "Takes the failure half from p10.",
+    "native": "No.",
+    "kit_trend": "Not a trend.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "api('/api/vehicles') in checks.js:21 and log.js:19 has no catch, so a failed request leaves an empty Vehicle select with no message and no retry."
+   },
+   "kind": "message",
+   "ids": [
+    "p19"
+   ],
+   "locations": [
+    {
+     "surface": "s76",
+     "where": "u2 body",
+     "file": null
+    }
+   ],
+   "build": "Map error classes to messages: validation goes to the field; a 4xx with a known fix names the fix; 5xx and network say \"Couldn't save your changes. Your text is still here.\" with Retry. Retries reuse an idempotency key. On submit, move focus to the error summary (GOV.UK). Write messages as what to do next, in the product's voice.",
+   "support": null
+  },
+  {
+   "pattern": "overlay.message-routing",
+   "verdict": "adopt",
+   "surface": "s41",
+   "form": "inline-errors-only",
+   "because": "Fleetbook sends four failures to its 3.2 s toast: a failed status change from the fleet row menu, a failed vehicle save, 'Vehicle not found', and a failed workspace save. A depot lead who looks away misses that the van was not marked off road. Moving each to the place that failed (the row, the form's footer beside 'Last saved', the page heading, the Settings form) and keeping the toast for confirmations fixes it without a notification system.",
+   "why_here": [
+    "s41.toast_errors",
+    "p.traits"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "3.3.1 and 4.1.3: errors stay until resolved, in text, in role=alert regions",
+    "effort": "S",
+    "risk": "none"
+   },
+   "depends_on": [],
+   "verify": "Make PATCH /api/vehicles/:id fail: from the row menu the row shows the error with Retry and the status is unchanged; on the vehicle page the error sits beside Save changes and stays until the next save.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p24",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p24",
+    "any_product": "Names the four Fleetbook failures that go to the 3.2 s toast.",
+    "subtraction": "Subtractive: errors leave the toast.",
+    "cost": "3.3.1, 4.1.3.",
+    "conflict": "Sets the rule p19 and p22 follow.",
+    "native": "No.",
+    "kit_trend": "Not a trend.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "Errors from saving a vehicle, changing status from the row menu, saving the workspace and loading a vehicle go only to the 3.2 s auto-hiding toast (vehicle.js:24,47; fleet.js:106; settings.js:23; app.js:38), so the packet's toast_errors=0 is wrong and the Fit holds."
+   },
+   "kind": "message",
+   "ids": [
+    "p24"
+   ],
+   "locations": [
+    {
+     "surface": "s41",
+     "where": "u1 #toast · public/app.js:61",
+     "file": "public/app.js:61"
+    }
+   ],
+   "build": "One `notify(kind, message, options)` module; a lint rule against `toast.error(` and against toasts with actions plus a duration; inline errors with `aria-describedby` on the field and `role=\"alert\"` on submit failure; a page-top banner that scrolls with content (Carbon) for product-wide state; a modal only for a decision that blocks work. Reuse the app's existing components.",
+   "support": null
+  },
+  {
+   "pattern": "status.conflict",
+   "verdict": "adopt",
+   "surface": "s206",
+   "form": "field-merge",
+   "because": "Fleetbook's vehicle record is edited by the fleet manager, depot leads and mechanics, but vehicle.js sends every field from the form on save, so a mechanic correcting mileage silently restores the old status or notes a depot lead changed minutes earlier. Sending only the fields this person changed, and checking updatedAt so a clash on the same field is shown with who saved it, stops the silent overwrite.",
+   "why_here": [
+    "p.traits",
+    "p.audience"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "3.3.1: a clash names the field and the other person's value in text",
+    "effort": "M",
+    "risk": "server must accept partial PATCH bodies (it already only writes keys present) and compare updatedAt"
+   },
+   "depends_on": [],
+   "verify": "Open AV18 HTM in two tabs; change Status to Off road in tab 1 and save; change Mileage in tab 2 and save: Status stays Off road. Change Status in both tabs: the second save shows the clash with 'Last saved by' the first person.",
+   "tier": "flow",
+   "grade": "C",
+   "motion": "none",
+   "asserted": false,
+   "id": "p20",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p20",
+    "any_product": "Names Fleetbook's vehicle form sending every field and its multi-role editors.",
+    "subtraction": "Subtractive: stop sending unchanged fields.",
+    "cost": "3.3.1 clash in text.",
+    "conflict": "None.",
+    "native": "No.",
+    "kit_trend": "Not a trend.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "vehicle.js:43-44 PATCHes every form field from a possibly stale page and the server (server.mjs:146-153) applies them blindly with no version check, so two users editing one vehicle silently undo each other's Status or Mileage; Status here controls whether drivers can book the vehicle, so the overwrite is not harmless."
+   },
+   "kind": "form",
+   "ids": [
+    "p20"
+   ],
+   "locations": [
+    {
+     "surface": "s206",
+     "where": "u6 #vehicle-form · public/vehicle.html:17",
+     "file": "public/vehicle.html:17"
+    }
+   ],
+   "build": "A version or `updatedAt` on the record, `If-Match` on PUT and PATCH, 412 handled by fetching the current version and diffing field by field against the person's base. Never discard the person's input.",
+   "support": null
+  },
+  {
+   "pattern": "nav.url-as-state",
+   "verdict": "adopt",
+   "surface": "s35",
+   "form": "replace-debounced",
+   "because": "Fleetbook's fleet filters (search, depot, status, type) and sort live only in page state, so a depot lead who filters to 'Cardiff Docks, Service due' loses it on reload or when returning through the '← Fleet' link, and cannot bookmark or send that view; writing them to the query with replaceState keeps the view and leaves Back usable.",
+   "why_here": [
+    "s35.state_in_url",
+    "p.frequency",
+    "p.traits"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "none",
+    "effort": "S",
+    "risk": "registration searches go into history; they are fleet identifiers, not personal data"
+   },
+   "depends_on": [],
+   "verify": "Filter to Cardiff Docks and Off road, sort by Next MOT, reload: the same view returns; copy the URL into a new tab: same view.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p16",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p16",
+    "any_product": "Names Fleetbook's four fleet filters and the '← Fleet' link.",
+    "subtraction": "None.",
+    "cost": "None.",
+    "conflict": "Enables the deferred back-restores and remember-last-choice.",
+    "native": "No.",
+    "kit_trend": "Not a trend.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "Fleet search, depot, status, type and sort live only in JS state (fleet.js:9, 27-33) and are lost on reload or Back from a vehicle page; depots.js:17 already uses replaceState for its selection, so the pattern fits this app."
+   },
+   "kind": "table",
+   "ids": [
+    "p16"
+   ],
+   "locations": [
+    {
+     "surface": "s35",
+     "where": "u1 #fleet-table · public/index.html:29",
+     "file": "public/index.html:29"
+    }
+   ],
+   "build": "Read state from the query with the router's search-params API or a typed helper (Vercel names nuqs); parse with defaults and leave defaults out of the URL; validate and clamp every param; `pushState` for discrete changes, `replaceState` for continuous ones; tabs and pagination as `<a href>` so they open in new tabs.",
+   "support": null
+  },
+  {
+   "pattern": "table.frozen-header-id",
+   "verdict": "adopt",
+   "surface": "s35",
+   "form": "sticky-header",
+   "because": "Fleetbook's fleet table runs 26 rows past the first screen on a laptop (u1 is about 1700 px tall), and below the fold the Mileage, Next MOT and Next service columns hold bare dates and numbers with no header in view; pinning the header row keeps each date tied to its column.",
+   "why_here": [
+    "s35.frozen_header",
+    "s35.rows",
+    "p.platforms"
+   ],
+   "values_from": [
+    "--surface",
+    "--line"
+   ],
+   "cost": {
+    "a11y": "1.4.10: header stays one slim line; nothing sticks on short landscape screens",
+    "effort": "S",
+    "risk": ".table-wrap's overflow-x creates the scroll container, so sticky needs the wrap to scroll vertically too (max-height) or the overflow moved to small screens only"
+   },
+   "depends_on": [],
+   "verify": "On a 1440x900 window scroll the fleet table to WU23 WCL: the header row with Next MOT and Next service is still visible above it.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p18",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p18",
+    "any_product": "Names Fleetbook's 26-row table and its date columns below the fold.",
+    "subtraction": "None.",
+    "cost": "1.4.10 slim header.",
+    "conflict": "None.",
+    "native": "No.",
+    "kit_trend": "Not a trend.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "The 26-row fleet table runs to about 1,700 px in the 1440x900 screenshot and its thead is not sticky (app.css:115-119), so the Next MOT and Next service headers scroll out of view; it will need .table-wrap's overflow-x reworked for sticky to work."
+   },
+   "kind": "table",
+   "ids": [
+    "p18"
+   ],
+   "locations": [
+    {
+     "surface": "s35",
+     "where": "u1 #fleet-table · public/index.html:29",
+     "file": "public/index.html:29"
+    }
+   ],
+   "build": "Give the table a scroll container (`overflow: auto` with a max height) so sticky resolves against it, not the page; sticky resolves against the nearest ancestor with a scrolling mechanism, so a stray `overflow: hidden` on a wrapper silently breaks it (MDN). Opaque background on sticky cells, `z-index` above body cells, the corner cell above both. Set `scroll-padding-top` to the header height and `scroll-padding-inline-start` to the frozen column width (WCAG technique C43). Logical properties so the ID column pins to the right in RTL.",
+   "support": null
+  },
+  {
+   "pattern": "form.draft-recovery-guard",
+   "verdict": "adopt",
+   "surface": "s60",
+   "form": "leave-guard",
+   "because": "Logging a service on Fleetbook means copying a garage invoice into nine fields; the Cancel link, the header nav and the Ask panel's vehicle links all leave the page and drop what was typed without a word. A beforeunload guard only while the form is dirty keeps the fleet manager from losing a half-entered invoice.",
+   "why_here": [
+    "p.frequency",
+    "p.core_verbs"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "none beyond the browser's own dialog",
+    "effort": "S",
+    "risk": "must clear after a successful save and on an untouched form, or it becomes a false alarm"
+   },
+   "depends_on": [],
+   "verify": "Type a garage and cost into Log a service, click Fleet in the nav: the browser asks before leaving. Save the service, then navigate: no prompt.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p12",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p12",
+    "any_product": "Names Fleetbook's nine-field service form and its exits.",
+    "subtraction": "None.",
+    "cost": "Browser dialog only.",
+    "conflict": "Must clear after p14's defaults so defaults alone do not count as dirty.",
+    "native": "beforeunload is the native path.",
+    "kit_trend": "Not a trend.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "The service form (log.html, with cost, garage and free-text notes) has no beforeunload guard and no saved draft, so the Cancel link or a nav click throws away whatever was typed; none of it is a secret."
+   },
+   "kind": "form",
+   "ids": [
+    "p12"
+   ],
+   "locations": [
+    {
+     "surface": "s60",
+     "where": "u2 #service-form · public/log.html:13",
+     "file": "public/log.html:13"
+    }
+   ],
+   "build": "Add the `beforeunload` listener only while the form is dirty and remove it on save (MDN and web.dev: an always-on listener is discouraged; `unload` must never be used, it costs bfcache); block in-app route changes with the router's blocker; write drafts on `input` with a debounce and also on `visibilitychange` to hidden, which MDN calls the reliable signal on mobile.",
+   "support": null
+  },
+  {
+   "pattern": "load.stale-while-revalidate",
+   "verdict": "adopt",
+   "surface": "s43",
+   "form": "quiet-refresh",
+   "because": "Every return to Fleetbook's fleet page (after each vehicle record, after each logged service) blanks the table to 'Loading vehicles…' for 1-1.8 s; rendering the last list kept for this tab at once and refreshing it in place, with the count line reading 'Updating…' until the fresh list lands, keeps the 26 rows in view.",
+   "why_here": [
+    "s43.load_ms",
+    "p.frequency"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "4.1.3: 'Updating…' in the existing count line; aria-busy on the table while refreshing",
+    "effort": "S",
+    "risk": "a status changed by someone else shows old for about 1.5 s; the Updating label marks it"
+   },
+   "depends_on": [
+    "list.partial-update"
+   ],
+   "verify": "Open a vehicle, go back to Fleet: the rows show immediately with 'Updating…' in the count line, then the count reads '26 vehicles' with any changed status updated.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p21",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p21",
+    "any_product": "Names Fleetbook's fleet page reloading on every return.",
+    "subtraction": "None.",
+    "cost": "4.1.3.",
+    "conflict": "Reuses p9's pending state.",
+    "native": "bfcache may cover browser Back, not the '← Fleet' link.",
+    "kit_trend": "Not a trend.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "Every return to Fleet from a vehicle page blanks the table to 'Loading vehicles…' for 1-1.8 s (fleet.js:16-18) with no cache, and the proposal's 'Updating…' mark covers the stale-status risk."
+   },
+   "kind": "async",
+   "ids": [
+    "p21"
+   ],
+   "locations": [
+    {
+     "surface": "s43",
+     "where": "u1 body · public/depots.js:40",
+     "file": "public/depots.js:40"
+    }
+   ],
+   "build": "With a query library, set `staleTime` per resource and render data whenever present; show `isFetching` as a small header indicator, never a skeleton. Over HTTP: `Cache-Control: max-age=1, stale-while-revalidate=59` serves the cache for 60 s while revalidating after the first (web.dev example); add `stale-if-error` to serve cache on 500 to 504 (RFC 5861). New rows from a refresh arrive without moving the row under the pointer (insert above the fold with an indicator, or hold behind a \"New items\" control).",
+   "support": null
+  },
+  {
+   "pattern": "load.degraded-partial",
+   "verdict": "adopt",
+   "surface": "s0",
+   "form": "region-error",
+   "because": "Fleetbook's vehicle page loads the depot list and the vehicle in one Promise.all, so if only /api/depots fails the heading reads 'Vehicle not found' and the record never fills, which tells a depot lead the van is gone; loading them separately lets the record and service history render with only the Depot select showing a retry.",
+   "why_here": [
+    "p.purpose",
+    "p.traits"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "3.3.1: the region's message is text beside the Depot field",
+    "effort": "S",
+    "risk": "saving must be blocked while depotId is unknown so it is not cleared"
+   },
+   "depends_on": [],
+   "verify": "Block /api/depots and open vehicle.html?id=15: the registration, fields and service records show, the Depot field says the depots could not load with Retry, and Save is disabled until it loads.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p22",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p22",
+    "any_product": "Names Fleetbook's vehicle page Promise.all and its misleading 'Vehicle not found'.",
+    "subtraction": "Splitting the Promise.all is the fix.",
+    "cost": "3.3.1.",
+    "conflict": "Messages follow p24's inline rule.",
+    "native": "No.",
+    "kit_trend": "Not a trend.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "vehicle.js:22 loads depots and the vehicle in one Promise.all, so a failed /api/depots shows 'Vehicle not found' and blanks the whole record even though the vehicle loaded."
+   },
+   "kind": "product",
+   "ids": [
+    "p22"
+   ],
+   "locations": [
+    {
+     "surface": "s0",
+     "where": "product",
+     "file": null
+    }
+   ],
+   "build": "Fetch per region (`Promise.allSettled`, separate queries, or streamed Suspense boundaries) instead of one combined request. Wrap each independent panel in its own error boundary with a fallback that names what failed and offers Retry; data errors set per-query error state. Keep header and navigation outside every boundary. Use the app's own message component, not a toast.",
+   "support": null
+  },
+  {
+   "pattern": "ai.prompt-suggestions",
+   "verdict": "adopt",
+   "surface": "s42",
+   "form": "starters",
+   "because": "Fleetbook's Ask panel only answers six kinds of question (MOTs due, off road, services due, spend, vehicle counts, walkaround defects) and falls back to a help line for anything else; four chips written as those questions ('Which MOTs are due soon?', 'Which vehicles are off road?', 'What have we spent this year?', 'Any defects on recent checks?') show a depot lead what works instead of the prose list.",
+   "why_here": [
+    "p.audience",
+    "p.frequency"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "2.1.1: chips are buttons that fill and submit the question; the log's aria-live already announces the answer",
+    "effort": "S",
+    "risk": "chips must be updated when the server learns new questions"
+   },
+   "depends_on": [],
+   "verify": "Open Ask: four question chips show; clicking 'Which vehicles are off road?' asks it and the answer lists the off-road vehicles.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p17",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p17",
+    "any_product": "Names the six questions Fleetbook's Ask server answers.",
+    "subtraction": "Could delete the prose paragraph, replaced by the chips.",
+    "cost": "2.1.1 chips are buttons.",
+    "conflict": "None.",
+    "native": "No.",
+    "kit_trend": "Not a trend.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "The Ask panel's empty state lists topics only as a sentence and one placeholder (app.js:58-59), with nothing clickable, and the keyword matcher in server.mjs:72-102 answers a fixed set of questions that occasional users have to guess."
+   },
+   "kind": "ai",
+   "ids": [
+    "p17"
+   ],
+   "locations": [
+    {
+     "surface": "s42",
+     "where": "u1 #helper-form · public/app.js:59",
+     "file": "public/app.js:59"
+    }
+   ],
+   "build": "Chips are buttons. A chip that needs specifics inserts into the composer for editing; a complete one sends. Hide starters once the thread has messages; refresh or drop starters nobody uses. Labels are words, never icon-only.",
+   "support": null
+  },
+  {
+   "pattern": "trust.export",
+   "verdict": "adopt",
+   "surface": "s0",
+   "form": "self-serve-file",
+   "because": "Fleetbook's 'Your data' section tells Harbour Logistics to email support and wait two working days for a copy of its own vehicle, service and walkaround records, which include drivers' names; a Settings action that downloads them as CSV lets the account owner take the records without asking.",
+   "why_here": [
+    "p.traits",
+    "p.purpose"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "2.4.4: a labelled download link with the file format named",
+    "effort": "M",
+    "risk": "limit to account owners; the export carries drivers' personal data"
+   },
+   "depends_on": [],
+   "verify": "As the fleet manager, Settings > Your data > Download records gives vehicles.csv, services.csv and checks.csv matching what the pages show.",
+   "tier": "flow",
+   "grade": "LAW",
+   "motion": "none",
+   "asserted": false,
+   "id": "p23",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p23",
+    "any_product": "Names Fleetbook's 'email support, two working days' data copy.",
+    "subtraction": "None.",
+    "cost": "2.4.4.",
+    "conflict": "None.",
+    "native": "No.",
+    "kit_trend": "Not a trend.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "Settings > Your data (settings.html:48-52) only says to email support and wait two working days for a copy of records, and there is no download anywhere in the app."
+   },
+   "kind": "product",
+   "ids": [
+    "p23"
+   ],
+   "locations": [
+    {
+     "surface": "s0",
+     "where": "product",
+     "file": null
+    }
+   ],
+   "build": "Queue an export job per user, write documented JSON (stable field names, ISO dates, IDs that link records) plus CSV for tabular data, store it behind a signed, expiring URL, and notify when ready; include attachments in their original format; log exports for security review.",
+   "support": null
+  }
+ ],
+ "off_catalogue": [],
+ "rejected": [
+  {
+   "id": "r1",
+   "pattern": "load.interaction-budget",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r2",
+   "pattern": "adaptive.foldables",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r3",
+   "pattern": "surface.dark-rim-light",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r4",
+   "pattern": "surface.hue-consistent-neutrals",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r5",
+   "pattern": "surface.banding-avoidance",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r6",
+   "pattern": "type.proximity-grouping",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r7",
+   "pattern": "layout.container-queries",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r8",
+   "pattern": "layout.logical-properties",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r9",
+   "pattern": "feedback.button-to-progress",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r10",
+   "pattern": "feedback.icon-swap-crossfade",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r11",
+   "pattern": "feedback.tooltip-warm-up",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r12",
+   "pattern": "feedback.sound-restraint",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r13",
+   "pattern": "motion.interruptible",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r14",
+   "pattern": "motion.css-springs",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r15",
+   "pattern": "nav.directional-transitions",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r16",
+   "pattern": "nav.shared-element-expand",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r17",
+   "pattern": "nav.large-title-collapse",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r18",
+   "pattern": "overlay.interest-hovercard",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r19",
+   "pattern": "scroll.pull-to-reveal",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r20",
+   "pattern": "ai.tool-call-card",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r21",
+   "pattern": "ai.plan-approve",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r22",
+   "pattern": "ai.progress-trace",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r23",
+   "pattern": "ai.regenerate-branch",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r24",
+   "pattern": "ai.edit-resend",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r25",
+   "pattern": "ai.memory-controls",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r26",
+   "pattern": "ai.disclosure",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r27",
+   "pattern": "start.permission-priming",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r28",
+   "pattern": "form.save-status",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r29",
+   "pattern": "table.differences-only",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r30",
+   "pattern": "load.long-job-survives",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r31",
+   "pattern": "nav.peek-split-view",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r32",
+   "pattern": "overlay.selection-toolbar",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r33",
+   "pattern": "notif.granular",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r34",
+   "pattern": "notif.panel",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r35",
+   "pattern": "trust.all-in-price",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r36",
+   "pattern": "motion.masked-reveal",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r37",
+   "pattern": "type.hierarchy-roles",
+   "surface": "s31",
+   "reason": "evidence-thin",
+   "because": "Fleetbook already runs the weight-led form: h1 1.5rem, h2 1.1rem, labels and table heads 0.85-0.9rem at 600, body 15px at 400; the fleet table and forms show one clear first stop per screen (u1, u3)."
+  },
+  {
+   "id": "r38",
+   "pattern": "type.line-height-by-size",
+   "surface": "s31",
+   "reason": "evidence-thin",
+   "because": "Fleetbook headings are one short line (Fleet, Log a service, a registration) at 1.45 leading, so no multi-line heading splits apart; the dense table rows read fine at that leading in u1."
+  },
+  {
+   "id": "r39",
+   "pattern": "type.tracking-by-size",
+   "surface": "s65",
+   "reason": "evidence-thin",
+   "because": "Fleetbook has no large display headings and no uppercase eyebrows; the only caps text is the registration plate, already set in mono with +0.03em."
+  },
+  {
+   "id": "r40",
+   "pattern": "type.three-text-levels",
+   "surface": "s134",
+   "reason": "cost-exceeds-gain",
+   "because": "Fleetbook's --text and --muted already split labels from metadata in the recent-checks and service lists (driver, date, garage in muted); a third grey would only add another contrast level to keep above 4.5:1 in both themes."
+  },
+  {
+   "id": "r41",
+   "pattern": "type.balance-pretty",
+   "surface": "s31",
+   "reason": "evidence-thin",
+   "because": "Every Fleetbook heading is one or two words on one line and the only paragraph copy is short hints, so there is no ragged last line to balance."
+  },
+  {
+   "id": "r42",
+   "pattern": "type.tabular-nums",
+   "surface": "s141",
+   "reason": "no-surface",
+   "because": "The depot vehicle table on Fleetbook's depots page has no numeric column, only registration, model, status and MOT date."
+  },
+  {
+   "id": "r43",
+   "pattern": "type.text-box-trim",
+   "surface": "s1",
+   "reason": "evidence-thin",
+   "because": "Fleetbook uses system-ui, whose metrics centre labels; the status badges and Ask button look centred in u1 at desktop and mobile."
+  },
+  {
+   "id": "r44",
+   "pattern": "layout.optical-alignment",
+   "surface": "s1",
+   "reason": "evidence-thin",
+   "because": "The Fleetbook icons (truck, chat, wrench, pencil) sit centred in u1; no asymmetric play or arrow glyph needs nudging."
+  },
+  {
+   "id": "r45",
+   "pattern": "layout.safe-areas",
+   "surface": "s0",
+   "reason": "native-does-it",
+   "because": "Fleetbook's viewport meta has no viewport-fit=cover, so the browser letterboxes and the insets are 0; the fixed toast and bottom sheet are already clear of the notch."
+  },
+  {
+   "id": "r46",
+   "pattern": "overlay.anchor-positioning",
+   "surface": "s286",
+   "reason": "native-does-it",
+   "because": "The Fleetbook row icon names come from native title attributes, which the browser positions itself."
+  },
+  {
+   "id": "r47",
+   "pattern": "overlay.invoker-commands",
+   "surface": "s38",
+   "reason": "conflict",
+   "because": "Fleetbook's status dialog must be filled with the vehicle's registration and consequence text before it opens, and the depot dialog resets its form and error first; the Avoid case of dialogs that must prepare data before opening holds."
+  },
+  {
+   "id": "r48",
+   "pattern": "overlay.find-in-page-collapsed",
+   "surface": "s36",
+   "reason": "no-surface",
+   "because": "The only Fleetbook disclosure is the Ask panel, which holds a chat log and a form, not reference text people search with Ctrl+F."
+  },
+  {
+   "id": "r49",
+   "pattern": "motion.tokens",
+   "surface": "s0",
+   "reason": "cost-exceeds-gain",
+   "because": "Fleetbook has five short colour and opacity transitions (120-220 ms) in a utilitarian records tool; a token file for that is ceremony."
+  },
+  {
+   "id": "r50",
+   "pattern": "motion.reduced-motion-complete",
+   "surface": "s0",
+   "reason": "evidence-thin",
+   "because": "Fleetbook's motion is background-colour and opacity fades; the sheet and Ask panel declare transform transitions but have no start state, so nothing travels to reduce."
+  },
+  {
+   "id": "r51",
+   "pattern": "surface.alpha-borders",
+   "surface": "s34",
+   "reason": "cost-exceeds-gain",
+   "because": "Fleetbook draws every card and table on one --surface colour over --bg, so an opaque --line border never sits over colour; most bordered surfaces are inputs, which must keep a measured border."
+  },
+  {
+   "id": "r52",
+   "pattern": "form.field-sizing",
+   "surface": "s59",
+   "reason": "evidence-thin",
+   "because": "Fleetbook's service and vehicle notes hold one-line advisories (seed: 'Nearside sliding door sticks in cold weather.'); the fixed 3-4 row textarea with vertical resize already fits them."
+  },
+  {
+   "id": "r53",
+   "pattern": "list.no-dead-zones",
+   "surface": "s107",
+   "reason": "no-surface",
+   "because": "Fleetbook's recent-checks, recently-logged, members and service-record lists are read-only rows with no hover or click target, so there is no gap to bridge."
+  },
+  {
+   "id": "r54",
+   "pattern": "nav.prerender-on-intent",
+   "surface": "s0",
+   "reason": "cost-exceeds-gain",
+   "because": "Fleetbook's pages are small static shells; the wait people see is the client-side /api/vehicles call (1-1.8 s on the fleet, log and checks pages), which a document prefetch does not cover and a prerender only starts a hover earlier."
+  },
+  {
+   "id": "r55",
+   "pattern": "gesture.keyboard-avoidance",
+   "surface": "s96",
+   "reason": "native-does-it",
+   "because": "On a phone the Fleetbook walkaround form flows in normal layout with no fixed bottom bar, so the browser scrolls the registration field into view above the keyboard and the keyboard's Go key submits the check."
+  },
+  {
+   "id": "r56",
+   "pattern": "feedback.press-scale",
+   "surface": "s46",
+   "reason": "register",
+   "because": "Fleetbook is a utilitarian records tool; its submit buttons already acknowledge the press at once by disabling and changing label (Save service becomes Saving…), so a squish adds motion without new information."
+  },
+  {
+   "id": "r57",
+   "pattern": "feedback.anti-flicker-guard",
+   "surface": "s43",
+   "reason": "evidence-thin",
+   "because": "Fleetbook's vehicle list call always takes over a second (1-1.8 s), which is the Avoid case: the 'Loading vehicles…' row should show at once, as it does."
+  },
+  {
+   "id": "r58",
+   "pattern": "feedback.selection-glide",
+   "surface": "s29",
+   "reason": "no-surface",
+   "because": "Fleetbook's main nav is links across separate HTML pages, so there is no in-page selection change for a pill to glide between."
+  },
+  {
+   "id": "r59",
+   "pattern": "feedback.expanding-label",
+   "surface": "s3",
+   "reason": "conflict",
+   "because": "Fleetbook's Refresh and Print icons are used from phones too, where hover never fires; they already have names through title and aria-label."
+  },
+  {
+   "id": "r60",
+   "pattern": "overlay.origin-aware",
+   "surface": "s37",
+   "reason": "register",
+   "because": "Fleetbook's row menu opens instantly, which suits a utilitarian fleet table used daily; an open animation adds motion with no information."
+  },
+  {
+   "id": "r61",
+   "pattern": "overlay.dialog-light-dismiss",
+   "surface": "s38",
+   "reason": "conflict",
+   "because": "Fleetbook's status dialog confirms taking a vehicle off road, which stops drivers booking it; leaving it must be an explicit Cancel, and the New depot dialog holds typed input."
+  },
+  {
+   "id": "r62",
+   "pattern": "overlay.toast-stack",
+   "surface": "s41",
+   "reason": "cost-exceeds-gain",
+   "because": "Fleetbook shows one toast at a time from a single #toast element and never emits bursts, so a stack solves nothing."
+  },
+  {
+   "id": "r63",
+   "pattern": "overlay.speed-dial",
+   "surface": "s0",
+   "reason": "no-surface",
+   "because": "Fleetbook has no floating create button; Log a service is a labelled page-header button and the nav links each create flow."
+  },
+  {
+   "id": "r64",
+   "pattern": "overlay.search-expand",
+   "surface": "s25",
+   "reason": "conflict",
+   "because": "Searching by registration is a main task on Fleetbook's fleet page, and the field is already always visible, which is this block's own form for that case."
+  },
+  {
+   "id": "r65",
+   "pattern": "list.sort-rows-travel",
+   "surface": "s35",
+   "reason": "cost-exceeds-gain",
+   "because": "Fleetbook's fleet table has 26 rows and the sort buttons sit in the header, which is not rebuilt, so focus survives a sort; tracking rows through travel adds motion to a utilitarian table for little gain."
+  },
+  {
+   "id": "r66",
+   "pattern": "list.swipe-actions",
+   "surface": "s35",
+   "reason": "conflict",
+   "because": "Fleetbook's row actions are status changes and starting a check, not removal, and they are confirmed by dialog; swiping a fleet row to mark it off road would be the wrong kind of shortcut."
+  },
+  {
+   "id": "r67",
+   "pattern": "list.empty-transition",
+   "surface": "s69",
+   "reason": "register",
+   "because": "Nobody empties Fleetbook's lists on purpose; recent services and checks only grow, and the fleet table empties only through filters (a zero-results state)."
+  },
+  {
+   "id": "r68",
+   "pattern": "gesture.hold-to-confirm",
+   "surface": "s2",
+   "reason": "conflict",
+   "because": "Fleetbook has no irreversible action: marking off road is undone by Mark active, and Clear only resets filters."
+  },
+  {
+   "id": "r69",
+   "pattern": "gesture.slide-to-confirm",
+   "surface": "s2",
+   "reason": "conflict",
+   "because": "Fleetbook is used with pointer and touch on reversible actions; a path gesture would fail 2.5.7 and guard nothing that needs it."
+  },
+  {
+   "id": "r70",
+   "pattern": "layout.actions-on-tab",
+   "surface": "s31",
+   "reason": "register",
+   "because": "Fleetbook is a utilitarian tool whose page-head row already holds the title and the Log a service button together; overlapping the card edge is decoration."
+  },
+  {
+   "id": "r71",
+   "pattern": "motion.softer-exits",
+   "surface": "s41",
+   "reason": "register",
+   "because": "Fleetbook's toast appears and disappears without travel (hidden after 3.2 s); in a utilitarian fleet log there is no entrance motion to soften."
+  },
+  {
+   "id": "r72",
+   "pattern": "motion.height-auto",
+   "surface": "s36",
+   "reason": "no-surface",
+   "because": "Fleetbook's only disclosure is the Ask side panel, fixed to the right edge at full height; nothing opens in flow and pushes content down."
+  },
+  {
+   "id": "r73",
+   "pattern": "motion.top-layer-enter-exit",
+   "surface": "s38",
+   "reason": "register",
+   "because": "Fleetbook's status dialog, depot dialog and row menu open instantly, which suits a utilitarian maintenance tool; a fade adds motion without telling a depot lead anything new."
+  },
+  {
+   "id": "r74",
+   "pattern": "load.skeleton-layout-true",
+   "surface": "s43",
+   "reason": "evidence-thin",
+   "because": "Fleetbook's fleet table already shows a 'Loading vehicles…' row inside the table for its 1-1.8 s load, and the evidence that skeletons beat a well-placed loading line is split."
+  },
+  {
+   "id": "r75",
+   "pattern": "nav.cross-document-transitions",
+   "surface": "s0",
+   "reason": "frequency",
+   "because": "Fleetbook is a multi-page tool navigated many times a session (fleet to vehicle and back), and each new page then waits 1-1.8 s on its data, so a crossfade would only delay the switch."
+  },
+  {
+   "id": "r76",
+   "pattern": "surface.press-elevation",
+   "surface": "s46",
+   "reason": "register",
+   "because": "Fleetbook's flat, utilitarian buttons have no raised layer; one tactile button would break that system."
+  },
+  {
+   "id": "r77",
+   "pattern": "form.autosave-vs-explicit",
+   "surface": "s169",
+   "reason": "evidence-thin",
+   "because": "Fleetbook's Settings already keeps the models apart: the theme radios apply at once in their own Appearance card, and the Workspace form saves only on Save workspace; no form mixes the two."
+  },
+  {
+   "id": "r78",
+   "pattern": "form.paste-friendly",
+   "surface": "s57",
+   "reason": "evidence-thin",
+   "because": "No Fleetbook field blocks paste; the cost field's cleanup problem is covered under form.forgiving-formats."
+  },
+  {
+   "id": "r79",
+   "pattern": "form.typeable-dates",
+   "surface": "s53",
+   "reason": "native-does-it",
+   "because": "Fleetbook uses native date inputs, which accept typed day, month and year on desktop and offer the system picker on phones; service dates are recent, where a picker is fine."
+  },
+  {
+   "id": "r80",
+   "pattern": "form.one-thing-per-page",
+   "surface": "s60",
+   "reason": "frequency",
+   "because": "Logging a service is daily expert entry for Fleetbook's fleet manager; one dense page is faster than question pages."
+  },
+  {
+   "id": "r81",
+   "pattern": "form.textarea-submit",
+   "surface": "s59",
+   "reason": "conflict",
+   "because": "Fleetbook's notes textareas sit inside forms of six to nine fields, where a keyboard submit from the notes would send a half-checked form."
+  },
+  {
+   "id": "r82",
+   "pattern": "nav.recents-pins",
+   "surface": "s0",
+   "reason": "evidence-thin",
+   "because": "Fleetbook holds 26 vehicles and 3 depots, which a search box and one sorted table already cover."
+  },
+  {
+   "id": "r83",
+   "pattern": "ai.citations",
+   "surface": "s42",
+   "reason": "native-does-it",
+   "because": "Fleetbook's Ask answers are queries over its own records and already list each vehicle as a link to its record, which is the sources-list form."
+  },
+  {
+   "id": "r84",
+   "pattern": "ai.uncertainty",
+   "surface": "s42",
+   "reason": "evidence-thin",
+   "because": "Fleetbook's Ask answers are deterministic filters over the workspace records, and unrecognised questions get the help line instead of a guess, so there is no model uncertainty to express."
+  },
+  {
+   "id": "r85",
+   "pattern": "start.teaching-empty",
+   "surface": "s107",
+   "reason": "evidence-thin",
+   "because": "Fleetbook's recent-checks and recently-logged lists are side panels beside the form that fills them, and the Harbour Logistics workspace already has months of records; the form itself is the first-use action."
+  },
+  {
+   "id": "r86",
+   "pattern": "start.sample-data",
+   "surface": "s0",
+   "reason": "conflict",
+   "because": "Fleetbook holds MOT, service and roadworthiness records for a real fleet; sample vehicles could be mistaken for real ones in the Ask answers and counts."
+  },
+  {
+   "id": "r87",
+   "pattern": "start.contextual-tips",
+   "surface": "s0",
+   "reason": "evidence-thin",
+   "because": "Fleetbook is five plain pages with labelled controls; the walkaround page already carries its one needed hint under the registration field."
+  },
+  {
+   "id": "r88",
+   "pattern": "search.autocomplete",
+   "surface": "s25",
+   "reason": "evidence-thin",
+   "because": "Fleetbook's search filters 26 vehicles in place as you type, which the block's Avoid names as faster than suggestions."
+  },
+  {
+   "id": "r89",
+   "pattern": "search.recents",
+   "surface": "s25",
+   "reason": "evidence-thin",
+   "because": "Fleetbook's search is a live filter over the visible fleet table, so the table is already the memory."
+  },
+  {
+   "id": "r90",
+   "pattern": "search.scope",
+   "surface": "s25",
+   "reason": "evidence-thin",
+   "because": "Fleetbook's search covers one entity, and its placeholder already names the scope: 'Registration, model or driver'."
+  },
+  {
+   "id": "r91",
+   "pattern": "search.zero-results",
+   "surface": "s25",
+   "reason": "cost-exceeds-gain",
+   "because": "Fleetbook's 'No vehicles match these filters.' row sits directly under the filters and the Clear button, one click from recovery on a 26-vehicle list."
+  },
+  {
+   "id": "r92",
+   "pattern": "search.typo-tolerance",
+   "surface": "s25",
+   "reason": "conflict",
+   "because": "Fleetbook searches registrations, which are exact identifiers; a one-edit match would be a different vehicle."
+  },
+  {
+   "id": "r93",
+   "pattern": "search.settings",
+   "surface": "s0",
+   "reason": "evidence-thin",
+   "because": "Fleetbook's Settings has about ten controls on one page."
+  },
+  {
+   "id": "r94",
+   "pattern": "table.saved-views",
+   "surface": "s35",
+   "reason": "conflict",
+   "because": "With four filters and one sort, a Fleetbook fleet URL holding the view (proposed under nav.url-as-state) is the saved view; named views would be ceremony."
+  },
+  {
+   "id": "r95",
+   "pattern": "table.columns-persisted",
+   "surface": "s35",
+   "reason": "cost-exceeds-gain",
+   "because": "Fleetbook's fleet table has 8 data columns that fit a laptop width, and the narrow-screen subset is already chosen for phones."
+  },
+  {
+   "id": "r96",
+   "pattern": "table.inline-edit",
+   "surface": "s35",
+   "reason": "conflict",
+   "because": "The value Fleetbook users change from the table, status, already has a confirmed path through the row menu, because taking a vehicle off road affects bookings; other fields are edited on the vehicle record."
+  },
+  {
+   "id": "r97",
+   "pattern": "table.density-toggle",
+   "surface": "s35",
+   "reason": "evidence-thin",
+   "because": "Fleetbook's 26-row table is scanned, not worked in for hours, and is used on touch too, where compact rows would shrink targets."
+  },
+  {
+   "id": "r98",
+   "pattern": "table.virtualise-findable",
+   "surface": "s35",
+   "reason": "evidence-thin",
+   "because": "26 rows in Fleetbook's fleet table is far under any virtualising threshold."
+  },
+  {
+   "id": "r99",
+   "pattern": "table.paging-model",
+   "surface": "s35",
+   "reason": "evidence-thin",
+   "because": "Fleetbook loads all 26 vehicles at once with no paging, which is right for a list this size."
+  },
+  {
+   "id": "r100",
+   "pattern": "overlay.side-panel-over-modal",
+   "surface": "s35",
+   "reason": "cost-exceeds-gain",
+   "because": "Opening a Fleetbook vehicle means editing its record form and reading its service history, a focused task that uses the full page; on phones the quick-look sheet already gives the peek."
+  },
+  {
+   "id": "r101",
+   "pattern": "overlay.back-closes",
+   "surface": "s39",
+   "reason": "conflict",
+   "because": "Back closing Fleetbook's quick-look sheet is already part of the overlay.sheet-detents proposal for the same sheet; the status and depot dialogs are modal <dialog>s, which Android Back already closes."
+  },
+  {
+   "id": "r102",
+   "pattern": "i18n.language-switch",
+   "surface": "s0",
+   "reason": "no-surface",
+   "because": "Fleetbook ships in English only for UK and Irish workspaces."
+  },
+  {
+   "id": "r103",
+   "pattern": "undo.instead-of-confirm",
+   "surface": "s2",
+   "reason": "no-surface",
+   "because": "Fleetbook's Clear button only resets the fleet filters, and its one consequential change, marking a vehicle off road, is seen by drivers booking it at once, which the block's Avoid keeps behind a dialog."
+  },
+  {
+   "id": "r104",
+   "pattern": "undo.tiered-guard",
+   "surface": "s2",
+   "reason": "no-surface",
+   "because": "Fleetbook has no delete anywhere and no catastrophic action; its only guarded change already uses a dialog naming the vehicle and the outcome for drivers."
+  },
+  {
+   "id": "r105",
+   "pattern": "undo.soft-delete",
+   "surface": "s2",
+   "reason": "no-surface",
+   "because": "Nothing in Fleetbook can be deleted: vehicles, services, checks and depots are only added or edited."
+  },
+  {
+   "id": "r106",
+   "pattern": "status.presence",
+   "surface": "s0",
+   "reason": "evidence-thin",
+   "because": "Fleetbook's workspace has four people across three depots; two of them on one vehicle record at once is rare, and the lost-update risk is handled under status.conflict."
+  },
+  {
+   "id": "r107",
+   "pattern": "status.activity-history",
+   "surface": "s0",
+   "reason": "evidence-thin",
+   "because": "Fleetbook already keeps the per-vehicle history people ask about, service records and walkaround checks, and each record names who last saved it."
+  },
+  {
+   "id": "r108",
+   "pattern": "load.wait-ladder",
+   "surface": "s43",
+   "reason": "evidence-thin",
+   "because": "Fleetbook's waits are 1-2 s module loads that already show a 'Loading…' line in the region; the gaps are failures and re-fetching, covered by other rows."
+  },
+  {
+   "id": "r109",
+   "pattern": "load.optimistic",
+   "surface": "s222",
+   "reason": "conflict",
+   "because": "Fleetbook's writes are seen by other people at once (a vehicle's status decides whether drivers can book it) or are invites and records, the Avoid cases for showing success before the server confirms."
+  },
+  {
+   "id": "r110",
+   "pattern": "type.stable-weight",
+   "surface": "s29",
+   "reason": "withdrawn",
+   "because": "Names Fleetbook's five-link header nav and its bold current page."
+  },
+  {
+   "id": "r111",
+   "pattern": "layout.input-capability-queries",
+   "surface": "s0",
+   "reason": "withdrawn",
+   "because": "Names Fleetbook's 7 ungated hover rules and row taps on phones."
+  },
+  {
+   "id": "r112",
+   "pattern": "overlay.anchor-positioning",
+   "surface": "s37",
+   "reason": "withdrawn",
+   "because": "Names Fleetbook's row menu and its one-off JS placement."
+  },
+  {
+   "id": "r113",
+   "pattern": "surface.theme-color-chrome",
+   "surface": "s0",
+   "reason": "withdrawn",
+   "because": "Names Fleetbook's dark green header and drivers on Android."
+  },
+  {
+   "id": "r114",
+   "pattern": "feedback.confirm-on-control",
+   "surface": "s152",
+   "reason": "withdrawn",
+   "because": "Names Settings' Save workspace and the bottom toast."
+  }
+ ]
+}

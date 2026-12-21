@@ -1,0 +1,74 @@
+[
+ {
+  "where": "index.html #fleet-body td (Next MOT, Next service columns), fleet.js render()",
+  "change": "Show urgency on compliance dates instead of bare dates. 12 of 26 vehicles have a next-service date already in the past (e.g. WU18 ACE, 1 Dec 2026) yet read as 'Active' with no visual cue. Render overdue dates in the danger colour with 'Overdue 20 days', dates within 30 days as warn with 'in 12 days', and keep the absolute date in a <time> title. This is the main thing a fleet manager scans this list for."
+ },
+ {
+  "where": "index.html .toolbar / page-head, fleet.js",
+  "change": "Add one-tap summary filters above the table ('3 off road', 'MOT due in 30 days', 'Service overdue') as toggle chips with counts that set the existing filters. Today the only way to find overdue work is to sort by date and read; the counts also give the page a useful at-a-glance header."
+ },
+ {
+  "where": "index.html thead th button[data-sort], app.css th button",
+  "change": "Show the sort state visually. aria-sort is set but sighted users get no arrow or emphasis on the active column, so after clicking 'Next MOT' nothing on screen says the list is sorted by it. Add a small up/down chevron on the active header and a faint hover affordance on sortable headers."
+ },
+ {
+  "where": "index.html #fleet-filters, fleet.js render()/sort",
+  "change": "Keep search, filters and sort in the URL query (history.replaceState) and read them on load. Clicking a row navigates to vehicle.html and the '← Fleet' link returns to an unfiltered, re-sorted list, so a manager working through 'Service due at Cardiff' loses their place on every record."
+ },
+ {
+  "where": "index.html #quick-sheet (mobile, <=760px)",
+  "change": "Make the mobile bottom sheet complete: add a visible close button and grab handle (only backdrop tap or Esc closes it now), size it to content with max-height instead of a fixed 62vh that leaves half the sheet blank, and add the row-menu actions (Mark off road / Mark active / Start walkaround check). On mobile .row-actions is hidden, so those actions are currently unreachable on phones."
+ },
+ {
+  "where": "app.css .sheet, dialog",
+  "change": "The sheet declares a transform transition but it never runs because dialogs appear with no starting state. Add @starting-style { transform: translateY(100%) } plus transition on overlay/display (allow-discrete) so it slides up and down, with a prefers-reduced-motion fallback. Same for the status and depot dialogs (fade/scale)."
+ },
+ {
+  "where": "index.html #status-dialog, fleet.js menu handler",
+  "change": "Replace the confirm dialog for status changes with an immediate change plus an 'Undo' action in the toast. Marking a vehicle off road or active is reversible, so a modal confirm adds a step every time; an undo keeps it safe. If the confirm is kept for 'Mark off road', label the button with the action ('Mark off road') instead of 'Confirm'."
+ },
+ {
+  "where": "app.js header .app-nav (mobile)",
+  "change": "At 390px the five-item nav scrolls sideways and cuts 'Depots' to 'Dep' with no scroll hint, and Settings is hidden off-screen. Move primary navigation to a fixed bottom tab bar on small screens (Fleet, Log, Checks, Depots, More) or at least add an edge fade so the overflow is visible. Drivers on the walkaround page are phone users."
+ },
+ {
+  "where": "checks.html #ck-items fieldset, checks.js",
+  "change": "Turn each OK/Defect radio pair into a large segmented control (min 44px targets) that drivers can hit with gloves in a yard; the native radios are ~13px. When 'Defect' is chosen, reveal a short required note field (and optionally photo capture via <input type=file accept=image/* capture>) so the depot lead gets more than the item name."
+ },
+ {
+  "where": "checks.html #check-plate-confirm, checks.js",
+  "change": "Check the typed plate against the chosen vehicle as the driver types (normalised, ignoring spaces/case) and show a green match tick or an inline mismatch message next to the field. Today the mismatch only appears as a server error after submit, after the driver has filled the whole checklist."
+ },
+ {
+  "where": "checks.html #ck-driver, checks.js",
+  "change": "Prefill Driver from the chosen vehicle's assigned driver (the vehicle list already includes it) and remember the last value in localStorage. Drivers currently retype their own name every morning."
+ },
+ {
+  "where": "log.html #service-form, log.js submit",
+  "change": "Show all field errors at once, each inline under its field with aria-invalid and aria-describedby, plus a summary that links to them. The current validator stops at the first bad field and reports it in a single line at the bottom, so a user with three gaps has to submit three times."
+ },
+ {
+  "where": "log.html #svc-currency, #svc-date, #svc-odo",
+  "change": "Default currency to the workspace currency (GBP from /api/workspace) instead of a required 'Choose…', default the date to today, and when a vehicle is chosen show its current mileage as the odometer placeholder/minimum. These are the same on almost every entry and each is a required stop now."
+ },
+ {
+  "where": "log.html #svc-phone, log.js",
+  "change": "Relax the phone input: it strips everything except digits and caps at 11, so pasting '+44 117 496 0123' or '0117 496 0123' from a garage website gets mangled. Accept spaces and +44, normalise on save, and drop the 'digits only' hint."
+ },
+ {
+  "where": "vehicle.html #vehicle-form, vehicle.js",
+  "change": "Track unsaved edits: enable 'Save changes' only when the form is dirty, show 'Unsaved changes' in #v-saved, and warn on beforeunload / the '← Fleet' link. Right now leaving the page silently drops edits to notes or dates."
+ },
+ {
+  "where": "vehicle.html .page-head",
+  "change": "Add a status and compliance summary under the plate (status badge, MOT due in N days, service overdue by N days, last walkaround check with defects). The record page currently opens straight into edit fields, so the answer to 'is this van OK to go out' needs reading six inputs."
+ },
+ {
+  "where": "app.js #helper (Ask panel)",
+  "change": "Offer 3-4 suggested question chips in the empty state ('Which MOTs are due soon?', 'What is off road?', 'Defects this week', 'Spend this month') that submit on tap, matching the topics the backend answers. Also treat the panel as a dialog on small screens (it covers the full 390px width but focus can tab behind it)."
+ },
+ {
+  "where": "index.html #fleet-table thead, app.css .table-wrap",
+  "change": "Make the table header sticky (position: sticky; top: 0) so column labels stay visible while scrolling 26+ rows, and replace the single 'Loading vehicles…' row with a few skeleton rows of fixed height so the table does not jump when data arrives (load takes about a second)."
+ }
+]
