@@ -2,10 +2,12 @@
 
 All notable changes to burnish. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 1.1.0 (2026-12-21)
 
 - `review start` and `scan` take `--storage <state.json>`, a Playwright storage state applied to every browser context, so a first-run, setup or sign-in gate no longer confines the scan to one page. A page that lands somewhere other than where it was asked is recorded, the survey packet says so and suggests `--storage`, and the report's coverage names where each page landed.
 - An off-catalogue survey item can no longer drop without a verdict. The first flow packet is refused until each one is proposed off catalogue with `"survey": "<id>"` or listed under `set_aside` with a reason, which is recorded among the rejected items.
+
+Not re-evaluated: every held-out case is spent, so these two changes are checked by the test suite only. The 1.0.0 evaluation describes the engine before them.
 
 ## 1.0.0 (2026-12-21)
 
