@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b4461b">
+<title>Today · Freewheel Cycle Works</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+<script src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="index.html"><img src="icon.svg" alt=""> Freewheel Cycle Works</a>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html">Today</a>
+    <a href="jobs.html">Jobs<span class="count" id="nav-unread" hidden></span></a>
+    <a href="assistant.html">Assistant</a>
+    <a href="handbook.html">Handbook</a>
+  </nav>
+  <button id="theme-toggle" type="button" aria-pressed="false">Dark theme</button>
+</header>
+<main id="main">
+  <h1 id="greeting">Today at the workshop</h1>
+  <p class="lede" id="today-date"></p>
+
+  <section class="stats" id="stats" aria-label="Headline numbers">
+    <div class="stat"><span class="label">Bikes in</span><span class="value" id="stat-in">–</span></div>
+    <div class="stat"><span class="label">Ready to collect</span><span class="value" id="stat-ready">–</span></div>
+    <div class="stat"><span class="label">Takings</span><span class="value" id="stat-takings">–</span></div>
+    <div class="stat"><span class="label">Turnaround</span><span class="value" id="stat-turnaround">–</span></div>
+  </section>
+
+  <div class="grid">
+    <section class="panel" aria-labelledby="recent-h">
+      <h2 id="recent-h">Recently opened</h2>
+      <ul class="list" id="recent-list"></ul>
+    </section>
+
+    <section class="panel" aria-labelledby="feed-h">
+      <div class="panel-head">
+        <h2 id="feed-h">Workshop activity</h2>
+        <button type="button" id="feed-refresh">Refresh</button>
+      </div>
+      <ul class="feed" id="feed" aria-live="polite"></ul>
+    </section>
+  </div>
+</main>
+<script>
+  const s = settings();
+  document.getElementById("today-date").textContent = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }) + (s.shopName ? ` · ${s.shopName}` : "");
+
+  api("/api/summary").then((d) => {
+    document.getElementById("stat-in").textContent = d.bikesIn;
+    document.getElementById("stat-ready").textContent = d.ready;
+    document.getElementById("stat-takings").textContent = money(d.takings);
+    document.getElementById("stat-turnaround").textContent = `${d.turnaround} days`;
+  }).catch(() => {
+    document.getElementById("stats").insertAdjacentHTML("afterend", `<p class="error">Couldn't load today's numbers.</p>`);
+  });
+
+  const recent = recentJobs();
+  document.getElementById("recent-list").innerHTML = recent.length
+    ? recent.map((j) => `<li><a class="item" href="job.html?id=${j.id}"><span class="id">${j.id}</span><span>${esc(j.customer)}<span class="sub">${esc(j.bike)}</span></span></a></li>`).join("")
+    : `<li class="empty">Jobs you open will show up here.</li>`;
+
+  let last = 0;
+  const feed = document.getElementById("feed");
+  async function loadFeed() {
+    try {
+      const items = await api(`/api/activity?since=${last}`);
+      for (const a of items) {
+        feed.insertAdjacentHTML("afterbegin", `<li><time>${esc(a.at)}</time><span>${esc(a.text)}</span></li>`);
+        last = Math.max(last, a.id);
+      }
+    } catch { /* try again on the next tick */ }
+  }
+  loadFeed();
+  setInterval(loadFeed, 15000);
+  document.getElementById("feed-refresh").addEventListener("click", loadFeed);
+</script>
+</body>
+</html>

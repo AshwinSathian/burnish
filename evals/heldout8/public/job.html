@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b4461b">
+<title>Job · Freewheel Cycle Works</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+<script src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="index.html"><img src="icon.svg" alt=""> Freewheel Cycle Works</a>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html">Today</a>
+    <a href="jobs.html">Jobs<span class="count" id="nav-unread" hidden></span></a>
+    <a href="assistant.html">Assistant</a>
+    <a href="handbook.html">Handbook</a>
+  </nav>
+  <button id="theme-toggle" type="button" aria-pressed="false">Dark theme</button>
+</header>
+<main id="main" aria-busy="true">
+  <p><a href="jobs.html">← All jobs</a></p>
+  <p class="muted" id="loading">Loading job…</p>
+</main>
+<div class="toast" id="toast" role="status" hidden><span id="toast-text"></span><button type="button" id="toast-undo">Undo</button></div>
+<script>
+  const main = document.getElementById("main");
+  const id = +new URLSearchParams(location.search).get("id");
+  let job, stock;
+
+  async function load() {
+    main.setAttribute("aria-busy", "true");
+    try {
+      const [j, msgs, st] = await Promise.all([
+        api(`/api/jobs/${id}`),
+        api(`/api/jobs/${id}/messages`),
+        api(`/api/stock?job=${id}`),
+      ]);
+      job = j; stock = st;
+      document.title = `Job ${j.id} · Freewheel Cycle Works`;
+      rememberJob(j);
+      render(msgs);
+      refreshUnread();
+    } catch (e) {
+      main.innerHTML = `
+        <p><a href="jobs.html">← All jobs</a></p>
+        <section class="panel">
+          <h1>Couldn't open this job</h1>
+          <p class="error">${esc(e.message)}</p>
+          <button type="button" class="primary" id="retry">Try again</button>
+        </section>`;
+      document.getElementById("retry").addEventListener("click", () => {
+        main.innerHTML = `<p class="muted">Loading job…</p>`;
+        load();
+      });
+    }
+    main.setAttribute("aria-busy", "false");
+  }
+
+  function partsRows() {
+    if (!job.parts.length) return `<tr><td colspan="5" class="muted">No parts on this job.</td></tr>`;
+    return job.parts.map((p) => {
+      const s = stock.find((x) => x.sku === p.sku);
+      const avail = s ? (s.inStock ? `${s.inStock} in stock` : `Out · ${s.eta}`) : "–";
+      return `<tr>
+        <td>${esc(p.sku)}</td><td>${esc(p.name)}</td><td>${esc(avail)}</td>
+        <td class="num">${money(p.price * p.qty)}</td>
+        <td class="num"><button type="button" class="link" data-remove="${p.id}" aria-label="Remove ${esc(p.name)}">Remove</button></td>
+      </tr>`;
+    }).join("");
+  }
+
+  function thread(msgs) {
+    return msgs.length ? msgs.map((m) => `<li class="bubble ${m.from}">${esc(m.text)}<time>${esc(m.at.replace("T", " "))}</time></li>`).join("")
+      : `<li class="empty">No messages yet.</li>`;
+  }
+
+  function render(msgs) {
+    const total = job.labour + job.parts.reduce((n, p) => n + p.price * p.qty, 0);
+    main.innerHTML = `
+      <p><a href="jobs.html">← All jobs</a></p>
+      <h1>Job ${job.id}: ${esc(job.bike)}</h1>
+      <p class="lede">${esc(job.customer)} · ${esc(job.work)} · booked in ${esc(job.bookedIn)}, promised ${esc(job.promised)}</p>
+
+      <div class="grid">
+        <section class="panel" aria-labelledby="status-h">
+          <h2 id="status-h">Status</h2>
+          <p>${statusPill(job.status)}</p>
+          <div class="row">
+            <label class="field" style="margin:0"><span>Move to</span>
+              <select id="status-select">
+                ${["Booked in", "In the stand", "Waiting on parts", "Ready to collect", "Collected"].map((s) => `<option ${s === job.status ? "selected" : ""}>${s}</option>`).join("")}
+              </select>
+            </label>
+            <button type="button" id="status-save">Update</button>
+          </div>
+          <p style="margin-top:1rem"><span class="label">Phone</span>${esc(job.phone || "Not given")}</p>
+          <p><a class="button" href="tag.html?id=${job.id}">Print bike tag</a></p>
+        </section>
+
+        <section class="panel" aria-labelledby="notes-h">
+          <h2 id="notes-h">Notes</h2>
+          <p style="white-space: pre-wrap">${job.notes ? esc(job.notes) : `<span class="muted">No notes.</span>`}</p>
+        </section>
+      </div>
+
+      <section class="panel" aria-labelledby="parts-h">
+        <h2 id="parts-h">Parts and labour</h2>
+        <div class="table-wrap"><table id="parts-table">
+          <thead><tr><th>SKU</th><th>Part</th><th>Supplier</th><th class="num">Price</th><th class="num">Action</th></tr></thead>
+          <tbody id="parts-body">${partsRows()}</tbody>
+          <tfoot>
+            <tr><td colspan="3">Labour</td><td class="num">${money(job.labour)}</td><td></td></tr>
+            <tr><th colspan="3">Total</th><td class="num" id="job-total"><strong>${money(total)}</strong></td><td></td></tr>
+          </tfoot>
+        </table></div>
+      </section>
+
+      <section class="panel" aria-labelledby="msg-h">
+        <h2 id="msg-h">Messages with ${esc(job.customer.split(" ")[0])}</h2>
+        <ul class="thread" id="thread">${thread(msgs)}</ul>
+        <form id="msg-form">
+          <label class="field"><span>Message</span><textarea id="msg-text" name="text" rows="3" placeholder="Text the customer"></textarea></label>
+          <div class="row" style="justify-content: space-between">
+            <button type="button" id="draft-btn">Draft an update</button>
+            <button type="submit" class="primary">Send</button>
+          </div>
+          <p class="error" id="msg-error" role="alert"></p>
+        </form>
+      </section>`;
+    wire();
+  }
+
+  function wire() {
+    document.getElementById("status-save").addEventListener("click", async (e) => {
+      e.target.disabled = true;
+      try {
+        await api(`/api/jobs/${job.id}/status`, { method: "POST", body: { status: document.getElementById("status-select").value } });
+        load();
+      } catch (x) { alert(x.message); e.target.disabled = false; }
+    });
+
+    document.getElementById("parts-body").addEventListener("click", async (e) => {
+      const b = e.target.closest("[data-remove]");
+      if (!b) return;
+      const part = job.parts.find((p) => p.id === +b.dataset.remove);
+      await api(`/api/jobs/${job.id}/parts/${part.id}`, { method: "DELETE" });
+      job.parts = job.parts.filter((p) => p !== part);
+      refreshParts();
+      showUndo(`Removed ${part.name}`, async () => {
+        const back = await api(`/api/jobs/${job.id}/parts`, { method: "POST", body: part });
+        job.parts.push(back);
+        refreshParts();
+      });
+    });
+
+    const form = document.getElementById("msg-form");
+    const text = document.getElementById("msg-text");
+    const err = document.getElementById("msg-error");
+    text.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); form.requestSubmit(); }
+    });
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!text.value.trim()) { err.textContent = "Write a message first."; return; }
+      const btn = form.querySelector('[type="submit"]');
+      btn.disabled = true; err.textContent = "";
+      try {
+        const msg = await api(`/api/jobs/${job.id}/messages`, { method: "POST", body: { text: text.value } });
+        const t = document.getElementById("thread");
+        t.querySelector(".empty")?.remove();
+        t.insertAdjacentHTML("beforeend", thread([msg]));
+        text.value = "";
+      } catch (x) { err.textContent = x.message; }
+      btn.disabled = false;
+    });
+
+    document.getElementById("draft-btn").addEventListener("click", async (e) => {
+      e.target.disabled = true;
+      try {
+        const r = await api("/api/assistant", { method: "POST", body: { q: `Draft an update for job ${job.id}` } });
+        const d = r.steps.find((s) => s.tool === "draft_message");
+        if (d) { text.value = d.result.draft; text.focus(); }
+      } catch (x) { err.textContent = x.message; }
+      e.target.disabled = false;
+    });
+  }
+
+  function refreshParts() {
+    document.getElementById("parts-body").innerHTML = partsRows();
+    const total = job.labour + job.parts.reduce((n, p) => n + p.price * p.qty, 0);
+    document.getElementById("job-total").innerHTML = `<strong>${money(total)}</strong>`;
+  }
+
+  let undoFn, undoTimer;
+  const toast = document.getElementById("toast");
+  function showUndo(msg, fn) {
+    undoFn = fn;
+    document.getElementById("toast-text").textContent = msg;
+    toast.hidden = false;
+    clearTimeout(undoTimer);
+    undoTimer = setTimeout(() => { toast.hidden = true; undoFn = null; }, 6000);
+  }
+  document.getElementById("toast-undo").addEventListener("click", () => {
+    toast.hidden = true;
+    if (undoFn) undoFn();
+    undoFn = null;
+  });
+
+  if (!id) main.innerHTML = `<p><a href="jobs.html">← All jobs</a></p><h1>No job selected</h1>`;
+  else load();
+</script>
+</body>
+</html>

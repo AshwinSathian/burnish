@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b4461b">
+<title>Jobs · Freewheel Cycle Works</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+<script src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="index.html"><img src="icon.svg" alt=""> Freewheel Cycle Works</a>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html">Today</a>
+    <a href="jobs.html">Jobs<span class="count" id="nav-unread" hidden></span></a>
+    <a href="assistant.html">Assistant</a>
+    <a href="handbook.html">Handbook</a>
+  </nav>
+  <button id="theme-toggle" type="button" aria-pressed="false">Dark theme</button>
+</header>
+<main id="main">
+  <h1>Jobs on the board</h1>
+  <p class="lede">Every bike in the workshop, newest first.</p>
+
+  <section class="panel" aria-labelledby="book-h">
+    <h2 id="book-h">Book in a bike</h2>
+    <form id="new-job-form" novalidate>
+      <div class="row">
+        <label class="field"><span>Customer</span><input name="customer" autocomplete="name" required></label>
+        <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel"></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Bike</span><input name="bike" placeholder="Make and model" required></label>
+        <label class="field"><span>Work</span>
+          <select name="work" required>
+            <option value="">Choose…</option>
+            <option>Full service</option><option>Safety check</option><option>Puncture and tube</option>
+            <option>Gear indexing</option><option>Brake bleed</option><option>Wheel true</option>
+            <option>Chain and cassette</option><option>Headset service</option><option>Bottom bracket</option>
+          </select>
+        </label>
+        <button class="primary" type="submit">Book in</button>
+      </div>
+      <p class="error" id="new-job-error" role="alert"></p>
+    </form>
+  </section>
+
+  <section class="panel" aria-labelledby="board-h">
+    <div class="panel-head">
+      <h2 id="board-h">Board</h2>
+      <div class="row" style="flex: 1 1 320px; justify-content: flex-end">
+        <label class="field" style="margin: 0"><span class="label">Search</span><input id="job-search" type="search" placeholder="Name, bike or job number"></label>
+        <label class="field" style="margin: 0"><span class="label">Status</span>
+          <select id="job-status">
+            <option value="">All open jobs</option>
+            <option>Booked in</option><option>In the stand</option><option>Waiting on parts</option><option>Ready to collect</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <ul class="list" id="job-list" aria-busy="true"><li class="empty">Loading jobs…</li></ul>
+  </section>
+</main>
+<script>
+  const list = document.getElementById("job-list");
+  const search = document.getElementById("job-search");
+  const statusSel = document.getElementById("job-status");
+
+  async function load() {
+    list.setAttribute("aria-busy", "true");
+    const qs = new URLSearchParams();
+    if (search.value.trim()) qs.set("q", search.value.trim());
+    if (statusSel.value) qs.set("status", statusSel.value);
+    try {
+      const jobs = await api(`/api/jobs?${qs}`);
+      list.innerHTML = jobs.length ? jobs.map((j) => `
+        <li><a class="item" href="job.html?id=${j.id}">
+          <span class="id">${j.id}</span>
+          <span>${esc(j.customer)}${j.unread ? ` <span class="new">· new reply</span>` : ""}<span class="sub">${esc(j.bike)} · ${esc(j.work)} · due ${esc(j.promised.slice(8))} Dec</span></span>
+          ${statusPill(j.status)}
+        </a></li>`).join("") : `<li class="empty">No jobs match.</li>`;
+    } catch (e) {
+      list.innerHTML = `<li class="error">${esc(e.message)}</li>`;
+    }
+    list.setAttribute("aria-busy", "false");
+  }
+  let t;
+  search.addEventListener("input", () => { clearTimeout(t); t = setTimeout(load, 250); });
+  statusSel.addEventListener("change", load);
+  load();
+
+  const form = document.getElementById("new-job-form");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const err = document.getElementById("new-job-error");
+    const data = Object.fromEntries(new FormData(form));
+    if (!data.customer.trim() || !data.bike.trim() || !data.work) { err.textContent = "Customer, bike and work are required."; return; }
+    const btn = form.querySelector("button");
+    btn.disabled = true; err.textContent = "";
+    try {
+      await api("/api/jobs", { method: "POST", body: data });
+      form.reset();
+      await load();
+    } catch (x) { err.textContent = x.message; }
+    btn.disabled = false;
+  });
+</script>
+</body>
+</html>

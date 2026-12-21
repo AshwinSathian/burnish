@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b4461b">
+<title>Handbook · Freewheel Cycle Works</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+<script src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="index.html"><img src="icon.svg" alt=""> Freewheel Cycle Works</a>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html">Today</a>
+    <a href="jobs.html">Jobs<span class="count" id="nav-unread" hidden></span></a>
+    <a href="assistant.html">Assistant</a>
+    <a href="handbook.html">Handbook</a>
+  </nav>
+  <button id="theme-toggle" type="button" aria-pressed="false">Dark theme</button>
+</header>
+<main id="main">
+  <h1>Workshop handbook</h1>
+  <p class="lede">How we book in, fix, price and hand back bikes. Last revised 2 December 2026.</p>
+
+  <div class="handbook">
+    <nav class="toc panel" aria-labelledby="toc-h" id="toc">
+      <h2 id="toc-h" class="label">Contents</h2>
+      <ol>
+        <li><a href="#booking-in">Booking in</a></li>
+        <li><a href="#safety-check">The safety check</a></li>
+        <li><a href="#torque">Torque settings</a></li>
+        <li><a href="#brakes">Hydraulic brake bleeds</a></li>
+        <li><a href="#wheels">Wheels and spokes</a></li>
+        <li><a href="#ebikes">E-bikes and batteries</a></li>
+        <li><a href="#pricing">Pricing and quotes</a></li>
+        <li><a href="#collection">Collection and storage</a></li>
+        <li><a href="#warranty">Warranty and comebacks</a></li>
+      </ol>
+    </nav>
+
+    <article>
+      <section id="booking-in">
+        <h2>Booking in</h2>
+        <p>Every bike gets a job number before it leaves the counter. Book it in on the Jobs screen while the customer is still with you, and read the work back to them so there is no doubt about what they asked for.</p>
+        <p>Take a phone number every time. We text when a bike is ready and when we find extra work, and a job with no number ends up stuck in the rack for weeks.</p>
+        <ul>
+          <li>Hang a printed tag on the bars, job number facing out.</li>
+          <li>Note anything already wrong: scratches, a bent mech hanger, a missing bell. Say it out loud to the customer.</li>
+          <li>Remove lights, bottles, bags and computers and hand them back. We don't store accessories.</li>
+          <li>Give a promised date. A full service is three working days unless parts are short.</li>
+        </ul>
+        <p>If the customer is unsure what the bike needs, book it in as a safety check. That is free if they go ahead with the work we recommend.</p>
+      </section>
+
+      <section id="safety-check">
+        <h2>The safety check</h2>
+        <p>The safety check is the same twelve points on every bike, in the same order, so nothing is skipped when the workshop is busy. It takes about fifteen minutes.</p>
+        <ol>
+          <li>Frame and fork: cracks, dents, paint lifting at the welds.</li>
+          <li>Headset: play with the front brake held, rough or notchy steering.</li>
+          <li>Wheels: true, spoke tension by hand, rim wear indicators.</li>
+          <li>Tyres: cuts, bulges, tread depth, pressure printed on the sidewall.</li>
+          <li>Brakes: pad wear, lever travel, rotor or rim condition.</li>
+          <li>Drivetrain: chain wear with the checker, cassette and ring teeth.</li>
+          <li>Gears: shifting across the whole range under load.</li>
+          <li>Bottom bracket and pedals: play and noise.</li>
+          <li>Contact points: saddle, seatpost and bar clamps at torque.</li>
+          <li>Cables and hoses: fraying, kinks, leaks.</li>
+          <li>Quick releases and thru-axles: closed and tight.</li>
+          <li>Test ride: one lap of the yard, brakes hard twice.</li>
+        </ol>
+        <p>Write what you found on the job, not just what you fixed. The customer sees the notes when they collect.</p>
+      </section>
+
+      <section id="torque">
+        <h2>Torque settings</h2>
+        <p>Use the torque wrench on every carbon part and every stem. The manufacturer's printed value always wins over this table; these are the defaults for when nothing is printed.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Part</th><th class="num">Torque (Nm)</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td>Stem faceplate bolts</td><td class="num">5</td><td>Even gaps top and bottom</td></tr>
+              <tr><td>Stem steerer bolts</td><td class="num">5</td><td>Carbon steerer: use paste</td></tr>
+              <tr><td>Seatpost clamp</td><td class="num">5–6</td><td>Carbon post: 5 with paste</td></tr>
+              <tr><td>Saddle rail clamp</td><td class="num">12</td><td>Single-bolt clamps up to 15</td></tr>
+              <tr><td>Disc rotor bolts (6-bolt)</td><td class="num">6</td><td>Thread locker, star pattern</td></tr>
+              <tr><td>Centre-lock lockring</td><td class="num">40</td><td></td></tr>
+              <tr><td>Cassette lockring</td><td class="num">40</td><td></td></tr>
+              <tr><td>Crank arm bolts</td><td class="num">12–14</td><td>Check the arm, not the spindle</td></tr>
+              <tr><td>Pedals</td><td class="num">35</td><td>Grease the threads</td></tr>
+              <tr><td>Thru-axle</td><td class="num">12</td><td>Unless lever-type</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="brakes">
+        <h2>Hydraulic brake bleeds</h2>
+        <p>Check which fluid the brake takes before you open anything. Shimano and Magura use mineral oil; SRAM, Hayes and most Formula brakes use DOT fluid. Mixing them destroys the seals and the customer pays for new calipers.</p>
+        <p>Take the wheel and pads out first and fit the bleed block. Pads soaked in fluid can't be saved, so bin them and add new pads to the job.</p>
+        <ul>
+          <li>Mineral oil: funnel at the lever, bleed from the bottom up, flick the hose to free bubbles.</li>
+          <li>DOT: two syringes, push from the caliper, pull at the lever, never let the lever syringe run dry.</li>
+          <li>Wipe everything with isopropyl alcohol. DOT fluid strips paint within minutes.</li>
+        </ul>
+        <p>After the bleed, bed the pads in: twenty stops from walking pace in the yard. Note on the job that the customer should take it easy for the first few rides.</p>
+      </section>
+
+      <section id="wheels">
+        <h2>Wheels and spokes</h2>
+        <p>A wheel true is lateral and radial to within half a millimetre on the stand gauges. If a wheel needs more than two spokes replaced, quote for a rebuild; a wheel that has lost several spokes usually has a tired rim too.</p>
+        <p>Measure the spoke length off the old spoke and check it against the calculator. We stock 260 to 300 mm in 2 mm steps, black and silver. Anything else is a next-day order.</p>
+        <p>Tubeless: top up sealant on every service and write the date on the rim tape with the paint pen. Sealant older than six months is usually dry.</p>
+      </section>
+
+      <section id="ebikes">
+        <h2>E-bikes and batteries</h2>
+        <p>Take the battery off as soon as the bike is in the stand and put it in the fire cabinet. Never charge a customer's battery overnight in the shop.</p>
+        <p>We work on Bosch, Shimano Steps and Brose systems. We don't open motors or battery packs; those go back to the dealer under the manufacturer's process.</p>
+        <ul>
+          <li>Run the diagnostic tool and save the report to the job before any work.</li>
+          <li>Check that the software is current and update it with the customer's consent.</li>
+          <li>E-bike chains wear about twice as fast. Check them at every visit.</li>
+        </ul>
+        <p>A damaged or swollen battery is a fire risk. Stop, put it in the sand bin outside, and call the manager.</p>
+      </section>
+
+      <section id="pricing">
+        <h2>Pricing and quotes</h2>
+        <p>Labour is charged by the job from the price list, not by the hour. Parts are charged at the shop price on the till. Quote before you start any work that wasn't on the booking.</p>
+        <ul>
+          <li>Under £20 extra: go ahead unless the job notes say to call first.</li>
+          <li>£20 or more: text the customer with the price and wait for a yes.</li>
+          <li>No reply in two working days: phone once, then leave the work undone.</li>
+        </ul>
+        <p>Never quote over the phone for a bike we haven't seen. Offer a free safety check instead.</p>
+      </section>
+
+      <section id="collection">
+        <h2>Collection and storage</h2>
+        <p>Text the customer as soon as the bike is ready and move the job to Ready to collect. The tag goes on the hook rail by job number.</p>
+        <p>Bikes are free to store for seven days after the ready text. After that we charge £2 a day, which the customer should hear about in the ready text. After 90 days we write and say the bike will be sold to cover costs.</p>
+        <p>On collection, walk the customer through what was done, point out anything we recommended but didn't do, and take payment before the bike leaves the rack.</p>
+      </section>
+
+      <section id="warranty">
+        <h2>Warranty and comebacks</h2>
+        <p>Our labour is guaranteed for 30 days. If a bike comes back with the same fault inside that time, fix it free and first, ahead of the queue.</p>
+        <p>Log every comeback on the original job with what went wrong. We go through them at the Monday meeting; they are how we find the gaps in this handbook.</p>
+        <p>Parts warranties are the manufacturer's. Keep the old part, photograph the fault and send the claim through the supplier portal the same day.</p>
+      </section>
+    </article>
+  </div>
+</main>
+</body>
+</html>

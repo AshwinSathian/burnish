@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bike tag · Freewheel Cycle Works</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #e9e6df; color: #111; }
+  .bar { display: flex; gap: 0.75rem; justify-content: center; padding: 1rem; }
+  .bar a, .bar button { font: inherit; padding: 0.5rem 1rem; border: 1px solid #555; border-radius: 6px; background: #fff; color: #111; text-decoration: none; cursor: pointer; }
+  .tag { width: 62mm; max-width: calc(100% - 2rem); margin: 0 auto 2rem; background: #fff; border: 1px dashed #777; padding: 5mm; }
+  .tag .hole { width: 6mm; height: 6mm; border: 1px solid #111; border-radius: 50%; margin: 0 auto 3mm; }
+  .tag .no { font-size: 32pt; font-weight: 800; text-align: center; line-height: 1; }
+  .tag p { margin: 2mm 0; font-size: 10pt; }
+  .tag .work { font-weight: 700; }
+  @media print { body { background: #fff; } .bar { display: none; } .tag { margin: 0; border: 0; } }
+</style>
+</head>
+<body>
+<div class="bar"><a id="back" href="jobs.html">Back to job</a><button type="button" id="print">Print</button></div>
+<main class="tag" id="tag">
+  <div class="hole"></div>
+  <div class="no" id="tag-no">…</div>
+  <p class="work" id="tag-work"></p>
+  <p id="tag-bike"></p>
+  <p id="tag-customer"></p>
+  <p id="tag-dates"></p>
+</main>
+<script>
+  const id = +new URLSearchParams(location.search).get("id");
+  if (id) document.getElementById("back").href = `job.html?id=${id}`;
+  document.getElementById("print").addEventListener("click", () => print());
+  fetch(`/api/jobs/${id}`).then((r) => r.ok ? r.json() : Promise.reject()).then((j) => {
+    document.getElementById("tag-no").textContent = j.id;
+    document.getElementById("tag-work").textContent = j.work;
+    document.getElementById("tag-bike").textContent = j.bike;
+    document.getElementById("tag-customer").textContent = `${j.customer} · ${j.phone}`;
+    document.getElementById("tag-dates").textContent = `In ${j.bookedIn} · Due ${j.promised}`;
+  }).catch(() => { document.getElementById("tag-no").textContent = "No job"; });
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "Freewheel Cycle Works",
+  "short_name": "Freewheel",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f4ef",
+  "theme_color": "#b4461b",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

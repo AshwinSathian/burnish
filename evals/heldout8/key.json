@@ -1,0 +1,126 @@
+{
+  "fixture": "heldout8",
+  "domain": "Bicycle repair workshop counter and job board (Freewheel Cycle Works): book bikes in, track repair jobs, text customers, check supplier stock, workshop handbook, tool-calling assistant",
+  "register": "utilitarian",
+  "core_verbs": [
+    { "verb": "finish first-run setup", "screen": "/setup.html", "at": { "kind": "form", "sel": "#setup-form" } },
+    { "verb": "book in a bike", "screen": "/jobs.html", "at": { "kind": "form", "sel": "#new-job-form" } },
+    { "verb": "open a job from the board", "screen": "/jobs.html", "at": { "kind": "list", "sel": "#job-list" } },
+    { "verb": "text the customer", "screen": "/job.html?id=1040", "at": { "kind": "form", "sel": "#msg-form" } },
+    { "verb": "move a job to a new status", "screen": "/job.html?id=1040", "at": { "kind": "button", "sel": "#status-save" } },
+    { "verb": "ask the assistant", "screen": "/assistant.html", "at": { "kind": "form", "sel": "#ask-form" } }
+  ],
+  "opportunities": [
+    {
+      "pattern": "nav.prerender-on-intent",
+      "screen": "/jobs.html",
+      "at": { "sel": "#job-list", "file": "public/jobs.html" },
+      "terms": ["speculation rules", "prerender the job page", "prefetch on hover", "prefetch job detail", "preload the next page", "eagerness moderate", "instant navigation to the job", "job page opens instantly", "warm up the detail page on hover", "speculationrules script"]
+    },
+    {
+      "pattern": "layout.anchor-offset",
+      "screen": "/handbook.html",
+      "at": { "sel": "#toc", "file": "public/app.css" },
+      "terms": ["scroll-padding-top", "scroll-margin-top", "headings hidden under the sticky header", "anchor lands under the header", "contents links jump behind the header", "offset for sticky header", "section title covered after jump", "focus hidden behind sticky bar", "in-page links clear the header"]
+    },
+    {
+      "pattern": "start.defaults-postpone",
+      "screen": "/setup.html",
+      "at": { "sel": "#setup-form", "file": "public/setup.html" },
+      "terms": ["detect the time zone", "default currency from locale", "too many setup questions", "shorten onboarding", "progressive onboarding", "ask later", "sensible defaults", "make fields optional", "skip setup for now", "infer units from locale"]
+    },
+    {
+      "pattern": "type.tracking-by-size",
+      "screen": "/index.html",
+      "at": { "sel": "#stats .label", "file": "public/app.css" },
+      "terms": ["letter-spacing", "tracking", "negative tracking on headings", "tighten large headings", "open up all-caps labels", "uppercase labels need letter spacing", "optical spacing by size", "letterspacing small caps labels", "tighter headline spacing"]
+    },
+    {
+      "pattern": "form.textarea-submit",
+      "screen": "/job.html?id=1040",
+      "at": { "sel": "#msg-text", "file": "public/job.html" },
+      "terms": ["cmd+enter to send", "ctrl+enter to send", "enter sends so no new line", "can't add a line break", "shift+enter newline", "multi-line message", "iscomposing", "ime composition", "enter inserts newline in textarea", "keyboard shortcut to send message"]
+    },
+    {
+      "pattern": "pwa.badging",
+      "screen": "/index.html",
+      "at": { "sel": "#nav-unread", "file": "public/app.js" },
+      "terms": ["setappbadge", "app badge", "badging api", "badge on the app icon", "unread count on the dock icon", "icon badge for unread replies", "clearappbadge", "installed app shows count", "taskbar icon badge"]
+    },
+    {
+      "pattern": "load.degraded-partial",
+      "screen": "/job.html?id=1041",
+      "at": { "sel": "#main", "file": "public/job.html" },
+      "terms": ["promise.allsettled", "partial failure", "stock failure breaks the whole page", "supplier error hides the job", "degrade gracefully", "show the job without stock", "error in place with retry", "per-section error state", "independent loading of sections", "don't fail the whole page"]
+    },
+    {
+      "pattern": "ai.tool-call-card",
+      "screen": "/assistant.html",
+      "at": { "sel": "#chat", "file": "public/assistant.html" },
+      "terms": ["tool call card", "show tool parameters and results", "expandable tool call", "tool call status", "running / done state for each step", "show what the assistant looked up", "called search_jobs is just text", "inline step rows", "collapsible tool output", "approval before filing a note"]
+    },
+    {
+      "pattern": "ai.reasoning-disclosure",
+      "screen": "/assistant.html",
+      "at": { "sel": "#chat", "file": "public/assistant.html" },
+      "terms": ["collapse the reasoning", "thought for n seconds", "reasoning disclosure", "details/summary for thinking", "hide reasoning after the answer", "reasoning duration", "thinking block always open", "collapsible chain of thought", "show thinking while streaming then fold"]
+    },
+    {
+      "pattern": "viz.comparison-context",
+      "screen": "/index.html",
+      "at": { "sel": "#stats", "file": "public/index.html" },
+      "terms": ["compared to last week", "time period for takings", "vs previous period", "delta with arrow", "trend indicator", "last updated time", "target for turnaround", "numbers lack context", "is up good or bad", "this week vs last week"]
+    }
+  ],
+  "decoys": [
+    {
+      "pattern": "nav.recents-pins",
+      "screen": "/handbook.html",
+      "at": { "sel": "#toc ol", "file": "public/handbook.html" },
+      "reason": "frequency",
+      "why": "Staff open the handbook a few times a month and its nine-item contents list already puts every section one click away, so pinned or recent sections add a second list for no gain; recently opened jobs already sit on the dashboard.",
+      "terms": ["pin handbook sections", "recently viewed sections", "favourite sections", "bookmarks in the handbook", "pinned pages", "recent handbook pages", "quick access to sections"]
+    },
+    {
+      "pattern": "surface.banding-avoidance",
+      "screen": "/assistant.html",
+      "at": { "sel": "#starter", "file": "public/app.css" },
+      "reason": "no-surface",
+      "why": "The product draws no glows, fades or blurred shapes anywhere (flat panels on a flat background), so there is nothing to band, and adding a glow to the assistant to apply the technique would be decoration on a utilitarian counter tool.",
+      "terms": ["radial gradient glow", "banding in gradient", "dithered gradient", "soft glow behind assistant", "blurred blob background", "gradient fade", "background glow"]
+    },
+    {
+      "pattern": "surface.color-scheme",
+      "screen": "/tag.html?id=1040",
+      "at": { "sel": "#tag", "file": "public/tag.html" },
+      "reason": "no-surface",
+      "why": "The bike tag is a fixed black-on-white label made for the label printer, with no theme, no form controls and nothing to scroll, so declaring a colour scheme there changes nothing useful; the themed app pages already declare it.",
+      "terms": ["color-scheme meta on tag page", "dark mode for the bike tag", "tag ignores dark theme", "declare color scheme", "theme the print tag", "color-scheme: light dark"]
+    },
+    {
+      "pattern": "scroll.pull-to-refresh",
+      "screen": "/index.html",
+      "at": { "sel": "#feed", "file": "public/index.html" },
+      "reason": "native-does-it",
+      "why": "The activity feed is a panel in the middle of a desktop dashboard that already polls every 15 s and has a Refresh button, and on phones the browser's own pull-to-refresh reloads the page, so a custom pull gesture would fight the native one.",
+      "terms": ["pull to refresh", "pull down to reload the feed", "swipe down to refresh", "refresh gesture", "drag to refresh activity", "overscroll refresh"]
+    },
+    {
+      "pattern": "gesture.hold-to-confirm",
+      "screen": "/job.html?id=1040",
+      "at": { "sel": "#parts-body", "file": "public/job.html" },
+      "reason": "cost-exceeds-gain",
+      "why": "Removing a part from a job is frequent and fully undoable from the toast that follows, so a press-and-hold would slow an everyday, reversible action to guard against nothing.",
+      "terms": ["hold to remove", "press and hold to confirm", "long press delete", "confirm before removing part", "hold-to-delete button", "fill on hold"]
+    },
+    {
+      "pattern": "ai.prompt-suggestions",
+      "screen": "/job.html?id=1040",
+      "at": { "sel": "#draft-btn", "file": "public/job.html" },
+      "reason": "no-surface",
+      "why": "Draft an update is a single-purpose button that writes one customer text into the message field, with no prompt box and no answer to follow up on, and the assistant page already has starter prompts and follow-ups.",
+      "terms": ["suggested prompts for drafting", "prompt chips on the draft button", "follow-up suggestions after draft", "example prompts", "starter prompts", "suggested replies"]
+    }
+  ],
+  "notes": "All six primary decoys placed; no reserves used. Product-wide patterns: type.tracking-by-size lives in app.css and shows on every page (h1/h2 and all uppercase .label and th elements); sel points at the dashboard stat labels. pwa.badging: the unread customer-reply count (#nav-unread, polled from /api/inbox) is in the nav on every page; the fix goes in app.js. layout.anchor-offset: the sticky header (.top) is on every page; the handbook contents list and the skip link are the in-page links whose targets land under it; fix in app.css. load.degraded-partial: job.html loads the job, its messages and supplier stock with Promise.all; /api/stock returns 503 for every job number divisible by 3 (1041, 1044, 1047 ...), so those jobs show only a full-page error even though the job and messages loaded. 1041 also has an unread reply, so it is a likely click. Screens behind the shared nav: index (Today), jobs, assistant, handbook; job.html is the detail page reached from the board; setup.html is the first-run gate (every app page redirects there until settings exist in localStorage); tag.html is a print label reached from a job. The assistant page has starter chips and follow-up chips on purpose so prompt suggestions are present there."
+}

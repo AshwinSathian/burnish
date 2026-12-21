@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b4461b">
+<title>Set up your workshop · Freewheel Cycle Works</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+<script src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <span class="brand"><img src="icon.svg" alt=""> Freewheel Cycle Works</span>
+  <span style="flex: 1"></span>
+  <button id="theme-toggle" type="button" aria-pressed="false">Dark theme</button>
+</header>
+<main id="main" class="setup">
+  <h1>Set up your workshop</h1>
+  <p class="lede">We need a few details before you can book in your first bike. All fields are required.</p>
+
+  <form id="setup-form" class="panel">
+    <fieldset>
+      <legend>Your shop</legend>
+      <label class="field"><span>Shop name</span><input name="shopName" required autocomplete="organization"></label>
+      <label class="field"><span>Your name</span><input name="yourName" required autocomplete="name"></label>
+      <label class="field"><span>Shop email</span><input name="email" type="email" required autocomplete="email"></label>
+      <label class="field"><span>Shop phone</span><input name="phone" type="tel" required autocomplete="tel"></label>
+      <label class="field"><span>Address</span><textarea name="address" rows="3" required autocomplete="street-address"></textarea></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Region</legend>
+      <label class="field"><span>Time zone</span>
+        <select name="timeZone" required>
+          <option value="">Choose a time zone</option>
+          <option>Europe/London</option><option>Europe/Dublin</option><option>Europe/Amsterdam</option><option>Europe/Berlin</option>
+          <option>Europe/Paris</option><option>Europe/Madrid</option><option>Europe/Stockholm</option><option>America/New_York</option>
+          <option>America/Chicago</option><option>America/Denver</option><option>America/Los_Angeles</option><option>Australia/Sydney</option>
+          <option>Pacific/Auckland</option>
+        </select>
+      </label>
+      <label class="field"><span>Currency</span>
+        <select name="currency" required>
+          <option value="">Choose a currency</option>
+          <option value="GBP">Pound sterling (£)</option><option value="EUR">Euro (€)</option><option value="USD">US dollar ($)</option>
+          <option value="AUD">Australian dollar (A$)</option><option value="NZD">New Zealand dollar (NZ$)</option><option value="SEK">Swedish krona (kr)</option>
+        </select>
+      </label>
+      <fieldset>
+        <legend>Distance units</legend>
+        <div class="inline">
+          <label><input type="radio" name="units" value="km" required> Kilometres</label>
+          <label><input type="radio" name="units" value="mi"> Miles</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Tyre pressure units</legend>
+        <div class="inline">
+          <label><input type="radio" name="pressure" value="psi" required> psi</label>
+          <label><input type="radio" name="pressure" value="bar"> bar</label>
+        </div>
+      </fieldset>
+    </fieldset>
+
+    <fieldset>
+      <legend>Workshop</legend>
+      <div class="row">
+        <label class="field"><span>Opens at</span><input name="opens" type="time" required></label>
+        <label class="field"><span>Closes at</span><input name="closes" type="time" required></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Labour rate per hour</span><input name="labourRate" type="number" min="0" step="0.5" inputmode="decimal" required></label>
+        <label class="field"><span>Sales tax rate (%)</span><input name="taxRate" type="number" min="0" max="50" step="0.5" inputmode="decimal" required></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Standard turnaround (working days)</span><input name="turnaround" type="number" min="1" max="30" required></label>
+        <label class="field"><span>Free storage after ready (days)</span><input name="freeStorage" type="number" min="0" max="60" required></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Text message sender name</span><input name="smsSender" maxlength="11" required></label>
+        <label class="field"><span>Invoice number prefix</span><input name="invoicePrefix" maxlength="6" required></label>
+      </div>
+    </fieldset>
+
+    <p class="error" id="setup-error" role="alert"></p>
+    <button class="primary" type="submit">Finish setup</button>
+  </form>
+</main>
+<script>
+  const form = document.getElementById("setup-form");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const err = document.getElementById("setup-error");
+    if (!form.checkValidity()) {
+      err.textContent = "Fill in every field to continue.";
+      form.reportValidity();
+      return;
+    }
+    const data = Object.fromEntries(new FormData(form));
+    const btn = form.querySelector('[type="submit"]');
+    btn.disabled = true; err.textContent = "";
+    try {
+      const saved = await api("/api/settings", { method: "POST", body: data });
+      localStorage.setItem("settings", JSON.stringify(saved));
+      location.href = "index.html";
+    } catch (x) { err.textContent = x.message; btn.disabled = false; }
+  });
+</script>
+</body>
+</html>
