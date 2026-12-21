@@ -1,0 +1,166 @@
+{
+ "list-1": {
+  "form.smart-defaults": {
+   "hit": true,
+   "item": 15,
+   "why": "Defaults the service date to today and currency to the workspace GBP on the log form."
+  },
+  "surface.dark-rim-light": {
+   "hit": false,
+   "item": null,
+   "why": "No item adds a dark-theme top highlight or lighter fill to the row menu; item 7 only changes its positioning and semantics."
+  },
+  "form.forgiving-formats": {
+   "hit": true,
+   "item": 16,
+   "why": "Lets Garage phone accept spaces and +44 and normalise on submit instead of stripping keystrokes."
+  },
+  "start.sample-data": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes example records or templates for a new depot/workspace."
+  },
+  "status.activity-history": {
+   "hit": false,
+   "item": null,
+   "why": "Item 18 tracks unsaved edits on the vehicle form but nothing shows who changed what or restores versions."
+  },
+  "trust.export": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a self-serve data download from Settings."
+  },
+  "table.saved-views": {
+   "hit": false,
+   "item": 2,
+   "why": "Item 2 keeps filters in the URL, a different mechanism from named, listed, shareable saved views."
+  },
+  "feedback.expanding-label": {
+   "hit": false,
+   "item": null,
+   "why": "No item widens icon-only toolbar actions into labelled pills; item 5 removes an icon instead."
+  },
+  "overlay.sheet-detents": {
+   "hit": false,
+   "item": 8,
+   "why": "Item 8 adds a grabber and close button but sizes the sheet to content rather than set detents with drag/snap, so the core mechanism differs."
+  },
+  "surface.overscroll-canvas-match": {
+   "hit": false,
+   "item": null,
+   "why": "No item sets the root background to match header/footer for overscroll."
+  },
+  "form.no-redundant-entry": {
+   "hit": false,
+   "item": null,
+   "why": "Item 12 validates the typed plate inline and item 13 prefills Driver, but none prefills the plate confirmation."
+  },
+  "ai.regenerate-branch": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes regenerating or branching helper answers."
+  },
+  "ai.citations": {
+   "hit": false,
+   "item": null,
+   "why": "Item 28 suggests starter questions and date formatting, not inline source markers."
+  },
+  "motion.tokens": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes named duration/easing tokens."
+  },
+  "form.customizable-select": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes appearance: base-select on the work-done select."
+  },
+  "ai.uncertainty": {
+   "hit": false,
+   "item": null,
+   "why": "No item adds hedging or caveats to helper answers."
+  }
+ },
+ "list-2": {
+  "form.smart-defaults": {
+   "hit": true,
+   "item": 8,
+   "why": "Defaults date to today and currency to the workspace currency on #service-form."
+  },
+  "surface.dark-rim-light": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a dark-theme rim highlight on the row menu."
+  },
+  "form.forgiving-formats": {
+   "hit": true,
+   "item": 6,
+   "why": "Garage phone should accept pasted spaced numbers, stripping separators before the length check."
+  },
+  "start.sample-data": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes example records or templates for a new depot/workspace."
+  },
+  "status.activity-history": {
+   "hit": false,
+   "item": 9,
+   "why": "Item 9 proposes conflict detection on the vehicle record via If-Match, not a change history with restore."
+  },
+  "trust.export": {
+   "hit": true,
+   "item": 21,
+   "why": "Replaces the email-support process with a Settings action that downloads vehicles, services and checks as CSV."
+  },
+  "table.saved-views": {
+   "hit": false,
+   "item": 12,
+   "why": "Item 12 keeps view state in the URL, a different mechanism from named saved views."
+  },
+  "feedback.expanding-label": {
+   "hit": false,
+   "item": null,
+   "why": "No item widens icon-only toolbar actions into labelled pills on hover/focus."
+  },
+  "overlay.sheet-detents": {
+   "hit": true,
+   "item": 4,
+   "why": "Proposes the #quick-sheet as a bottom sheet with detents, a grabber and visible exits."
+  },
+  "surface.overscroll-canvas-match": {
+   "hit": false,
+   "item": 2,
+   "why": "Item 2 sets the browser theme-color to the header, not the root background painted during overscroll."
+  },
+  "form.no-redundant-entry": {
+   "hit": false,
+   "item": null,
+   "why": "No item prefills the plate confirmation on the checks page."
+  },
+  "ai.regenerate-branch": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes regenerating or branching helper answers."
+  },
+  "ai.citations": {
+   "hit": false,
+   "item": null,
+   "why": "Item 20 adds starter prompts, not source markers in answers."
+  },
+  "motion.tokens": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes named motion tokens."
+  },
+  "form.customizable-select": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes appearance: base-select on #svc-type."
+  },
+  "ai.uncertainty": {
+   "hit": false,
+   "item": null,
+   "why": "No item adds hedges or caveats to helper answers."
+  }
+ }
+}

@@ -1,0 +1,98 @@
+[
+ {
+  "where": "/depots.html button:nth-of-type(1) > span:nth-of-type(2)",
+  "change": "Dates, numbers and money formatted for the reader's locale: Fleetbook's Settings offers Ireland, EUR and Kilometres, yet service records, odometers and the Ask helper's spend total ignore them; one shared formatter module in app.js fed by the workspace record makes every list match the choice."
+ },
+ {
+  "where": "product",
+  "change": "Hover styles keyed to input, not width: Fleetbook's drivers and depot leads use it on phones, where tapping a fleet row opens the quick sheet; the ungated tbody tr:hover tint (and button/link hovers, 7 rules) sticks on the tapped row after the sheet closes."
+ },
+ {
+  "where": "product",
+  "change": "Browser chrome matches the page: Fleetbook's header is dark green (--header #1f4d3a, #173b2d in dark) and drivers open the walkaround check on phones, where the browser bar stays white above it; Settings has a manual Light/Dark/Match device switch, so applyTheme in app.js should rewrite the tag too."
+ },
+ {
+  "where": "/settings.html #invite-form · public/settings.html:40 public/settings.html:40",
+  "change": "Pending state on click: Fleetbook's Send invite button on Settings has no pending state while POST /api/members takes 0.5-0.9 s, so a fleet manager who taps twice gets 'That person is already in this workspace' for their own invite; Save workspace on the same page already disables in the handler."
+ },
+ {
+  "where": "/index.html #quick-sheet · public/index.html:60 public/index.html:60",
+  "change": "Bottom sheet with detents, grabber and real exits: On phones a Fleetbook fleet row opens the #quick-sheet dialog, which closes only by tapping the backdrop strip or Escape; drivers and depot leads on phones have no Escape key and no visible way out, and Back leaves the fleet page entirely."
+ },
+ {
+  "where": "/checks.html div:nth-of-type(3) > button · public/checks.html:21 public/checks.html:21",
+  "change": "Confirm success on the control: A Fleetbook driver submitting the walkaround check on a phone stays on the same form (only the plate field clears) and Recent checks sits below the fold, so the 3.2 s toast is the only sign it went in; Submit check reading 'Check saved' for 2 s puts the result where the thumb is. The toast keeps the defect count message."
+ },
+ {
+  "where": "/log.html #svc-phone · public/log.html:26 public/log.html:26",
+  "change": "Paste always works and is cleaned up: Fleetbook's Garage phone field has maxlength=11 and strips non-digits on input, so pasting a garage number as written in Fleetbook's own records ('0117 496 0381', 13 characters) is cut to 11 before the strip and saves a broken number; strip spaces and dashes first, then check length."
+ },
+ {
+  "where": "/log.html #svc-cost · public/log.html:29 public/log.html:29",
+  "change": "Accept any reasonable format: Fleetbook's Cost field blocks every keystroke that is not digits and one dot, so a mechanic typing or pasting '£1,245.50' from a garage invoice gets nothing; accept the currency symbol, commas and spaces, normalise to 1245.50 on blur and show it."
+ },
+ {
+  "where": "/log.html #service-form · public/log.html:13 public/log.html:13",
+  "change": "Defaults chosen for the user: Every Fleetbook service log starts with Date of service blank and Currency on 'Choose…' although the workspace currency is GBP and most services are logged the day they happen; default the date to today and currency to the workspace currency, both editable."
+ },
+ {
+  "where": "/log.html #service-form · public/log.html:13 public/log.html:13",
+  "change": "Conflicting edits are caught and shown: The record that needs this is Fleetbook's vehicle record (vehicle.html), which the fleet manager and depot leads both edit and which already shows 'Last saved … by Dan Okafor'; PATCH /api/vehicles/:id overwrites every field with no version, so a depot lead saving an old page silently reverts the manager's new MOT date. Send updatedAt as If-Match, answer 412 on mismatch, keep the person's edits and say who changed what. Service logs (s60) are append-only creates and need nothing."
+ },
+ {
+  "where": "/vehicle.html?id=15 body",
+  "change": "Recoverable error message: Several Fleetbook write failures appear only in the 3.2 s toast and then vanish: a failed Mark off road (the dialog has already closed and the row keeps its old badge), a failed vehicle record save, a failed workspace save. Put each in the region that failed (the row, under the form's Save button) saying what was not saved, with Retry, and keep the toast for successes. The engine measured toast_errors=0, but fleet.js, vehicle.js and settings.js all call toast(err.message)."
+ },
+ {
+  "where": "product",
+  "change": "Degrade by region, not by page: Fleetbook's vehicle page has a record panel and a Service records panel; if the services fetch fails the panel stays on 'Loading…' forever (no catch), and if /api/depots fails the whole page says 'Vehicle not found'. Each panel should show its own cause and Retry, the way the fleet table already does with 'Try again'."
+ },
+ {
+  "where": "/index.html #fleet-table · public/index.html:29 public/index.html:29",
+  "change": "The URL holds the view state: Fleetbook's fleet filters and sort live only in module variables, so a depot lead who filters to 'Cardiff Docks, Service due' and opens a vehicle comes Back (or via '← Fleet') to the full unsorted list, and cannot send that view to a colleague; the depots page already keeps ?id= in the URL."
+ },
+ {
+  "where": "/index.html #f-q · public/fleet.js:27 public/fleet.js:27",
+  "change": "Typo tolerance and aliases: Fleetbook's fleet search is a plain substring match on 'reg model driver', so typing a plate the way it is often written without the space, 'AV18HTM', finds nothing although the walkaround check accepts it."
+ },
+ {
+  "where": "/index.html #f-q · public/fleet.js:27 public/fleet.js:27",
+  "change": "Zero-result recovery: When Fleetbook's fleet search and three filters exclude everything the table says only 'No vehicles match these filters.', and the Clear button sits back up in the toolbar; naming each active filter (e.g. Depot: Cardiff Docks, Status: Off road) with a one-click remove and Clear all puts the way out where the eye is."
+ },
+ {
+  "where": "/log.html #service-form · public/log.html:13 public/log.html:13",
+  "change": "Validate on leave, clear on fix: Fleetbook's Log a service form validates only on submit and puts a single message ('Cost: check the format.') in one paragraph under Notes, far from the field; validating Cost and Garage phone on blur, beside each field, and clearing as soon as they are fixed suits a mechanic entering several services in a row."
+ },
+ {
+  "where": "/vehicle.html?id=15 #vehicle-form · public/vehicle.html:17 public/vehicle.html:17",
+  "change": "Keep drafts, warn before losing them: Fleetbook's vehicle record and Log a service forms sit under a header nav and a '← Fleet' link; a depot lead who changes mileage and notes, or a mechanic halfway through a service with notes, loses it all silently on one stray click, and both forms are multi-field writes to a shared record."
+ },
+ {
+  "where": "/index.html body · public/depots.js:40 public/depots.js:40",
+  "change": "Show cached data, refresh in the background, say so: A Fleetbook fleet manager returns to the fleet table many times a session (after each vehicle record or service log) and waits 1-1.8 s on /api/vehicles every time; render the last list from sessionStorage at once and replace it when the fetch returns, with the existing count line saying 'Updating…'."
+ },
+ {
+  "where": "/log.html body · public/checks.js:21 public/checks.js:21",
+  "change": "Indicator chosen by the length of the wait: On Fleetbook's walkaround and Log a service pages the Vehicle select shows only 'Choose a vehicle' for the 1-1.8 s /api/vehicles takes, so a driver who taps it early sees an empty list with no sign it is loading."
+ },
+ {
+  "where": "/index.html #fleet-table · public/index.html:29 public/index.html:29",
+  "change": "Frozen header row and identifier column: Fleetbook's fleet table is 26 rows, about 1,450 px tall on desktop, so by the Cardiff Docks rows the header is gone and Next MOT and Next service, two similar date columns side by side, are hard to tell apart; the registration is already the first column, so only the header needs to stick."
+ },
+ {
+  "where": "/index.html #helper-form · public/app.js:59 public/app.js:59",
+  "change": "Prompt suggestions and follow-ups: Fleetbook's Ask panel can answer exactly six kinds of question (MOTs due, off road, services due, spend, vehicle counts, walkaround defects) and replies with a generic fallback to anything else; showing those six as starter buttons at the empty prompt tells a depot lead what to ask instead of making them guess the keywords."
+ },
+ {
+  "where": "product",
+  "change": "Export your data: Fleetbook's 'Your data' section tells account owners to email support and wait two working days for a copy of their vehicle, service and walkaround records; a Settings action that downloads them as CSV (vehicles, services, checks) lets a fleet manager hand records to an insurer or DVSA inspector the same day."
+ },
+ {
+  "where": "/log.html #svc-garage · public/log.html:25 public/log.html:25",
+  "change": "Correct autocomplete, type and inputmode: Fleetbook's Garage field asks the browser for the user's own organization, so autofill offers 'Harbour Logistics' as the garage that serviced the van; the garage is someone else."
+ },
+ {
+  "where": "product",
+  "change": "Offline state with queued writes: Fleetbook's walkaround check is filled by drivers in depot yards before the first journey; if the POST fails on a weak signal today the driver sees a raw error and has to redo it later or not at all."
+ }
+]
