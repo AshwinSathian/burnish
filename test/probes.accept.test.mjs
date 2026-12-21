@@ -21,6 +21,11 @@ test("probe facts on the probe fixture", { timeout: 300000 }, async () => {
   assert.equal(del.facts.restore_path, false);
   const list = ev.instances.find((i) => i.kind === "list" && i.sel === "#items");
   assert.equal(list.facts.empty_state, "none", "an empty list with nothing new beside it has no empty state");
+  const later = ev.instances.find((i) => i.kind === "list" && i.sel === "#later");
+  assert.ok(later?.qualifiers.includes("emptyable"), `a list that loads empty ("No data") is emptyable: ${later && later.qualifiers.join(",")}`);
+  assert.equal(later.facts.empty_state, "text");
+  const only = ev.instances.find((i) => i.kind === "list" && i.sel === "#only");
+  assert.ok(!only || !only.qualifiers.includes("emptyable"), "a one-row static list is not an empty state");
   const err = ev.instances.find((i) => i.kind === "message" && i.qualifiers.includes("error"));
   assert.equal(err.facts.error_silent, true, "failed data load with nothing shown is silent");
   assert.ok(ev.log.every((l) => !/failed/.test(l)), `no probe failed:\n${ev.log.join("\n")}`);

@@ -2,6 +2,7 @@
 const list = document.getElementById("items");
 const add = (t) => { const li = document.createElement("li"); li.textContent = t; list.append(li); };
 fetch("/api/items").then((r) => r.json()).then((xs) => xs.forEach(add));
+fetch("/api/later").then((r) => r.json()).then((xs) => { document.getElementById("later").innerHTML = xs.length ? xs.map((x) => `<li>${x}</li>`).join("") : "<li>No data</li>"; });
 
 const save = document.getElementById("save");
 save.onclick = async () => {

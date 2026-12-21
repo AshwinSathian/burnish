@@ -11,6 +11,7 @@ export function makeServer(root = fileURLToPath(new URL(".", import.meta.url))) 
   const srv = createServer(async (req, res) => {
     const path = new URL(req.url, "http://x").pathname;
     requests.push({ method: req.method, path });
+    if (path === "/api/later") { res.writeHead(200, { "content-type": "application/json" }); return res.end("[]"); }
     if (path === "/api/items") { res.writeHead(200, { "content-type": "application/json" }); return res.end('["One","Two"]'); }
     const file = path === "/" ? "index.html" : path.slice(1);
     if (!/^[\w.-]+$/.test(file)) { res.writeHead(404); return res.end(); }

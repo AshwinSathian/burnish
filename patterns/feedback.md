@@ -265,7 +265,6 @@ Verified: 2026-12-20
 Tier: feel · Grade: C · P2
 Surfaces: input.password
 Platforms: web, ios, android, desktop
-Requires: trait:sign-up
 Is: The password rules sit under the new-password field before typing, and each one is marked as met while the person types.
 Fit: Sign-up and password-change fields that have rules. Showing them before typing prevents the submit, reject, retype loop (loupe reel r6#14; recording C3#4 with a live checklist).
 Avoid: Composition rules: NIST SP 800-63B says verifiers "SHALL NOT impose other composition rules" (mixtures of character types), so a checklist of digit, symbol and case rules builds the wrong policy; loupe already flags the recording's demo for this. Sign-in fields, where rules leak policy and slow people down. Announcing each tick to screen readers. GOV.UK notes "more research is needed" on inline validation for passwords, so keep the live part small.

@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { scan } from "../lib/scan.mjs";
 import { serve } from "./helpers.mjs";
+import { FIELDS } from "../lib/profile.mjs";
 
 // [kind, qualifier, positives, decoys]
 const CASES = [
@@ -86,6 +87,9 @@ test("every listed qualifier is emitted somewhere in code", () => {
   // Only the detectors count (inventory, states, scan, census): "refused" in a link checker or "native"
   // in a red-team field once passed this check while no surface could ever carry them.
   const code = [readFileSync(new URL("../scripts/inventory.js", import.meta.url), "utf8"), ...["states.mjs", "scan.mjs", "census.mjs"].map((f) => readFileSync(new URL(f, lib), "utf8"))].join("\n");
-  assert.deepEqual(listed.filter((q) => !code.includes(`"${q}"`) && !code.includes(`"product.${q}"`)), [], "qualifiers in rules/facts.json that no detector emits");
+  // Trait names are set on the product from the confirmed profile (lib/review.mjs), not by a detector:
+  // census.mjs holds them only as trait names, so they must not count as emitted here.
+  const traitOnly = code.replace(/trait\("[\w-]+"/g, "");
+  assert.deepEqual(listed.filter((q) => !FIELDS.traits.includes(q) && !traitOnly.includes(`"${q}"`) && !traitOnly.includes(`"product.${q}"`)), [], "qualifiers in rules/facts.json that no detector emits");
   assert.deepEqual(listed, [...listed].sort(), "the list is sorted");
 });

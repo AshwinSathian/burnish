@@ -2,12 +2,15 @@
 // validated in the profile step, and rules blocks out through Requires.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdtempSync, writeFileSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { draftProfile, validateProfile, readProfileFile } from "../lib/profile.mjs";
 import { retrieve } from "../lib/retrieve.mjs";
 import { evidence, byId } from "./verdicts.fixture.mjs";
+import { start, step } from "../lib/review.mjs";
+import { loadCatalogue } from "../lib/patterns.mjs";
+import { scriptedAnswer, FIXTURES } from "./helpers.mjs";
 
 const ev = () => ({ ...evidence(), traits: { mutations: "src/api.js:3", "multi-user": "src/team.js:9" }, stack: { native: false, frameworks: ["React"] }, screens: [{ id: "u1", title: "Ops dashboard" }] });
 
@@ -52,4 +55,19 @@ test("Requires rules blocks out, with the failed term", () => {
   assert.ok(wide.candidates.length > narrow.candidates.length);
   const declined = retrieve("flow", e, { register: "balanced", frequency: "daily", traits: ["mutations"], input: ["pointer"], platforms: ["web"], declined: [{ id: "undo.instead-of-confirm" }] }, { byId });
   assert.ok(declined.declined.includes("undo.instead-of-confirm"));
+});
+
+test("a trait the profile confirms becomes a product qualifier, so blocks on product.<trait> can match", { timeout: 60000 }, async () => {
+  const out = mkdtempSync(join(tmpdir(), "burnish-traits-"));
+  await start({ source: join(FIXTURES, "tally"), out, offline: true });
+  const s0 = () => JSON.parse(readFileSync(join(out, "evidence.json"), "utf8")).s0.qualifiers;
+  const ans = scriptedAnswer(out);
+  ans.profile.traits = [...new Set([...(ans.profile.traits || []).filter((t) => t !== "pwa"), "subscription"])];
+  assert.ok((await step(out, JSON.stringify(ans))).ok);
+  assert.ok(s0().includes("subscription"), `s0: ${s0().join(", ")}`);
+  assert.ok(!s0().includes("pwa"), "a trait the profile left out is not set");
+  const { byId } = loadCatalogue();
+  const st = JSON.parse(readFileSync(join(out, "state.json"), "utf8"));
+  const ev = JSON.parse(readFileSync(join(out, "evidence.json"), "utf8"));
+  assert.ok(retrieve("flow", ev, st.profile, { byId }).candidates.some((c) => c.block.id === "trust.cancel-easy"), "trust.cancel-easy is retrieved for a subscription product");
 });
