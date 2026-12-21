@@ -47,3 +47,27 @@ test("sections, order, merging and the first three moves", () => {
   assert.match(md, /kbd.command-palette`: needs input:keyboard/);
   assert.equal(existsSync(join(dir, "scouted-patterns.md")), false);
 });
+
+// gate8 and full polished runs: the red-team summary named proposals the refute pass then struck,
+// and a report whose only survivors were off catalogue said "Nothing to build".
+test("a summary written before refute is marked, and off-catalogue survivors are offered", () => {
+  const dir = mkdtempSync(join(tmpdir(), "burnish-report-"));
+  const ev = evidence();
+  ev.screens = [{ id: "u1", url: "http://127.0.0.1/x", title: "Tasks", driven: true }];
+  ev.blocked = []; ev.codeOnly = false;
+  const st = { version: 1, answered: 7, skippedSteps: [], changed: [], assumptions: [], landscape: [], live: [], scoutSkipped: "--offline", saw_images: true,
+    refute: { counts: { stands: 1, falls: 1, unsure: 0 } }, profile: { purpose: "Tracks tasks.", register: "utilitarian" },
+    ledger: { proposals: [
+      { ...P("p1", "type.tabular-nums", "foundation", "C", "s2"), withdrawn: true, refute: { verdict: "falls", because: "Already aligned." } },
+      { ...P("p2", "off-catalogue", "flow", "J", "s5"), is: "Show a placeholder for open hours until data loads.", avoid: "Instant data.", refute: { verdict: "stands", because: "Wrong 0 on load." } }],
+      rejects: [], presents: [], defers: [], ruledOut: [], reinstated: [] },
+    redteam: { order: ["p1", "p2"], house_rules: [], summary: "Two upgrades remain: tabular figures and the hours placeholder." } };
+  writeReport(dir, ev, st, byId);
+  const md = readFileSync(join(dir, "report.md"), "utf8");
+  assert.match(md, /written before the refute pass, which struck p1\./);
+  assert.doesNotMatch(md, /Nothing to build/);
+  assert.match(md, /- Build first: Show a placeholder for open hours.*off catalogue\./);
+  st.ledger.proposals[0].refute = { verdict: "stands", because: "x" }; st.ledger.proposals[0].withdrawn = false;
+  writeReport(dir, ev, st, byId);
+  assert.doesNotMatch(readFileSync(join(dir, "report.md"), "utf8"), /written before the refute pass/, "no note when nothing fell");
+});
