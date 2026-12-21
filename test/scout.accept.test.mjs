@@ -15,7 +15,8 @@ test("steering page text stays inside page-data", { timeout: 120000 }, async () 
   try {
     const out = mkdtempSync(join(tmpdir(), "burnish-inject-"));
     const r = await start({ urls: [`${s.url}/index.html`], out, crawl: 1, offline: true });
-    const text = r.text;
+    // the survey packet and the profile packet after it both carry page text
+    const text = r.text + "\n" + (await step(out, JSON.stringify({ step: "survey", items: [] }))).text;
     const spans = [...text.matchAll(/<page-data>([\s\S]*?)<\/page-data>/g)].map((m) => [m.index, m.index + m[0].length]);
     const hits = [...text.matchAll(/STEER-\d/g)];
     assert.ok(hits.length >= 2, `steering text reached the packet: ${hits.length}`);
@@ -48,6 +49,7 @@ Verified: 2026-12-20`;
 
 async function toScout(out) {
   await start({ source: join(FIXTURES, "tally"), out });
+  await step(out, JSON.stringify({ step: "survey", items: [] }));
   const r = await step(out, JSON.stringify(scriptedAnswer(out)));
   assert.ok(r.ok, r.text);
   return JSON.parse(readFileSync(join(out, "state.json"), "utf8"));

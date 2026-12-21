@@ -38,7 +38,7 @@ test("mcp drives a review end to end", { timeout: 120000 }, async () => {
     assert.deepEqual(tools, ["review_start", "review_step", "review_refute", "review_report", "view_image", "lookup", "brief"]);
     const out = mkdtempSync(join(tmpdir(), "burnish-mcp-"));
     const s = await c.call("review_start", { source: join(FIXTURES, "tally"), out, offline: true });
-    assert.match(s.content[0].text, /step profile/);
+    assert.match(s.content[0].text, /step survey/);
     for (let i = 0; ; i++) {
       assert.ok(i < 40, "too many packets");
       if (JSON.parse(readFileSync(join(out, "state.json"), "utf8")).step === "done") break;

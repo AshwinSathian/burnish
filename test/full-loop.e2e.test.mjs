@@ -15,7 +15,7 @@ test("full loop on tally", { timeout: 300000 }, async () => {
   try {
     const out = mkdtempSync(join(tmpdir(), "burnish-e2e-"));
     const s = await start({ urls: [`${srv.url}/index.html`], source: srv.root, crawl: 4, out });
-    assert.match(s.text, /step profile/);
+    assert.match(s.text, /step survey/);
     let calls = 0, text = s.text;
     for (;;) {
       const st = JSON.parse(readFileSync(join(out, "state.json"), "utf8"));

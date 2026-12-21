@@ -55,7 +55,7 @@ burnish review refute <dir>
 burnish review report <dir>
 ```
 
-`review start` scans the pages and the source and prints the first packet. Each packet is one step (profile, scout, foundation, feel, flow, signature, redteam) and shows the JSON shape it expects; `review step` checks the answer and prints the next packet, or what to fix. `review refute` hands the proposals, without their reasoning, to a fresh agent to argue against. `review report` writes `report.md`, `roadmap.json` and, if the scout step added patterns from the web, `scouted-patterns.md`.
+`review start` scans the pages and the source and prints the first packet. Each packet is one step (survey, profile, scout, foundation, feel, flow, signature, redteam) and shows the JSON shape it expects; `review step` checks the answer and prints the next packet, or what to fix. `review refute` hands the proposals, without their reasoning, to a fresh agent to argue against. `review report` writes `report.md`, `roadmap.json` and, if the scout step added patterns from the web, `scouted-patterns.md`.
 
 Without a URL, `burnish review start --source .` reviews from code alone; facts only a browser can read stay unknown instead of being guessed.
 

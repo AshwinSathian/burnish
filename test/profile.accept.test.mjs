@@ -60,6 +60,7 @@ test("Requires rules blocks out, with the failed term", () => {
 test("a trait the profile confirms becomes a product qualifier, so blocks on product.<trait> can match", { timeout: 60000 }, async () => {
   const out = mkdtempSync(join(tmpdir(), "burnish-traits-"));
   await start({ source: join(FIXTURES, "tally"), out, offline: true });
+  await step(out, JSON.stringify({ step: "survey", items: [] }));
   const s0 = () => JSON.parse(readFileSync(join(out, "evidence.json"), "utf8")).s0.qualifiers;
   const ans = scriptedAnswer(out);
   ans.profile.traits = [...new Set([...(ans.profile.traits || []).filter((t) => t !== "pwa"), "subscription"])];

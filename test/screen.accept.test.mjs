@@ -17,6 +17,7 @@ test("screening gates unchecked patterns", { timeout: 300000 }, async () => {
     const st = () => JSON.parse(readFileSync(join(out, "state.json"), "utf8"));
     const ev = () => JSON.parse(readFileSync(join(out, "evidence.json"), "utf8"));
     await start({ urls: [`${s.url}/index.html`], source: s.root, crawl: 2, out, offline: true });
+    await step(out, JSON.stringify({ step: "survey", items: [] }));
     let r = await step(out, JSON.stringify(scriptedAnswer(out)));
     assert.ok(r.ok, r.text);
     assert.equal(st().step, "foundation");

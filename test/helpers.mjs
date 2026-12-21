@@ -23,6 +23,7 @@ const evidence = (dir) => JSON.parse(readFileSync(join(dir, "evidence.json"), "u
 // rejected with a reason.
 export function scriptedAnswer(dir, { coreVerb = "s1" } = {}) {
   const st = state(dir), ev = evidence(dir);
+  if (st.step === "survey") return { step: "survey", items: [] };
   if (st.step === "profile") return { step: "profile", profile: { ...st.profile, purpose: "A task and project tracker for small teams.", audience: "Small teams who track work daily.", core_verbs: [{ verb: "complete a task", surface: coreVerb }] }, changed: [], added: [], assumptions: ["Nobody answered the audience question."] };
   if (st.step === "scout") return { step: "scout", skipped: "scripted test: no web access" };
   if (st.step === "redteam") {
