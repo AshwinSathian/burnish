@@ -21,7 +21,7 @@ const CASES = [
   ["button", "menu", ["#btn-menu"], ["#btn-filled"]],
   ["input", "name", ["#in-name"], ["#decoy-name", "#in-address"]],
   ["input", "select", ["#in-select"], ["#in-date"]],
-  ["input", "code", ["#in-code"], ["#decoy-grade"]],
+  ["input", "code", ["#in-code", "#in-code-shut"], ["#decoy-grade"]],
   ["header", "sticky", ["#head-record"], ["#page-head"]],
   ["message", "banner", ["#msg-banner"], ["#decoy-banner"]],
   ["surface", "elevated", ["#surface-raised"], ["#surface-line"]],

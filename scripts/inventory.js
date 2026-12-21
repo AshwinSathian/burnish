@@ -175,14 +175,15 @@
   const PURPOSE = [[/e-?mail/i, "email"], [/(full|first|last|given|family)?\s*name\b/i, "name"], [/phone|tel\b|mobile/i, "tel"], [/password/i, "current-password"], [/address|street/i, "street-address"], [/postal|zip/i, "postal-code"], [/\b(one.?time|otp|verification|2fa|auth).*code|\bcode\b/i, "one-time-code"], [/card number|cc-?num/i, "cc-number"]];
   const labelOf = (el) => flat([el.labels?.[0]?.innerText, el.getAttribute("aria-label"), el.name, el.id, el.placeholder, el.type].filter(Boolean).join(" "), 120);
   for (const el of document.querySelectorAll("input, select, textarea, [role=slider]")) {
-    if (["hidden", "button", "submit", "reset", "image"].includes(el.type) || !shown(el)) continue;
+    // Split code boxes (one character each) are one field to the reader: the first box stands for the group.
+    // They are kept when hidden at load, since they usually sit in a step, tray or dialog not yet open.
+    const boxes = el.maxLength === 1 && el.parentElement ? [...el.parentElement.querySelectorAll("input")].filter((x) => x.maxLength === 1) : [];
+    if (["hidden", "button", "submit", "reset", "image"].includes(el.type) || (!shown(el) && boxes.length < 4)) continue;
     if (el.type === "search" || el.closest("[role=search]")) { add("search", el, [], {}); continue; }
     const label = labelOf(el), purpose = PURPOSE.find(([re]) => re.test(label));
     const q = [];
     if (["checkbox", "radio"].includes(el.type)) { if (el.getAttribute("role") === "switch" || el.hasAttribute("switch")) q.push("switch"); else q.push(el.type); if (container(el) && listOf(el) && [...document.querySelectorAll(`input[type=${el.type}]`)].filter((x) => listOf(x) === listOf(el)).indexOf(el) > 0) continue; }
     const ac = (el.getAttribute("autocomplete") || "").trim();
-    // Split code boxes (one character each) are one field to the reader: the first box stands for the group.
-    const boxes = el.maxLength === 1 && el.parentElement ? [...el.parentElement.querySelectorAll("input")].filter((x) => x.maxLength === 1) : [];
     if (boxes.length >= 4 && boxes[0] !== el) continue;
     const isCode = purpose?.[1] === "one-time-code" || /one-time-code/.test(ac) || boxes.length >= 4;
     if (isCode) q.push("code");
