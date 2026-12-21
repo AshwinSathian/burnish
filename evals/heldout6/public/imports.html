@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imports · Halden Museum Registry</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="/">Halden Museum <span>Registry</span></a>
+  <nav aria-label="Main">
+    <a href="/">Collection</a>
+    <a href="/imports.html" aria-current="page">Imports</a>
+    <a href="/loans.html">Loans</a>
+    <a href="/lenders.html">Lenders</a>
+  </nav>
+</header>
+<main>
+  <div class="page-head">
+    <div>
+      <h1>Catalogue imports</h1>
+      <p class="muted">Bring in a CSV exported from the stocktake spreadsheet. Matching accession numbers are updated; new ones are added.</p>
+    </div>
+  </div>
+  <section class="card" aria-labelledby="new-import">
+    <h2 id="new-import" style="margin-top:0">New import</h2>
+    <form id="import-form">
+      <div class="field">
+        <label for="csv">CSV file <span class="hint">One row per object, with an accession number column</span></label>
+        <input id="csv" name="csv" type="file" accept=".csv,text/csv" required>
+      </div>
+      <button class="primary" id="start-import" type="submit">Start import</button>
+    </form>
+    <div id="import-status" hidden>
+      <p id="import-label"></p>
+      <div class="progress" id="import-progress" role="progressbar" aria-labelledby="import-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fill"></div></div>
+      <p class="muted" id="import-pct">0%</p>
+    </div>
+  </section>
+  <h2>Previous imports</h2>
+  <table id="history">
+    <thead><tr><th>File</th><th class="hide-sm">Run by</th><th class="hide-sm">When</th><th>Rows</th><th>Failed</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</main>
+<dialog id="run-dialog" aria-labelledby="run-title">
+  <h2 id="run-title" style="margin-top:0"></h2>
+  <div id="run-body"></div>
+  <form method="dialog" style="text-align:right;margin-top:1rem"><button>Close</button></form>
+</dialog>
+<script type="module" src="/imports.js"></script>
+</body>
+</html>

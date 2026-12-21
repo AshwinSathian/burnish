@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loans · Halden Museum Registry</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="/">Halden Museum <span>Registry</span></a>
+  <nav aria-label="Main">
+    <a href="/">Collection</a>
+    <a href="/imports.html">Imports</a>
+    <a href="/loans.html" aria-current="page">Loans</a>
+    <a href="/lenders.html">Lenders</a>
+  </nav>
+</header>
+<main class="with-tray">
+  <div class="page-head">
+    <div>
+      <h1>Outgoing loans</h1>
+      <p class="muted">Agreed loans are ready to pack. Record the crate seal when the van leaves.</p>
+    </div>
+  </div>
+  <div class="loans" id="loans" aria-busy="true"><p class="muted">Loading loans…</p></div>
+  <section class="card" aria-labelledby="new-loan">
+    <h2 id="new-loan" style="margin-top:0">New loan</h2>
+    <form id="loan-form">
+      <fieldset>
+        <legend>Borrower</legend>
+        <div class="row2">
+          <div class="field"><label for="borrower">Institution</label><input id="borrower" name="borrower" required></div>
+          <div class="field"><label for="venue">Venue or gallery</label><input id="venue" name="venue"></div>
+        </div>
+        <div class="field"><label for="exhibition">Exhibition title</label><input id="exhibition" name="exhibition"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Dates</legend>
+        <div class="row2">
+          <div class="field"><label for="from">Leaves Halden</label><input id="from" name="from" type="date" required></div>
+          <div class="field"><label for="to">Returns</label><input id="to" name="to" type="date" required></div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Objects and cover</legend>
+        <div class="field"><label for="objects">Accession numbers <span class="hint">Separate with commas, spaces or new lines</span></label><textarea id="objects" name="objects" class="mono"></textarea></div>
+        <div class="row2">
+          <div class="field"><label for="value">Insurance value (GBP)</label><input id="value" name="value" inputmode="decimal"></div>
+          <div class="field"><label for="cover">Cover</label><select id="cover" name="cover"><option>Borrower's policy, nail to nail</option><option>Government Indemnity Scheme</option><option>Our policy, recharged</option></select></div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Transport</legend>
+        <div class="row2">
+          <div class="field"><label for="courier">Courier</label><select id="courier" name="courier"></select></div>
+          <div class="field"><label for="agent">Shipping agent</label><select id="agent" name="agent"><option>Momart</option><option>Constantine</option><option>Crown Fine Art</option><option>Own van</option></select></div>
+        </div>
+        <div class="field"><label for="notes">Handling notes</label><textarea id="notes" name="notes"></textarea></div>
+      </fieldset>
+      <p class="error" id="loan-error" role="alert"></p>
+      <button class="primary" type="submit">Save as draft</button>
+    </form>
+  </section>
+</main>
+<section class="tray" id="tray" aria-labelledby="tray-title">
+  <button type="button" class="tray-handle" id="tray-handle" aria-expanded="false" aria-controls="tray-body"><strong id="tray-title">Dispatch</strong></button>
+  <div class="tray-body" id="tray-body" inert>
+    <p class="muted" id="tray-empty">Choose “Prepare dispatch” on an agreed loan.</p>
+    <div id="tray-loan" hidden>
+      <p id="tray-summary"></p>
+      <table><thead><tr><th>Crate</th><th>Contents</th><th>Weight</th></tr></thead><tbody id="crates"></tbody></table>
+      <form id="dispatch-form" style="margin-top:1rem">
+        <div class="field">
+          <span class="label" id="seal-label">Seal number <span class="hint">Six digits, printed on the tamper seal</span></span>
+          <div class="seal" role="group" aria-labelledby="seal-label">
+            <input inputmode="numeric" maxlength="1" aria-label="Seal digit 1" autocomplete="off">
+            <input inputmode="numeric" maxlength="1" aria-label="Seal digit 2" autocomplete="off">
+            <input inputmode="numeric" maxlength="1" aria-label="Seal digit 3" autocomplete="off">
+            <input inputmode="numeric" maxlength="1" aria-label="Seal digit 4" autocomplete="off">
+            <input inputmode="numeric" maxlength="1" aria-label="Seal digit 5" autocomplete="off">
+            <input inputmode="numeric" maxlength="1" aria-label="Seal digit 6" autocomplete="off">
+          </div>
+        </div>
+        <p class="error" id="dispatch-error" role="alert"></p>
+        <button class="primary" type="submit">Confirm dispatch</button>
+      </form>
+    </div>
+  </div>
+</section>
+<script type="module" src="/loans.js"></script>
+</body>
+</html>

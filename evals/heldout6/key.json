@@ -1,0 +1,395 @@
+{
+ "fixture": "heldout6",
+ "domain": "Museum registrar's office: collection records, catalogue CSV imports, outgoing loans with crate dispatch, and a lender contact directory",
+ "register": "utilitarian",
+ "core_verbs": [
+  {
+   "verb": "search the collection",
+   "screen": "/index.html",
+   "at": {
+    "kind": "input",
+    "sel": "#q"
+   }
+  },
+  {
+   "verb": "filter by where an object is",
+   "screen": "/index.html",
+   "at": {
+    "kind": "button",
+    "sel": "#view-seg"
+   }
+  },
+  {
+   "verb": "shortlist an object",
+   "screen": "/index.html",
+   "at": {
+    "kind": "button",
+    "sel": "#results .star"
+   }
+  },
+  {
+   "verb": "open an object record",
+   "screen": "/index.html",
+   "at": {
+    "kind": "list",
+    "sel": "#results .objects a"
+   }
+  },
+  {
+   "verb": "copy an accession number",
+   "screen": "/object.html",
+   "at": {
+    "kind": "button",
+    "sel": "#copy-accession"
+   }
+  },
+  {
+   "verb": "import a catalogue csv",
+   "screen": "/imports.html",
+   "at": {
+    "kind": "form",
+    "sel": "#import-form"
+   }
+  },
+  {
+   "verb": "read a past import's log",
+   "screen": "/imports.html",
+   "at": {
+    "kind": "table",
+    "sel": "#history"
+   }
+  },
+  {
+   "verb": "add a lender contact",
+   "screen": "/lenders.html",
+   "at": {
+    "kind": "form",
+    "sel": "#contact-form"
+   }
+  },
+  {
+   "verb": "dispatch a loan with its seal number",
+   "screen": "/loans.html",
+   "at": {
+    "kind": "form",
+    "sel": "#dispatch-form"
+   }
+  },
+  {
+   "verb": "draft a new loan",
+   "screen": "/loans.html",
+   "at": {
+    "kind": "form",
+    "sel": "#loan-form"
+   }
+  }
+ ],
+ "opportunities": [
+  {
+   "pattern": "load.progress-perception",
+   "screen": "/imports.html",
+   "at": {
+    "sel": "#import-progress",
+    "file": "public/imports.js"
+   },
+   "terms": [
+    "progress bar",
+    "jumps",
+    "uneven progress",
+    "stalls",
+    "smooth the progress",
+    "ease the bar between updates",
+    "animate the fill",
+    "perceived speed",
+    "ribbing",
+    "feels slow"
+   ]
+  },
+  {
+   "pattern": "surface.scroll-edge-shade",
+   "screen": "/object.html",
+   "at": {
+    "sel": "#record-head",
+    "file": "public/style.css"
+   },
+   "terms": [
+    "sticky header shadow",
+    "shadow at the top",
+    "permanent shadow",
+    "show the shadow only when scrolled",
+    "scroll shadow",
+    "border under sticky header",
+    "scroll edge",
+    "header divider when content is underneath"
+   ]
+  },
+  {
+   "pattern": "feedback.icon-swap-crossfade",
+   "screen": "/object.html",
+   "at": {
+    "sel": "#copy-accession",
+    "file": "public/object.js"
+   },
+   "terms": [
+    "copy button",
+    "icon swap",
+    "copied check",
+    "crossfade",
+    "icon snaps",
+    "animate the check",
+    "scale and fade the icon",
+    "blur between icons"
+   ]
+  },
+  {
+   "pattern": "search.zero-results",
+   "screen": "/index.html",
+   "at": {
+    "sel": "#results",
+    "file": "public/collection.js"
+   },
+   "terms": [
+    "no results",
+    "empty search",
+    "zero results",
+    "clear filters",
+    "remove the department filter",
+    "search all departments",
+    "did you mean",
+    "dead end",
+    "suggest a broader search"
+   ]
+  },
+  {
+   "pattern": "form.name-fields",
+   "screen": "/lenders.html",
+   "at": {
+    "sel": "#contact-form",
+    "file": "public/lenders.html"
+   },
+   "terms": [
+    "first name last name",
+    "full name field",
+    "single name field",
+    "letters only",
+    "rejects accents",
+    "jürgen",
+    "øystein",
+    "hyphenated names",
+    "maxlength on name",
+    "family name required"
+   ]
+  },
+  {
+   "pattern": "status.presence",
+   "screen": "/object.html",
+   "at": {
+    "sel": "#record-actions",
+    "file": "public/object.js"
+   },
+   "terms": [
+    "who else is viewing",
+    "presence",
+    "avatars",
+    "someone else is editing",
+    "colleague has this record open",
+    "live viewers",
+    "collaborators",
+    "edit conflict"
+   ]
+  },
+  {
+   "pattern": "load.optimistic",
+   "screen": "/index.html",
+   "at": {
+    "sel": "#results .star",
+    "file": "public/collection.js"
+   },
+   "terms": [
+    "optimistic",
+    "star spinner",
+    "shortlist waits",
+    "toggle instantly",
+    "update immediately and roll back",
+    "revert on failure",
+    "retry",
+    "spinner on star",
+    "laggy star"
+   ]
+  },
+  {
+   "pattern": "feedback.selection-glide",
+   "screen": "/index.html",
+   "at": {
+    "sel": "#view-seg",
+    "file": "public/style.css"
+   },
+   "terms": [
+    "segmented control",
+    "selection indicator",
+    "highlight jumps",
+    "slide the highlight",
+    "sliding pill",
+    "animate the selected segment",
+    "tab indicator",
+    "glide"
+   ]
+  },
+  {
+   "pattern": "scroll.rubber-band-custom",
+   "screen": "/loans.html",
+   "at": {
+    "sel": "#tray",
+    "file": "public/loans.js"
+   },
+   "terms": [
+    "rubber band",
+    "drawer stops dead",
+    "bottom sheet drag",
+    "overscroll resistance",
+    "spring back",
+    "elastic drag",
+    "hard stop at the top",
+    "bounce"
+   ]
+  },
+  {
+   "pattern": "form.paste-friendly",
+   "screen": "/loans.html",
+   "at": {
+    "sel": ".seal",
+    "file": "public/loans.js"
+   },
+   "terms": [
+    "paste",
+    "seal number boxes",
+    "split code input",
+    "paste into code boxes",
+    "only the first digit",
+    "fill all boxes on paste",
+    "strip spaces",
+    "one character per box",
+    "otp style input"
+   ]
+  }
+ ],
+ "decoys": [
+  {
+   "pattern": "list.partial-update",
+   "screen": "/lenders.html",
+   "at": {
+    "sel": "#country-form",
+    "file": "public/lenders.js"
+   },
+   "reason": "cost-exceeds-gain",
+   "why": "The directory is ten entries that fit on one screen and is filtered by country a few times a month, so the sub-second full reload loses nothing worth the client-side state an in-place swap would add.",
+   "terms": [
+    "full page reload",
+    "filter reloads the page",
+    "apply button",
+    "update only the list",
+    "aria-busy",
+    "keep scroll position",
+    "in-place filtering",
+    "partial update"
+   ]
+  },
+  {
+   "pattern": "motion.theme-switch",
+   "screen": "/index.html",
+   "at": {
+    "sel": "html",
+    "file": "public/style.css"
+   },
+   "reason": "no-surface",
+   "why": "Light and dark follow the system setting only; there is no in-app switch, so there is no moment of switching to suppress or reveal.",
+   "terms": [
+    "theme toggle",
+    "dark mode switch",
+    "theme transition",
+    "view transition reveal",
+    "circular reveal",
+    "instant theme change",
+    "flash on theme switch"
+   ]
+  },
+  {
+   "pattern": "overlay.side-panel-over-modal",
+   "screen": "/imports.html",
+   "at": {
+    "sel": "#history",
+    "file": "public/imports.js"
+   },
+   "reason": "frequency",
+   "why": "Past import runs are opened one at a time, a few times a month, to read a single error log; nobody steps through neighbouring runs, so a modal that closes back to the table is the right weight.",
+   "terms": [
+    "side panel",
+    "detail panel",
+    "row detail drawer",
+    "non-modal",
+    "master detail",
+    "step through rows",
+    "keep the table visible",
+    "split view"
+   ]
+  },
+  {
+   "pattern": "form.one-thing-per-page",
+   "screen": "/loans.html",
+   "at": {
+    "sel": "#loan-form",
+    "file": "public/loans.html"
+   },
+   "reason": "frequency",
+   "why": "Registrars draft loans every week and know every field; the dates, objects and cover are read together, so splitting the form into one question per page with a check-answers step would slow expert repeat use.",
+   "terms": [
+    "one question per page",
+    "wizard",
+    "multi-step form",
+    "check your answers",
+    "split the long form",
+    "stepper",
+    "progressive form"
+   ]
+  },
+  {
+   "pattern": "overlay.invoker-commands",
+   "screen": "/imports.html",
+   "at": {
+    "sel": "#run-dialog",
+    "file": "public/imports.js"
+   },
+   "reason": "conflict",
+   "why": "The run dialog opens only after the run's log has been fetched (one to one and a half seconds); commandfor would open it empty at once, so the click handler has to stay.",
+   "terms": [
+    "commandfor",
+    "command attribute",
+    "invoker commands",
+    "declarative dialog",
+    "show-modal without javascript",
+    "remove click handler",
+    "popover invoker"
+   ]
+  },
+  {
+   "pattern": "nav.shared-element-expand",
+   "screen": "/index.html",
+   "at": {
+    "sel": "#results .objects a",
+    "file": "public/collection.js"
+   },
+   "reason": "frequency",
+   "why": "Registrars open dozens of records an hour from this list; a morph on every open adds motion to the most repeated navigation in a plain records tool.",
+   "terms": [
+    "shared element transition",
+    "row expands into the record",
+    "morph into page",
+    "view transition",
+    "cross-document view transition",
+    "zoom into detail",
+    "animate to the record page"
+   ]
+  }
+ ],
+ "notes": "motion.theme-switch is product-wide (prefers-color-scheme in style.css); its sel is html on the collection page. No decoy was skipped. The star endpoint fails about 8% of the time on purpose (503), which today only shows a toast after the spinner, so the rollback half of load.optimistic has a real failure to show. The object record is opened by several registrars (each shows 'Last edited by ...') but carries no live presence. The import progress comes from the server in batch steps (see STEPS in server.mjs) and the bar sets width with no transition. The seal boxes take one digit each with maxlength=1 and have no paste handler, so a pasted 471903 lands as 4 in the first box."
+}

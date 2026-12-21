@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collection · Halden Museum Registry</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="/">Halden Museum <span>Registry</span></a>
+  <nav aria-label="Main">
+    <a href="/" aria-current="page">Collection</a>
+    <a href="/imports.html">Imports</a>
+    <a href="/loans.html">Loans</a>
+    <a href="/lenders.html">Lenders</a>
+  </nav>
+</header>
+<main>
+  <div class="page-head">
+    <div>
+      <h1>Collection</h1>
+      <p class="muted">Search the catalogue by accession number, title or maker.</p>
+    </div>
+  </div>
+  <form class="toolbar" id="filters" role="search">
+    <div class="search">
+      <label for="q">Search</label>
+      <input id="q" name="q" type="search" placeholder="e.g. 1987.114 or lustre jug" autocomplete="off">
+    </div>
+    <div class="dept">
+      <label for="dept">Department</label>
+      <select id="dept" name="dept">
+        <option value="">All departments</option>
+        <option>Ceramics</option><option>Textiles</option><option>Works on paper</option><option>Metalwork</option><option>Natural history</option>
+      </select>
+    </div>
+    <div>
+      <span id="seg-label" class="label">Where</span>
+      <div class="seg" id="view-seg" role="group" aria-labelledby="seg-label">
+        <button type="button" data-view="all" aria-pressed="true">All</button>
+        <button type="button" data-view="display" aria-pressed="false">On display</button>
+        <button type="button" data-view="store" aria-pressed="false">In store</button>
+        <button type="button" data-view="loan" aria-pressed="false">On loan</button>
+      </div>
+    </div>
+  </form>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div id="results" aria-busy="true"></div>
+</main>
+<script type="module" src="/collection.js"></script>
+</body>
+</html>

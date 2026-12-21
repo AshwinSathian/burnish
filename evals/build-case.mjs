@@ -1,5 +1,5 @@
 // Builds one eval case into a folder an arm can be pointed at, with nothing in it that names a
-// pattern: node evals/build-case.mjs <tally|polished|counter|cabin|heldout|heldout2|heldout3|heldout4|heldout5> <dest>
+// pattern: node evals/build-case.mjs <tally|polished|counter|cabin|heldout|heldout2|heldout3|heldout4|heldout5|heldout6> <dest>
 // tally applies the operators its key lists, in order, to one copy of the tally fixture.
 import { cpSync, readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -8,8 +8,8 @@ import { readOperator, FIXTURES } from "./mutate.mjs";
 
 const EVALS = fileURLToPath(new URL(".", import.meta.url));
 // heldout, heldout2 and polished live under evals/ (their own folders); the rest are test fixtures.
-export const CASES = { tally: "tally", polished: null, counter: "counter", cabin: "cabin", heldout: null, heldout2: null, heldout3: null, heldout4: null, heldout5: null };
-const OWN = new Set(["heldout", "heldout2", "heldout3", "heldout4", "heldout5"]);
+export const CASES = { tally: "tally", polished: null, counter: "counter", cabin: "cabin", heldout: null, heldout2: null, heldout3: null, heldout4: null, heldout5: null, heldout6: null };
+const OWN = new Set(["heldout", "heldout2", "heldout3", "heldout4", "heldout5", "heldout6"]);
 export const keyOf = (c) => JSON.parse(readFileSync(OWN.has(c) ? join(EVALS, c, "key.json") : join(EVALS, "keys", `${c}.json`), "utf8"));
 
 export function buildCase(name, dest) {
