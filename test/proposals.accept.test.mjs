@@ -85,3 +85,12 @@ test("a product-wide proposal names where the change goes first", () => {
   refused(v(), /"at": a product-wide proposal/, over);
   assert.ok(!run(v({ at: "public/index.html:4" }), over).errors.some((e) => /"at"/.test(e)), "a file:line satisfies it");
 });
+
+test("a reject's reason must be the rule it names: register is the signature budget, frequency the gate", () => {
+  const over = { step: "feel", candidates: ["feedback.selection-glide", "fl.magnetic-button"] };
+  refused({ pattern: "feedback.selection-glide", verdict: "reject", reason: "register", surface: "s4", because: "A utilitarian tool spends no motion here." }, /sets only the signature budget/, over);
+  assert.deepEqual(run({ pattern: "fl.magnetic-button", verdict: "reject", reason: "register", surface: "s6", because: "The budget goes to the core verb." }, { ...over, candidates: ["fl.magnetic-button"] }).errors, []);
+  // s4 is occasional/pointer, so a micro glide passes the gate there; s3 is keyboard-reached, where it does not.
+  refused({ pattern: "feedback.selection-glide", verdict: "reject", reason: "frequency", surface: "s4", because: "Tabs are switched often." }, /allows/, over);
+  assert.deepEqual(run({ pattern: "feedback.selection-glide", verdict: "reject", reason: "frequency", surface: "s3", because: "Keyboard-reached tabs take no motion." }, { ...over, candidates: ["feedback.selection-glide"] }).errors, []);
+});

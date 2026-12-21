@@ -265,7 +265,7 @@ Goal: 1.0.0 if the ship rule holds, else the next 0.x with the results stated; C
 Touch: `package.json`, `CHANGELOG.md`, `README.md`, `docs/plans/burnish-1/PLAN.md`
 Checks: C31, C34
 
-### S38: Every surface a pattern names can be reached, and reasons mean what they say [planned]
+### S38: Every surface a pattern names can be reached, and reasons mean what they say [built; gate7 next]
 Goal: a test scans every fixture and fails when a pattern names a listed kind.qualifier that no fixture instance carries; each gap it finds is fixed in the detector or the pattern (input `name` and `select`, button `menu`, nested cards, split single-character code boxes, sticky headers below the site header, `gesture.surface` retargeted to `gesture`). The census reads "edited by", "run by" and similar authorship lines as `multi-user`. A reject with reason `register` is refused unless the block is signature tier (the register sets only the signature budget, SKILL.md rule 3); a reject with reason `frequency` on a surface is refused when the frequency gate allows one of the block's forms there. A red-team withdraw names which of its six questions the proposal failed. Then heldout7 (seed `burnish-heldout-7`, pool without heldout to heldout6), `gate7` = heldout7 + polished, then `full`. heldout6 is spent: these causes were read from its runs.
 Touch: `scripts/inventory.js`, `lib/census.mjs`, `lib/proposals.mjs`, `lib/redteam.mjs`, `patterns/`, `SKILL.md`, tests, `evals/heldout7/`
 

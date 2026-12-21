@@ -17,6 +17,13 @@ const CASES = [
   ["button", "theme-toggle", ["#btn-theme"], ["#decoy-darken"]],
   ["card", "interactive", ["#card-link"], ["#card-plain"]],
   ["card", "to-detail", ["#card-link"], ["#card-plain"]],
+  ["card", "nested", ["#card-nested"], ["#card-link"]],
+  ["button", "menu", ["#btn-menu"], ["#btn-filled"]],
+  ["input", "name", ["#in-name"], ["#decoy-name", "#in-address"]],
+  ["input", "select", ["#in-select"], ["#in-date"]],
+  ["input", "code", ["#in-code"], ["#decoy-grade"]],
+  ["header", "sticky", ["#head-record"], ["#page-head"]],
+  ["message", "banner", ["#msg-banner"], ["#decoy-banner"]],
   ["surface", "elevated", ["#surface-raised"], ["#surface-line"]],
   ["surface", "bordered", ["#surface-line"], ["#decoy-bordered"]],
   ["surface", "gradient", ["#surface-gradient"], ["#surface-raised"]],
@@ -100,4 +107,27 @@ test("every listed qualifier is emitted somewhere in code", () => {
   const onProduct = new Set(readdirSync(pats).flatMap((f) => [...readFileSync(new URL(f, pats), "utf8").matchAll(/^Surfaces: (.*)$/gm)].flatMap((m) => m[1].split(/,\s*/))).filter((x) => x.startsWith("product.")).map((x) => x.slice(8)));
   const setsProduct = (q) => code.includes(`productQ.push("${q}")`) || code.includes(`"product.${q}"`);
   assert.deepEqual([...onProduct].filter((q) => listed.includes(q) && !FIELDS.traits.includes(q) && !setsProduct(q)), [], "product qualifiers the catalogue names that only a stray word emits");
+});
+
+// A pattern whose surface names a checked qualifier that no instance ever carries can never be
+// retrieved (gate6: input.name and gesture.surface). Product qualifiers have their own check above.
+test("every kind.qualifier a pattern names is carried by an instance in some fixture", { timeout: 300000 }, async () => {
+  const listed = JSON.parse(readFileSync(new URL("../rules/facts.json", import.meta.url), "utf8")).qualifiers;
+  const got = new Set();
+  for (const name of ["kinds", "probe", "tally", "counter", "cabin"]) {
+    const srv = await serve(name);
+    try {
+      const pages = readdirSync(`${srv.root}/public`).filter((f) => f.endsWith(".html"));
+      const ev = await scan({ urls: pages.map((p) => `${srv.url}/${p}`), source: name === "kinds" ? undefined : srv.root });
+      for (const i of ev.instances) for (const q of i.qualifiers) got.add(`${i.kind}.${q}`);
+    } finally { await srv.close(); }
+  }
+  const dir = new URL("../patterns/", import.meta.url), unreached = [];
+  for (const f of readdirSync(dir)) for (const b of readFileSync(new URL(f, dir), "utf8").split(/^### /m).slice(1)) {
+    for (const s of (b.match(/^Surfaces: (.*)$/m)?.[1] || "").split(/,\s*/)) {
+      const [kind, ...qs] = s.split(".");
+      if (kind !== "product") for (const q of qs) if (listed.includes(q) && !got.has(`${kind}.${q}`)) unreached.push(`${b.split(" ")[0]}: ${kind}.${q}`);
+    }
+  }
+  assert.deepEqual(unreached, [], "pattern surfaces no fixture instance carries");
 });

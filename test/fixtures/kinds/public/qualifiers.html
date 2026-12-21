@@ -23,9 +23,13 @@ body{font:16px system-ui;margin:2rem;background:#fff}
 .eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:12px}
 .shout{text-transform:uppercase;font-size:12px}
 .big{font-size:32px}
+.thumb{border-radius:4px;height:60px;background:#ddd}
+.record-bar{position:sticky;top:0;background:#fff;border-bottom:1px solid #ddd}
 </style></head>
 <body><main>
 <div id="page-head"><h1>Library desk</h1><button id="btn-page-action" type="button">Export</button></div>
+<div role="status" id="msg-banner">The desk closes at 6 today.</div>
+<div class="record-bar" id="head-record"><strong>Winter Orchard</strong></div>
 
 <!-- button -->
 <button id="btn-filled" class="fill" type="button">Save draft</button>
@@ -38,6 +42,7 @@ body{font:16px system-ui;margin:2rem;background:#fff}
 <button id="decoy-add" type="button">Address book</button>
 <button id="btn-theme" type="button" aria-label="Switch to dark mode"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6"/></svg></button>
 <button id="decoy-darken" type="button">Darken image</button>
+<button id="btn-menu" type="button" aria-haspopup="menu">Options</button>
 
 <!-- card -->
 <div class="cards" id="cards-link">
@@ -47,6 +52,11 @@ body{font:16px system-ui;margin:2rem;background:#fff}
 <div class="cards" id="cards-plain">
   <div class="tile" id="card-plain"><strong>North branch</strong><p>Open till 6</p><button type="button">Call</button><a href="https://example.com/map">Map</a></div>
   <div class="tile"><strong>South branch</strong><p>Open till 8</p><button type="button">Call</button><a href="https://example.com/map">Map</a></div>
+</div>
+
+<div class="cards" id="cards-nested">
+  <div class="card" id="card-nested"><div class="thumb"></div><strong>Late Harvest</strong><p>2 copies</p></div>
+  <div class="card"><div class="thumb"></div><strong>Salt Road</strong><p>4 copies</p></div>
 </div>
 
 <!-- surface -->
@@ -67,6 +77,12 @@ body{font:16px system-ui;margin:2rem;background:#fff}
   <label>Postcode <input id="in-postcode" autocomplete="postal-code"></label>
   <label>Email address <input id="decoy-address" type="email"></label>
   <label>Borrower name <input id="decoy-password" type="text"></label>
+  <label>First name <input id="in-name" autocomplete="given-name"></label>
+  <label>Project name <input id="decoy-name"></label>
+  <label>Shelf <select id="in-select"><option>A</option><option>B</option></select></label>
+  <fieldset><legend>Seal</legend><input id="in-code" maxlength="1"><input maxlength="1"><input maxlength="1"><input maxlength="1"><input maxlength="1"><input maxlength="1"></fieldset>
+  <label>Grade <input id="decoy-grade" maxlength="1"></label>
+  <p role="status" id="decoy-banner" style="width:200px">Saved</p>
 </form>
 
 <!-- form -->

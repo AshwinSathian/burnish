@@ -165,6 +165,7 @@
     if (el.disabled || el.getAttribute("aria-disabled") === "true") q.push("disabled");
     if (/^(\+|add|new|create)\b/i.test(name.trim()) || name.trim() === "+") q.push("add");
     if (/\btheme\b|\b(dark|light)\s*(mode|theme)\b/i.test(`${name} ${el.getAttribute("title") || ""} ${el.id}`)) q.push("theme-toggle");
+    if (/^(menu|true)$/.test(el.getAttribute("aria-haspopup") || "")) q.push("menu");
     add("button", el, q, { press_feedback: pressFeedback(el), transition: transition(el), shortcut: el.hasAttribute("aria-keyshortcuts") || el.hasAttribute("accesskey"), count_in_container: 1 });
     if (list) seenRow.set(`${selOf(list)}|${first}`, out[out.length - 1]);
   }
@@ -180,11 +181,16 @@
     const q = [];
     if (["checkbox", "radio"].includes(el.type)) { if (el.getAttribute("role") === "switch" || el.hasAttribute("switch")) q.push("switch"); else q.push(el.type); if (container(el) && listOf(el) && [...document.querySelectorAll(`input[type=${el.type}]`)].filter((x) => listOf(x) === listOf(el)).indexOf(el) > 0) continue; }
     const ac = (el.getAttribute("autocomplete") || "").trim();
-    const isCode = purpose?.[1] === "one-time-code" || /one-time-code/.test(ac);
+    // Split code boxes (one character each) are one field to the reader: the first box stands for the group.
+    const boxes = el.maxLength === 1 && el.parentElement ? [...el.parentElement.querySelectorAll("input")].filter((x) => x.maxLength === 1) : [];
+    if (boxes.length >= 4 && boxes[0] !== el) continue;
+    const isCode = purpose?.[1] === "one-time-code" || /one-time-code/.test(ac) || boxes.length >= 4;
     if (isCode) q.push("code");
     if (el.type === "password") q.push("password");
     if (["date", "datetime-local", "month", "time", "week"].includes(el.type)) q.push("date");
     if (el.tagName === "TEXTAREA") q.push("textarea");
+    if (el.tagName === "SELECT") q.push("select");
+    if (/^(name|given-name|family-name|additional-name)$/.test(ac) || /\b(full|first|last|given|family|middle|your)\s*name\b|^name\b/i.test(label)) q.push("name");
     if (el.type === "range" || el.getAttribute("role") === "slider") q.push("slider");
     // "Email address" and "web address" are not postal addresses.
     if (/street-address|address-line|postal-code/.test(ac) || (/address|post\s?code|\bzip\b/i.test(label) && !/e-?mail|web|url|ip\b/i.test(label) && el.type !== "email")) q.push("address");
@@ -227,6 +233,9 @@
   }
   const header = document.querySelector("header, [role=banner]") || sticky[0];
   if (header && shown(header)) { const st = /sticky|fixed/.test(cs(header).position); add("header", header, st ? ["sticky"] : [], { sticky: st }); }
+  // A page's own sticky bar below the site header (a record's title bar) is a sticky header too.
+  const bar = els.find((el) => el !== header && !header?.contains(el) && cs(el).position === "sticky" && cs(el).top !== "auto" && !el.matches("th, td, tr, thead") && shown(el) && el.getBoundingClientRect().width >= innerWidth * 0.6);
+  if (bar) add("header", bar, ["sticky"], { sticky: true });
   let heads = 0;
   for (const el of document.querySelectorAll("h1, h2, h3, [role=heading]")) if (shown(el) && heads++ < 8) add("heading", el, [], { balanced: /balance|pretty/.test(cs(el).textWrap || cs(el).textWrapStyle || "") });
   const paras = [...document.querySelectorAll("p")].filter((p) => shown(p) && p.innerText.length >= 80);
@@ -289,6 +298,9 @@
     if (el.closest("a[href]") || el.matches("[role=button], [role=link], [onclick]") || typeof el.onclick === "function" || s.cursor === "pointer"
       || [...el.querySelectorAll("a[href]")].some((a) => { const b = a.getBoundingClientRect(); return b.width * b.height >= r.width * r.height * 0.9; })) q.push("interactive");
     if ([el.closest("a[href]"), ...el.querySelectorAll("a[href]")].some((a) => a && sameOriginPage(a))) q.push("to-detail");
+    // nested: a rounded card holds a rounded element near its edge, so the two curves can share a centre.
+    const rad = (x) => parseFloat(cs(x).borderTopLeftRadius) || 0;
+    if (rad(el) >= 4 && [...el.querySelectorAll("img, button, input, a, div, span")].slice(0, 40).some((c) => { const b = c.getBoundingClientRect(); return rad(c) > 0 && rad(c) < b.height / 2 && b.width > 0 && Math.min(b.left - r.left, b.top - r.top, r.right - b.right) <= 24; })) q.push("nested");
     add("card", el, q, { count_in_container: el.parentElement.children.length });
   }
   // gradient fills large enough to be a background (heroes, glows), when no surface above holds them

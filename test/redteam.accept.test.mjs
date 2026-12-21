@@ -40,6 +40,8 @@ test("answers, order and house rules are validated", () => {
   const all = validateRedteam(bad, ledger()).join("\n");
   for (const re of [/answers missing for p3/, /answer native/, /not kept proposals: p9/, /topic is one of/, /from cites/, /promises an outcome/]) assert.match(all, re);
   const w = good(); w.answers[2].outcome = "withdraw"; w.order = ["p1", "p2"];
+  assert.match(validateRedteam(w, ledger()).join("\n"), /withdraw needs "fails"/, "a withdraw names the question it failed");
+  w.answers[2].fails = "any_product";
   assert.deepEqual(validateRedteam(w, ledger()), []);
   assert.ok(TOPICS.includes("emphasis"));
 });

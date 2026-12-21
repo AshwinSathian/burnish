@@ -23,7 +23,7 @@ Verified: 2026-12-20
 
 ### scroll.rubber-band-custom · Rubber-band past bounds on custom drag surfaces
 Tier: feel · Grade: V · P2
-Surfaces: gesture.surface
+Surfaces: gesture
 Platforms: web
 Is: An element the app drags itself (a drawer, a swipeable card, a pannable canvas, a bounded slider) keeps moving with growing resistance past its limit and springs back on release, instead of stopping dead.
 Fit: Custom gesture surfaces on touch, where a hard stop at the limit reads as a frozen app. Apple's fluid-interfaces talk: rubber-banding is "softly indicating boundaries", and without it "you actually wouldn't know the difference between a frozen phone, and phone that's just at the top". Emil's drawer damps the drag past its top for the same reason. The owner gives Apple's curve (O24).
@@ -120,7 +120,7 @@ Verified: 2026-12-20
 
 ### gesture.tracking-1to1 · One-to-one tracking, animation only after release
 Tier: feel · Grade: V · P2
-Surfaces: gesture.surface
+Surfaces: gesture
 Platforms: web, ios, android
 Is: During a drag, swipe or pinch the content follows the finger exactly from the first move, and animation runs only after release, starting from the finger's velocity.
 Fit: Every custom gesture surface (sheets, swipe rows, pannable canvases, pinch-zoom images). Apple: "One-to-one tracking is extremely important. When swiping or dragging, the contents should stay attached to the gesture", keeping the grab point ("never use the center of the image as the dragging point") and handing the touch's velocity history to the release. Rauno: a card that animates only past a threshold gives "zero affordance or confidence that the card is even pinchable".
@@ -139,7 +139,7 @@ Verified: 2026-12-20
 
 ### gesture.drag-hygiene · Drag hygiene
 Tier: foundation · Grade: C · P2
-Surfaces: gesture.surface
+Surfaces: gesture
 Platforms: web
 Is: While something is dragged, the pointer is captured, text selection is off, the dragged element is inert to clicks, and second touches are ignored until the first ends.
 Fit: Any web drag interaction (reorder, slider, sheet, canvas pan): without capture the drag drops when the pointer leaves the element; without disabling selection, text highlights across the page; without ignoring extra touches, a second finger jumps the element. Vercel: "Disable text selection & apply inert (which prevents interaction) while an element is dragged". Emil's drawer ignores "additional touches until the initial touch is released". MDN: after `setPointerCapture`, events go to the element "even when your pointer moves outside of its boundaries".
