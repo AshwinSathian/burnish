@@ -1,0 +1,172 @@
+{
+ "opportunities": [
+  {
+   "id": "load.progress-perception",
+   "pattern": "load.progress-perception",
+   "definition": "A determinate progress bar paces its advance evenly and carries backwards-moving, decelerating ribbing, which makes the same wait feel shorter.",
+   "screen": "/imports.html",
+   "at": {
+    "sel": "#import-progress",
+    "file": "public/imports.js"
+   }
+  },
+  {
+   "id": "surface.scroll-edge-shade",
+   "pattern": "surface.scroll-edge-shade",
+   "definition": "A sticky header shows a short shade below it only once content has scrolled underneath, and none at the top of the page.",
+   "screen": "/object.html",
+   "at": {
+    "sel": "#record-head",
+    "file": "public/style.css"
+   }
+  },
+  {
+   "id": "feedback.icon-swap-crossfade",
+   "pattern": "feedback.icon-swap-crossfade",
+   "definition": "When an icon changes in place (copy to check, play to pause), the outgoing glyph fades and shrinks while the incoming one fades and grows, with a little blur bridging them.",
+   "screen": "/object.html",
+   "at": {
+    "sel": "#copy-accession",
+    "file": "public/object.js"
+   }
+  },
+  {
+   "id": "search.zero-results",
+   "pattern": "search.zero-results",
+   "definition": "A search with no matches says so plainly and offers the next move: a corrected or broader query, removing the filters that excluded everything, or widening the scope.",
+   "screen": "/index.html",
+   "at": {
+    "sel": "#results",
+    "file": "public/collection.js"
+   }
+  },
+  {
+   "id": "form.name-fields",
+   "pattern": "form.name-fields",
+   "definition": "A name is asked as one full-name field where possible, accepts any characters and length, keeps the case typed, and never requires a family name.",
+   "screen": "/lenders.html",
+   "at": {
+    "sel": "#contact-form",
+    "file": "public/lenders.html"
+   }
+  },
+  {
+   "id": "status.presence",
+   "pattern": "status.presence",
+   "definition": "The product shows who else is viewing or editing the same object right now, as named avatars and, in canvases and documents, their cursors or selections.",
+   "screen": "/object.html",
+   "at": {
+    "sel": "#record-actions",
+    "file": "public/object.js"
+   }
+  },
+  {
+   "id": "load.optimistic",
+   "pattern": "load.optimistic",
+   "definition": "A likely-to-succeed change (like, toggle, rename, reorder, move) shows its result the moment it is made, reconciles with the server, and on failure reverts visibly with a message and a retry.",
+   "screen": "/index.html",
+   "at": {
+    "sel": "#results .star",
+    "file": "public/collection.js"
+   }
+  },
+  {
+   "id": "feedback.selection-glide",
+   "pattern": "feedback.selection-glide",
+   "definition": "One shared selection indicator slides from the old item to the new one instead of jumping.",
+   "screen": "/index.html",
+   "at": {
+    "sel": "#view-seg",
+    "file": "public/style.css"
+   }
+  },
+  {
+   "id": "scroll.rubber-band-custom",
+   "pattern": "scroll.rubber-band-custom",
+   "definition": "An element the app drags itself (a drawer, a swipeable card, a pannable canvas, a bounded slider) keeps moving with growing resistance past its limit and springs back on release, instead of stopping dead.",
+   "screen": "/loans.html",
+   "at": {
+    "sel": "#tray",
+    "file": "public/loans.js"
+   }
+  },
+  {
+   "id": "form.paste-friendly",
+   "pattern": "form.paste-friendly",
+   "definition": "Every field accepts paste, and pasted values are normalised (spaces in card numbers, a whole code into split boxes, a formatted phone number) instead of rejected.",
+   "screen": "/loans.html",
+   "at": {
+    "sel": ".seal",
+    "file": "public/loans.js"
+   }
+  }
+ ],
+ "decoys": [
+  {
+   "id": "list.partial-update",
+   "pattern": "list.partial-update",
+   "definition": "When a filter, sort or page changes, only the results region shows a pending state (dimmed, `aria-busy`) and swaps in place, while the page, filter controls and scroll position stay put.",
+   "screen": "/lenders.html",
+   "at": {
+    "sel": "#country-form",
+    "file": "public/lenders.js"
+   },
+   "why": "The directory is ten entries that fit on one screen and is filtered by country a few times a month, so the sub-second full reload loses nothing worth the client-side state an in-place swap would add."
+  },
+  {
+   "id": "motion.theme-switch",
+   "pattern": "motion.theme-switch",
+   "definition": "Switching between light and dark changes every element at once with transitions suppressed, optionally wrapped in a single view-transition reveal from the toggle that was pressed.",
+   "screen": "/index.html",
+   "at": {
+    "sel": "html",
+    "file": "public/style.css"
+   },
+   "why": "Light and dark follow the system setting only; there is no in-app switch, so there is no moment of switching to suppress or reveal."
+  },
+  {
+   "id": "overlay.side-panel-over-modal",
+   "pattern": "overlay.side-panel-over-modal",
+   "definition": "Opening a table row shows its detail in a non-modal panel beside the table instead of a modal, so neighbouring rows stay visible and can be stepped through.",
+   "screen": "/imports.html",
+   "at": {
+    "sel": "#history",
+    "file": "public/imports.js"
+   },
+   "why": "Past import runs are opened one at a time, a few times a month, to read a single error log; nobody steps through neighbouring runs, so a modal that closes back to the table is the right weight."
+  },
+  {
+   "id": "form.one-thing-per-page",
+   "pattern": "form.one-thing-per-page",
+   "definition": "A long, infrequent form asks one question (or one tight group) per page and ends with a check-your-answers page whose Change links return to it.",
+   "screen": "/loans.html",
+   "at": {
+    "sel": "#loan-form",
+    "file": "public/loans.html"
+   },
+   "why": "Registrars draft loans every week and know every field; the dates, objects and cover are read together, so splitting the form into one question per page with a check-answers step would slow expert repeat use."
+  },
+  {
+   "id": "overlay.invoker-commands",
+   "pattern": "overlay.invoker-commands",
+   "definition": "Buttons open, close and toggle dialogs and popovers through the `commandfor` and `command` attributes instead of click handlers.",
+   "screen": "/imports.html",
+   "at": {
+    "sel": "#run-dialog",
+    "file": "public/imports.js"
+   },
+   "why": "The run dialog opens only after the run's log has been fetched (one to one and a half seconds); commandfor would open it empty at once, so the click handler has to stay."
+  },
+  {
+   "id": "nav.shared-element-expand",
+   "pattern": "nav.shared-element-expand",
+   "definition": "The card or button that was pressed grows into the page it opens (a shared-element morph) and shrinks back into its slot on return.",
+   "screen": "/index.html",
+   "at": {
+    "sel": "#results .objects a",
+    "file": "public/collection.js"
+   },
+   "why": "Registrars open dozens of records an hour from this list; a morph on every open adds motion to the most repeated navigation in a plain records tool."
+  }
+ ]
+}

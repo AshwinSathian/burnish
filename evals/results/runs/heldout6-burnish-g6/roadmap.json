@@ -1,0 +1,1602 @@
+{
+ "generated": "2026-12-21T04:20:01.426Z",
+ "profile": {
+  "purpose": "Internal registry for Halden Museum's registrar's office: look up object records by accession number, run catalogue CSV imports, prepare and dispatch outgoing loans, and keep lender/borrower contacts.",
+  "audience": "Museum registrars, collections and loans staff (named staff such as Leah Brandt, Tom Hale) using it during the working day, on desktop at a desk and on a phone or tablet in the store or loading bay.",
+  "frequency": "daily",
+  "register": "utilitarian",
+  "platforms": [
+   "web"
+  ],
+  "input": [
+   "pointer",
+   "touch",
+   "keyboard"
+  ],
+  "traits": [
+   "mutations",
+   "records",
+   "long-content"
+  ],
+  "core_verbs": [
+   {
+    "verb": "find an object record by accession number, title or maker",
+    "surface": "s18"
+   },
+   {
+    "verb": "dispatch an agreed loan by recording its crate seal",
+    "surface": "s81"
+   }
+  ],
+  "motion_character": null,
+  "declined": []
+ },
+ "house_rules": [
+  {
+   "topic": "motion",
+   "rule": "Only the Dispatch tray moves; nothing else in the registry animates, and under reduced motion the tray opens instantly.",
+   "from": [
+    "p4",
+    "r35",
+    "r40",
+    "r44",
+    "r45",
+    "r49",
+    "r54"
+   ]
+  },
+  {
+   "topic": "feedback and messages",
+   "rule": "Errors sit in the region that failed with a plain cause and Retry; toasts are only for confirming the person's own completed action.",
+   "from": [
+    "p22",
+    "p24",
+    "r42"
+   ]
+  },
+  {
+   "topic": "forms",
+   "rule": "Accept what people type (names with accents, hyphens, pasted seals with spaces) and normalise it; validate on leave, never by pattern-restricting real names.",
+   "from": [
+    "p14",
+    "p18",
+    "p12",
+    "p13",
+    "r60"
+   ]
+  },
+  {
+   "topic": "lists and data",
+   "rule": "Every per-row action needs a place to see its result: a star must have a Shortlisted view, a filtered list must export as the import CSV format.",
+   "from": [
+    "p17",
+    "p23",
+    "p20"
+   ]
+  },
+  {
+   "topic": "navigation and state",
+   "rule": "View state lives in the URL (q, dept, view, id); records open beside the list at desktop widths and as their own page on phones.",
+   "from": [
+    "p16",
+    "p19",
+    "r53"
+   ]
+  },
+  {
+   "topic": "loading",
+   "rule": "Loads under a second show nothing new; anything over ten seconds is a job that survives leaving the page.",
+   "from": [
+    "p21",
+    "p6",
+    "r41",
+    "r57"
+   ]
+  },
+  {
+   "topic": "keyboard",
+   "rule": "The search field is the keyboard home: arrows and Enter reach records from it, overlays close on Escape and return focus.",
+   "from": [
+    "p15",
+    "p10",
+    "p9"
+   ]
+  },
+  {
+   "topic": "emphasis",
+   "rule": "Utilitarian register: no signature flourishes, no layered shadows or press effects; current state is shown by background and colour.",
+   "from": [
+    "p3",
+    "r22",
+    "r29",
+    "r58"
+   ]
+  }
+ ],
+ "summary": "The Halden registry is a plain, well-built records tool; its gaps are in what it does, not how it looks. Highest value: let real lender names through the contact form, give the shortlist star a 'Shortlisted' view, and make zero-result searches name the filters that hid the object. On the dispatch verb, replace the six seal boxes with one field, give the tray Close and Escape, and explain a loan another registrar already dispatched. Visual and motion polish was mostly rejected for a utilitarian register; 18 proposals survive, six were withdrawn.",
+ "rows": [
+  {
+   "pattern": "load.interaction-budget",
+   "verdict": "adopt",
+   "surface": "s0",
+   "at": "public/imports.js:30",
+   "form": "next-frame-ack",
+   "because": "Clicking a row in the registry's Previous imports table waits 1.0-1.6 s for the run log with only a progress cursor, which touch users in the store never see; the row itself should show a pending state at once.",
+   "why_here": [
+    "p.frequency",
+    "p.audience"
+   ],
+   "values_from": [
+    "--soft",
+    "--muted"
+   ],
+   "cost": {
+    "a11y": "set aria-busy on the row; 4.1.3 status not needed as the dialog follows",
+    "effort": "S",
+    "risk": "none"
+   },
+   "depends_on": [],
+   "verify": "Throttle the network, tap an import history row: within one frame the row shows a pending state, then the dialog opens and the state clears.",
+   "tier": "foundation",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p6",
+   "step": "foundation",
+   "redteam": {
+    "proposal": "p6",
+    "any_product": "Names the 1.0-1.6 s import run fetch.",
+    "subtraction": "Making the run log load faster would remove the need; the server delay is outside UI scope, so the pending row stays.",
+    "cost": "aria-busy on the row.",
+    "conflict": "Fits with p9 (light dismiss) on the same dialog.",
+    "native": "No.",
+    "kit_trend": "No motion form; not on the trend list.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "openRun() only sets document.body.style.cursor='progress' while /api/imports/:id waits 1000-1600 ms, so the clicked row shows nothing on touch and nothing in the row with a mouse; the fix is acknowledgement, not animation, so the Avoid does not apply."
+   },
+   "kind": "product",
+   "ids": [
+    "p6"
+   ],
+   "locations": [
+    {
+     "surface": "s0",
+     "where": "product · public/imports.js:30",
+     "file": "public/imports.js:30"
+    }
+   ],
+   "build": "Measure INP in the field with the `web-vitals` library and attribute slow interactions. Update the UI first, then `await` a yield before heavy work; in React wrap non-urgent updates in `startTransition` and debounce derived filtering, not the input's own value. Prefetch on intent (hover or pointerdown) for likely next routes. Budget: visual acknowledgement within 100 ms (Nielsen's 0.1 s limit) and full interaction 200 ms or less at p75 (INP good); 500 ms is the poor line.",
+   "support": null
+  },
+  {
+   "pattern": "motion.reduced-motion-complete",
+   "verdict": "adopt",
+   "surface": "s0",
+   "at": "public/style.css:135",
+   "form": "instant",
+   "because": "The Dispatch tray slides up 70vh of the Loans page on every 'Prepare dispatch', and the registry has no prefers-reduced-motion rule; under reduce the tray should open at once while the star spinner keeps spinning as loading feedback.",
+   "why_here": [
+    "s0.reduced_motion",
+    "s0.motion_count"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "meets 2.3.3; keeps loading feedback",
+    "effort": "S",
+    "risk": "none"
+   },
+   "depends_on": [],
+   "verify": "Emulate prefers-reduced-motion: reduce, click 'Prepare dispatch': the tray appears open with no slide; shortlisting still shows the spinner.",
+   "tier": "foundation",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p4",
+   "step": "foundation",
+   "redteam": {
+    "proposal": "p4",
+    "any_product": "The 70vh Dispatch tray slide is this product's only large motion.",
+    "subtraction": "Removing the slide entirely is an option, but the tray needs a spatial cue for pointer users.",
+    "cost": "2.3.3; spinner kept as feedback.",
+    "conflict": "None; p10 changes how the tray closes, not its motion.",
+    "native": "No.",
+    "kit_trend": "No motion form; not on the trend list.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "There is no prefers-reduced-motion rule anywhere: the dispatch tray slides 70vh through .tray.settle (transform .25s) and #results fades, while the star spinner is meaningful feedback that the proposal rightly keeps."
+   },
+   "kind": "product",
+   "ids": [
+    "p4"
+   ],
+   "locations": [
+    {
+     "surface": "s0",
+     "where": "product · public/style.css:135",
+     "file": "public/style.css:135"
+    }
+   ],
+   "build": "Write motion inside `@media (prefers-reduced-motion: no-preference)` so the default is still (opt-in), or override inside `@media (prefers-reduced-motion: reduce)`. Point both at the same tokens (`motion.tokens`) so one rule sets durations to the reduced values. In JS read `matchMedia('(prefers-reduced-motion: reduce)')` and listen for `change`; in SwiftUI `@Environment(\\.accessibilityReduceMotion)`; on Android check the animator duration scale (Settings > Accessibility > Remove animations sets it to 0). For view transitions, set `animation: none` or a fade on `::view-transition-*` under `reduce`. Keep loading indicators: WCAG 2.2.2 treats a preload animation not shown in parallel with content as essential.",
+   "support": null
+  },
+  {
+   "pattern": "layout.input-capability-queries",
+   "verdict": "adopt",
+   "surface": "s0",
+   "at": "public/style.css:44",
+   "form": "gated-hover",
+   "because": "The registry is used on tablets and phones in the store, and its four ungated hover rules (nav, buttons, object links, import history rows) leave a sticky --soft highlight on the last tapped import row or nav link.",
+   "why_here": [
+    "s0.hover_gated",
+    "s0.hover_rules",
+    "p.input"
+   ],
+   "values_from": [
+    "--soft",
+    "--muted"
+   ],
+   "cost": {
+    "a11y": "focus-visible styles stay outside the query",
+    "effort": "S",
+    "risk": "Touch laptops lose hover tint on touch, which is intended."
+   },
+   "depends_on": [],
+   "verify": "In touch emulation tap an import history row and close the dialog: the row has no lingering background; with a mouse the hover tint still shows.",
+   "tier": "foundation",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p3",
+   "step": "foundation",
+   "redteam": {
+    "proposal": "p3",
+    "any_product": "Tied to registrars tapping import rows and nav on store tablets.",
+    "subtraction": "Removing hover styles would hurt mouse users; gating is the minimal change.",
+    "cost": "Focus styles stay outside the query; upkeep is one wrapper.",
+    "conflict": "None.",
+    "native": "No.",
+    "kit_trend": "No motion form; not on the trend list.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "style.css has four ungated :hover rules (nav links, button border, .objects a underline, #history tbody tr background) and no (hover: hover) query, so the import-history row tint sticks after a tap; nothing is hover-revealed, so no Avoid case applies."
+   },
+   "kind": "product",
+   "ids": [
+    "p3"
+   ],
+   "locations": [
+    {
+     "surface": "s0",
+     "where": "product · public/style.css:44",
+     "file": "public/style.css:44"
+    }
+   ],
+   "build": "Move hover rules into the query. Replace the default tap highlight (`-webkit-tap-highlight-color: transparent`) only together with a designed `:active` state (Rauno).",
+   "support": null
+  },
+  {
+   "pattern": "overlay.sheet-detents",
+   "verdict": "adapt",
+   "surface": "s221",
+   "form": "fixed-sheet",
+   "adapted": "Keep the one open height and the drag handle on touch, but give the open Dispatch tray a visible Close button and close it on Escape, returning focus to the loan's 'Prepare dispatch' button.",
+   "because": "Dispatching an agreed loan is one of the registry's two core verbs; the Dispatch tray today can only be closed by tapping or dragging its handle, and Escape does nothing while it covers 70vh of the Loans page.",
+   "why_here": [
+    "p.core_verbs",
+    "p.input"
+   ],
+   "values_from": [
+    "--panel",
+    "--line"
+   ],
+   "cost": {
+    "a11y": "2.1.2 and 2.4.3 focus return; Escape path for keyboard",
+    "effort": "S",
+    "risk": "Escape must not fire while typing a seal digit mid-entry; accept that it closes and keeps digits."
+   },
+   "depends_on": [],
+   "verify": "Click 'Prepare dispatch' on LN-2026-028, press Escape: tray closes, focus is on that card's button; reopen and click Close: same.",
+   "tier": "feel",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p10",
+   "step": "feel",
+   "redteam": {
+    "proposal": "p10",
+    "any_product": "Names the Dispatch tray on the core dispatch verb.",
+    "subtraction": "Replacing the tray with an inline panel in the loan card was considered; a Close button and Escape are the smaller fix.",
+    "cost": "2.1.2, 2.4.3 focus return.",
+    "conflict": "Shares the tray with p18 and p24, which change its contents, not its closing.",
+    "native": "No.",
+    "kit_trend": "No motion form; not on the trend list.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "loans.js closes the tray only by clicking or dragging the handle, with no Escape listener, no Close button and no focus return to 'Prepare dispatch' (showLoan moves focus to digit 1 and setOpen never moves it back); the adaptation adds no detents, so the desktop-pointer Avoid on building a sheet does not apply."
+   },
+   "kind": "sheet",
+   "ids": [
+    "p10"
+   ],
+   "locations": [
+    {
+     "surface": "s221",
+     "where": "public/loans.html:66",
+     "file": "public/loans.html:66"
+    }
+   ],
+   "build": "Native sheet first. On the web: set `translateY` directly on the element during drag, not through a CSS variable (Emil); on release `transform 0.5s cubic-bezier(0.32, 0.72, 0, 1)` (Vaul, taken from Ionic) or the app's large-surface token; snap points in px where inputs must stay visible (Emil); close past about one third of the height (owner O27) or on velocity above about 0.5 px/ms (owner O27); start a drag only when the inner content's `scrollTop` is 0, with a 100 ms lock after reaching the top (Emil); ignore extra touches; handle touch and pen only (owner); `overscroll-behavior: contain` on the content (Vercel); keep the sheet above the keyboard from `visualViewport` resize.",
+   "support": null
+  },
+  {
+   "pattern": "overlay.dialog-light-dismiss",
+   "verdict": "adopt",
+   "surface": "s75",
+   "form": "closedby-any",
+   "because": "The registry's import run dialog is read-only (file, counts, failed-row log) and is opened to scan one run after another; a click outside it should close it like the Close button does.",
+   "why_here": [
+    "p.traits",
+    "p.input"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "Escape and Close still work",
+    "effort": "S",
+    "risk": "closedby unsupported in older Safari, which keeps Close/Escape."
+   },
+   "depends_on": [],
+   "verify": "Open a Previous imports row, click the dimmed backdrop: the dialog closes and focus returns to the row.",
+   "tier": "feel",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p9",
+   "step": "feel",
+   "redteam": {
+    "proposal": "p9",
+    "any_product": "Names the read-only import run dialog.",
+    "subtraction": "None.",
+    "cost": "Escape and Close remain; closedby needs a recent browser.",
+    "conflict": "None.",
+    "native": "Native closedby attribute does it with no script.",
+    "kit_trend": "No motion form; not on the trend list.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "#run-dialog is a read-only import log with a Close button and no closedby attribute, width min(520px, 100vw-2rem) leaves backdrop on phones, and it holds no input, so it matches the Fit and misses every Avoid."
+   },
+   "kind": "dialog",
+   "ids": [
+    "p9"
+   ],
+   "locations": [
+    {
+     "surface": "s75",
+     "where": "u3 #run-dialog · public/imports.html:47",
+     "file": "public/imports.html:47"
+    }
+   ],
+   "build": "Open with `showModal()`. Keep padding on an inner wrapper so the dialog's own rect is the content edge the fallback tests against. Put close-time logic in `close` and `cancel` listeners, not in click handlers (Chrome's guide). Inner menus and comboboxes that use Escape handle it themselves and call `preventDefault()` on that keydown so it does not become the dialog's close request.",
+   "support": "dialog-closedby Baseline newly available 2026-12-14 (Chrome 2025-03-04, Firefox 2025-07-22, Safari 2026-12-14), checked 2026-12-20 on webstatus.dev; fallback: when `'closedBy' in HTMLDialogElement.prototype` is false, a click listener on the dialog that ignores clicks whose target is inside the content and closes when the coordinates fall outside the dialog's rect."
+  },
+  {
+   "pattern": "nav.recents-pins",
+   "verdict": "adapt",
+   "surface": "s0",
+   "at": "public/index.html:44",
+   "form": "pins",
+   "adapted": "The registry already lets staff star objects onto a 'shortlist' but offers no way to see that shortlist; add 'Shortlisted' as a fifth option of the collection's 'Where' control (view=starred in the URL) instead of a separate pins area.",
+   "because": "The registry's shortlist star writes to /api/objects/:id/star on every row, yet nothing in the collection, nav or loans form reads the shortlist back, so the pins people make lead nowhere.",
+   "why_here": [
+    "p.traits",
+    "p.frequency"
+   ],
+   "values_from": [
+    "--accent",
+    "--accent-ink"
+   ],
+   "cost": {
+    "a11y": "aria-pressed on the new option like the others",
+    "effort": "S",
+    "risk": "Server filter needs a starred view."
+   },
+   "depends_on": [],
+   "verify": "Star two objects, choose 'Shortlisted': exactly the starred objects show and the URL reads ?view=starred.",
+   "tier": "flow",
+   "grade": "C",
+   "motion": "none",
+   "asserted": false,
+   "id": "p17",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p17",
+    "any_product": "The registry stores stars with no way to read them back.",
+    "subtraction": "Alternative: remove the star entirely; but staff use it to gather objects for loans, so give it a view.",
+    "cost": "aria-pressed like the other options.",
+    "conflict": "None.",
+    "native": "No.",
+    "kit_trend": "No motion form; not on the trend list.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "Staff can star objects (POST /api/objects/:id/star, toasts saying 'added to the shortlist'), but no view, filter or page lists the starred objects, and /api/objects only filters on view=all/display/store/loan, so adding a filter also needs a server change."
+   },
+   "kind": "product",
+   "ids": [
+    "p17"
+   ],
+   "locations": [
+    {
+     "surface": "s0",
+     "where": "product · public/index.html:44",
+     "file": "public/index.html:44"
+    }
+   ],
+   "build": "Record `lastOpenedAt` per user and object on the server so recents follow the person across devices; exclude deleted and inaccessible items at read time; pins keep a manual order; show the object's type and container so two items with the same name are distinguishable.",
+   "support": null
+  },
+  {
+   "pattern": "search.zero-results",
+   "verdict": "adopt",
+   "surface": "s18",
+   "form": "relax-filters",
+   "because": "The registry's collection combines search, Department and Where; a search for '1987.114' with 'In store' still selected shows only 'No results', without saying the object is out on loan or in another department.",
+   "why_here": [
+    "s27.state_in_url",
+    "p.purpose"
+   ],
+   "values_from": [
+    "--muted",
+    "--accent"
+   ],
+   "cost": {
+    "a11y": "message in the existing aria-live count region",
+    "effort": "S",
+    "risk": "Only show after the request settles, never while aria-busy."
+   },
+   "depends_on": [],
+   "verify": "Choose Ceramics and 'On loan', search 'shawl': the empty state names Ceramics and On loan, each with a remove control, and removing Ceramics shows the shawls.",
+   "tier": "flow",
+   "grade": "R",
+   "motion": "none",
+   "asserted": false,
+   "id": "p19",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p19",
+    "any_product": "Names the three combined collection filters.",
+    "subtraction": "None.",
+    "cost": "Uses the existing aria-live count.",
+    "conflict": "None.",
+    "native": "No.",
+    "kit_trend": "No motion form; not on the trend list.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "An empty search renders a bare '<p class=\"empty\">No results</p>' that names no filters and offers no way to remove them; but the Verify step fails on the seed data, because every Paisley shawl is 'display' ((i*7)%6 == i%6 == 1), so removing Ceramics with On loan still selected shows nothing; remove 'On loan' instead."
+   },
+   "kind": "search",
+   "ids": [
+    "p19"
+   ],
+   "locations": [
+    {
+     "surface": "s18",
+     "where": "u1 #q · public/index.html:29",
+     "file": "public/index.html:29"
+    }
+   ],
+   "build": "Keep the query in the field. Distinguish loading, zero and error states in code. Ask the backend for a spelling suggestion and for counts with each filter removed; show only suggestions that return results. Log zero-result queries; they feed search.typo-tolerance aliases.",
+   "support": null
+  },
+  {
+   "pattern": "load.optimistic",
+   "verdict": "adopt",
+   "surface": "s31",
+   "form": "local-optimistic",
+   "because": "Shortlisting an object in the registry spins for 0.7-1.6 s per star and blocks the button, though the toggle almost always succeeds; filling the star at once and reverting with an inline 'Couldn't save, Retry' on the 8% failures lets a registrar star several objects in a row.",
+   "why_here": [
+    "s31.optimistic",
+    "s31.pending_state",
+    "p.frequency"
+   ],
+   "values_from": [
+    "--warn"
+   ],
+   "cost": {
+    "a11y": "aria-pressed changes at once; failure announced in a status region",
+    "effort": "S",
+    "risk": "Shortlist is shared across staff, so a failed star must visibly revert."
+   },
+   "depends_on": [],
+   "verify": "Click a star: it fills immediately; force a 503: it reverts and shows 'Couldn't save' with Retry next to the row.",
+   "tier": "flow",
+   "grade": "C",
+   "motion": "none",
+   "asserted": false,
+   "id": "p20",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p20",
+    "any_product": "Names the 0.7-1.6 s star spinner and the 8% failure rate in server.mjs.",
+    "subtraction": "None.",
+    "cost": "Failure must be announced and visibly reverted.",
+    "conflict": "None.",
+    "native": "No.",
+    "kit_trend": "No motion form; not on the trend list.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "The star swaps to a spinner and stays disabled for 700-1600 ms before showing its result, which is pending feedback rather than optimistic, and a failure (8% simulated 503) only goes to a toast with no Retry; a low-stakes, reversible shortlist toggle fits, and the 8% failure rate is not 'often rejects'."
+   },
+   "kind": "async",
+   "ids": [
+    "p20"
+   ],
+   "locations": [
+    {
+     "surface": "s31",
+     "where": "u1 li:nth-of-type(1) > button",
+     "file": null
+    }
+   ],
+   "build": "React: `const [optimistic, addOptimistic] = useOptimistic(value, reducer)` called inside `startTransition` or an Action prop, with a `try/catch` that sets an error message. TanStack Query: in `onMutate` cancel in-flight queries, snapshot, write the cache; restore in `onError`; invalidate in `onSettled` (\"Always refetch after error or success\"). Use reducers or updaters, not fixed values, so rapid repeats compute from the latest state (React docs). Keep the server mutation under 500 ms where you can (Vercel). Rollback message near the control, not only a toast.",
+   "support": null
+  },
+  {
+   "pattern": "status.recoverable-error",
+   "verdict": "adopt",
+   "surface": "s30",
+   "form": "request-failure",
+   "because": "When /api/objects fails, the registry's collection replaces the list with 'Request failed (503)' and no retry, and a failed import-history load only flashes a toast over an empty table; registrars need to know the lookup failed and retry in place.",
+   "why_here": [
+    "s30.error_generic",
+    "s30.error_retry"
+   ],
+   "values_from": [
+    "--warn"
+   ],
+   "cost": {
+    "a11y": "message in the region with role=status; Retry is a real button",
+    "effort": "S",
+    "risk": "none"
+   },
+   "depends_on": [],
+   "verify": "Block /api/objects in DevTools and search: the results region says the catalogue could not be loaded and offers Retry; unblock and Retry shows results.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p22",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p22",
+    "any_product": "Names the bare 'Request failed (503)' on the collection and the toast-only imports failure.",
+    "subtraction": "None.",
+    "cost": "Retry is a real button.",
+    "conflict": "None.",
+    "native": "No.",
+    "kit_trend": "No motion form; not on the trend list.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "The evidence line says nothing is shown, but that is not quite right: collection.js does put e.message in the results region; it is still raw text ('Failed to fetch' or 'Request failed (500)') with no Retry, and imports.js shows its loadHistory failure only in a toast that leaves after 3.2 s."
+   },
+   "kind": "message",
+   "ids": [
+    "p22"
+   ],
+   "locations": [
+    {
+     "surface": "s30",
+     "where": "u1 body",
+     "file": null
+    }
+   ],
+   "build": "Map error classes to messages: validation goes to the field; a 4xx with a known fix names the fix; 5xx and network say \"Couldn't save your changes. Your text is still here.\" with Retry. Retries reuse an idempotency key. On submit, move focus to the error summary (GOV.UK). Write messages as what to do next, in the product's voice.",
+   "support": null
+  },
+  {
+   "pattern": "list.keyboard-navigation",
+   "verdict": "adapt",
+   "surface": "s27",
+   "form": "active-descendant",
+   "adapted": "Keep focus in the collection search field: Down/Up move a visible cursor through the result rows via aria-activedescendant, Enter opens the highlighted record (or the only result), Escape clears the cursor. No letter shortcuts.",
+   "because": "Registrars look objects up by typing an accession number into the collection search; today Enter just re-runs the search and reaching the record means tabbing past the toolbar and star buttons or reaching for the mouse.",
+   "why_here": [
+    "s27.count_in_container",
+    "p.input",
+    "p.frequency"
+   ],
+   "values_from": [
+    "--soft",
+    "--accent"
+   ],
+   "cost": {
+    "a11y": "combobox/listbox semantics needed so screen readers announce the active row; 2.1.1",
+    "effort": "M",
+    "risk": "Rows contain a star button, so the listbox must expose only the record link."
+   },
+   "depends_on": [],
+   "verify": "On /, type '1950.100' and press Enter: the Lustre jug record opens; type 'jug', press Down twice and Enter: the second match opens.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p15",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p15",
+    "any_product": "Names the accession-number lookup from the collection search.",
+    "subtraction": "None.",
+    "cost": "Needs combobox/listbox semantics; Tab path stays.",
+    "conflict": "Works alongside p16: Enter opens the record beside the list on desktop.",
+    "native": "No.",
+    "kit_trend": "No motion form; not on the trend list.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "Lookup by accession number is the constant core task, but Enter in #q only re-runs load(), and reaching the first of up to 84 results means tabbing past the department select and four segment buttons, then a link and a star per row; the rows are search results, not navigation links, so the Avoid does not apply."
+   },
+   "kind": "list",
+   "ids": [
+    "p15"
+   ],
+   "locations": [
+    {
+     "surface": "s27",
+     "where": "u1 ul",
+     "file": null
+    }
+   ],
+   "build": "Choose `role=\"listbox\"` for selectable options, `role=\"grid\"` for rows with cells and inner controls; plain `<ul>` with roving tabindex for actionable rows. Scroll the cursor row into view with `scrollIntoView({block: \"nearest\"})` and `scroll-padding-top` equal to the sticky header height. Keep the cursor position when the list updates (track by id, not index). No transition on the cursor highlight.",
+   "support": null
+  },
+  {
+   "pattern": "form.draft-recovery-guard",
+   "verdict": "adopt",
+   "surface": "s94",
+   "form": "leave-guard",
+   "because": "The registry's New loan form has ten fields across four fieldsets (borrower, dates, accession numbers, cover, courier, handling notes) on the same page as the loan cards; clicking a nav link or reloading mid-entry discards it silently.",
+   "why_here": [
+    "p.input",
+    "p.frequency"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "browser-native prompt",
+    "effort": "S",
+    "risk": "Must clear the dirty flag after 'Save as draft' succeeds so it never fires on an empty form."
+   },
+   "depends_on": [],
+   "verify": "Type into Institution, click Collection in the nav: the browser asks before leaving; after Save as draft, leaving does not ask.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p13",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p13",
+    "any_product": "Names the ten-field New loan form beside the loan cards.",
+    "subtraction": "None; nothing stores the draft today.",
+    "cost": "Browser-native prompt.",
+    "conflict": "None.",
+    "native": "beforeunload is the platform mechanism.",
+    "kit_trend": "No motion form; not on the trend list.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "#loan-form has 12 fields across four fieldsets, there is no beforeunload or draft storage, and the nav links are real page loads that discard it; the Avoid cases (untouched form, autosave, secrets, mobile-only reliance) do not hold for a desktop registrar form."
+   },
+   "kind": "form",
+   "ids": [
+    "p13"
+   ],
+   "locations": [
+    {
+     "surface": "s94",
+     "where": "u4 #loan-form · public/loans.html:29",
+     "file": "public/loans.html:29"
+    }
+   ],
+   "build": "Add the `beforeunload` listener only while the form is dirty and remove it on save (MDN and web.dev: an always-on listener is discouraged; `unload` must never be used, it costs bfcache); block in-app route changes with the router's blocker; write drafts on `input` with a debounce and also on `visibilitychange` to hidden, which MDN calls the reliable signal on mobile.",
+   "support": null
+  },
+  {
+   "pattern": "load.long-job-survives",
+   "verdict": "adopt",
+   "surface": "s76",
+   "form": "inline-resume",
+   "because": "Registry CSV imports (natural-history-legacy.csv was 1,530 rows) run as a polled job of 10 s or more, but the polling lives in the Imports page; leaving drops the progress, and coming back shows only the history table. Keeping the job id in the URL lets the page resume the bar.",
+   "why_here": [
+    "s76.load_ms",
+    "p.audience"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "progressbar keeps aria-valuenow",
+    "effort": "S",
+    "risk": "Server must keep finished jobs long enough to report them."
+   },
+   "depends_on": [],
+   "verify": "Start an import, go to Loans, return to Imports: the progress bar shows the running job's current percent and finishes with 'Imported <file>'.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p21",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p21",
+    "any_product": "Names the polled import job that dies when the page is left.",
+    "subtraction": "None.",
+    "cost": "Progressbar semantics kept.",
+    "conflict": "None.",
+    "native": "No.",
+    "kit_trend": "No motion form; not on the trend list.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "The import poll loop lives in the page, takes about 16 polls of roughly 1 s each (over 10 s), and nothing stores the job id or lists running jobs, so leaving Imports loses the progress even though the job keeps running on the server."
+   },
+   "kind": "async",
+   "ids": [
+    "p21"
+   ],
+   "locations": [
+    {
+     "surface": "s76",
+     "where": "u3 body · public/imports.js:21",
+     "file": "public/imports.js:21"
+    }
+   ],
+   "build": "Start the job server-side and return an id at once; store it in the URL (`?job=…`) or the user's job list so it survives navigation and reload. Poll or stream status; show determinate progress when the server knows the total, switch from indeterminate to determinate when it learns it (Apple). Even pacing: Apple warns that 90% in five seconds and the last 10% in five minutes \"can even feel deceptive\". Offer Cancel, and Pause where cancelling loses work. Completion in a persistent region, not only a toast.",
+   "support": null
+  },
+  {
+   "pattern": "trust.export",
+   "verdict": "adopt",
+   "surface": "s0",
+   "at": "public/index.html:46",
+   "form": "per-view-csv",
+   "because": "The registry's imports take CSVs from the stocktake spreadsheet, but there is no way to get a filtered list (say everything in Store A or on loan) back out as CSV for the next stocktake; a 'Download CSV' of the current collection view closes that loop.",
+   "why_here": [
+    "p.traits",
+    "p.purpose"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "plain link with a descriptive name",
+    "effort": "S",
+    "risk": "Columns must match the import format so files round-trip."
+   },
+   "depends_on": [],
+   "verify": "Filter to 'In store' and Ceramics, click Download CSV: the file lists exactly those objects with an accession number column and re-imports with 0 failed rows.",
+   "tier": "flow",
+   "grade": "LAW",
+   "motion": "none",
+   "asserted": false,
+   "id": "p23",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p23",
+    "any_product": "Names the stocktake CSV round trip.",
+    "subtraction": "None.",
+    "cost": "Plain link.",
+    "conflict": "None.",
+    "native": "No.",
+    "kit_trend": "No motion form; not on the trend list.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "Records come in through CSV imports, yet nothing exports them, even for the current filtered view; object records hold no other people's personal data, so the Article 20(4) Avoid does not apply."
+   },
+   "kind": "product",
+   "ids": [
+    "p23"
+   ],
+   "locations": [
+    {
+     "surface": "s0",
+     "where": "product · public/index.html:46",
+     "file": "public/index.html:46"
+    }
+   ],
+   "build": "Queue an export job per user, write documented JSON (stable field names, ISO dates, IDs that link records) plus CSV for tabular data, store it behind a signed, expiring URL, and notify when ready; include attachments in their original format; log exports for security review.",
+   "support": null
+  },
+  {
+   "pattern": "form.validation-timing",
+   "verdict": "adopt",
+   "surface": "s133",
+   "form": "blur-then-live",
+   "because": "The registry's Add a contact form checks only on submit and reports one field at a time, so a registrar fixing a lender's email learns about the next bad field only after resubmitting.",
+   "why_here": [
+    "s133.validates_on",
+    "p.input"
+   ],
+   "values_from": [
+    "--warn"
+   ],
+   "cost": {
+    "a11y": "3.3.1 messages tied by aria-describedby; no focus moves on blur",
+    "effort": "S",
+    "risk": "Untouched required fields must stay quiet until submit."
+   },
+   "depends_on": [],
+   "verify": "Type 'harriet@' in Email and tab away: the email message shows; finish the address: it clears on that keystroke without submitting.",
+   "tier": "flow",
+   "grade": "R",
+   "motion": "none",
+   "asserted": false,
+   "id": "p12",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p12",
+    "any_product": "Names the contact form's one-error-at-a-time submit check.",
+    "subtraction": "Dropping the name pattern (p14) removes most of the errors this would time; the email check still benefits.",
+    "cost": "3.3.1.",
+    "conflict": "Narrowed by p14; complementary.",
+    "native": "Native constraint validation supplies the checks; only the timing is new.",
+    "kit_trend": "No motion form; not on the trend list.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "#contact-form is novalidate and lenders.js checks validity only on submit, showing one message for the first bad field, so a malformed email gets no feedback on blur and an error never clears as the person types."
+   },
+   "kind": "form",
+   "ids": [
+    "p12"
+   ],
+   "locations": [
+    {
+     "surface": "s133",
+     "where": "u5 #contact-form · public/lenders.html:40",
+     "file": "public/lenders.html:40"
+    }
+   ],
+   "build": "Track touched per field; on blur of a touched, non-empty field run the check and set `aria-invalid=\"true\"` plus an `aria-describedby` message next to the field; once a field is invalid, run the check on `input` and clear as soon as it passes. In react-hook-form the nearest mode is `mode: 'onTouched'` (first check on blur, then on every change); it also flags an empty required field on blur, so in long forms leave the required rule to submit. Elsewhere use the library's equivalent. Server checks (username taken) debounce and show nothing until the reply. Keep the submit-time pass (form.focus-first-error) for the fields never visited.",
+   "support": null
+  }
+ ],
+ "off_catalogue": [
+  {
+   "pattern": "off-catalogue",
+   "verdict": "adapt",
+   "surface": "s221",
+   "is": "One seal-number field instead of six single-digit boxes",
+   "avoid": "Codes that really are entered digit by digit with per-box meaning; fields where a mask would reject a pasted or scanned value.",
+   "form": "single-field",
+   "motion": "none",
+   "adapted": "Replace the six maxlength=1 seal boxes in the Dispatch tray with one input (inputmode numeric, autocomplete off, maxlength about 12) that strips spaces and dashes on input and checks for six digits on submit.",
+   "because": "Recording the crate seal is the last step of the registry's dispatch verb; the six maxlength=1 boxes truncate a pasted or barcode-scanned seal like '471 903' to its first digit and the auto-advance fights corrections.",
+   "why_here": [
+    "p.core_verbs",
+    "p.input"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "one labelled field replaces a six-input group; simpler for screen readers",
+    "effort": "S",
+    "risk": "none"
+   },
+   "depends_on": [],
+   "verify": "Prepare dispatch on LN-2026-028, paste '471 903' into the seal field: it reads 471903 and Confirm dispatch succeeds.",
+   "tier": "flow",
+   "grade": "J",
+   "asserted": false,
+   "id": "p18",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p18",
+    "any_product": "Names the six maxlength=1 seal boxes on the dispatch step.",
+    "subtraction": "It is a subtraction: five inputs and the auto-advance script go.",
+    "cost": "Simpler for screen readers.",
+    "conflict": "Shares the tray with p10 and p24, no clash.",
+    "native": "A single native input does it.",
+    "kit_trend": "No motion form; not on the trend list.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "Each of the six seal inputs is maxlength=1, so pasting '471 903' into the first box keeps only '4', and the other boxes never fill, so a seal read off a label cannot be pasted."
+   }
+  },
+  {
+   "pattern": "off-catalogue",
+   "verdict": "adapt",
+   "surface": "s221",
+   "is": "Dispatch tray explains a loan already dispatched by someone else",
+   "avoid": "Inventing merge UI for a one-field action; hiding the server's message behind a generic error.",
+   "form": "refresh-and-explain",
+   "motion": "none",
+   "adapted": "When Confirm dispatch gets the server's 409, reload /api/loans, update that loan card, and replace the bare error with what changed (now Dispatched, seal already recorded) while keeping the typed seal visible for comparison.",
+   "because": "Several Halden staff work the same outgoing loans; if two registrars prepare dispatch on LN-2026-028, the second sees only 'LN-2026-028 is dispatched, not ready to dispatch.' while the card behind still reads Agreed with a Prepare dispatch button.",
+   "why_here": [
+    "p.audience",
+    "p.core_verbs"
+   ],
+   "values_from": [
+    "--warn"
+   ],
+   "cost": {
+    "a11y": "3.3.1 and 4.1.3 via the existing role=alert region",
+    "effort": "S",
+    "risk": "API should return the current loan with the 409."
+   },
+   "depends_on": [],
+   "verify": "Open Loans in two tabs, dispatch LN-2026-028 in one, then confirm in the other: the tray says it was already dispatched with the recorded seal, and the card now reads Dispatched.",
+   "tier": "flow",
+   "grade": "J",
+   "asserted": false,
+   "id": "p24",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p24",
+    "any_product": "Names the 409 dispatch race between registrars.",
+    "subtraction": "None.",
+    "cost": "Existing role=alert region.",
+    "conflict": "Shares the tray with p10 and p18.",
+    "native": "No.",
+    "kit_trend": "No motion form; not on the trend list.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "On a 409 the dispatch handler shows only the server string ('LN-2026-028 is dispatched, not ready to dispatch.') and never reloads /api/loans, so the card keeps saying Agreed with a live Prepare button and the recorded seal is never shown."
+   }
+  }
+ ],
+ "rejected": [
+  {
+   "id": "r1",
+   "pattern": "adaptive.foldables",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r2",
+   "pattern": "gesture.keyboard-avoidance",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r3",
+   "pattern": "surface.banding-avoidance",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r4",
+   "pattern": "type.proximity-grouping",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r5",
+   "pattern": "layout.container-queries",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r6",
+   "pattern": "layout.logical-properties",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r7",
+   "pattern": "feedback.sound-restraint",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r8",
+   "pattern": "motion.css-springs",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r9",
+   "pattern": "nav.directional-transitions",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r10",
+   "pattern": "nav.shared-element-expand",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r11",
+   "pattern": "nav.large-title-collapse",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r12",
+   "pattern": "scroll.pull-to-reveal",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r13",
+   "pattern": "start.permission-priming",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r14",
+   "pattern": "form.save-status",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r15",
+   "pattern": "table.differences-only",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r16",
+   "pattern": "load.degraded-partial",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r17",
+   "pattern": "nav.remember-last-choice",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r18",
+   "pattern": "overlay.selection-toolbar",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r19",
+   "pattern": "notif.granular",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r20",
+   "pattern": "trust.all-in-price",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r21",
+   "pattern": "motion.masked-reveal",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r22",
+   "pattern": "type.hierarchy-roles",
+   "surface": "s22",
+   "reason": "register",
+   "because": "The Halden registry is a dense records tool whose h1 (1.45rem) and h2 (1.05rem) already split roles by size and weight; a bigger display step would cost rows in the 84-object list."
+  },
+  {
+   "id": "r23",
+   "pattern": "type.line-height-by-size",
+   "surface": "s22",
+   "reason": "cost-exceeds-gain",
+   "because": "Registry page titles such as 'Collection' and 'Outgoing loans' are one line at 1.45rem, so the inherited 1.45 leading never shows as split lines."
+  },
+  {
+   "id": "r24",
+   "pattern": "type.tracking-by-size",
+   "surface": "s22",
+   "reason": "evidence-thin",
+   "because": "The registry's largest heading is about 22 px in system-ui and it has no uppercase labels, so neither tracking form has a target."
+  },
+  {
+   "id": "r25",
+   "pattern": "type.three-text-levels",
+   "surface": "s72",
+   "reason": "cost-exceeds-gain",
+   "because": "The registry already separates --ink from --muted for maker/date and location metadata in the collection list; a third level adds nothing the screens need."
+  },
+  {
+   "id": "r26",
+   "pattern": "type.text-box-trim",
+   "surface": "s1",
+   "reason": "cost-exceeds-gain",
+   "because": "The registry's buttons use system-ui, whose labels sit centred in the 'Where' segmented control and 'Prepare dispatch' buttons in the screenshots."
+  },
+  {
+   "id": "r27",
+   "pattern": "layout.optical-alignment",
+   "surface": "s24",
+   "reason": "evidence-thin",
+   "because": "The registry's only icons, the shortlist star and copy/check glyphs, are symmetric and centred with place-items: center."
+  },
+  {
+   "id": "r28",
+   "pattern": "layout.safe-areas",
+   "surface": "s0",
+   "reason": "native-does-it",
+   "because": "The registry's viewport tag has no viewport-fit=cover, so the browser letterboxes the fixed Dispatch tray and insets are 0."
+  },
+  {
+   "id": "r29",
+   "pattern": "surface.layered-shadows",
+   "surface": "s106",
+   "reason": "register",
+   "because": "The Dispatch tray is the registry's only raised surface and already reads as separate via border-top and one shadow; layered elevation is polish this utilitarian tool does not need."
+  },
+  {
+   "id": "r30",
+   "pattern": "surface.dark-rim-light",
+   "surface": "s106",
+   "reason": "cost-exceeds-gain",
+   "because": "In the registry's dark theme the Dispatch tray and import run dialog already have a 1 px --line border (#363a41) and a lighter --panel fill than --bg."
+  },
+  {
+   "id": "r31",
+   "pattern": "surface.alpha-borders",
+   "surface": "s25",
+   "reason": "cost-exceeds-gain",
+   "because": "The registry has one panel colour per theme, so its opaque --line borders never sit over a second surface colour."
+  },
+  {
+   "id": "r32",
+   "pattern": "surface.hue-consistent-neutrals",
+   "surface": "s0",
+   "reason": "cost-exceeds-gain",
+   "because": "Only two registry shadows (record header, Dispatch tray) use black at .12-.14 alpha on the warm --bg; no cast shows in the screenshots."
+  },
+  {
+   "id": "r33",
+   "pattern": "surface.theme-color-chrome",
+   "surface": "s0",
+   "reason": "evidence-thin",
+   "because": "The registry's header is the plain --panel colour, white in light mode, which already matches default browser chrome; the gain is limited to dark mode on Android."
+  },
+  {
+   "id": "r34",
+   "pattern": "surface.overscroll-canvas-match",
+   "surface": "s0",
+   "reason": "cost-exceeds-gain",
+   "because": "The registry header (#fff) and page (#f7f6f2) differ only slightly, so the overscroll band is barely visible."
+  },
+  {
+   "id": "r35",
+   "pattern": "motion.tokens",
+   "surface": "s0",
+   "reason": "cost-exceeds-gain",
+   "because": "The registry has three animations in total (results fade, spinner, Dispatch tray slide); a token file would be ceremony."
+  },
+  {
+   "id": "r36",
+   "pattern": "i18n.locale-format",
+   "surface": "s23",
+   "reason": "evidence-thin",
+   "because": "The registry shows dates as ISO (2026-09-18) which is unambiguous to its UK and European lenders, and accession numbers like 1950.100.1 are identifiers that must stay locale-independent."
+  },
+  {
+   "id": "r37",
+   "pattern": "overlay.invoker-commands",
+   "surface": "s75",
+   "reason": "conflict",
+   "because": "The registry's import run dialog must fetch /api/imports/:id (1.0-1.6 s) before it can show the run log, which is the case the pattern's Avoid names."
+  },
+  {
+   "id": "r38",
+   "pattern": "overlay.find-in-page-collapsed",
+   "surface": "s109",
+   "reason": "evidence-thin",
+   "because": "The registry's only collapsed region is the Dispatch tray, which holds seal inputs and a crate table for one loan, not reference text people search with Ctrl+F; the 'Where' control filters rather than hiding panels."
+  },
+  {
+   "id": "r39",
+   "pattern": "list.no-dead-zones",
+   "surface": "s27",
+   "reason": "evidence-thin",
+   "because": "The registry's collection rows already touch, separated by a border-top with padding inside each row, so there is no gap between rows to lose hover in."
+  },
+  {
+   "id": "r40",
+   "pattern": "feedback.press-scale",
+   "surface": "s5",
+   "reason": "register",
+   "because": "The registry is a utilitarian records tool and its busiest button, the shortlist star, repeats 84 times in the collection list; a press squish there is the uniform kit the pattern warns about."
+  },
+  {
+   "id": "r41",
+   "pattern": "feedback.anti-flicker-guard",
+   "surface": "s29",
+   "reason": "cost-exceeds-gain",
+   "because": "The registry's collection search already keeps the previous rows on screen and dims them while /api/objects reloads, and those loads take 300-800 ms, so a show-delay would rarely skip the dim."
+  },
+  {
+   "id": "r42",
+   "pattern": "feedback.confirm-on-control",
+   "surface": "s80",
+   "reason": "cost-exceeds-gain",
+   "because": "In the registry, 'Save as draft' adds the new loan card to the list above and 'Add contact' adds the person to the lender's card, each with a toast, so the result already shows where it lands."
+  },
+  {
+   "id": "r43",
+   "pattern": "feedback.button-to-progress",
+   "surface": "s63",
+   "reason": "register",
+   "because": "The registry's 'Start import' already uses the progress-beside form (determinate bar and percentage under the disabled button); turning the button into the bar is a large motion form this utilitarian tool does not need, and imports people leave are handled by load.long-job-survives."
+  },
+  {
+   "id": "r44",
+   "pattern": "feedback.selection-glide",
+   "surface": "s20",
+   "reason": "register",
+   "because": "The registry's main nav changes page on every click (separate HTML files), so there is no persistent indicator to glide, and the utilitarian register spends no motion on it."
+  },
+  {
+   "id": "r45",
+   "pattern": "feedback.icon-swap-crossfade",
+   "surface": "s166",
+   "reason": "register",
+   "because": "The registry's copy-to-check and star swaps read clearly as hard cuts; a blur crossfade is decoration in a utilitarian records tool."
+  },
+  {
+   "id": "r46",
+   "pattern": "feedback.expanding-label",
+   "surface": "s5",
+   "reason": "conflict",
+   "because": "The registry is used by touch in stores, where hover never reveals the label, and the shortlist star sits in 84 adjacent rows where widening would push the location column."
+  },
+  {
+   "id": "r47",
+   "pattern": "motion.softer-exits",
+   "surface": "s109",
+   "reason": "conflict",
+   "because": "The registry's Dispatch tray stays docked at the bottom of the Loans page and is recalled for each agreed loan, the side-panel case where the return trip matters as much as the exit."
+  },
+  {
+   "id": "r48",
+   "pattern": "motion.height-auto",
+   "surface": "s109",
+   "reason": "evidence-thin",
+   "because": "The registry's only disclosure, the Dispatch tray, slides by transform at a fixed 70vh, not by height."
+  },
+  {
+   "id": "r49",
+   "pattern": "motion.top-layer-enter-exit",
+   "surface": "s75",
+   "reason": "register",
+   "because": "The registry's one dialog, the import run log, opens occasionally to read a few lines; an enter/exit animation adds nothing a utilitarian tool needs."
+  },
+  {
+   "id": "r50",
+   "pattern": "motion.stage-focus-dim",
+   "surface": "s75",
+   "reason": "cost-exceeds-gain",
+   "because": "The registry's import run dialog already has a static rgb(0 0 0 / .35) backdrop, the scrim-static form."
+  },
+  {
+   "id": "r51",
+   "pattern": "overlay.interest-hovercard",
+   "surface": "s7",
+   "reason": "conflict",
+   "because": "The registry's collection list is used by touch in stores and a pointer sweep crosses 84 title links; checking records beside the list is better served by nav.peek-split-view."
+  },
+  {
+   "id": "r52",
+   "pattern": "overlay.speed-dial",
+   "surface": "s116",
+   "reason": "no-surface",
+   "because": "The registry has no floating create button; 'Add contact' is a form submit on the Lenders page."
+  },
+  {
+   "id": "r53",
+   "pattern": "overlay.search-expand",
+   "surface": "s18",
+   "reason": "conflict",
+   "because": "Finding an object is a core verb of the registry, so collection search stays the always-visible field it already is."
+  },
+  {
+   "id": "r54",
+   "pattern": "nav.cross-document-transitions",
+   "surface": "s0",
+   "reason": "frequency",
+   "because": "Registrars move between Collection, object records and Loans many times a session; the frequency gate leaves those page loads instant."
+  },
+  {
+   "id": "r55",
+   "pattern": "layout.actions-on-tab",
+   "surface": "s0",
+   "reason": "register",
+   "because": "The registry's page actions are form submits that stay beside their forms; there is no single card edge to host them."
+  },
+  {
+   "id": "r56",
+   "pattern": "list.swipe-actions",
+   "surface": "s27",
+   "reason": "no-surface",
+   "because": "The registry's collection rows have no remove or archive action; the only row action is the shortlist star, which is already a visible button."
+  },
+  {
+   "id": "r57",
+   "pattern": "load.skeleton-layout-true",
+   "surface": "s172",
+   "reason": "cost-exceeds-gain",
+   "because": "The registry's record, collection and lenders loads take 300-900 ms from server.mjs, under the one-second line where a skeleton only flashes; Loans already shows a placeholder."
+  },
+  {
+   "id": "r58",
+   "pattern": "surface.press-elevation",
+   "surface": "s80",
+   "reason": "register",
+   "because": "The registry is a flat utilitarian design with bordered panels and no raised buttons; one sinking 'Save as draft' would break that system."
+  },
+  {
+   "id": "r59",
+   "pattern": "form.paste-friendly",
+   "surface": "s88",
+   "reason": "evidence-thin",
+   "because": "No registry field blocks paste, and the Accession numbers box already accepts commas, spaces or new lines; the one paste problem, the six seal boxes, is proposed separately as a single seal field."
+  },
+  {
+   "id": "r60",
+   "pattern": "form.typeable-dates",
+   "surface": "s86",
+   "reason": "native-does-it",
+   "because": "The registry's loan dates use native <input type=date>, which already accepts typed day, month and year segments as well as the picker."
+  },
+  {
+   "id": "r61",
+   "pattern": "form.one-thing-per-page",
+   "surface": "s94",
+   "reason": "frequency",
+   "because": "Registrars enter loans as expert, repeated data entry and need borrower, dates and objects side by side; the Avoid case for one-question pages."
+  },
+  {
+   "id": "r62",
+   "pattern": "form.smart-defaults",
+   "surface": "s94",
+   "reason": "evidence-thin",
+   "because": "The registry's loan form has no field with a dominant value visible in the data: couriers, agents and cover vary per loan, so a default would plant wrong answers."
+  },
+  {
+   "id": "r63",
+   "pattern": "form.textarea-submit",
+   "surface": "s88",
+   "reason": "conflict",
+   "because": "The registry's accession numbers textarea sits inside a ten-field loan form, where a submit shortcut from one field would save an unfinished loan."
+  },
+  {
+   "id": "r64",
+   "pattern": "table.saved-views",
+   "surface": "s74",
+   "reason": "no-surface",
+   "because": "The registry's import history has no filters or sort, and the collection's three filters already live in the URL."
+  },
+  {
+   "id": "r65",
+   "pattern": "table.frozen-header-id",
+   "surface": "s74",
+   "reason": "cost-exceeds-gain",
+   "because": "The registry's Previous imports table has four rows and five columns and fits on one screen."
+  },
+  {
+   "id": "r66",
+   "pattern": "table.columns-persisted",
+   "surface": "s74",
+   "reason": "cost-exceeds-gain",
+   "because": "The registry's import history is a fixed five-column table."
+  },
+  {
+   "id": "r67",
+   "pattern": "table.inline-edit",
+   "surface": "s74",
+   "reason": "no-surface",
+   "because": "Registry import runs are historical records with nothing to edit."
+  },
+  {
+   "id": "r68",
+   "pattern": "table.density-toggle",
+   "surface": "s74",
+   "reason": "cost-exceeds-gain",
+   "because": "The registry has no spacing tokens and its tables are small; a density setting would be a rewrite for four rows."
+  },
+  {
+   "id": "r69",
+   "pattern": "table.paging-model",
+   "surface": "s74",
+   "reason": "cost-exceeds-gain",
+   "because": "The registry's import history holds a handful of runs; paging would add controls for nothing."
+  },
+  {
+   "id": "r70",
+   "pattern": "nav.back-restores",
+   "surface": "s0",
+   "reason": "evidence-thin",
+   "because": "The registry's pages are plain static HTML with no unload listeners or no-store headers in server.mjs, so bfcache should already restore the collection list and scroll on Back; my screening note was not measured."
+  },
+  {
+   "id": "r71",
+   "pattern": "start.sample-data",
+   "surface": "s0",
+   "reason": "no-surface",
+   "because": "The Halden registry opens on the museum's real catalogue of objects; sample records there could be mistaken for accessions."
+  },
+  {
+   "id": "r72",
+   "pattern": "start.contextual-tips",
+   "surface": "s0",
+   "reason": "frequency",
+   "because": "Registrars use the registry daily; tips would interrupt experts, and the page intros already say what each screen does."
+  },
+  {
+   "id": "r73",
+   "pattern": "search.autocomplete",
+   "surface": "s18",
+   "reason": "conflict",
+   "because": "The registry's collection search filters the list in place as you type and its main input is exact accession numbers; keyboard opening of matches is covered by list.keyboard-navigation."
+  },
+  {
+   "id": "r74",
+   "pattern": "search.recents",
+   "surface": "s18",
+   "reason": "evidence-thin",
+   "because": "Registry lookups are mostly one-off accession numbers that rarely repeat; the shortlist view covers objects people return to."
+  },
+  {
+   "id": "r75",
+   "pattern": "search.typo-tolerance",
+   "surface": "s18",
+   "reason": "conflict",
+   "because": "The registry's primary query is the accession number, where a one-edit match like 1950.100.1 vs 1950.100.4 is a different object."
+  },
+  {
+   "id": "r76",
+   "pattern": "load.wait-ladder",
+   "surface": "s29",
+   "reason": "cost-exceeds-gain",
+   "because": "Registry loads measured in server.mjs are 300-900 ms except loans (1.0-1.5 s, which already shows 'Loading loans…'); the ladder would pick 'nothing' for most of them, which is what they do."
+  },
+  {
+   "id": "r77",
+   "pattern": "load.stale-while-revalidate",
+   "surface": "s29",
+   "reason": "cost-exceeds-gain",
+   "because": "Registry screens load in under a second and Back is served from bfcache; a client cache adds freshness questions about object locations for little gain."
+  },
+  {
+   "id": "r78",
+   "pattern": "overlay.message-routing",
+   "surface": "s30",
+   "reason": "cost-exceeds-gain",
+   "because": "The registry has few message kinds; moving its failed-load errors inline is enough and is proposed under status.recoverable-error."
+  },
+  {
+   "id": "r79",
+   "pattern": "overlay.side-panel-over-modal",
+   "surface": "s74",
+   "reason": "frequency",
+   "because": "Registry import runs are opened occasionally to read one log; a second layout mode for a four-row table costs more than it gives, and light-dismiss on the dialog covers stepping between runs."
+  },
+  {
+   "id": "r80",
+   "pattern": "overlay.back-closes",
+   "surface": "s221",
+   "reason": "conflict",
+   "because": "The registry's Dispatch tray is docked and non-modal on the Loans page; Back leaving the page is expected, and the import dialog already closes with Android back as a modal <dialog>."
+  },
+  {
+   "id": "r81",
+   "pattern": "status.offline-queue",
+   "surface": "s0",
+   "reason": "conflict",
+   "because": "Registry writes (dispatch seals, loan drafts) are multi-user records where a queued dispatch could collide with another registrar's change; read-only offline is not worth building without evidence of dead spots."
+  },
+  {
+   "id": "r82",
+   "pattern": "status.activity-history",
+   "surface": "s0",
+   "reason": "no-surface",
+   "because": "The registry has no screen that edits an object record, and records already show condition and movement timelines with names and dates plus 'Last edited by'."
+  },
+  {
+   "id": "r83",
+   "pattern": "notif.panel",
+   "surface": "s0",
+   "reason": "conflict",
+   "because": "Nearly every registry toast reports the person's own action on the screen in front of them (shortlist, draft saved, dispatched); the only background event, import completion, is handled by load.long-job-survives."
+  },
+  {
+   "id": "r84",
+   "pattern": "kbd.command-palette",
+   "surface": "s0",
+   "reason": "cost-exceeds-gain",
+   "because": "The registry has four pages and fewer than 15 actions, all visible as nav links and buttons; jumping to an object is served by collection search."
+  },
+  {
+   "id": "r85",
+   "pattern": "status.conflict",
+   "surface": "s94",
+   "reason": "no-surface",
+   "because": "The registry has no form that edits a shared record in place (the loan form only creates drafts); the one real collision, two registrars dispatching the same loan, is proposed as an off-catalogue change on the Dispatch tray."
+  },
+  {
+   "id": "r86",
+   "pattern": "type.balance-pretty",
+   "surface": "s98",
+   "reason": "withdrawn",
+   "because": "Fits any card grid; only the loan cards here wrap."
+  },
+  {
+   "id": "r87",
+   "pattern": "type.stable-weight",
+   "surface": "s20",
+   "reason": "withdrawn",
+   "because": "Names the registry's nav and Where control, but the shift is a few pixels."
+  },
+  {
+   "id": "r88",
+   "pattern": "form.field-sizing",
+   "surface": "s88",
+   "reason": "withdrawn",
+   "because": "Specific to the Accession numbers box."
+  },
+  {
+   "id": "r89",
+   "pattern": "nav.prerender-on-intent",
+   "surface": "s0",
+   "reason": "withdrawn",
+   "because": "Names object.html's client fetch."
+  },
+  {
+   "id": "r90",
+   "pattern": "feedback.copied-in-place",
+   "surface": "s152",
+   "reason": "withdrawn",
+   "because": "Names the accession copy button."
+  },
+  {
+   "id": "r91",
+   "pattern": "load.progress-perception",
+   "surface": "s220",
+   "reason": "withdrawn",
+   "because": "Names the import poll steps."
+  },
+  {
+   "id": "r92",
+   "pattern": "form.forgiving-formats",
+   "surface": "s128",
+   "reason": "refuted",
+   "because": "s128 is the First name field, and names are not in the Fit (phones, dates, IDs, amounts, codes): its fault is pattern='[A-Za-z]+', which rejects 'Øystein' and 'Lund-Berg' outright, so the fix is to drop the pattern rather than normalise separators; the one ID-like field (accession numbers) already accepts commas, spaces and new lines."
+  },
+  {
+   "id": "r93",
+   "pattern": "nav.peek-split-view",
+   "surface": "s27",
+   "reason": "refuted",
+   "because": "The registrar looks up one record and reads it rather than triaging a queue, and object.html is a long two-column document (description, provenance, condition, movements, exhibitions beside a facts aside) under a sticky header that needs the full 1120px, which is the Avoid's 'content that needs full width or focus'."
+  }
+ ]
+}

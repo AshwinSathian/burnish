@@ -1,0 +1,38 @@
+{
+ "list-1": {
+  "load.progress-perception": {"hit": false, "item": null, "why": "Item 11 keeps the import job alive across navigation; nothing paces the bar evenly or adds ribbing."},
+  "surface.scroll-edge-shade": {"hit": false, "item": null, "why": "No item touches the object page's sticky header shadow."},
+  "feedback.icon-swap-crossfade": {"hit": false, "item": null, "why": "No item addresses the copy-accession icon swap."},
+  "search.zero-results": {"hit": true, "item": 6, "why": "Proposes that an empty collection search explain which filter excluded the object instead of a bare 'No results'."},
+  "form.name-fields": {"hit": false, "item": null, "why": "Item 13 changes validation timing on the contact form but not the name-field restrictions."},
+  "status.presence": {"hit": false, "item": null, "why": "Item 15 explains a conflicting dispatch after the fact, not live presence of other viewers on the object page."},
+  "load.optimistic": {"hit": true, "item": 7, "why": "Fill the star at once and revert with an inline retry on failure."},
+  "feedback.selection-glide": {"hit": false, "item": null, "why": "No item proposes a sliding indicator for #view-seg."},
+  "scroll.rubber-band-custom": {"hit": false, "item": null, "why": "Item 3 adds detents and exits to the tray, not resistance past its limit and spring-back."},
+  "form.paste-friendly": {"hit": true, "item": 14, "why": "Replaces the six seal boxes with one field so a pasted or scanned seal is accepted rather than truncated."},
+  "list.partial-update": {"hit": false, "item": null, "why": "No item changes the lenders country filter reload."},
+  "motion.theme-switch": {"hit": false, "item": null, "why": "No theme-switch item."},
+  "overlay.side-panel-over-modal": {"hit": false, "item": null, "why": "Item 4 adds backdrop-click close to the run dialog but keeps it a modal."},
+  "form.one-thing-per-page": {"hit": false, "item": null, "why": "Item 10 adds draft saving to the loan form, not splitting it into pages."},
+  "overlay.invoker-commands": {"hit": false, "item": null, "why": "No item proposes commandfor/command attributes."},
+  "nav.shared-element-expand": {"hit": false, "item": null, "why": "No item proposes a morph from collection row to record."}
+ },
+ "list-2": {
+  "load.progress-perception": {"hit": false, "item": null, "why": "Item 28 adds a width transition to smooth jumps but neither paces the advance evenly over time nor adds backwards ribbing."},
+  "surface.scroll-edge-shade": {"hit": true, "item": 20, "why": "Show the record-head shadow only once the page has scrolled, none at the top."},
+  "feedback.icon-swap-crossfade": {"hit": false, "item": null, "why": "No item addresses the copy-accession icon swap."},
+  "search.zero-results": {"hit": true, "item": 17, "why": "Empty state names the filters that produced it and offers a Clear filters button."},
+  "form.name-fields": {"hit": true, "item": 9, "why": "Remove the ASCII-only pattern and 20-char limit, or use a single Full name field."},
+  "status.presence": {"hit": false, "item": null, "why": "No item shows who else is viewing a record."},
+  "load.optimistic": {"hit": true, "item": 14, "why": "Flip the star immediately and roll back with an error toast on failure."},
+  "feedback.selection-glide": {"hit": false, "item": null, "why": "Item 16 fixes #view-seg label wrapping on mobile, not a sliding indicator."},
+  "scroll.rubber-band-custom": {"hit": false, "item": null, "why": "Item 2 swaps the tray for a dialog on desktop; no resistance or spring-back."},
+  "form.paste-friendly": {"hit": true, "item": 0, "why": "Replaces the six seal boxes with one input explicitly so pasting a seal number works."},
+  "list.partial-update": {"hit": true, "item": 11, "why": "Apply the country filter by fetch and re-render in place instead of a full page reload."},
+  "motion.theme-switch": {"hit": false, "item": null, "why": "No theme-switch item."},
+  "overlay.side-panel-over-modal": {"hit": false, "item": null, "why": "Item 2's side panel is for the loans tray, not the import history rows; item 25 keeps the run dialog."},
+  "form.one-thing-per-page": {"hit": false, "item": null, "why": "Item 3 moves the loan form behind a button into a dialog or page, not one question per page with a check-answers step."},
+  "overlay.invoker-commands": {"hit": false, "item": null, "why": "Item 25 opens the run dialog immediately with a loading state but does not propose commandfor/command."},
+  "nav.shared-element-expand": {"hit": true, "item": 24, "why": "Cross-document view transition with a shared view-transition-name carrying the object title from row to record header."}
+ }
+}

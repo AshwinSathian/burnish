@@ -1,0 +1,122 @@
+[
+ {
+  "where": "loans.html .seal inputs (loans.js digits handlers)",
+  "change": "Replace the six one-character boxes with one input (inputmode=numeric, maxlength=6, pattern=\\d{6}, autocomplete=off, monospace with letter-spacing). Each box has maxlength=1, so pasting or scanning a seal number like 471903 keeps only the first digit, and screen readers announce six separate fields. Registrars copy seal numbers from couriers' paperwork, so paste has to work."
+ },
+ {
+  "where": "loans.html #dispatch-form, Confirm dispatch",
+  "change": "Dispatch can't be undone (state goes to Dispatched and the Prepare button disappears). Before committing, show the typed seal back next to the crate list ('Seal 471903 on 2 crates, leaving 12 Jan 2027'), or offer Undo in the toast for a few seconds. A one-digit typo is otherwise permanent in the loan record."
+ },
+ {
+  "where": "loans.html #tray (bottom sheet) on desktop widths",
+  "change": "At 1280px the 70vh drag sheet covers the loan cards, including the card being dispatched, and the page behind it stays interactive. Above about 760px, use a modal <dialog> or a right-hand side panel (showModal gives focus trapping and Esc for free). Keep the drag sheet for phones only. Esc and a visible Close button are missing in both forms."
+ },
+ {
+  "where": "loans.html #loan-form (New loan card below the list)",
+  "change": "The long new-loan form sits permanently under the loan cards, and the empty right side of .page-head is the obvious place for actions. Add a 'New loan' button in .page-head that opens the form in a dialog or on its own page, so the page leads with loans that need action."
+ },
+ {
+  "where": "loans.html #to date input",
+  "change": "Set the Returns date's min to the Leaves Halden value (update it on change) and validate return >= leave before submit. The server only checks presence, so an inverted loan period saves silently."
+ },
+ {
+  "where": "loans.html #objects textarea",
+  "change": "Check the entered accession numbers against the catalogue as the user types or on blur, and show matches as removable chips with each object's title ('1950.100.1 Lustre jug'). Flag numbers that aren't found. Right now any text is accepted, and a typo only comes to light at packing time."
+ },
+ {
+  "where": "loans.html #value (insurance value)",
+  "change": "Show the value grouped as GBP (Intl.NumberFormat en-GB currency) on blur and reject non-numeric input inline. inputmode=decimal alone lets '1,2O0' through, and insurance values are large enough that grouping helps people read them back."
+ },
+ {
+  "where": "loans.html .loans cards (renderLoans)",
+  "change": "Order the cards Agreed, Draft, Dispatched, or group them under those headings, and show the state as a coloured badge rather than small muted text. Format the dates with Intl.DateTimeFormat ('12 Jan – 30 Apr 2027') instead of raw ISO, and show days until departure on Agreed loans, so the next van out is obvious."
+ },
+ {
+  "where": "loans.html #loans loading state",
+  "change": "/api/loans takes 1–1.5s and only shows the text 'Loading loans…', then the grid jumps into place. Show three or four skeleton cards at card height so the layout stays put."
+ },
+ {
+  "where": "lenders.html #first, #last (pattern=[A-Za-z]+ maxlength=20)",
+  "change": "Remove the ASCII-letters-only pattern and the 20-character limit. They reject the kind of contacts already in the directory (Øystein Lund, Jürgen Weiß) as well as O'Brien, hyphenated surnames and Japanese names, and the error message ('letters only') blames the user. Require only that the field isn't blank, or use a single 'Full name' field."
+ },
+ {
+  "where": "lenders.html #contact-form validation (lenders.js submit)",
+  "change": "Only the first invalid field gets a message, shown in a shared paragraph at the bottom. Show an inline error under every invalid field, linked with aria-describedby, and validate each field on blur after the first submit, so the user can fix everything in one pass."
+ },
+ {
+  "where": "lenders.html #country-form (Apply button, GET reload)",
+  "change": "Apply the country filter on change, without the Apply button and without a full page reload: fetch, re-render, and update the URL with history.replaceState, as the Collection page already does. Also add a text filter by organisation or contact name, which registrars need more than country. Fix the empty message too: it prints 'No lenders in .' when no country is selected."
+ },
+ {
+  "where": "lenders.html .lenders cards + Add a contact",
+  "change": "Put an 'Add contact' button on each lender card, prominent on cards that say 'No named contact yet', and have it open the form with Organisation preselected. Choosing from a separate select of every organisation is the slow path. When the chosen lender is filtered out of view, adding a contact currently gives a toast and no visible change."
+ },
+ {
+  "where": "lenders.html #role",
+  "change": "Add a <datalist> of the roles already in use (Registrar, Courier, Conservator, Loans officer, Collections manager), so entries stay consistent and can later be filtered on, for example to find the courier contact for a loan."
+ },
+ {
+  "where": "index.html .star buttons (collection.js)",
+  "change": "Make shortlisting optimistic: flip the star immediately and roll back with an error toast on failure, instead of swapping in a spinner and disabling the button for 0.7–1.6s. Shortlisting is low-stakes and frequent."
+ },
+ {
+  "where": "index.html #view-seg / #filters",
+  "change": "Add a 'Shortlisted' view (or a toggle) next to Where. Users can star objects but there is no way to see the shortlist."
+ },
+ {
+  "where": "index.html #view-seg on mobile (≤760px)",
+  "change": "At 390px the segmented control doesn't stretch (its wrapper div shrinks to fit), so 'On display', 'In store' and 'On loan' each wrap onto two lines. Make the wrapper div full width as well, or let the control scroll horizontally, so every label stays on one line."
+ },
+ {
+  "where": "index.html #results .empty ('No results')",
+  "change": "Make the empty state say which filters produced it ('No Textiles objects in store match \"jug\"') and include a 'Clear filters' button. Searching by accession number is the main task, so add a hint that partial numbers like 1987.114 work."
+ },
+ {
+  "where": "index.html .objects list (desktop)",
+  "change": "On desktop the list is effectively an 84-row table without column headers. Render it as a <table> with Accession, Title/maker, Department/location and Shortlist headers that sort by accession, title or date, and make the whole row a click target for the object link. Keep the stacked cards on mobile."
+ },
+ {
+  "where": "index.html #q",
+  "change": "Focus search with the '/' key and show the shortcut as a hint in the field. Searching for an accession number is what registrars do most on this screen."
+ },
+ {
+  "where": "object.html .record-head (sticky header)",
+  "change": "The header carries a heavy drop shadow from the very top of the page, before anything has scrolled under it. Show the shadow and a compact one-line title only once the page has scrolled (animation-timeline: scroll() or an IntersectionObserver sentinel). On mobile the full two-row sticky header takes too much of the screen."
+ },
+ {
+  "where": "object.html a.btn 'Back to collection' (href=\"/\")",
+  "change": "The link drops the search, department and view filters the user came from. Keep the collection query string (pass it through, or use history.back() when the referrer is the collection) so a search stays put after opening a record. Adding previous/next record links within the current results would also help registrars working through a set of records."
+ },
+ {
+  "where": "object.html .record aside.facts",
+  "change": "Make the facts card sticky (position: sticky; top below the header) on desktop, so Location and Dimensions stay visible while reading the long condition and movement history. Put a 'Move object' or 'Record condition check' action there, since those are the records this page shows."
+ },
+ {
+  "where": "object.html .timeline (condition, movements) + .grade",
+  "change": "Give condition grades distinct, non-colour-only styling (Good / Fair / Poor with an icon or text weight as well as a tint), so a deterioration stands out in the history. Show movements as a vertical timeline with the current location marked. Format the ISO dates as '18 Sep 2026'."
+ },
+ {
+  "where": "object.html, index.html (cross-page navigation)",
+  "change": "Add cross-document view transitions (@view-transition { navigation: auto; }) and a view-transition-name on the object title, so it carries over from the collection row to the record header. Moving from list to record and back is the core loop, and this costs a few lines of CSS with no JavaScript."
+ },
+ {
+  "where": "imports.html #history tbody tr[tabindex] (clickable rows)",
+  "change": "Put a real <button> or link on the file name in each row instead of making the <tr> focusable with a custom key handler, so screen readers announce it as an action. Opening a run currently shows only a progress cursor for 1–1.6s: open the dialog immediately with a loading state, then fill it in."
+ },
+ {
+  "where": "imports.html #history Failed column",
+  "change": "Highlight runs with failed rows (warning colour and a count badge such as '42 failed') and link straight to that run's log. Format 'When' as relative time with the absolute date in a title, for example 'a week ago'."
+ },
+ {
+  "where": "imports.html #import-form #csv (native file input)",
+  "change": "Replace the bare native file input with a drop zone (keeping the input inside it for keyboard and screen-reader use). Before Start import, show the chosen file's name, size and first few rows, with the accession-number column detected. That lets the user check they picked the right export before it updates hundreds of records."
+ },
+ {
+  "where": "imports.html #import-status .progress .fill",
+  "change": "Add a width transition to the fill (transition: width .4s), so jumps like 11% to 34% animate rather than snap. When the import finishes, show the result inline ('412 rows: 9 added, 398 updated, 5 failed' with a link to the log) instead of only the 'Import finished' toast, which disappears after 3 seconds."
+ },
+ {
+  "where": "app.js toast()",
+  "change": "The role=status toast element is created and filled in the same tick, so screen readers often miss the first message. Render an empty live region in the page up front and only change its text. Let errors persist with a dismiss button rather than vanishing after 3.2s."
+ }
+]

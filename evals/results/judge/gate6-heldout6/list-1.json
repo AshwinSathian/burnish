@@ -1,0 +1,66 @@
+[
+ {
+  "where": "product · public/imports.js:30 public/imports.js:30",
+  "change": "Every interaction paints feedback within the budget: Clicking a row in the registry's Previous imports table waits 1.0-1.6 s for the run log with only a progress cursor, which touch users in the store never see; the row itself should show a pending state at once."
+ },
+ {
+  "where": "product · public/style.css:135 public/style.css:135",
+  "change": "Reduced motion that keeps the feedback: The Dispatch tray slides up 70vh of the Loans page on every 'Prepare dispatch', and the registry has no prefers-reduced-motion rule; under reduce the tray should open at once while the star spinner keeps spinning as loading feedback."
+ },
+ {
+  "where": "product · public/style.css:44 public/style.css:44",
+  "change": "Hover styles keyed to input, not width: The registry is used on tablets and phones in the store, and its four ungated hover rules (nav, buttons, object links, import history rows) leave a sticky --soft highlight on the last tapped import row or nav link."
+ },
+ {
+  "where": "public/loans.html:66 public/loans.html:66",
+  "change": "Bottom sheet with detents, grabber and real exits: Dispatching an agreed loan is one of the registry's two core verbs; the Dispatch tray today can only be closed by tapping or dragging its handle, and Escape does nothing while it covers 70vh of the Loans page."
+ },
+ {
+  "where": "/imports.html #run-dialog · public/imports.html:47 public/imports.html:47",
+  "change": "Backdrop click closes read-only modals: The registry's import run dialog is read-only (file, counts, failed-row log) and is opened to scan one run after another; a click outside it should close it like the Close button does."
+ },
+ {
+  "where": "product · public/index.html:44 public/index.html:44",
+  "change": "Recents and pins: The registry's shortlist star writes to /api/objects/:id/star on every row, yet nothing in the collection, nav or loans form reads the shortlist back, so the pins people make lead nowhere."
+ },
+ {
+  "where": "/index.html #q · public/index.html:29 public/index.html:29",
+  "change": "Zero-result recovery: The registry's collection combines search, Department and Where; a search for '1987.114' with 'In store' still selected shows only 'No results', without saying the object is out on loan or in another department."
+ },
+ {
+  "where": "/index.html li:nth-of-type(1) > button",
+  "change": "Optimistic update with visible rollback: Shortlisting an object in the registry spins for 0.7-1.6 s per star and blocks the button, though the toggle almost always succeeds; filling the star at once and reverting with an inline 'Couldn't save, Retry' on the 8% failures lets a registrar star several objects in a row."
+ },
+ {
+  "where": "/index.html body",
+  "change": "Recoverable error message: When /api/objects fails, the registry's collection replaces the list with 'Request failed (503)' and no retry, and a failed import-history load only flashes a toast over an empty table; registrars need to know the lookup failed and retry in place."
+ },
+ {
+  "where": "/index.html ul",
+  "change": "Arrow-key cursor through lists: Registrars look objects up by typing an accession number into the collection search; today Enter just re-runs the search and reaching the record means tabbing past the toolbar and star buttons or reaching for the mouse."
+ },
+ {
+  "where": "/loans.html #loan-form · public/loans.html:29 public/loans.html:29",
+  "change": "Keep drafts, warn before losing them: The registry's New loan form has ten fields across four fieldsets (borrower, dates, accession numbers, cover, courier, handling notes) on the same page as the loan cards; clicking a nav link or reloading mid-entry discards it silently."
+ },
+ {
+  "where": "/imports.html body · public/imports.js:21 public/imports.js:21",
+  "change": "Long jobs run in the background and report back: Registry CSV imports (natural-history-legacy.csv was 1,530 rows) run as a polled job of 10 s or more, but the polling lives in the Imports page; leaving drops the progress, and coming back shows only the history table. Keeping the job id in the URL lets the page resume the bar."
+ },
+ {
+  "where": "product · public/index.html:46 public/index.html:46",
+  "change": "Export your data: The registry's imports take CSVs from the stocktake spreadsheet, but there is no way to get a filtered list (say everything in Store A or on loan) back out as CSV for the next stocktake; a 'Download CSV' of the current collection view closes that loop."
+ },
+ {
+  "where": "/lenders.html #contact-form · public/lenders.html:40 public/lenders.html:40",
+  "change": "Validate on leave, clear on fix: The registry's Add a contact form checks only on submit and reports one field at a time, so a registrar fixing a lender's email learns about the next bad field only after resubmitting."
+ },
+ {
+  "where": "public/loans.html:66",
+  "change": "One seal-number field instead of six single-digit boxes Recording the crate seal is the last step of the registry's dispatch verb; the six maxlength=1 boxes truncate a pasted or barcode-scanned seal like '471 903' to its first digit and the auto-advance fights corrections."
+ },
+ {
+  "where": "public/loans.html:66",
+  "change": "Dispatch tray explains a loan already dispatched by someone else Several Halden staff work the same outgoing loans; if two registrars prepare dispatch on LN-2026-028, the second sees only 'LN-2026-028 is dispatched, not ready to dispatch.' while the card behind still reads Agreed with a Prepare dispatch button."
+ }
+]
