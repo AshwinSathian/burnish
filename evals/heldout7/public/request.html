@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My request · Hedgerow Seed Library</title>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js"></script>
+</head>
+<body>
+<header class="site-bar">
+  <div class="inner">
+    <a class="brand" href="index.html">Hedgerow <span>Seed Library</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Catalogue</a>
+      <a href="request.html" aria-current="page">My request <span class="count" id="basket-count" hidden>0</span></a>
+      <a href="returns.html">Return seed</a>
+      <a href="desk.html">Swap desk</a>
+    </nav>
+    <div class="account" id="account"></div>
+  </div>
+</header>
+<main>
+  <div class="page-head">
+    <p class="eyebrow" id="day-label">Swap day</p>
+    <h1>Your seed request</h1>
+    <p class="lede">Volunteers pack your request before the swap day. Pick a time to collect it from the shed at Ash Grove.</p>
+  </div>
+
+  <div class="with-side">
+    <form id="request-form" novalidate>
+      <div id="sent" class="notice" role="status" hidden></div>
+      <ul class="packets" id="request-items"><li class="loading">Loading…</li></ul>
+
+      <fieldset id="pickup">
+        <legend>Collection</legend>
+        <div class="slots" id="slots"></div>
+        <label for="notes">Note for the packers <span class="muted">(optional)</span></label>
+        <textarea id="notes" name="notes" placeholder="e.g. I'll send my neighbour to collect"></textarea>
+      </fieldset>
+
+      <p class="field-error" id="send-error" role="alert" hidden></p>
+      <div class="send-row">
+        <button type="submit" class="btn" id="send-request">Send request</button>
+        <span class="muted" id="summary"></span>
+      </div>
+    </form>
+
+    <aside id="sidebar">
+      <section class="panel" id="companions">
+        <h2>Grows well alongside</h2>
+        <ul class="packets" id="companion-list"><li class="loading">Loading…</li></ul>
+      </section>
+      <section class="panel">
+        <h2>Before you collect</h2>
+        <p class="muted">Bring a small box or bag. Packets are paper, so keep them dry and cool until you sow.</p>
+      </section>
+    </aside>
+  </div>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+let varieties = {};
+
+function itemRow(v, qty) {
+  return `<li class="packet">
+    ${photo(v.photo, `${v.crop} ${v.name}`)}
+    <div><p class="crop">${esc(v.crop)}</p><h3>${esc(v.name)}</h3><p class="why">Sow ${esc(v.window)}</p></div>
+    <div class="qty">
+      <span class="stepper">
+        <button type="button" data-step="-1" data-id="${esc(v.id)}" aria-label="One fewer ${esc(v.name)}">−</button>
+        <output aria-live="polite" aria-label="Packets of ${esc(v.name)}">${qty}</output>
+        <button type="button" data-step="1" data-id="${esc(v.id)}" aria-label="One more ${esc(v.name)}" ${qty >= 3 || qty >= v.packets ? "disabled" : ""}>+</button>
+      </span>
+    </div>
+    <div class="packet-actions"><button type="button" class="btn-quiet" data-remove="${esc(v.id)}">Remove</button></div>
+  </li>`;
+}
+
+function companionRow(v) {
+  return `<li class="packet">
+    ${photo(v.photo, `${v.crop} ${v.name}`)}
+    <div><p class="crop">${esc(v.crop)}</p><h3>${esc(v.name)}</h3><p class="why">${v.packets} packets left</p></div>
+    <div class="packet-actions"><button type="button" class="btn-quiet" data-add="${esc(v.id)}" aria-label="Add ${esc(v.name)}">Add</button></div>
+  </li>`;
+}
+
+function render() {
+  const b = basket.all();
+  const ids = Object.keys(b).filter((id) => varieties[id]);
+  $("#request-items").innerHTML = ids.length
+    ? ids.map((id) => itemRow(varieties[id], b[id])).join("")
+    : `<li class="empty"><p><strong>Nothing in your request yet.</strong></p><p><a href="index.html">Browse the catalogue</a> and add the packets you'd like.</p></li>`;
+  const total = ids.reduce((n, id) => n + b[id], 0);
+  $("#send-request").disabled = total === 0;
+  $("#summary").textContent = total ? `${total} packet${total === 1 ? "" : "s"} of ${ids.length} variet${ids.length === 1 ? "y" : "ies"}` : "";
+
+  const picked = new Set(ids);
+  const ideas = [...new Set(ids.flatMap((id) => varieties[id].companions))].filter((id) => !picked.has(id) && varieties[id]?.packets > 0);
+  const fallback = ["tomato-gardener-s-delight", "broad-bean-crimson-flowered", "phacelia-phacelia"];
+  $("#companion-list").innerHTML = (ideas.length ? ideas : fallback).slice(0, 3).map((id) => companionRow(varieties[id])).join("");
+}
+
+document.addEventListener("click", (e) => {
+  const step = e.target.closest("[data-step]");
+  const remove = e.target.closest("[data-remove]");
+  const add = e.target.closest("[data-add]");
+  if (step) basket.set(step.dataset.id, (basket.all()[step.dataset.id] || 0) + +step.dataset.step);
+  else if (remove) basket.set(remove.dataset.remove, 0);
+  else if (add) {
+    if (!session()) { location.href = "join.html?next=request.html&reason=request"; return; }
+    basket.set(add.dataset.add, (basket.all()[add.dataset.add] || 0) + 1);
+  } else return;
+  render();
+});
+
+$("#request-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const err = $("#send-error");
+  err.hidden = true;
+  if (!session()) { location.href = "join.html?next=request.html&reason=request"; return; }
+  const btn = $("#send-request");
+  btn.disabled = true;
+  btn.textContent = "Sending…";
+  try {
+    const b = basket.all();
+    const out = await api("/api/requests", { method: "POST", body: {
+      items: Object.keys(b).map((id) => ({ id, qty: b[id] })),
+      slot: new FormData(e.target).get("slot"),
+      notes: $("#notes").value,
+    } });
+    basket.clear();
+    $("#notes").value = "";
+    $("#sent").innerHTML = `<strong>Request R-${out.request.id} sent.</strong> Collect it at ${esc(out.request.slot)} on ${esc(out.date)}.`;
+    $("#sent").hidden = false;
+    loadSlots();
+  } catch (x) {
+    err.textContent = x.message;
+    err.hidden = false;
+  }
+  btn.textContent = "Send request";
+  render();
+});
+
+async function loadSlots() {
+  const { date, slots } = await api("/api/slots");
+  $("#day-label").textContent = date;
+  const firstOpen = slots.find((s) => s.left > 0);
+  $("#slots").innerHTML = slots.map((s) => `<label class="slot">
+    <input type="radio" name="slot" value="${esc(s.time)}" ${s.left === 0 ? "disabled" : ""} ${s === firstOpen ? "checked" : ""}>
+    <span>${esc(s.time)}<small>${s.left === 0 ? "Full" : `${s.left} place${s.left === 1 ? "" : "s"} left`}</small></span>
+  </label>`).join("");
+}
+
+Promise.all([api("/api/varieties"), loadSlots()]).then(([all]) => {
+  varieties = Object.fromEntries(all.map((v) => [v.id, v]));
+  render();
+}).catch((x) => {
+  $("#request-items").innerHTML = `<li class="notice error">Couldn't load your request. ${esc(x.message)}</li>`;
+});
+</script>
+</body>
+</html>

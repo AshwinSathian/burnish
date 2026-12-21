@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swap desk · Hedgerow Seed Library</title>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js"></script>
+</head>
+<body>
+<header class="site-bar">
+  <div class="inner">
+    <a class="brand" href="index.html">Hedgerow <span>Seed Library</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Catalogue</a>
+      <a href="request.html">My request <span class="count" id="basket-count" hidden>0</span></a>
+      <a href="returns.html">Return seed</a>
+      <a href="desk.html" aria-current="page">Swap desk</a>
+    </nav>
+    <div class="account" id="account"></div>
+  </div>
+</header>
+<main class="desk">
+  <div class="desk-head" id="desk-head">
+    <div>
+      <p class="eyebrow">Swap table · volunteers</p>
+      <h1 class="desk-title" id="desk-date">Swap day</h1>
+      <div class="stats">
+        <p><b id="n-waiting">–</b> waiting</p>
+        <p><b id="n-collected">–</b> collected</p>
+      </div>
+    </div>
+    <button type="button" class="btn danger" id="close-day">Close swap day</button>
+  </div>
+  <div id="closed-note" class="notice" role="status" hidden></div>
+
+  <div class="find">
+    <label for="find">Find a request</label>
+    <input type="search" id="find" placeholder="Name or request number" autocomplete="off">
+  </div>
+  <div id="desk-queue" aria-live="polite"><p class="loading">Loading requests…</p></div>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+let day = { requests: [], closed: false };
+
+function rowFor(r) {
+  const items = r.items.map((i) => `${i.qty} × ${i.name} ${i.crop.toLowerCase()}`).join(", ");
+  const end = r.status === "collected" ? `<span class="done">Collected ${esc(r.collectedAt)}</span>`
+    : r.status === "released" ? `<span class="done">Released</span>`
+    : `<button type="button" class="btn collect-btn" data-collect="${r.id}" aria-label="Mark R-${r.id} collected">Collected</button>`;
+  return `<li class="req ${r.status}"><span class="num">R-${r.id}</span><div><p class="who">${esc(r.member)}</p><p class="items">${esc(items)}</p></div>${end}</li>`;
+}
+
+function render() {
+  const q = $("#find").value.trim().toLowerCase().replace(/^r-?/, "");
+  const shown = day.requests.filter((r) => !q || r.member.toLowerCase().includes(q) || String(r.id).includes(q));
+  const slots = [...new Set(shown.map((r) => r.slot))];
+  $("#desk-queue").innerHTML = slots.map((slot) => {
+    const rs = shown.filter((r) => r.slot === slot);
+    const left = rs.filter((r) => r.status === "waiting").length;
+    return `<section class="slot-group"><h2 class="slot-head">${esc(slot)} <span>${rs.length} request${rs.length === 1 ? "" : "s"} · ${left} to hand out</span></h2><ul class="reqs">${rs.map(rowFor).join("")}</ul></section>`;
+  }).join("") || `<p class="empty">No request matches “${esc($("#find").value)}”.</p>`;
+  $("#n-waiting").textContent = day.requests.filter((r) => r.status === "waiting").length;
+  $("#n-collected").textContent = day.requests.filter((r) => r.status === "collected").length;
+  $("#close-day").disabled = day.closed;
+  if (day.closed) $("#close-day").textContent = "Swap day closed";
+}
+
+$("#desk-queue").addEventListener("click", async (e) => {
+  const btn = e.target.closest("[data-collect]");
+  if (!btn) return;
+  btn.disabled = true;
+  btn.textContent = "Saving…";
+  try {
+    const r = await api(`/api/requests/${btn.dataset.collect}/collect`, { method: "POST" });
+    Object.assign(day.requests.find((x) => x.id === r.id), r);
+  } catch (x) {
+    alert(x.message);
+  }
+  render();
+});
+
+$("#close-day").addEventListener("click", async () => {
+  const waiting = day.requests.filter((r) => r.status === "waiting").length;
+  if (!confirm(`Close the swap day? ${waiting} requests not yet collected will be released back to the catalogue. This can't be undone.`)) return;
+  const btn = $("#close-day");
+  btn.disabled = true;
+  btn.textContent = "Closing…";
+  try {
+    const out = await api("/api/swapday/close", { method: "POST" });
+    day.closed = true;
+    day.requests.forEach((r) => { if (r.status === "waiting") r.status = "released"; });
+    $("#closed-note").textContent = `Swap day closed. ${out.released} requests released back to the catalogue.`;
+    $("#closed-note").hidden = false;
+  } catch (x) {
+    btn.disabled = false;
+    btn.textContent = "Close swap day";
+    alert(x.message);
+    return;
+  }
+  render();
+});
+
+$("#find").addEventListener("input", render);
+
+api("/api/desk").then((d) => {
+  day = d;
+  $("#desk-date").textContent = d.date;
+  render();
+}).catch((x) => { $("#desk-queue").innerHTML = `<p class="notice error">Couldn't load requests. ${esc(x.message)}</p>`; });
+</script>
+</body>
+</html>

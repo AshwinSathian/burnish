@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seed catalogue · Hedgerow Seed Library</title>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js"></script>
+</head>
+<body>
+<header class="site-bar">
+  <div class="inner">
+    <a class="brand" href="index.html">Hedgerow <span>Seed Library</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Catalogue</a>
+      <a href="request.html">My request <span class="count" id="basket-count" hidden>0</span></a>
+      <a href="returns.html">Return seed</a>
+      <a href="desk.html">Swap desk</a>
+    </nav>
+    <div class="account" id="account"></div>
+  </div>
+</header>
+<main>
+  <div class="page-head">
+    <p class="eyebrow">Spring 2027 lending</p>
+    <h1>Seed catalogue</h1>
+    <p class="lede">Borrow up to three packets of each variety for the swap day on Saturday 16 January. Grow it, let a few plants go to seed, and bring some back in the autumn.</p>
+  </div>
+
+  <div class="toolbar">
+    <form id="filters" role="search" onsubmit="return false">
+      <div class="grow">
+        <label for="q">Search varieties</label>
+        <input type="search" id="q" placeholder="Name, crop or note">
+      </div>
+      <div>
+        <label for="family">Family</label>
+        <select id="family">
+          <option value="">All families</option>
+        </select>
+      </div>
+      <label class="check"><input type="checkbox" id="in-stock"> Packets available</label>
+    </form>
+    <div class="sort-view">
+      <div>
+        <label for="sort">Sort by</label>
+        <select id="sort">
+          <option value="name">Name A–Z</option>
+          <option value="sow">Sow soonest</option>
+          <option value="packets">Most packets</option>
+        </select>
+      </div>
+      <div class="seg" role="group" aria-label="View">
+        <button type="button" id="view-grid" aria-pressed="true">Grid</button>
+        <button type="button" id="view-list" aria-pressed="false">List</button>
+      </div>
+    </div>
+  </div>
+
+  <p class="result-count" id="result-count" aria-live="polite"></p>
+  <ul class="grid" id="catalogue"><li class="loading">Loading the catalogue…</li></ul>
+</main>
+<script>
+const state = { all: [], sort: "name", view: "grid" };
+const $ = (s) => document.querySelector(s);
+const MONTH = new Date().getMonth() + 1;
+const monthsUntil = (v) => (v.sowFrom - MONTH + 12) % 12;
+
+function card(v) {
+  const inBasket = basket.all()[v.id] || 0;
+  const label = v.packets === 0 ? "None left" : inBasket ? `In request (${inBasket})` : "Add to request";
+  return `<li class="card">
+    ${photo(v.photo, `${v.crop} ${v.name}`)}
+    <div class="body">
+      <p class="crop">${esc(v.crop)} · ${esc(v.family)}</p>
+      <h3>${esc(v.name)}</h3>
+      <p class="note">${esc(v.note)}</p>
+      <p class="meta"><span>Sow ${esc(v.window)}</span>${v.packets ? `<span>${v.packets} packets</span>` : `<span class="out">All lent out</span>`}</p>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="btn" data-add="${esc(v.id)}" ${v.packets === 0 || inBasket >= 3 ? "disabled" : ""} aria-label="${esc(label)}: ${esc(v.name)}">${esc(label)}</button>
+    </div>
+  </li>`;
+}
+
+function render() {
+  const q = $("#q").value.trim().toLowerCase();
+  const fam = $("#family").value;
+  const stock = $("#in-stock").checked;
+  let list = state.all.filter((v) =>
+    (!q || `${v.name} ${v.crop} ${v.note}`.toLowerCase().includes(q)) &&
+    (!fam || v.family === fam) && (!stock || v.packets > 0));
+  const by = {
+    name: (a, b) => a.name.localeCompare(b.name),
+    sow: (a, b) => monthsUntil(a) - monthsUntil(b) || a.name.localeCompare(b.name),
+    packets: (a, b) => b.packets - a.packets,
+  }[state.sort];
+  list = list.slice().sort(by);
+  $("#catalogue").className = state.view === "list" ? "grid as-list" : "grid";
+  $("#catalogue").innerHTML = list.map(card).join("") || `<li class="empty"><p>No varieties match.</p></li>`;
+  $("#result-count").textContent = `${list.length} of ${state.all.length} varieties`;
+}
+
+function setView(view) {
+  state.view = view;
+  $("#view-grid").setAttribute("aria-pressed", view === "grid");
+  $("#view-list").setAttribute("aria-pressed", view === "list");
+  render();
+}
+
+$("#catalogue").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-add]");
+  if (!btn) return;
+  if (!session()) {
+    location.href = "join.html?next=index.html&reason=request";
+    return;
+  }
+  const id = btn.dataset.add;
+  basket.set(id, (basket.all()[id] || 0) + 1);
+  render();
+});
+$("#q").addEventListener("input", render);
+$("#family").addEventListener("change", render);
+$("#in-stock").addEventListener("change", render);
+$("#sort").addEventListener("change", (e) => { state.sort = e.target.value; render(); });
+$("#view-grid").addEventListener("click", () => setView("grid"));
+$("#view-list").addEventListener("click", () => setView("list"));
+
+api("/api/varieties").then((all) => {
+  state.all = all;
+  for (const f of [...new Set(all.map((v) => v.family))]) $("#family").insertAdjacentHTML("beforeend", `<option>${esc(f)}</option>`);
+  render();
+}).catch((err) => {
+  $("#catalogue").innerHTML = `<li class="notice error">Couldn't load the catalogue. ${esc(err.message)}</li>`;
+});
+</script>
+</body>
+</html>

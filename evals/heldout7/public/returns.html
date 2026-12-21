@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Return seed · Hedgerow Seed Library</title>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js"></script>
+</head>
+<body>
+<header class="site-bar">
+  <div class="inner">
+    <a class="brand" href="index.html">Hedgerow <span>Seed Library</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Catalogue</a>
+      <a href="request.html">My request <span class="count" id="basket-count" hidden>0</span></a>
+      <a href="returns.html" aria-current="page">Return seed</a>
+      <a href="desk.html">Swap desk</a>
+    </nav>
+    <div class="account" id="account"></div>
+  </div>
+</header>
+<main>
+  <div class="log-head" id="log-head">
+    <p class="eyebrow">Autumn returns</p>
+    <h1>Log the seed you saved</h1>
+    <p class="lede">Weigh it dry, log it here from the plot, and drop the envelope in the box at the shed. Logged seed goes into next spring's catalogue under your name.</p>
+  </div>
+
+  <div class="log-layout">
+    <section>
+      <h2>New return</h2>
+      <form class="log-form" id="return-form" novalidate>
+        <div class="field">
+          <label for="variety">Variety</label>
+          <select id="variety" name="variety" required><option value="">Choose a variety</option></select>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="grams">Dry weight (g)</label>
+            <input type="number" id="grams" name="grams" inputmode="decimal" min="1" max="4999" required aria-describedby="grams-hint">
+            <p class="hint" id="grams-hint">Kitchen scales are fine.</p>
+          </div>
+          <div class="field">
+            <label for="site">Grown at</label>
+            <input type="text" id="site" name="site" placeholder="Plot or garden">
+          </div>
+        </div>
+        <div class="field">
+          <label for="r-notes">How it grew <span class="muted">(optional)</span></label>
+          <textarea id="r-notes" name="notes" placeholder="Crossed with anything? Any disease?"></textarea>
+        </div>
+        <p class="field-error" id="return-error" role="alert" hidden></p>
+        <p class="notice" id="return-done" role="status" hidden></p>
+        <button type="submit" class="btn">Log return</button>
+      </form>
+    </section>
+    <section>
+      <h2>Logged this season</h2>
+      <ul class="ledger" id="ledger"><li class="loading">Loading…</li></ul>
+    </section>
+  </div>
+
+  <section class="band">
+    <h2>From members' plots</h2>
+    <p>Photos sent in with this autumn's returns.</p>
+    <ul id="gallery"></ul>
+  </section>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+const fmt = (d) => new Date(d + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+const row = (r) => `<li><span class="what">${esc(r.variety)} <span class="muted">${esc(r.crop)}</span></span><span>${esc(r.grams)} g</span><span class="who">${esc(r.member)} · ${esc(r.site)} · ${fmt(r.logged)}</span></li>`;
+
+const s = session();
+if (s && s.member.site) $("#site").value = s.member.site;
+
+$("#return-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const err = $("#return-error");
+  const done = $("#return-done");
+  err.hidden = done.hidden = true;
+  if (!session()) {
+    err.innerHTML = `<a href="join.html?next=returns.html">Sign in</a> to log a return.`;
+    err.hidden = false;
+    return;
+  }
+  const btn = e.target.querySelector("button[type=submit]");
+  btn.disabled = true;
+  btn.textContent = "Logging…";
+  try {
+    const r = await api("/api/returns", { method: "POST", body: Object.fromEntries(new FormData(e.target)) });
+    $("#ledger").insertAdjacentHTML("afterbegin", row(r));
+    done.textContent = `Logged ${r.grams} g of ${r.variety}. Thank you.`;
+    done.hidden = false;
+    e.target.reset();
+    if (session().member.site) $("#site").value = session().member.site;
+  } catch (x) {
+    err.textContent = x instanceof TypeError ? "Couldn't log the return. Check your connection and try again." : x.message;
+    err.hidden = false;
+    if (x.field) $(`[name=${x.field}]`).focus();
+  }
+  btn.disabled = false;
+  btn.textContent = "Log return";
+});
+
+api("/api/varieties").then((all) => {
+  for (const v of all.slice().sort((a, b) => a.crop.localeCompare(b.crop) || a.name.localeCompare(b.name)))
+    $("#variety").insertAdjacentHTML("beforeend", `<option value="${esc(v.id)}">${esc(v.crop)} – ${esc(v.name)}</option>`);
+});
+api("/api/returns").then((list) => { $("#ledger").innerHTML = list.map(row).join(""); });
+api("/api/gallery").then((list) => {
+  $("#gallery").innerHTML = list.map((g) => `<li><figure>${photo(g.photo, g.caption)}<figcaption>${esc(g.caption)}<span>${esc(g.by)}</span></figcaption></figure></li>`).join("");
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,377 @@
+{
+  "fixture": "heldout7",
+  "domain": "Community seed library (Hedgerow Seed Library): members browse a seed catalogue, request packets for a swap day, log saved seed in autumn, and volunteers hand out requests at the swap table on a tablet",
+  "register": "balanced",
+  "core_verbs": [
+    {
+      "verb": "browse and sort the seed catalogue",
+      "screen": "/index.html",
+      "at": {
+        "kind": "list",
+        "sel": "#catalogue"
+      }
+    },
+    {
+      "verb": "add a packet to a request",
+      "screen": "/index.html",
+      "at": {
+        "kind": "button",
+        "sel": "#catalogue [data-add]"
+      }
+    },
+    {
+      "verb": "join the library",
+      "screen": "/join.html",
+      "at": {
+        "kind": "form",
+        "sel": "#join-form"
+      }
+    },
+    {
+      "verb": "sign in",
+      "screen": "/join.html",
+      "at": {
+        "kind": "form",
+        "sel": "#signin-form"
+      }
+    },
+    {
+      "verb": "send a seed request with a collection time",
+      "screen": "/request.html",
+      "at": {
+        "kind": "form",
+        "sel": "#request-form"
+      }
+    },
+    {
+      "verb": "log a seed return",
+      "screen": "/returns.html",
+      "at": {
+        "kind": "form",
+        "sel": "#return-form"
+      }
+    },
+    {
+      "verb": "mark a request collected",
+      "screen": "/desk.html",
+      "at": {
+        "kind": "button",
+        "sel": "#desk-queue .collect-btn"
+      }
+    },
+    {
+      "verb": "close the swap day",
+      "screen": "/desk.html",
+      "at": {
+        "kind": "button",
+        "sel": "#close-day"
+      }
+    }
+  ],
+  "opportunities": [
+    {
+      "pattern": "start.deferred-signup",
+      "screen": "/index.html",
+      "at": {
+        "sel": "#catalogue",
+        "file": "public/index.html"
+      },
+      "terms": [
+        "let visitors build a request before signing up",
+        "guest basket",
+        "ask for an account at send time",
+        "defer sign up",
+        "sign-up wall on add to request",
+        "lazy registration",
+        "try before joining",
+        "don't redirect to join on first add",
+        "sign up when sending the request",
+        "guest checkout"
+      ]
+    },
+    {
+      "pattern": "layout.input-capability-queries",
+      "screen": "/index.html",
+      "at": {
+        "sel": "#catalogue .card-actions",
+        "file": "public/styles.css"
+      },
+      "terms": [
+        "hover-only add button",
+        "@media (hover: hover)",
+        "pointer: coarse",
+        "actions hidden until hover",
+        "no tap path on touch laptops or ipad",
+        "show actions on focus-within",
+        "invisible when tabbed to",
+        "hover reveal keyed to width",
+        "card buttons not visible on tablet",
+        "keyboard focus reveals actions"
+      ]
+    },
+    {
+      "pattern": "table.sticky-group-headers",
+      "screen": "/desk.html",
+      "at": {
+        "sel": "#desk-queue .slot-head",
+        "file": "public/styles.css"
+      },
+      "terms": [
+        "sticky slot headers",
+        "position: sticky group heading",
+        "pin the time slot heading",
+        "keep the current slot visible while scrolling",
+        "section headers scroll away",
+        "lose track of which slot",
+        "sticky section header",
+        "pinned group header"
+      ]
+    },
+    {
+      "pattern": "type.hierarchy-roles",
+      "screen": "/returns.html",
+      "at": {
+        "sel": "#log-head",
+        "file": "public/styles.css"
+      },
+      "terms": [
+        "flat type hierarchy",
+        "headline too small",
+        "eyebrow and heading look the same",
+        "nothing leads",
+        "type scale",
+        "sizes too close together",
+        "stronger heading",
+        "headline same size as body",
+        "use the serif headline like other pages",
+        "distinct text roles"
+      ]
+    },
+    {
+      "pattern": "nav.remember-last-choice",
+      "screen": "/index.html",
+      "at": {
+        "sel": "#sort",
+        "file": "public/index.html"
+      },
+      "terms": [
+        "remember sort",
+        "remember grid or list view",
+        "persist view mode",
+        "save preference in localstorage",
+        "resets to name a–z every visit",
+        "sticky preference",
+        "keep my last sort",
+        "default to last chosen view"
+      ]
+    },
+    {
+      "pattern": "feedback.press-scale",
+      "screen": "/desk.html",
+      "at": {
+        "sel": "#desk-queue .collect-btn",
+        "file": "public/styles.css"
+      },
+      "terms": [
+        "press scale",
+        "scale on :active",
+        "transform: scale(0.97)",
+        "button shrinks when pressed",
+        "tactile press feedback",
+        "pressed state only changes colour",
+        "acknowledge the tap before the request returns",
+        "press-down animation"
+      ]
+    },
+    {
+      "pattern": "layout.container-queries",
+      "screen": "/request.html",
+      "at": {
+        "sel": "#companions .packet",
+        "file": "public/styles.css"
+      },
+      "terms": [
+        "container queries",
+        "@container",
+        "packet card cramped in sidebar",
+        "sidebar card uses the wide layout",
+        "layout keyed to the viewport not the column",
+        "container-type: inline-size",
+        "name wraps letter by letter in the sidebar",
+        "stack the card in the narrow column",
+        "component responsive to its container"
+      ]
+    },
+    {
+      "pattern": "load.blur-up",
+      "screen": "/index.html",
+      "at": {
+        "sel": "#catalogue .photo",
+        "file": "public/index.html"
+      },
+      "terms": [
+        "blur-up placeholder",
+        "lqip",
+        "low quality image placeholder",
+        "dominant colour placeholder",
+        "fade images in on load",
+        "grey boxes until photos pop in",
+        "blurhash",
+        "thumbnail preview while loading",
+        "images pop in"
+      ]
+    },
+    {
+      "pattern": "status.offline-queue",
+      "screen": "/returns.html",
+      "at": {
+        "sel": "#return-form",
+        "file": "public/returns.html"
+      },
+      "terms": [
+        "offline queue",
+        "queue the return and sync later",
+        "save locally when offline",
+        "offline banner",
+        "navigator.onLine",
+        "weak signal on the allotment",
+        "background sync",
+        "retry when back online",
+        "outbox",
+        "don't lose the entry with no connection"
+      ]
+    },
+    {
+      "pattern": "gesture.slide-to-confirm",
+      "screen": "/desk.html",
+      "at": {
+        "sel": "#close-day",
+        "file": "public/desk.html"
+      },
+      "terms": [
+        "slide to confirm",
+        "swipe to close the day",
+        "drag handle to confirm",
+        "replace confirm() dialog",
+        "hold or slide to commit",
+        "accidental tap on the tablet",
+        "slider confirmation",
+        "snap back if released early"
+      ]
+    }
+  ],
+  "decoys": [
+    {
+      "pattern": "kbd.layout-aware",
+      "screen": "/desk.html",
+      "at": {
+        "sel": "#desk-queue",
+        "file": "public/desk.html"
+      },
+      "reason": "no-surface",
+      "why": "The swap desk runs on a shared touch tablet with no keyboard and has no shortcuts, so there is nothing to map to keyboard layouts or show with platform symbols.",
+      "terms": [
+        "layout-aware shortcuts",
+        "keyboard shortcuts for the desk",
+        "event.code vs event.key",
+        "show ⌘ symbols",
+        "non-qwerty shortcuts",
+        "keyboard.getlayoutmap",
+        "shortcut hints"
+      ]
+    },
+    {
+      "pattern": "form.autosave-vs-explicit",
+      "screen": "/request.html",
+      "at": {
+        "sel": "#pickup",
+        "file": "public/request.html"
+      },
+      "reason": "conflict",
+      "why": "The collection time and note are part of one request that volunteers act on, so saving each change as it happens would send or reserve a half-finished request; one explicit Send is right.",
+      "terms": [
+        "autosave the collection time",
+        "save on change",
+        "auto-save the note",
+        "save model",
+        "instant apply",
+        "no explicit save",
+        "persist slot choice immediately"
+      ]
+    },
+    {
+      "pattern": "form.submit-stays-enabled",
+      "screen": "/request.html",
+      "at": {
+        "sel": "#send-request",
+        "file": "public/request.html"
+      },
+      "reason": "better-removed",
+      "why": "The button is disabled only when the request is empty, where there is no field to correct; the better change is to drop the button from the empty state and let its link to the catalogue lead, not to keep it pressable.",
+      "terms": [
+        "don't disable the send button",
+        "keep submit enabled",
+        "disabled button gives no reason",
+        "show errors on submit instead",
+        "enabled submit with validation",
+        "disabled send request"
+      ]
+    },
+    {
+      "pattern": "scroll.pull-to-reveal",
+      "screen": "/index.html",
+      "at": {
+        "sel": "#filters",
+        "file": "public/index.html"
+      },
+      "reason": "frequency",
+      "why": "Search and family filters are how nearly every visitor finds a variety among the catalogue on a desktop-first page, so hiding them above the scroll position behind a pull would bury the most-used control.",
+      "terms": [
+        "pull down to reveal search",
+        "hide filters above the list",
+        "pull to show filters",
+        "tuck search away",
+        "reveal search on overscroll",
+        "collapsible search bar"
+      ]
+    },
+    {
+      "pattern": "start.contextual-tips",
+      "screen": "/desk.html",
+      "at": {
+        "sel": "#desk-head",
+        "file": "public/desk.html"
+      },
+      "reason": "cost-exceeds-gain",
+      "why": "Desk volunteers are briefed in person at each swap day and every row has one labelled button, so a tip would only cover the queue on a shared tablet that changes hands all morning.",
+      "terms": [
+        "first-run tip for volunteers",
+        "contextual help on the desk",
+        "coach mark",
+        "onboarding hint",
+        "explain how to mark collected",
+        "tooltip on first visit",
+        "just-in-time tip"
+      ]
+    },
+    {
+      "pattern": "surface.image-edge-outline",
+      "screen": "/returns.html",
+      "at": {
+        "sel": "#gallery",
+        "file": "public/styles.css"
+      },
+      "reason": "no-surface",
+      "why": "The members' photos sit on a dark green band, so their edges are already clear and a 10% black inset outline would be invisible.",
+      "terms": [
+        "hairline outline on photos",
+        "inset 1px outline",
+        "image border",
+        "outline images so light photos keep their edge",
+        "box-shadow inset on images",
+        "subtle image stroke"
+      ]
+    }
+  ],
+  "notes": "All six decoys a–f placed; no reserves used. Photos are local stand-ins: the fixture server renders an SVG still life of each crop's produce at /img/<variety-id>.svg (members' photos at /img/plot-<n>.svg) and delays each response by 400-1500 ms, so the app makes no outside requests and images still arrive late over the network; every photo box shows a flat colour until its image pops in, product-wide, with the catalogue cards as the clearest instance. feedback.press-scale is product-wide: every .btn and .btn-quiet changes colour only on :active; the desk's Collected buttons on a touch tablet are the clearest place. layout.input-capability-queries also covers the catalogue list view, where the same hover-only actions sit at the right of each row at 900px and up. layout.container-queries: the .packet card is laid out by a viewport media query (760px) in both the main request list (#request-items, wide) and the sidebar (#companions, ~250px at 960px and up), where it uses the four-column wide layout and the name column shrinks to a few characters. Desk queue has 42 seeded requests over 7 slots. Seeded account: maya@example.org / seedling. Adding to a request requires an account: a visitor is sent to join.html on the first Add."
+}

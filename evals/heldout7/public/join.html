@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join or sign in · Hedgerow Seed Library</title>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js"></script>
+</head>
+<body>
+<header class="site-bar">
+  <div class="inner">
+    <a class="brand" href="index.html">Hedgerow <span>Seed Library</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Catalogue</a>
+      <a href="request.html">My request <span class="count" id="basket-count" hidden>0</span></a>
+      <a href="returns.html">Return seed</a>
+      <a href="desk.html">Swap desk</a>
+    </nav>
+    <div class="account" id="account"></div>
+  </div>
+</header>
+<main>
+  <div class="page-head">
+    <p class="eyebrow">Membership</p>
+    <h1>Join the library</h1>
+    <p class="lede">Membership is free. You borrow seed in spring and, if your plants set seed, bring a little back in the autumn so the next grower can borrow it.</p>
+  </div>
+  <p class="notice" id="reason" hidden>Join or sign in to request seed from the catalogue.</p>
+
+  <div class="join-grid">
+    <form id="join-form" novalidate>
+      <h2 class="section-title">New member</h2>
+      <p class="muted">Takes a minute. We only email about swap days.</p>
+      <div class="field">
+        <label for="j-name">Your name</label>
+        <input type="text" id="j-name" name="name" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="j-email">Email</label>
+        <input type="email" id="j-email" name="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="j-password">Password</label>
+        <input type="password" id="j-password" name="password" autocomplete="new-password" minlength="8" required aria-describedby="j-password-hint">
+        <p class="hint" id="j-password-hint">At least 8 characters.</p>
+      </div>
+      <div class="field">
+        <label for="j-site">Where you grow <span class="muted">(optional)</span></label>
+        <input type="text" id="j-site" name="site" placeholder="e.g. Ash Grove allotments">
+      </div>
+      <p class="field-error" id="join-error" role="alert" hidden></p>
+      <button type="submit" class="btn">Create account</button>
+    </form>
+
+    <form id="signin-form" novalidate>
+      <h2 class="section-title">Already a member</h2>
+      <p class="muted">Sign in with the email you joined with.</p>
+      <div class="field">
+        <label for="s-email">Email</label>
+        <input type="email" id="s-email" name="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="s-password">Password</label>
+        <input type="password" id="s-password" name="password" autocomplete="current-password" required>
+      </div>
+      <p class="field-error" id="signin-error" role="alert" hidden></p>
+      <button type="submit" class="btn">Sign in</button>
+    </form>
+  </div>
+</main>
+<script>
+const params = new URLSearchParams(location.search);
+const next = /^[\w.-]+\.html$/.test(params.get("next") || "") ? params.get("next") : "index.html";
+if (params.get("reason") === "request") document.querySelector("#reason").hidden = false;
+
+function wire(formId, errorId, path, pick) {
+  const form = document.querySelector(formId);
+  const error = document.querySelector(errorId);
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector("button[type=submit]");
+    const label = btn.textContent;
+    error.hidden = true;
+    btn.disabled = true;
+    btn.textContent = "One moment…";
+    try {
+      const out = await api(path, { method: "POST", body: pick(new FormData(form)) });
+      store.set("hsl.session", out);
+      location.href = next;
+    } catch (err) {
+      error.textContent = err.message;
+      error.hidden = false;
+      const field = err.field && form.querySelector(`[name=${err.field}]`);
+      (field || form.querySelector("input")).focus();
+      btn.disabled = false;
+      btn.textContent = label;
+    }
+  });
+}
+wire("#join-form", "#join-error", "/api/accounts", (f) => Object.fromEntries(f));
+wire("#signin-form", "#signin-error", "/api/session", (f) => Object.fromEntries(f));
+</script>
+</body>
+</html>
