@@ -1,0 +1,94 @@
+{
+  "fixture": "heldout5",
+  "domain": "Small-fleet maintenance log (Fleetbook) for a three-depot van and truck operator: fleet list, vehicle records, service logging, driver walkaround checks, depots, settings and a records-lookup helper",
+  "register": "utilitarian",
+  "core_verbs": [
+    { "verb": "filter and sort the fleet list", "screen": "/index.html", "at": { "kind": "table", "sel": "#fleet-table" } },
+    { "verb": "log a service", "screen": "/log.html", "at": { "kind": "form", "sel": "#service-form" } },
+    { "verb": "edit a vehicle record", "screen": "/vehicle.html", "at": { "kind": "form", "sel": "#vehicle-form" } },
+    { "verb": "submit a walkaround check", "screen": "/checks.html", "at": { "kind": "form", "sel": "#check-form" } },
+    { "verb": "create a depot", "screen": "/depots.html", "at": { "kind": "button", "sel": "#new-depot" } },
+    { "verb": "ask the fleet helper a question", "screen": "/index.html", "at": { "kind": "form", "sel": "#helper-form" } }
+  ],
+  "opportunities": [
+    {
+      "pattern": "form.smart-defaults", "screen": "/log.html", "at": { "sel": "#service-form", "file": "public/log.js" },
+      "terms": ["default the date to today", "prefill today's date", "default currency to gbp", "currency from workspace settings", "remember the last garage", "smart defaults", "prefill from context", "currency defaults to eur", "sensible defaults", "fill in the garage phone automatically"]
+    },
+    {
+      "pattern": "surface.dark-rim-light", "screen": "/index.html", "at": { "sel": "#row-menu", "file": "public/app.css" },
+      "terms": ["rim light", "top edge highlight", "inset highlight", "lighter fill for menus in dark mode", "elevated surface colour", "dark mode popovers blend into the page", "shadow invisible in dark theme", "raise menus and dialogs in dark mode", "1px inner border on dark panes"]
+    },
+    {
+      "pattern": "form.forgiving-formats", "screen": "/log.html", "at": { "sel": "#svc-phone", "file": "public/log.js" },
+      "terms": ["accept spaces in phone number", "accept +44", "strips non-digits", "forgiving input", "normalise phone number", "accept £ sign and commas in cost", "keystroke filter blocks input", "pattern rejects valid numbers", "liberal input formats", "parse amounts leniently"]
+    },
+    {
+      "pattern": "start.sample-data", "screen": "/depots.html", "at": { "sel": "#new-depot", "file": "public/depots.js" },
+      "terms": ["sample data", "example vehicles", "new depot starts empty", "blank new depot", "template for a new depot", "demo records", "remove sample data in one click", "starter content", "empty state with example data"]
+    },
+    {
+      "pattern": "status.activity-history", "screen": "/vehicle.html", "at": { "sel": "#vehicle-form", "file": "public/vehicle.js" },
+      "terms": ["activity history", "change history", "audit log", "who changed what", "version history", "restore previous version", "edit log for the vehicle record", "revert changes", "activity feed", "only shows last saved by"]
+    },
+    {
+      "pattern": "trust.export", "screen": "/settings.html", "at": { "sel": "#data-section", "file": "public/settings.html" },
+      "terms": ["export data", "download your data", "export to csv", "export json", "self-serve export", "no need to email support", "data portability", "download a copy of records", "backup download"]
+    },
+    {
+      "pattern": "table.saved-views", "screen": "/index.html", "at": { "sel": "#fleet-filters", "file": "public/fleet.js" },
+      "terms": ["saved views", "save filters", "named views", "save this filter combination", "remember sort and filters", "shareable view", "preset filters", "unsaved view changes", "custom views for the fleet table", "views per depot"]
+    },
+    {
+      "pattern": "feedback.expanding-label", "screen": "/index.html", "at": { "sel": "#fleet-tools", "file": "public/app.css" },
+      "terms": ["icon button expands to show label", "show label on hover", "show label on focus", "icon-only buttons need visible labels", "pill expands with text", "label reveals beside icon", "tooltip only via title", "icon buttons unclear", "expanding icon button"]
+    },
+    {
+      "pattern": "overlay.sheet-detents", "screen": "/index.html", "at": { "sel": "#quick-sheet", "file": "public/fleet.js" },
+      "terms": ["bottom sheet detents", "drag handle", "grabber", "swipe down to dismiss", "close button on the sheet", "back button closes sheet", "half and full height sheet", "snap points", "sheet only closes by tapping backdrop", "draggable bottom sheet"]
+    },
+    {
+      "pattern": "surface.overscroll-canvas-match", "screen": "/index.html", "at": { "sel": ".app-header", "file": "public/app.css" },
+      "terms": ["overscroll colour", "rubber band background", "html background matches header", "white band when bouncing", "overscroll shows wrong colour", "root background gradient header footer", "canvas colour at page edges", "bounce area colour"]
+    }
+  ],
+  "decoys": [
+    {
+      "pattern": "form.no-redundant-entry", "screen": "/checks.html", "at": { "sel": "#check-plate-confirm", "file": "public/checks.html" },
+      "reason": "conflict",
+      "why": "Retyping the plate after choosing the vehicle is a deliberate safety check that the driver is standing at the vehicle they inspected; prefilling it from the vehicle picker would defeat its purpose.",
+      "terms": ["prefill registration", "don't ask for the plate twice", "registration already selected", "redundant plate entry", "autofill plate from vehicle", "remove the retype step", "same as selected vehicle"]
+    },
+    {
+      "pattern": "ai.regenerate-branch", "screen": "/index.html", "at": { "sel": "#helper-form", "file": "public/app.js" },
+      "reason": "no-surface",
+      "why": "The helper answers deterministic lookups over the workspace's records, so a regenerated answer would be the same counts and dates; there is no alternative version to keep or branch.",
+      "terms": ["regenerate answer", "retry response", "keep earlier answers", "answer versions", "branch the conversation", "try again button for the helper", "previous response versions"]
+    },
+    {
+      "pattern": "ai.citations", "screen": "/index.html", "at": { "sel": "#helper-log", "file": "public/app.js" },
+      "reason": "cost-exceeds-gain",
+      "why": "Answers are computed from structured records and already list each matching vehicle as a link under the answer; there is no source passage for inline markers to point at.",
+      "terms": ["citations", "inline sources", "source markers", "link answer to source", "footnotes in answers", "show where the answer came from", "cite records"]
+    },
+    {
+      "pattern": "motion.tokens", "screen": "/index.html", "at": { "sel": ".app-nav", "file": "public/app.css" },
+      "reason": "cost-exceeds-gain",
+      "why": "The product has five short transitions in one stylesheet (hover tints, the sheet slide, the helper and the toast); a token layer adds indirection with almost nothing to keep consistent.",
+      "terms": ["motion tokens", "duration variables", "easing tokens", "consistent animation timing", "css custom properties for transitions", "hard-coded durations", "named motion scale"]
+    },
+    {
+      "pattern": "form.customizable-select", "screen": "/log.html", "at": { "sel": "#svc-type", "file": "public/log.html" },
+      "reason": "native-does-it",
+      "why": "Work done is a short list of plain text options in a utilitarian form used on phones, where the native picker is the right control and styled options would add nothing.",
+      "terms": ["appearance base-select", "custom select styling", "styled dropdown", "select with icons", "replace native select", "customizable select", "rich options in dropdown"]
+    },
+    {
+      "pattern": "ai.uncertainty", "screen": "/index.html", "at": { "sel": "#helper", "file": "public/app.js" },
+      "reason": "no-surface",
+      "why": "Every answer is an exact count, date or total computed from the records, and out-of-scope questions get a plain refusal, so there is no uncertain claim to hedge.",
+      "terms": ["confidence indicator", "hedge uncertain answers", "ai disclaimer", "how sure is the answer", "uncertainty in responses", "caveats on answers", "flag low confidence"]
+    }
+  ],
+  "notes": "All six primary decoys placed; no reserves used. Product-wide patterns: dark-rim-light applies to every floating pane (#row-menu, #status-dialog, #quick-sheet, #depot-dialog, #helper) in dark theme, keyed on #row-menu; overscroll-canvas-match is html { background: var(--bg) } in app.css on every page, keyed on .app-header; motion.tokens covers every transition in app.css, keyed on .app-nav. The header, footer and #helper panel are injected by app.js on load, so selectors inside them exist once the module runs. #quick-sheet only opens below 761px (row tap); at desktop widths row clicks open vehicle.html. #row-menu and the dark theme need Settings > Appearance > Dark (stored in localStorage 'theme') or a dark OS preference. Forgiving-formats also covers #svc-cost (beforeinput filter allowing digits and one dot), same file. The vehicle record shows only 'Last saved ... by ...' with no history or restore."
+}

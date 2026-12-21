@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walkaround checks · Fleetbook</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main>
+  <div class="page-head"><div><h1>Walkaround checks</h1><p class="muted" style="margin:4px 0 0">Done by the driver before the first journey of the day.</p></div></div>
+  <div class="grid-2">
+    <form class="card" id="check-form">
+      <div class="row-fields">
+        <div class="field"><label for="ck-vehicle">Vehicle</label><select id="ck-vehicle" name="vehicleId" required><option value="">Choose a vehicle</option></select></div>
+        <div class="field"><label for="ck-driver">Driver</label><input id="ck-driver" name="driver" autocomplete="name" required></div>
+      </div>
+      <fieldset id="ck-items"><legend>Checks</legend></fieldset>
+      <div class="field"><label for="check-plate-confirm">Registration on the number plate</label><input id="check-plate-confirm" name="plate" autocomplete="off" autocapitalize="characters" spellcheck="false" required aria-describedby="plate-hint"><p class="hint" id="plate-hint">Read it off the vehicle in front of you to confirm you checked the right one.</p></div>
+      <p class="error" id="ck-error" role="alert"></p>
+      <div class="form-actions"><button class="primary" type="submit">Submit check</button></div>
+    </form>
+    <section class="card" aria-labelledby="ck-recent-h">
+      <h2 id="ck-recent-h">Recent checks</h2>
+      <ul class="list" id="ck-recent"><li class="muted">Loading…</li></ul>
+    </section>
+  </div>
+</main>
+<script type="module" src="app.js"></script>
+<script type="module" src="checks.js"></script>
+</body>
+</html>

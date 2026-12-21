@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vehicle · Fleetbook</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-section="index.html">
+<main>
+  <p style="margin:0 0 8px"><a href="index.html">← Fleet</a></p>
+  <div class="page-head">
+    <div><h1 class="plate" id="v-reg">Loading…</h1><p class="muted" id="v-model" style="margin:4px 0 0"></p></div>
+    <a class="btn primary" id="v-log" href="log.html">Log a service</a>
+  </div>
+  <div class="grid-2">
+    <form class="card" id="vehicle-form">
+      <h2>Vehicle record</h2>
+      <div class="row-fields">
+        <div class="field"><label for="v-depot">Depot</label><select id="v-depot" name="depotId"></select></div>
+        <div class="field"><label for="v-status">Status</label><select id="v-status" name="status"><option>Active</option><option>Service due</option><option>Off road</option></select></div>
+        <div class="field"><label for="v-driver">Assigned driver</label><input id="v-driver" name="driver" autocomplete="off"></div>
+        <div class="field"><label for="v-mileage">Mileage</label><input id="v-mileage" name="mileage" type="number" min="0" step="1"></div>
+        <div class="field"><label for="v-mot">Next MOT</label><input id="v-mot" name="nextMot" type="date"></div>
+        <div class="field"><label for="v-service">Next service</label><input id="v-service" name="nextService" type="date"></div>
+      </div>
+      <div class="field"><label for="v-notes">Notes for the team</label><textarea id="v-notes" name="notes" rows="4"></textarea></div>
+      <div class="form-actions" style="justify-content:space-between;align-items:center">
+        <span class="muted" id="v-saved"></span>
+        <button class="primary" type="submit">Save changes</button>
+      </div>
+    </form>
+    <section class="card" aria-labelledby="svc-h">
+      <h2 id="svc-h">Service records</h2>
+      <ul class="list" id="v-services"><li class="muted">Loading…</li></ul>
+    </section>
+  </div>
+</main>
+<script type="module" src="app.js"></script>
+<script type="module" src="vehicle.js"></script>
+</body>
+</html>

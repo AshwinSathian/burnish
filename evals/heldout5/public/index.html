@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet · Fleetbook</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main>
+  <div class="page-head">
+    <div><h1>Fleet</h1><p class="muted" id="fleet-count" style="margin:4px 0 0">Loading vehicles…</p></div>
+    <a class="btn primary" href="log.html">Log a service</a>
+  </div>
+
+  <form class="toolbar" id="fleet-filters" role="search">
+    <div class="field search"><label for="f-q">Search</label><input id="f-q" type="search" placeholder="Registration, model or driver"></div>
+    <div class="field"><label for="f-depot">Depot</label><select id="f-depot"><option value="">All depots</option></select></div>
+    <div class="field"><label for="f-status">Status</label><select id="f-status"><option value="">Any status</option><option>Active</option><option>Service due</option><option>Off road</option></select></div>
+    <div class="field"><label for="f-type">Type</label><select id="f-type"><option value="">All types</option><option>Van</option><option>Truck</option><option>Car</option></select></div>
+    <div class="field" style="flex:0 0 auto"><button type="reset">Clear</button></div>
+    <div class="tools" id="fleet-tools">
+      <button type="button" class="icon-btn" id="t-refresh" aria-label="Refresh" title="Refresh"></button>
+      <button type="button" class="icon-btn" id="t-print" aria-label="Print list" title="Print list"></button>
+    </div>
+  </form>
+
+  <div class="table-wrap">
+    <table id="fleet-table">
+      <thead><tr>
+        <th aria-sort="ascending"><button type="button" data-sort="reg">Registration</button></th>
+        <th class="hide-sm"><button type="button" data-sort="model">Vehicle</button></th>
+        <th class="hide-sm"><button type="button" data-sort="depot">Depot</button></th>
+        <th class="hide-sm"><button type="button" data-sort="driver">Driver</button></th>
+        <th><button type="button" data-sort="status">Status</button></th>
+        <th class="num hide-sm"><button type="button" data-sort="mileage">Mileage</button></th>
+        <th><button type="button" data-sort="nextMot">Next MOT</button></th>
+        <th class="hide-sm"><button type="button" data-sort="nextService">Next service</button></th>
+        <th class="hide-sm"><span class="sr-only">Actions</span></th>
+      </tr></thead>
+      <tbody id="fleet-body"><tr><td colspan="9" class="loading">Loading vehicles…</td></tr></tbody>
+    </table>
+  </div>
+</main>
+
+<div class="menu" id="row-menu" popover>
+  <button type="button" data-act="road">Mark off road</button>
+  <button type="button" data-act="active">Mark active</button>
+  <button type="button" data-act="check">Start walkaround check</button>
+</div>
+
+<dialog id="status-dialog">
+  <form method="dialog">
+    <h2 id="status-title">Mark off road?</h2>
+    <p id="status-text" class="muted"></p>
+    <div class="actions"><button value="cancel">Cancel</button><button class="primary" value="ok">Confirm</button></div>
+  </form>
+</dialog>
+
+<dialog class="sheet" id="quick-sheet" aria-labelledby="qs-title">
+  <div class="body">
+    <h2 id="qs-title"></h2>
+    <p class="muted" id="qs-model" style="margin:0"></p>
+    <dl id="qs-details"></dl>
+    <div class="form-actions" style="justify-content:flex-start"><a class="btn primary" id="qs-open" href="#">Open record</a><a class="btn" id="qs-log" href="#">Log service</a></div>
+  </div>
+</dialog>
+
+<script type="module" src="app.js"></script>
+<script type="module" src="fleet.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings · Fleetbook</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main style="max-width:860px">
+  <div class="page-head"><h1>Settings</h1></div>
+
+  <section class="card" style="margin-bottom:18px" aria-labelledby="appearance-h">
+    <h2 id="appearance-h">Appearance</h2>
+    <fieldset id="theme-choice" style="border:0;padding:0;margin:0"><legend class="sr-only">Theme</legend>
+      <label class="inline"><input type="radio" name="theme" value="system"> Match device</label>
+      <label class="inline"><input type="radio" name="theme" value="light"> Light</label>
+      <label class="inline"><input type="radio" name="theme" value="dark"> Dark</label>
+    </fieldset>
+  </section>
+
+  <form class="card" style="margin-bottom:18px" id="workspace-form" aria-labelledby="ws-h">
+    <h2 id="ws-h">Workspace</h2>
+    <div class="row-fields">
+      <div class="field"><label for="ws-name">Company name</label><input id="ws-name" name="name" required></div>
+      <div class="field"><label for="ws-country">Country</label><select id="ws-country" name="country"><option value="GB">United Kingdom</option><option value="IE">Ireland</option></select></div>
+      <div class="field"><label for="ws-currency">Currency</label><select id="ws-currency" name="currency"><option>GBP</option><option>EUR</option></select></div>
+      <div class="field"><label for="ws-distance">Distance</label><select id="ws-distance" name="distance"><option value="mi">Miles</option><option value="km">Kilometres</option></select></div>
+    </div>
+    <fieldset><legend>Email</legend>
+      <label class="inline"><input type="checkbox" name="motReminders"> MOT reminders 30 days ahead</label>
+      <label class="inline"><input type="checkbox" name="weeklyDigest"> Weekly maintenance digest</label>
+    </fieldset>
+    <div class="form-actions"><button class="primary" type="submit">Save workspace</button></div>
+  </form>
+
+  <section class="card" style="margin-bottom:18px" aria-labelledby="members-h">
+    <h2 id="members-h">People</h2>
+    <ul class="list" id="members"><li class="muted">Loading…</li></ul>
+    <form id="invite-form" class="toolbar" style="margin:14px 0 0">
+      <div class="field search"><label for="inv-email">Invite by email</label><input id="inv-email" name="email" type="email" required autocomplete="off"></div>
+      <div class="field"><label for="inv-role">Role</label><select id="inv-role" name="role"><option>Driver</option><option>Mechanic</option><option>Depot lead</option><option>Fleet manager</option></select></div>
+      <div class="field" style="flex:0 0 auto"><button type="submit">Send invite</button></div>
+    </form>
+    <p class="error" id="inv-error" role="alert"></p>
+  </section>
+
+  <section class="card" id="data-section" aria-labelledby="data-h">
+    <h2 id="data-h">Your data</h2>
+    <p>Fleetbook keeps your vehicle records, service history and walkaround checks for as long as your workspace is open.</p>
+    <p class="muted">To request a copy of your records or close the workspace, email <a href="mailto:support@fleetbook.example">support@fleetbook.example</a> from an account owner's address. We reply within two working days.</p>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+<script type="module" src="settings.js"></script>
+</body>
+</html>

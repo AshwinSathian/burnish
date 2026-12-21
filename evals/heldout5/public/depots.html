@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Depots · Fleetbook</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main>
+  <div class="page-head"><h1>Depots</h1><button class="primary" type="button" id="new-depot">New depot</button></div>
+  <div class="grid-2" style="grid-template-columns:minmax(0,1fr) minmax(0,2.4fr)">
+    <nav class="depot-list" id="depot-list" aria-label="Depots"><p class="loading">Loading depots…</p></nav>
+    <section class="card" id="depot-detail" aria-live="polite"></section>
+  </div>
+</main>
+<dialog id="depot-dialog" aria-labelledby="dd-title">
+  <form id="depot-form" method="dialog">
+    <h2 id="dd-title">New depot</h2>
+    <div class="field"><label for="dd-name">Depot name</label><input id="dd-name" name="name" required></div>
+    <div class="field"><label for="dd-address">Address</label><textarea id="dd-address" name="address" rows="2"></textarea></div>
+    <div class="field"><label for="dd-manager">Depot lead</label><select id="dd-manager" name="manager"><option value="">No lead yet</option></select></div>
+    <p class="error" id="dd-error" role="alert"></p>
+    <div class="actions"><button type="button" id="dd-cancel">Cancel</button><button class="primary" type="submit">Create depot</button></div>
+  </form>
+</dialog>
+<script type="module" src="app.js"></script>
+<script type="module" src="depots.js"></script>
+</body>
+</html>
