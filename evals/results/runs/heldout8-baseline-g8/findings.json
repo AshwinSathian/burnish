@@ -1,0 +1,86 @@
+[
+ {
+  "where": "public/job.html, load() (Promise.all over /api/jobs/:id, /messages, /api/stock)",
+  "change": "Load supplier stock separately from the job. Right now stock is inside one Promise.all, so a slow (1.6 s) or failing stock service blocks the whole page, and for jobs like 1044 the 503 replaces the entire job with 'Couldn't open this job: Supplier stock service did not respond'. Render the job and messages first, show 'Checking\u2026' in the availability column, and on failure show 'Stock check unavailable \u00b7 Retry' in that column only."
+ },
+ {
+  "where": "public/jobs.html #job-list (due date) and public/job.html .lede",
+  "change": "Flag overdue and due-today jobs. Most jobs on the board are past their promised date (e.g. 1045 promised 19 Dec, today 21 Dec) and look identical to on-time ones. Show 'Overdue 2 days' / 'Due today' / 'Due tomorrow' (Intl.RelativeTimeFormat) in the warning colour, and add a 'Due or overdue' sort or filter. Also stop hardcoding the month: `promised.slice(8) + ' Dec'` will be wrong in January; format with Intl.DateTimeFormat. Same for the raw ISO dates in the job header and tag."
+ },
+ {
+  "where": "public/jobs.html #job-status select and .panel-head",
+  "change": "Replace the status <select> with a row of filter buttons showing counts (All 24 \u00b7 Booked in 7 \u00b7 In the stand 8 \u00b7 Waiting on parts 4 \u00b7 Ready to collect 4 \u00b7 New replies 4). Counter staff scan by status all day, and the nav badge says there are 4 unread replies but there is no way to list just those jobs. Keep the search field."
+ },
+ {
+  "where": "public/jobs.html search and status filters",
+  "change": "Write the search text and status filter into the URL (history.replaceState with ?q=&status=) and read them back on load. Opening a job and pressing Back, or the '\u2190 All jobs' link, currently drops the filter the user just set. It also lets the Today stats link straight to a filtered board."
+ },
+ {
+  "where": "public/index.html .stats .stat",
+  "change": "Make 'Bikes in' and 'Ready to collect' links to jobs.html filtered by that status, and relabel 'Takings' as 'Takings this week' (the server returns the weekly figure, so a bare 'Takings' on a page called Today reads as today's)."
+ },
+ {
+  "where": "public/jobs.html #new-job-form submit handler",
+  "change": "After booking in, say which job number was created and offer 'Print tag' and 'Open job' for it. The handbook requires a printed tag on the bars before the bike leaves the counter, but today the form just resets silently and the new job is somewhere in the list. Also mark the failing fields (aria-invalid plus focus on the first empty one) instead of only the single line 'Customer, bike and work are required.'"
+ },
+ {
+  "where": "public/job.html #status-select + #status-save",
+  "change": "Replace 'Move to [select] Update' with a one-click next-step button (e.g. 'Put in the stand', 'Mark ready to collect', 'Mark collected') plus a small menu for other states. When moving to Ready to collect, prefill the message box with the ready text, since the handbook says to text the customer as soon as the bike is ready. Replace the alert() on failure with the inline error used elsewhere."
+ },
+ {
+  "where": "public/job.html #parts-table",
+  "change": "Add a way to add a part (SKU search or name + price) to the job. The API supports POST /api/jobs/:id/parts and the handbook tells mechanics to add replacement pads and parts to the job, but the UI can only remove them. Also rename the 'Supplier' column to 'Availability' (it shows stock and lead time, not a supplier) and drop the 'Action' header text."
+ },
+ {
+  "where": "public/job.html #parts-table at 375px width",
+  "change": "On phones the parts table scrolls sideways and hides the price column and the job total (Total row shows an empty value at 375px). Below ~600px lay each part out as a two-line row (name and SKU, then availability, price and Remove), and keep the Total visible without horizontal scrolling."
+ },
+ {
+  "where": "public/job.html parts-body click handler and showUndo()",
+  "change": "Handle a failed DELETE: the await is unguarded, so an error leaves the row in place with no message. Pause the 6-second undo toast while it is hovered or focused, so someone who misclicked Remove has time to reach Undo by mouse or keyboard."
+ },
+ {
+  "where": "public/job.html #msg-text keydown handler",
+  "change": "Plain Enter currently sends the text to the customer, so a mechanic can't write a two-line message and an accidental Enter sends a half-written text. Send on Ctrl/Cmd+Enter (and ignore e.isComposing), leave Enter for new lines, and show the shortcut next to Send."
+ },
+ {
+  "where": "public/job.html #draft-btn handler",
+  "change": "'Draft an update' silently overwrites whatever is already typed in the message box. If the box isn't empty, insert below or ask before replacing."
+ },
+ {
+  "where": "public/job.html .thread .bubble",
+  "change": "Label who sent each message (shop vs customer name) instead of relying on colour and alignment only, and format the time as '21 Dec, 08:40' rather than '2026-12-21 08:40'. Highlight the unread customer reply that brought the user here."
+ },
+ {
+  "where": "public/job.html Status panel phone line",
+  "change": "Make the phone number a tel: link so staff on the shop phone or a tablet can call straight from the job; the handbook's 'no reply in two days: phone once' rule depends on it."
+ },
+ {
+  "where": "public/index.html #feed (loadFeed, setInterval 15 s, aria-live=polite)",
+  "change": "Pause polling while the tab is hidden (visibilitychange) and resume with an immediate fetch on return. Turn job numbers in feed items into links to the job. Reconsider aria-live on the whole feed: every 20 s a new event is announced to screen-reader users mid-task; announce only a count ('2 new events') or let them opt in."
+ },
+ {
+  "where": "public/assistant.html ask()",
+  "change": "Drop the fake word-by-word replay of the reasoning (40 ms per 3 words after the full answer has already arrived) and the 250 ms delay per tool line: it only makes the counter user wait longer. Show the answer first, put reasoning and tool calls in a collapsed <details>, describe tools in plain words ('Looked up job 1046', 'Checked supplier stock') rather than raw names like 'Called lookup_job', and render job numbers in answers as links. Because #chat is aria-live, the replay also re-announces the growing paragraph repeatedly."
+ },
+ {
+  "where": "public/assistant.html (file_note tool result)",
+  "change": "The assistant writes notes to a job without confirmation. When a reply includes file_note, show the note that was saved with a link to the job and an Undo, so a misread instruction doesn't silently end up in customer-visible notes (the handbook says customers see notes at collection)."
+ },
+ {
+  "where": "public/setup.html #setup-form and public/app.js redirect",
+  "change": "Cut the first-run gate: every page redirects to a 15-field all-required form before the app can be used. Require only shop name, prefill time zone (Intl.DateTimeFormat().resolvedOptions().timeZone), currency and units from the locale, give the workshop numbers sensible defaults (turnaround 3, free storage 7, per the handbook), and add a Settings link in the header so these can be changed later; there is currently no way back to them."
+ },
+ {
+  "where": "public/app.css .handbook section (handbook.html#torque etc.)",
+  "change": "Add scroll-margin-top (about the sticky header height plus 1rem) to handbook sections. Jumping from the contents to #torque puts the heading under the 63 px sticky header (heading top measured at 0 px). Also highlight the current section in the contents as the user scrolls."
+ },
+ {
+  "where": "public/app.css .top at max-width 720px",
+  "change": "On phones the sticky header is 107 px tall (brand, theme button and a wrapped nav row), about 15% of a 740 px screen on every page. Move the theme toggle into a compact icon button or the overflow, or let the header scroll away and keep only the nav sticky."
+ },
+ {
+  "where": "public/tag.html <style>",
+  "change": "Add an @page rule (size: 62mm auto; margin: 0) so the tag prints at label size instead of a 62 mm box on an A4 sheet, and format the dates as '21 Dec' with the job number staying the dominant element. Consider auto-opening the print dialog when reached from 'Print tag' after booking in."
+ }
+]

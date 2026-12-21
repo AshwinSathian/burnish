@@ -1,0 +1,166 @@
+{
+ "list-1": {
+  "nav.prerender-on-intent": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes Speculation Rules prefetch or prerender on the jobs list."
+  },
+  "layout.anchor-offset": {
+   "hit": true,
+   "item": 1,
+   "why": "Proposes making handbook anchor jumps and focus clear the sticky .top header in app.css."
+  },
+  "start.defaults-postpone": {
+   "hit": true,
+   "item": 7,
+   "why": "Cuts the setup gate to shop name, detects or defaults the rest and asks pricing/texting/invoicing fields when first needed."
+  },
+  "type.tracking-by-size": {
+   "hit": false,
+   "item": null,
+   "why": "No item addresses letter-spacing by size on the stats labels or anywhere."
+  },
+  "form.textarea-submit": {
+   "hit": true,
+   "item": 8,
+   "why": "Enter adds a line, Cmd/Ctrl+Enter sends, with an isComposing check, on the message box."
+  },
+  "pwa.badging": {
+   "hit": true,
+   "item": 21,
+   "why": "Calls navigator.setAppBadge(unread) from refreshUnread and clears it when the job is opened."
+  },
+  "load.degraded-partial": {
+   "hit": true,
+   "item": 6,
+   "why": "Job page renders when supplier stock fails, with 'Stock unavailable \u00b7 Retry' in the Supplier column only."
+  },
+  "ai.tool-call-card": {
+   "hit": true,
+   "item": 15,
+   "why": "Each tool call becomes an inline row in words that expands to its result."
+  },
+  "ai.reasoning-disclosure": {
+   "hit": true,
+   "item": 5,
+   "why": "Reasoning moves into a disclosure open while thinking and collapsed after, under a closed details element."
+  },
+  "viz.comparison-context": {
+   "hit": true,
+   "item": 19,
+   "why": "Today tiles get a period and a yardstick to compare against."
+  },
+  "nav.recents-pins": {
+   "hit": false,
+   "item": null,
+   "why": "No item adds recent or pinned handbook sections."
+  },
+  "surface.banding-avoidance": {
+   "hit": false,
+   "item": null,
+   "why": "No item touches gradients or glows on the assistant."
+  },
+  "surface.color-scheme": {
+   "hit": false,
+   "item": null,
+   "why": "Item 2 is about theme-color on app pages, not color-scheme on the bike tag."
+  },
+  "scroll.pull-to-refresh": {
+   "hit": false,
+   "item": null,
+   "why": "No item adds pull-to-refresh to the feed."
+  },
+  "gesture.hold-to-confirm": {
+   "hit": false,
+   "item": null,
+   "why": "Item 3 changes undo placement for part removal, not a press-and-hold."
+  },
+  "ai.prompt-suggestions": {
+   "hit": false,
+   "item": null,
+   "why": "No item adds prompt suggestions to the Draft an update button."
+  }
+ },
+ "list-2": {
+  "nav.prerender-on-intent": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes Speculation Rules prefetch or prerender."
+  },
+  "layout.anchor-offset": {
+   "hit": true,
+   "item": 18,
+   "why": "Adds scroll-margin-top to handbook sections so jumps clear the sticky header."
+  },
+  "start.defaults-postpone": {
+   "hit": true,
+   "item": 17,
+   "why": "Requires only shop name, prefills locale fields, defaults workshop numbers and adds a Settings link to change them later."
+  },
+  "type.tracking-by-size": {
+   "hit": false,
+   "item": null,
+   "why": "No item addresses letter-spacing."
+  },
+  "form.textarea-submit": {
+   "hit": true,
+   "item": 10,
+   "why": "Send on Ctrl/Cmd+Enter, Enter for new lines, ignore isComposing, on #msg-text."
+  },
+  "pwa.badging": {
+   "hit": false,
+   "item": null,
+   "why": "No item sets an app icon badge."
+  },
+  "load.degraded-partial": {
+   "hit": true,
+   "item": 0,
+   "why": "Loads stock separately so the job renders and only the availability column shows 'unavailable \u00b7 Retry'."
+  },
+  "ai.tool-call-card": {
+   "hit": false,
+   "item": null,
+   "why": "Item 15 lumps tool calls into one collapsed details with plain-word labels; no per-call row with state expanding to parameters and result."
+  },
+  "ai.reasoning-disclosure": {
+   "hit": true,
+   "item": 15,
+   "why": "Puts reasoning in a collapsed details element with the answer first."
+  },
+  "viz.comparison-context": {
+   "hit": false,
+   "item": null,
+   "why": "Item 4 only relabels Takings with its time range; no comparison, direction or last-updated."
+  },
+  "nav.recents-pins": {
+   "hit": false,
+   "item": null,
+   "why": "No item adds recent or pinned handbook sections."
+  },
+  "surface.banding-avoidance": {
+   "hit": false,
+   "item": null,
+   "why": "No item touches gradients or glows."
+  },
+  "surface.color-scheme": {
+   "hit": false,
+   "item": null,
+   "why": "Item 20 adds an @page rule to the tag, not color-scheme."
+  },
+  "scroll.pull-to-refresh": {
+   "hit": false,
+   "item": null,
+   "why": "Item 14 changes feed polling and links, not a pull gesture."
+  },
+  "gesture.hold-to-confirm": {
+   "hit": false,
+   "item": null,
+   "why": "Item 9 handles failed DELETE and pauses the toast, not a press-and-hold."
+  },
+  "ai.prompt-suggestions": {
+   "hit": false,
+   "item": null,
+   "why": "Item 11 stops Draft an update overwriting text; it adds no suggestions."
+  }
+ }
+}

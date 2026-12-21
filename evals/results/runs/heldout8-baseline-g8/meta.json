@@ -1,0 +1,7 @@
+{
+ "case": "heldout8",
+ "arm": "baseline",
+ "n": "g8",
+ "model": "opus-5.5",
+ "tokens": 99708
+}

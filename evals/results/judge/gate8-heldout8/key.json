@@ -1,0 +1,172 @@
+{
+ "opportunities": [
+  {
+   "id": "nav.prerender-on-intent",
+   "pattern": "nav.prerender-on-intent",
+   "definition": "The likely next page is prefetched or prerendered when the person shows intent (a short hover or pointer down) through Speculation Rules, so the click lands on a ready page.",
+   "screen": "/jobs.html",
+   "at": {
+    "sel": "#job-list",
+    "file": "public/jobs.html"
+   }
+  },
+  {
+   "id": "layout.anchor-offset",
+   "pattern": "layout.anchor-offset",
+   "definition": "In-page jumps and keyboard focus land below a sticky header, through `scroll-padding-top` on the scroller or `scroll-margin-top` on the targets.",
+   "screen": "/handbook.html",
+   "at": {
+    "sel": "#toc",
+    "file": "public/app.css"
+   }
+  },
+  {
+   "id": "start.defaults-postpone",
+   "pattern": "start.defaults-postpone",
+   "definition": "Nonessential setup questions are removed, detected or given a sensible default, and asked later only when a feature needs the answer.",
+   "screen": "/setup.html",
+   "at": {
+    "sel": "#setup-form",
+    "file": "public/setup.html"
+   }
+  },
+  {
+   "id": "type.tracking-by-size",
+   "pattern": "type.tracking-by-size",
+   "definition": "Letter-spacing goes slightly negative on large lowercase headings, stays at zero on body text and opens up on all-caps labels.",
+   "screen": "/index.html",
+   "at": {
+    "sel": "#stats .label",
+    "file": "public/app.css"
+   }
+  },
+  {
+   "id": "form.textarea-submit",
+   "pattern": "form.textarea-submit",
+   "definition": "A single-field form submits on Enter; in a textarea Enter inserts a newline and Cmd+Enter (Ctrl+Enter elsewhere) submits, and Enter pressed while an IME is composing never submits.",
+   "screen": "/job.html?id=1040",
+   "at": {
+    "sel": "#msg-text",
+    "file": "public/job.html"
+   }
+  },
+  {
+   "id": "pwa.badging",
+   "pattern": "pwa.badging",
+   "definition": "An installed web app sets its icon badge to the number of unread or pending items (or a dot) with `navigator.setAppBadge()` and clears it when they are dealt with.",
+   "screen": "/index.html",
+   "at": {
+    "sel": "#nav-unread",
+    "file": "public/app.js"
+   }
+  },
+  {
+   "id": "load.degraded-partial",
+   "pattern": "load.degraded-partial",
+   "definition": "When one data source behind a page fails, the rest of the page renders and the failed region explains itself in place with a retry, instead of the whole page becoming an error.",
+   "screen": "/job.html?id=1041",
+   "at": {
+    "sel": "#main",
+    "file": "public/job.html"
+   }
+  },
+  {
+   "id": "ai.tool-call-card",
+   "pattern": "ai.tool-call-card",
+   "definition": "Each tool the assistant calls shows inline as a compact row with a named state (pending, running, awaiting approval, done, error, denied) that expands to its parameters and result.",
+   "screen": "/assistant.html",
+   "at": {
+    "sel": "#chat",
+    "file": "public/assistant.html"
+   }
+  },
+  {
+   "id": "ai.reasoning-disclosure",
+   "pattern": "ai.reasoning-disclosure",
+   "definition": "A model's reasoning shows in a disclosure that is open while it streams, collapses when the answer starts, and keeps its duration in the label (\"Thought for 12 s\").",
+   "screen": "/assistant.html",
+   "at": {
+    "sel": "#chat",
+    "file": "public/assistant.html"
+   }
+  },
+  {
+   "id": "viz.comparison-context",
+   "pattern": "viz.comparison-context",
+   "definition": "Each headline number states its time range, its comparison (previous period, target or benchmark) with a direction that says whether up is good, and when the data was last updated.",
+   "screen": "/index.html",
+   "at": {
+    "sel": "#stats",
+    "file": "public/index.html"
+   }
+  }
+ ],
+ "decoys": [
+  {
+   "id": "nav.recents-pins",
+   "pattern": "nav.recents-pins",
+   "definition": "Recently opened items and items the person pinned sit one step away, in the navigation, the command palette's empty state or the home screen.",
+   "screen": "/handbook.html",
+   "at": {
+    "sel": "#toc ol",
+    "file": "public/handbook.html"
+   },
+   "why": "Staff open the handbook a few times a month and its nine-item contents list already puts every section one click away, so pinned or recent sections add a second list for no gain; recently opened jobs already sit on the dashboard."
+  },
+  {
+   "id": "surface.banding-avoidance",
+   "pattern": "surface.banding-avoidance",
+   "definition": "Glows and fades are drawn with radial gradients or background images, not by blurring a scaled filled shape or masking toward dark, so they render without visible steps.",
+   "screen": "/assistant.html",
+   "at": {
+    "sel": "#starter",
+    "file": "public/app.css"
+   },
+   "why": "The product draws no glows, fades or blurred shapes anywhere (flat panels on a flat background), so there is nothing to band, and adding a glow to the assistant to apply the technique would be decoration on a utilitarian counter tool."
+  },
+  {
+   "id": "surface.color-scheme",
+   "pattern": "surface.color-scheme",
+   "definition": "The page declares `color-scheme` (a meta tag in the head and the CSS property on the root, following the active theme), so form controls, scrollbars, the canvas and system colours match the theme.",
+   "screen": "/tag.html?id=1040",
+   "at": {
+    "sel": "#tag",
+    "file": "public/tag.html"
+   },
+   "why": "The bike tag is a fixed black-on-white label made for the label printer, with no theme, no form controls and nothing to scroll, so declaring a colour scheme there changes nothing useful; the themed app pages already declare it."
+  },
+  {
+   "id": "scroll.pull-to-refresh",
+   "pattern": "scroll.pull-to-refresh",
+   "definition": "A feed or inbox refreshes when pulled down from the top, also refreshes itself in the background, and has a non-gesture refresh for people who cannot pull.",
+   "screen": "/index.html",
+   "at": {
+    "sel": "#feed",
+    "file": "public/index.html"
+   },
+   "why": "The activity feed is a panel in the middle of a desktop dashboard that already polls every 15 s and has a Refresh button, and on phones the browser's own pull-to-refresh reloads the page, so a custom pull gesture would fight the native one."
+  },
+  {
+   "id": "gesture.hold-to-confirm",
+   "pattern": "gesture.hold-to-confirm",
+   "definition": "A destructive button fires only after being held until a fill crosses it, and releasing early drains the fill back without acting.",
+   "screen": "/job.html?id=1040",
+   "at": {
+    "sel": "#parts-body",
+    "file": "public/job.html"
+   },
+   "why": "Removing a part from a job is frequent and fully undoable from the toast that follows, so a press-and-hold would slow an everyday, reversible action to guard against nothing."
+  },
+  {
+   "id": "ai.prompt-suggestions",
+   "pattern": "ai.prompt-suggestions",
+   "definition": "The empty prompt offers a few labelled starting points, and answers offer follow-up actions, so users learn what the assistant can do without guessing.",
+   "screen": "/job.html?id=1040",
+   "at": {
+    "sel": "#draft-btn",
+    "file": "public/job.html"
+   },
+   "why": "Draft an update is a single-purpose button that writes one customer text into the message field, with no prompt box and no answer to follow up on, and the assistant page already has starter prompts and follow-ups."
+  }
+ ]
+}

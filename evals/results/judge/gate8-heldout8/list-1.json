@@ -1,0 +1,94 @@
+[
+ {
+  "where": "public/index.html:31 public/index.html:31",
+  "change": "Dates, numbers and money formatted for the reader's locale: Freewheel asks each shop for its time zone and currency in setup and formats money with Intl, but job dates go out as raw ISO strings (job lede, bike tag) and the jobs list hard-codes ' Dec' after the day (jobs.html:79), which breaks in January; start with one shared date formatter beside money() in app.js and use it on the Today stats and every job date."
+ },
+ {
+  "where": "product · public/app.css:40 public/app.css:40",
+  "change": "Anchors and focus clear the sticky header: Freewheel's handbook contents list jumps to #torque, #brakes and other sections under a sticky .top header, so a mechanic tapping 'Torque settings' lands with the heading hidden under the bar."
+ },
+ {
+  "where": "product · public/app.js:7 public/app.js:7",
+  "change": "Browser chrome matches the page: Freewheel is installable (manifest, service worker) and has a dark theme, yet theme-color stays the light-theme accent #b4461b; applyTheme in app.js already rewrites the color-scheme meta and can set theme-color to the header surface for each theme."
+ },
+ {
+  "where": "public/job.html:139 public/job.html:139",
+  "change": "Removed rows collapse, Undo restores in place: Freewheel's parts table on a job usually holds one to three parts; today Remove drops the row, a toast at the bottom of the screen offers Undo for 6 s, and Undo appends the part at the end with a new id, so a mechanic who misclicks has to find the toast in time and the order changes."
+ },
+ {
+  "where": "public/assistant.html:47 public/assistant.html:47",
+  "change": "Even word cadence for streamed text: Freewheel's assistant already waits 1.4 to 2.6 s for the server, then spends more seconds replaying finished reasoning before the answer a counter worker asked for appears."
+ },
+ {
+  "where": "public/assistant.html:47 public/assistant.html:47",
+  "change": "Reasoning open while thinking, collapsed after: Freewheel's assistant prints its full reasoning in a grey box above every answer; at the counter people want the answer and the jobs it names, so the reasoning belongs under a closed 'How I got this' details element."
+ },
+ {
+  "where": "product · public/job.html:36 public/job.html:36",
+  "change": "Degrade by region, not by page: Freewheel's job page loads the job, its messages and supplier stock with one Promise.all, and the supplier stock service fails for every job number divisible by 3, so a third of jobs show only 'Couldn't open this job' though the job and messages loaded. The job should render, with 'Stock unavailable · Retry' in the parts table's Supplier column only."
+ },
+ {
+  "where": "product · public/app.js:13 public/app.js:13",
+  "change": "Defaults so setup can wait: Freewheel redirects every screen, the handbook included, to a 20-field all-required setup until this browser's localStorage holds settings, so each new counter PC or mechanic's phone must re-enter the shop's address, tax rate and invoice prefix before booking a bike. Ask for the shop name only, detect time zone and currency, default turnaround and storage from the handbook, and ask for labour rate, tax rate, SMS sender and invoice prefix when pricing, texting or invoicing first needs them; load saved settings from the server on a new device."
+ },
+ {
+  "where": "public/job.html:117 public/job.html:117",
+  "change": "Enter submits, multi-line uses Cmd/Ctrl+Enter: Freewheel's customer message box sends a text message on plain Enter, with no way to write a second line and no isComposing check, so a mechanic typing a price on two lines sends half a quote to the customer. Enter should add a line and Cmd/Ctrl+Enter send, with the hint beside Send."
+ },
+ {
+  "where": "public/job.html:132 public/job.html:132",
+  "change": "Optimistic update with visible rollback: Moving a job along (In the stand, Waiting on parts, Ready to collect) is Freewheel's second core verb; today Update disables, then reloads the whole job including the 1.6 s supplier stock call, and a failure is an alert(). The status pill should change at once, the select keep the new value, and a failure restore the old status with an inline error and Retry. The server accepts any status and does not text the customer on change."
+ },
+ {
+  "where": "public/assistant.html:47 public/assistant.html:47",
+  "change": "Plan first, approve consequential actions: Freewheel's assistant files notes on jobs straight away (file_note writes to the job in server.mjs), and job notes are what customers see on collection per the handbook; a misread request such as 'note on 1052 …' writes to the wrong job with no undo. The note and its job should show as a card with File note or Cancel; read-only tools stay ungated."
+ },
+ {
+  "where": "public/jobs.html:51 public/jobs.html:51",
+  "change": "Zero-result recovery: Freewheel's board search only covers open jobs (the API drops Collected) and says only 'No jobs match.' The handbook tells staff to log a comeback on the original job within the 30-day labour guarantee, but a collected job cannot be found anywhere in the app. The empty state should name the active status filter with a clear link and offer 'Search collected jobs too'."
+ },
+ {
+  "where": "/index.html #setup-form · public/setup.html:25 public/setup.html:25",
+  "change": "Defaults chosen for the user: Freewheel's setup makes a new shop pick a time zone, currency, distance and tyre pressure units, opening hours, turnaround and free storage from blank before booking the first bike, though the browser locale gives the first four and the shop's own handbook gives three working days' turnaround and seven days' free storage. Pre-select them; leave labour rate and tax rate blank, where a wrong default costs money."
+ },
+ {
+  "where": "public/jobs.html:32 public/jobs.html:32",
+  "change": "Focus the first error on submit: Freewheel's Book in form is novalidate and, when a field is missing, only writes 'Customer, bike and work are required.' under the row without moving focus, so the counter worker has to work out which of three fields is empty while the customer waits."
+ },
+ {
+  "where": "public/jobs.html:62 public/jobs.html:62",
+  "change": "The URL holds the view state: Freewheel's counter staff filter the board to 'Waiting on parts', open a job, press Back and land on 'All open jobs' again; the filter also cannot be bookmarked on the workshop PC as the parts list."
+ },
+ {
+  "where": "public/assistant.html:47 public/assistant.html:47",
+  "change": "Tool calls as stateful inline cards: Freewheel's assistant prints 'Called check_stock' and 'Called lookup_job' with no result, so a counter worker cannot see which parts were out or what the job status was without opening the job. Each call should be a row in words ('Checked stock for 2 parts · 1 out, 5 working days') that expands to the result."
+ },
+ {
+  "where": "public/assistant.html:47 public/assistant.html:47",
+  "change": "Inline citations to the source passage: Freewheel's assistant answers list job numbers ('1043 Chloe Ward, Raleigh Pioneer') as plain text, so after asking which bikes are ready the counter worker has to retype each number in the board search to open the job."
+ },
+ {
+  "where": "public/assistant.html:47 public/assistant.html:47",
+  "change": "Disclose AI output and keep a footprint: Notes the Freewheel assistant files appear in the job's Notes panel indistinguishable from a mechanic's, and the handbook says customers see these notes at collection; mark each as 'Added by assistant' with the time."
+ },
+ {
+  "where": "public/handbook.html:84 public/handbook.html:84",
+  "change": "Tables keep their labels on narrow screens: Freewheel's handbook torque table has a 540 px minimum width inside a sideways scroller, so on a mechanic's phone at the stand the Notes column ('Carbon post: 5 with paste') is off screen. Under a container query each row should stack as Part, Torque and Notes with labels."
+ },
+ {
+  "where": "public/index.html:31 public/index.html:31",
+  "change": "Numbers shown with what they compare to: Freewheel's Today tiles show '£1,864' and '3.4 days' with no period or yardstick, though setup already asks each shop for its standard turnaround in working days."
+ },
+ {
+  "where": "public/setup.html:25 public/setup.html:25",
+  "change": "Never ask for the same thing twice: Freewheel's setup asks for the Shop name and then, separately, an 11-character text message sender name that is nearly always the shop name; prefill it from the first 11 characters of the shop name, editable."
+ },
+ {
+  "where": "product · public/app.js:60 public/app.js:60",
+  "change": "Count on the app icon: Freewheel already polls unread customer replies every 30 s for the Jobs nav count; on the installed counter app, refreshUnread can also call navigator.setAppBadge(unread), so a reply that arrives while the window is behind the till is visible on the dock icon and clears when the job is opened."
+ },
+ {
+  "where": "public/jobs.html:62",
+  "change": "Jobs past their promised date are marked on the board with the number of days late, and sort or filter to the top. Freewheel's board prints 'due 14 Dec' on every row but never says which bikes are late, although the handbook promises dates to customers and the assistant already computes 'past the promised date'; the counter finds late bikes only by reading every date."
+ }
+]
