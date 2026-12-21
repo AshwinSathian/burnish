@@ -9,14 +9,14 @@ const VERSION = JSON.parse(readFileSync(new URL("../package.json", import.meta.u
 const HELP = `burnish ${VERSION}: find the UI upgrades that fit this product, judged one by one.
 
 Usage:
-  burnish review start <url>... [--source <repo>] [--crawl <n>] [--out <dir>] [--no-states] [--offline]
+  burnish review start <url>... [--source <repo>] [--crawl <n>] [--out <dir>] [--no-states] [--offline] [--storage <state.json>]
   burnish review start --source <repo>
   burnish review step <dir> --findings <file.json>
   burnish review refute <dir> [--verdicts <file.json>]
   burnish review report <dir>
   burnish lookup <id or words>
   burnish brief <surface kinds or words>
-  burnish scan <url or repo> [--json]
+  burnish scan <url or repo> [--json] [--storage <state.json>]
   burnish corpus check [--files a,b] [--require-seed <index.md>] [--max-unverified <pct>] [--max-packet <n>] [--offline]
   burnish corpus add <file.md> [--project]
   burnish mcp
@@ -28,7 +28,7 @@ const argv = process.argv.slice(2);
 const { values: o, positionals: pos } = parseArgs({ args: argv, allowPositionals: true, strict: false, options: {
   help: { type: "boolean", short: "h" }, version: { type: "boolean" }, json: { type: "boolean" },
   source: { type: "string" }, crawl: { type: "string" }, out: { type: "string" }, "no-states": { type: "boolean" },
-  offline: { type: "boolean" }, findings: { type: "string" }, verdicts: { type: "string" },
+  offline: { type: "boolean" }, storage: { type: "string" }, findings: { type: "string" }, verdicts: { type: "string" },
   files: { type: "string" }, "require-seed": { type: "string" }, "max-unverified": { type: "string" }, "max-packet": { type: "string" },
   project: { type: "boolean" },
 } });
@@ -66,14 +66,14 @@ try {
     const { scan } = await import("../lib/scan.mjs");
     const target = sub || o.source;
     if (!target) die("scan needs a url or a repo folder");
-    const r = await scan(/^https?:/.test(target) ? { urls: [target], source: o.source, crawl: Number(o.crawl ?? 0) } : { source: target });
+    const r = await scan(/^https?:/.test(target) ? { urls: [target], source: o.source, crawl: Number(o.crawl ?? 0), storage: o.storage } : { source: target });
     out(o.json ? r : (await import("../lib/review.mjs")).scanSummary(r));
   } else if (cmd === "review") {
     const rv = await import("../lib/review.mjs");
     if (sub === "start") {
       const urls = rest.filter((x) => /^(https?|file):/.test(x));
       if (!urls.length && !o.source) die("review start needs a url or --source <repo>");
-      out((await rv.start({ urls, source: o.source, crawl: o.crawl !== undefined ? Number(o.crawl) : undefined, out: o.out, states: !o["no-states"], offline: o.offline })).text);
+      out((await rv.start({ urls, source: o.source, crawl: o.crawl !== undefined ? Number(o.crawl) : undefined, out: o.out, states: !o["no-states"], offline: o.offline, storage: o.storage })).text);
     } else if (sub === "step") {
       if (!rest[0] || !o.findings) die("review step needs <dir> --findings <file.json>");
       const r = await rv.step(rest[0], readFileSync(o.findings, "utf8"));

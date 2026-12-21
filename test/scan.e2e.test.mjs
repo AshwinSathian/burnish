@@ -44,3 +44,28 @@ test("scan of code alone", { timeout: 120000 }, async () => {
   assert.deepEqual(at("motion.reduced-motion-complete"), ["present"], "reduced motion read from the stylesheet");
   assert.ok(ev.presence.some((p) => p.state === "unknown"), "facts only a browser can read stay unknown, not absent");
 });
+
+// heldout8: a first-run gate sent every page to setup.html, so every burnish run measured one form.
+// The survey packet now says where the pages landed, and --storage gets the scan past the gate.
+test("a setup gate is reported, and a storage state gets past it", { timeout: 300000 }, async () => {
+  const { start } = await import("../lib/review.mjs");
+  const { mkdtempSync, writeFileSync } = await import("node:fs");
+  const { join } = await import("node:path");
+  const { tmpdir } = await import("node:os");
+  const s = await serve("gate");
+  try {
+    const shut = await start({ urls: [`${s.url}/index.html`], crawl: 3, states: false, offline: true, out: mkdtempSync(join(tmpdir(), "burnish-gate-")) });
+    assert.match(shut.text, /landed on http:\/\/127\.0\.0\.1:\d+\/setup\.html/);
+    assert.match(shut.text, /## The scan was sent elsewhere/);
+    assert.match(shut.text, /--storage <file\.json>/);
+    const tmp = mkdtempSync(join(tmpdir(), "burnish-storage-"));
+    const file = join(tmp, "state.json");
+    writeFileSync(file, JSON.stringify({ cookies: [], origins: [{ origin: s.url, localStorage: [{ name: "shop", value: "Spoke" }] }] }));
+    const open = await start({ urls: [`${s.url}/index.html`], crawl: 3, states: false, offline: true, storage: file, out: mkdtempSync(join(tmpdir(), "burnish-gate-")) });
+    assert.doesNotMatch(open.text, /sent elsewhere|landed on/);
+    const ev = JSON.parse((await import("node:fs")).readFileSync(join(open.dir, "evidence.json"), "utf8"));
+    assert.deepEqual(ev.screens.map((x) => new URL(x.url).pathname).sort(), ["/index.html", "/parts.html"]);
+    assert.ok(ev.instances.some((i) => i.kind === "table"), "the parts table behind the gate is measured");
+    await assert.rejects(start({ urls: [`${s.url}/index.html`], storage: join(tmp, "missing.json"), offline: true }), /--storage .*not a readable JSON file/);
+  } finally { await s.close(); }
+});

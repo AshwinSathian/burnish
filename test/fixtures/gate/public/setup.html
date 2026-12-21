@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Set up · Spoke</title></head>
+<body><main><h1>Set up your shop</h1>
+<form id="setup"><label for="shop">Shop name</label><input id="shop" name="shop" required><button type="submit">Save</button></form></main>
+<script>document.getElementById("setup").addEventListener("submit", (e) => { e.preventDefault(); localStorage.setItem("shop", document.getElementById("shop").value); location.href = "index.html"; });</script>
+</body></html>

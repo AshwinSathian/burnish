@@ -51,3 +51,33 @@ test("survey: named blocks join their tier, gaps are shown, bad ids refused", { 
   assert.ok(end.ledger.rejects.some((x) => x.pattern === gap.id && x.reason === "no-surface"), "the gap is recorded as no-surface");
   assert.ok([...end.ledger.proposals, ...end.ledger.rejects, ...end.ledger.presents, ...end.ledger.defers].some((x) => x.pattern === ruled.id), `${ruled.id} got a verdict`);
 });
+
+// cabin-burnish-3 (full, 1.0.0): two off-catalogue survey items were never proposed and left no trace.
+// Flow now refuses to close until each one is proposed off catalogue or set aside with a reason.
+test("off-catalogue survey items are proposed or set aside, never dropped", { timeout: 120000 }, async () => {
+  const out = mkdtempSync(join(tmpdir(), "burnish-survey-off-"));
+  await start({ source: join(FIXTURES, "tally"), out, offline: true });
+  const items = [{ where: "public/index.html .sidebar", change: "Collapse the 200px sidebar into a menu on phones.", pattern: "off-catalogue" },
+    { where: "public/index.html #team", change: "The team picture says nothing about the work; remove it.", pattern: "off-catalogue" }];
+  assert.ok((await step(out, JSON.stringify({ step: "survey", items }))).ok);
+  let text = "";
+  for (let i = 0; i < 60 && !(read(out, "state.json").step === "flow" && read(out, "state.json").packet === 0); i++) {
+    const r = await step(out, JSON.stringify(scriptedAnswer(out))); assert.ok(r.ok, r.text); text = r.text;
+  }
+  assert.match(text, /needs an answer in this packet/);
+  const plain = scriptedAnswer(out);
+  const silent = await step(out, JSON.stringify(plain));
+  assert.equal(silent.ok, false);
+  assert.match(silent.text, /survey item\(s\) v1, v2 have no answer/);
+  const wrong = await step(out, JSON.stringify({ ...plain, set_aside: [{ survey: "v9", reason: "cost-exceeds-gain", because: "Not a real survey item at all." }] }));
+  assert.match(wrong.text, /set_aside\[0\]: "survey" is an off-catalogue survey item/);
+  const ev = read(out, "evidence.json");
+  const at = ev.instances.find((i) => Object.keys(i.facts || {}).length);
+  plain.verdicts = plain.verdicts.filter((v) => v.pattern !== "off-catalogue");
+  plain.verdicts.push({ pattern: "off-catalogue", survey: "v1", verdict: "adapt", surface: at.id, form: "collapsed-nav", motion: "none", is: "The sidebar folds into a menu button below 600px.", avoid: "Products used only on desktop.", because: "The 200px sidebar takes half a phone screen on this tracker.", adapted: "Menu button in the header.", why_here: [`${at.id}.${Object.keys(at.facts)[0]}`, "p.frequency"], cost: { effort: "S" }, depends_on: [], verify: "At 390px the sidebar is a menu button." });
+  const ok = await step(out, JSON.stringify({ ...plain, set_aside: [{ survey: "v2", reason: "better-removed", because: "The picture belongs to the decorative-image defect list, not an upgrade." }] }));
+  assert.ok(ok.ok, ok.text);
+  const st = read(out, "state.json");
+  assert.ok(st.ledger.proposals.some((p) => p.pattern === "off-catalogue" && p.survey === "v1"), "v1 is a proposal that names it");
+  assert.ok(st.ledger.rejects.some((x) => x.survey === "v2" && x.reason === "better-removed" && /Survey v2/.test(x.because)), "v2 is recorded with its reason");
+});
