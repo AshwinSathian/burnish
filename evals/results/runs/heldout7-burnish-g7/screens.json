@@ -1,0 +1,34 @@
+[
+ {
+  "id": "u1",
+  "url": "/index.html"
+ },
+ {
+  "id": "u2",
+  "url": "/request.html"
+ },
+ {
+  "id": "u3",
+  "url": "/returns.html"
+ },
+ {
+  "id": "u4",
+  "url": "/desk.html"
+ },
+ {
+  "id": "u5",
+  "url": "/join.html?next=index.html"
+ },
+ {
+  "id": "u6",
+  "url": "/join.html?next=request.html"
+ },
+ {
+  "id": "u7",
+  "url": "/join.html?next=returns.html"
+ },
+ {
+  "id": "u8",
+  "url": "/join.html?next=join.html"
+ }
+]

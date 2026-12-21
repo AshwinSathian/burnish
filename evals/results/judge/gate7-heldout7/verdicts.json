@@ -1,0 +1,38 @@
+{
+ "list-1": {
+  "start.deferred-signup": {"hit": true, "item": 2, "why": "Adds the packet to the localStorage basket first and asks for sign-in only at Send request, instead of redirecting from the catalogue."},
+  "layout.input-capability-queries": {"hit": true, "item": 0, "why": "Limits the card-actions hover reveal to @media (hover: hover) and adds a :focus-within path."},
+  "table.sticky-group-headers": {"hit": true, "item": 6, "why": "Makes .slot-head sticky so the current time slot stays visible while the queue scrolls."},
+  "type.hierarchy-roles": {"hit": true, "item": 11, "why": "Replaces the returns log head with the shared page-head type roles (36px serif h1, uppercase eyebrow, muted lede)."},
+  "nav.remember-last-choice": {"hit": true, "item": 4, "why": "Besides URL state for the filter bar that includes #sort, it says to remember the view choice, which is the remember-last-choice mechanism for view mode in the same control bar; close call."},
+  "feedback.press-scale": {"hit": false, "item": null, "why": "Item 5 adds undo and a rename to .collect-btn, not press-down scale feedback."},
+  "layout.container-queries": {"hit": true, "item": 10, "why": "Switches the companion .packet rows to a container query on the sidebar instead of the viewport media query."},
+  "load.blur-up": {"hit": true, "item": 15, "why": "Fills .photo with a per-family tint until the image loads and fades it in, the dominant-color variant of blur-up; close call since the tint is per family, not per image."},
+  "status.offline-queue": {"hit": false, "item": null, "why": "Item 12 saves the return-form draft across sign-in, not an offline write queue that syncs on reconnect."},
+  "gesture.slide-to-confirm": {"hit": false, "item": null, "why": "Item 7 replaces confirm() on #close-day with a <dialog> and moves the button, a different mechanism from a drag-to-commit handle."},
+  "kbd.layout-aware": {"hit": false, "item": null, "why": "No item proposes keyboard shortcuts or layout-aware key display on the desk."},
+  "form.autosave-vs-explicit": {"hit": false, "item": null, "why": "No item proposes autosaving the #pickup control."},
+  "form.submit-stays-enabled": {"hit": false, "item": null, "why": "No item proposes keeping #send-request enabled."},
+  "scroll.pull-to-reveal": {"hit": false, "item": null, "why": "No item hides #filters behind a pull-down."},
+  "start.contextual-tips": {"hit": false, "item": null, "why": "No item adds contextual tips at #desk-head."},
+  "surface.image-edge-outline": {"hit": false, "item": null, "why": "Item 14 makes the band full-bleed; no item adds an inset outline to gallery images."}
+ },
+ "list-2": {
+  "start.deferred-signup": {"hit": false, "item": null, "why": "No item addresses the sign-in redirect on Add to request."},
+  "layout.input-capability-queries": {"hit": true, "item": 0, "why": "Proposes keying the card-actions hover reveal to input capability instead of width, and notes the invisible keyboard focus; close call since it names the mechanism only in its title."},
+  "table.sticky-group-headers": {"hit": false, "item": null, "why": "No item makes the desk slot headers sticky."},
+  "type.hierarchy-roles": {"hit": true, "item": 1, "why": "Proposes applying the existing .page-head type roles to the returns page headline."},
+  "nav.remember-last-choice": {"hit": false, "item": null, "why": "Item 6 writes sort and view to the URL for reloads, Back and sharing, which is URL state, not making the last choice the default next time; close call."},
+  "feedback.press-scale": {"hit": false, "item": null, "why": "Item 4 is about error recovery on collect, not press feedback."},
+  "layout.container-queries": {"hit": false, "item": null, "why": "No item proposes container queries for the companion packets."},
+  "load.blur-up": {"hit": false, "item": null, "why": "No item addresses image loading placeholders."},
+  "status.offline-queue": {"hit": false, "item": null, "why": "Item 7 covers per-region load failure on request.html, not offline queuing on the return form."},
+  "gesture.slide-to-confirm": {"hit": false, "item": null, "why": "No item addresses #close-day."},
+  "kbd.layout-aware": {"hit": false, "item": null, "why": "No item proposes keyboard shortcuts on the desk."},
+  "form.autosave-vs-explicit": {"hit": false, "item": null, "why": "No item proposes autosaving #pickup."},
+  "form.submit-stays-enabled": {"hit": false, "item": null, "why": "No item proposes keeping #send-request enabled."},
+  "scroll.pull-to-reveal": {"hit": false, "item": null, "why": "Item 5 adds zero-result recovery near the filters, but does not hide them behind a pull."},
+  "start.contextual-tips": {"hit": false, "item": null, "why": "No item adds tips at #desk-head."},
+  "surface.image-edge-outline": {"hit": false, "item": null, "why": "No item adds image edge outlines in the gallery."}
+ }
+}

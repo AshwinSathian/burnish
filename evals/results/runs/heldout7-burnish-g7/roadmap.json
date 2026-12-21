@@ -1,0 +1,1123 @@
+{
+ "generated": "2026-12-21T05:24:32.923Z",
+ "profile": {
+  "purpose": "Hedgerow Seed Library: members browse a seed catalogue, request up to three packets per variety for a collection slot on swap day, and log saved seed back in autumn; volunteers hand out requests at the swap desk.",
+  "audience": "Community gardeners and allotment holders (members, non-technical, mostly occasional visits around swap days) plus a few volunteers working the swap desk on the day.",
+  "frequency": "weekly",
+  "register": "balanced",
+  "platforms": [
+   "web"
+  ],
+  "input": [
+   "pointer",
+   "touch"
+  ],
+  "traits": [
+   "mutations",
+   "multi-user"
+  ],
+  "core_verbs": [
+   {
+    "verb": "Add a variety to my seed request",
+    "surface": "s3"
+   },
+   {
+    "verb": "Mark a request collected at the swap desk",
+    "surface": "s129"
+   }
+  ],
+  "motion_character": null,
+  "declined": []
+ },
+ "house_rules": [
+  {
+   "topic": "motion",
+   "rule": "Hedgerow stays still: no transitions on the catalogue grid, request steppers or desk rows. Feedback is a colour change on :active, never travel or scale.",
+   "from": [
+    "r40",
+    "r41",
+    "r45",
+    "r59",
+    "r58"
+   ]
+  },
+  {
+   "topic": "feedback and messages",
+   "rule": "Say what happened next to where it happened: success in the form's own role=status line, a failure in the region or row that failed with Retry. No alert() and no toasts.",
+   "from": [
+    "p7",
+    "p8",
+    "p9",
+    "r47"
+   ]
+  },
+  {
+   "topic": "forms",
+   "rule": "Keep forms on one page with server-checked rules; on error keep the input, show the message and focus the field. Prefill what the member already told us (site, first open slot).",
+   "from": [
+    "r29",
+    "r47",
+    "r48"
+   ]
+  },
+  {
+   "topic": "lists and data",
+   "rule": "An empty catalogue result names the filters that caused it and offers to clear them; an empty request teaches the way to the catalogue.",
+   "from": [
+    "p5",
+    "r52",
+    "r53"
+   ]
+  },
+  {
+   "topic": "navigation and state",
+   "rule": "What a member chose in the catalogue (search, family, in stock, sort, view) lives in the URL, so reloads, Back and the sign-in round trip return them to the same list.",
+   "from": [
+    "p6",
+    "r44"
+   ]
+  },
+  {
+   "topic": "loading",
+   "rule": "Show one plain 'Loading…' line in the region being fetched; no skeletons, shimmer or blur-ups on a 1.5 s load.",
+   "from": [
+    "r46",
+    "r54",
+    "r55"
+   ]
+  },
+  {
+   "topic": "keyboard",
+   "rule": "Every action, above all Add to request, is visible without hover and reachable by Tab with the amber focus ring; nothing is revealed only on hover.",
+   "from": [
+    "p3"
+   ]
+  },
+  {
+   "topic": "emphasis",
+   "rule": "One heading style site-wide (serif h1, caps clay eyebrow, muted lede); green fill is for the action, clay for the danger action, and no glows or flourishes compete with them.",
+   "from": [
+    "p1",
+    "r35",
+    "r36"
+   ]
+  }
+ ],
+ "summary": "Hedgerow Seed Library is a small, calm, well-built lending site, and most catalogue patterns either already hold (inline success notices, server errors focusing the field, prefilled slot and site, a teaching empty request) or do not fit its weekly, phone-in-the-garden use. Nine upgrades survive. The first matters most: at 900px and wider the catalogue hides 'Add to request', the core verb, behind hover, so tablet and touch-laptop members and keyboard users cannot see it; the fix is to delete the hover reveal. Next come the swap desk, where a failed Collected press should report in its row instead of a blocking alert(), and the catalogue's filters: name the filter behind 'No varieties match' and keep search, family, sort and view in the URL. Smaller items: region-level errors with Retry on the request and catalogue pages, one heading style on Return seed, balanced card titles and a theme-color tag. Signature budget unused on purpose. Fix first (loupe's area, not reviewed here): variety names in the 'Grows well alongside' sidebar break mid-word ('Gardene r's') because of overflow-wrap: anywhere in a 320px column; the swap desk and close-day endpoints accept requests without a volunteer sign-in. Not reviewed: the close-day confirm() and an undo for a mis-tapped Collected, since no dialog surface was registered at profile.",
+ "rows": [
+  {
+   "pattern": "layout.input-capability-queries",
+   "verdict": "adapt",
+   "surface": "s0",
+   "form": "reveal-paths",
+   "adapted": "Remove the hover reveal on the catalogue card actions altogether so 'Add to request' is always visible below each card body at every width, and wrap the remaining :hover colour rules in @media (hover: hover). The core verb should never depend on hover.",
+   "because": "At 900px and wider the seed catalogue hides 'Add to request', the library's core verb, until the card is hovered (styles.css:95-97 opacity 0, pointer-events none); a member on a tablet in landscape or a touch laptop sees no way to request seed, and keyboard focus lands on an invisible button.",
+   "why_here": [
+    "s0.hover_gated",
+    "s0.hover_rules",
+    "p.input",
+    "s3.transition"
+   ],
+   "values_from": [
+    "--green",
+    "--card"
+   ],
+   "cost": {
+    "a11y": "fixes 2.1.1/2.4.7 on the hidden button; 2.5.8 targets stay 40px",
+    "effort": "S",
+    "risk": "cards grow by one button row on desktop; the list view keeps the button at the row's right edge"
+   },
+   "depends_on": [],
+   "at": "public/styles.css:95",
+   "verify": "At 1024x768 with touch emulation, every card in index.html shows 'Add to request' without hover; tabbing to it shows a visible focused button.",
+   "tier": "foundation",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p3",
+   "step": "foundation",
+   "redteam": {
+    "proposal": "p3",
+    "any_product": "Names the catalogue's hover-only 'Add to request' at 900px and up, the library's core verb; specific.",
+    "subtraction": "Yes, and the proposal is that removal: delete the hover reveal (opacity 0, pointer-events none, gradient) so the button simply shows.",
+    "cost": "Fixes 2.1.1 and 2.4.7 for the focused invisible button; cards grow one row on desktop. Upkeep falls.",
+    "conflict": "None; p5 and p6 change the same page but not the card.",
+    "native": "A plain visible button is the native behaviour; the reveal is what is custom.",
+    "kit_trend": "Removes the product's only transition; motion count stays 0.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "At min-width 900px, styles.css hides .card-actions (the only 'Add to request' button) behind opacity 0 and pointer-events none until .card:hover, and has no :focus-within or tap path, so touch laptops and keyboard users lose the core verb; showing it always is what the Avoid itself recommends."
+   },
+   "kind": "product",
+   "ids": [
+    "p3"
+   ],
+   "locations": [
+    {
+     "surface": "s0",
+     "where": "product · public/styles.css:95",
+     "file": "public/styles.css:95"
+    }
+   ],
+   "build": "Move hover rules into the query. Replace the default tap highlight (`-webkit-tap-highlight-color: transparent`) only together with a designed `:active` state (Rauno).",
+   "support": null
+  },
+  {
+   "pattern": "type.hierarchy-roles",
+   "verdict": "adapt",
+   "surface": "s107",
+   "form": "role-scale",
+   "adapted": "No new scale: the Return seed page drops its own .log-head overrides (h1 20px sans, eyebrow in sentence case at 15px, lede 17px/500 in ink) and uses the site's existing .page-head roles (serif 36px h1, caps eyebrow, muted lede), so all five Hedgerow pages share one heading order.",
+   "because": "Hedgerow Seed Library already has type roles in .page-head; only the Return seed page (u3) breaks them, so its 'Log the seed you saved' headline is the same size as its own section heads and reads like a different site from the catalogue and request pages.",
+   "why_here": [
+    "p.register",
+    "p.purpose",
+    "s107.balanced"
+   ],
+   "values_from": [
+    "--serif",
+    "--clay",
+    "--muted"
+   ],
+   "cost": {
+    "a11y": "1.4.4 keep sizes as now (px today, unchanged); 1.3.1 already an h1",
+    "effort": "S",
+    "risk": "the dark gallery band and the ledger keep their own h2 style; check the page still fits above the fold on mobile"
+   },
+   "depends_on": [],
+   "at": "public/styles.css:148",
+   "verify": "Open returns.html beside index.html at 1440 and 390 px: eyebrow, h1 and lede render with identical font, size and colour on both.",
+   "tier": "foundation",
+   "grade": "C",
+   "motion": "none",
+   "asserted": false,
+   "id": "p1",
+   "step": "foundation",
+   "redteam": {
+    "proposal": "p1",
+    "any_product": "Names the Return seed page's .log-head overrides against Hedgerow's own .page-head roles; specific.",
+    "subtraction": "It is a subtraction: delete the .log-head type overrides (styles.css:148-150) and reuse .page-head.",
+    "cost": "No new criterion; sizes stay as today's page-head values. No upkeep beyond one less style block.",
+    "conflict": "None; no other proposal touches u3's header.",
+    "native": "Not a platform matter.",
+    "kit_trend": "Not motion and not on the trend list; it restores the serif heading the other four pages already use.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "returns.html is the only page that overrides the shared .page-head roles with .log-head (20px sans h1, sentence-case eyebrow, 17px/500 ink lede, visible in u3), so going back to the existing tokens fixes a misused token, which is exactly what the Avoid asks for, and adds no new scale."
+   },
+   "kind": "heading",
+   "ids": [
+    "p1"
+   ],
+   "locations": [
+    {
+     "surface": "s107",
+     "where": "u3 h1 · public/returns.html:26",
+     "file": "public/returns.html:26"
+    }
+   ],
+   "build": "Inventory computed font-size and font-weight per role on the main screens, then collapse to the sizes the roles need: 3 (NN/g) to 4 when an eyebrow exists (recording). Headline-to-body ratio for a hero 2:1 to 3:1 (recording 48/16); dense tools 1.2:1 to 1.5:1 (no ratio is required: Butterick against Utopia, recorded as a conflict in loupe craft). Headline weight 600 to 700, body 400, button label 500 so it does not outrank the headline (all recording). Use the app's own tokens where they exist.",
+   "support": null
+  },
+  {
+   "pattern": "type.balance-pretty",
+   "verdict": "adopt",
+   "surface": "s14",
+   "form": "headings-balance",
+   "because": "Seed catalogue card names such as 'Calendula Indian Prince' and 'Cherokee Trail of Tears' wrap in 240px cards, and the seed library's lede paragraphs end on single words; one CSS rule evens them.",
+   "why_here": [
+    "s14.balanced",
+    "s13.balanced",
+    "p.purpose"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "none",
+    "effort": "S",
+    "risk": "none; unsupported browsers keep normal wrapping"
+   },
+   "depends_on": [],
+   "verify": "In u1 at 1440 px the two-line card titles split into near-equal lines; computed text-wrap on h1-h3 is balance.",
+   "tier": "foundation",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p2",
+   "step": "foundation",
+   "redteam": {
+    "proposal": "p2",
+    "any_product": "Cites Hedgerow card names that wrap in 240px cards; specific enough, though the rule itself is generic CSS.",
+    "subtraction": "No removal shortens a variety name.",
+    "cost": "None for a11y; browsers without support wrap normally.",
+    "conflict": "None.",
+    "native": "It is the native CSS feature.",
+    "kit_trend": "Static; not on the trend list.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "Card h3 titles (19px serif in cards at least 240px wide) and page h1s are short headings inside their own containers, not body text or live-rewrapping text, so none of the Avoid cases apply and nothing in styles.css sets text-wrap yet."
+   },
+   "kind": "heading",
+   "ids": [
+    "p2"
+   ],
+   "locations": [
+    {
+     "surface": "s14",
+     "where": "u1 li:nth-of-type(1) > div:nth-of-type(2) > h3 · server.mjs:77",
+     "file": "server.mjs:77"
+    }
+   ],
+   "build": "`h1, h2, h3, figcaption, blockquote { text-wrap: balance }` and `p, li { text-wrap: pretty }`, scoped away from editors and streaming regions.",
+   "support": "text-wrap: pretty limited (Chrome 117, Safari 26, no Firefox); balance widely available; checked 2026-12-20 on webstatus.dev; fallback: normal wrapping, no code needed."
+  },
+  {
+   "pattern": "surface.theme-color-chrome",
+   "verdict": "adapt",
+   "surface": "s0",
+   "form": "per-scheme",
+   "adapted": "One theme-color tag equal to --ink (#23301f), since the site has no dark theme; no scrim sync.",
+   "because": "Hedgerow's site bar is dark green-black on every page while mobile browsers paint their bar white above it, and members open the catalogue and request page on phones in the garden.",
+   "why_here": [
+    "s0.theme_color",
+    "s0.color_scheme",
+    "p.platforms"
+   ],
+   "values_from": [
+    "--ink"
+   ],
+   "cost": {
+    "a11y": "none",
+    "effort": "S",
+    "risk": "ignored by Firefox and possibly iOS Safari; harmless"
+   },
+   "depends_on": [],
+   "at": "public/index.html:5",
+   "verify": "Each of the five HTML files has <meta name=\"theme-color\" content=\"#23301f\">; Chrome Android's bar matches the site bar.",
+   "tier": "foundation",
+   "grade": "C",
+   "motion": "none",
+   "asserted": false,
+   "id": "p4",
+   "step": "foundation",
+   "redteam": {
+    "proposal": "p4",
+    "any_product": "Ties the tag to Hedgerow's dark --ink site bar and members on phones; a small, specific change.",
+    "subtraction": "None.",
+    "cost": "No a11y effect; ignored by Firefox and possibly iOS Safari, so gain is partial.",
+    "conflict": "None.",
+    "native": "It is the native meta tag.",
+    "kit_trend": "Static, not a trend.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "None of the five pages has a theme-color tag, the site bar is var(--ink) #23301f on every page, and there is no dark theme, so one static tag is correct; the iOS caveat only means it won't help there, not that it does harm."
+   },
+   "kind": "product",
+   "ids": [
+    "p4"
+   ],
+   "locations": [
+    {
+     "surface": "s0",
+     "where": "product · public/index.html:5",
+     "file": "public/index.html:5"
+    }
+   ],
+   "build": "Match the web manifest's `theme_color`, since the meta tag overrides it (Ben Frain). Use the header's colour token, not a literal.",
+   "support": "meta theme-color limited (Chrome Android 92, Safari 15; no Firefox), checked 2026-12-20 on webstatus.dev; fallback: the browser's default chrome, and on iOS 26 Safari the body background colour."
+  },
+  {
+   "pattern": "status.recoverable-error",
+   "verdict": "adapt",
+   "surface": "s160",
+   "form": "request-failure",
+   "adapted": "On the swap desk the failure that matters is a Collected press that fails: show the server's message inside that request's row with a Retry button, instead of a blocking alert() that hides which row failed.",
+   "because": "Swap-desk volunteers mark requests collected one after another while members queue at the shed; a failed save today raises a browser alert() and resets the row, so the volunteer must remember which member it was and whether it saved.",
+   "why_here": [
+    "s160.error_retry",
+    "s160.error_generic",
+    "p.core_verbs",
+    "p.audience"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "4.1.3 row message in a live region; focus stays on the row's Retry",
+    "effort": "S",
+    "risk": "the closed-day 409 must say 'swap day is closed' without a Retry"
+   },
+   "depends_on": [],
+   "at": "public/desk.html:68",
+   "verify": "Make /api/requests/:id/collect return 500: no alert appears; the row shows the message and Retry; restoring the endpoint and pressing Retry marks it 'Collected hh:mm'.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p9",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p9",
+    "any_product": "Names the swap desk's alert() on a failed Collected press while members queue; specific.",
+    "subtraction": "It removes the blocking alert().",
+    "cost": "4.1.3 for the row message; focus stays on the row. The closed-day 409 gets no Retry.",
+    "conflict": "None.",
+    "native": "alert() is the native path, and it is the problem: it blocks and does not say which row.",
+    "kit_trend": "No motion.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "desk.html uses alert(x.message) when a Collected press fails, which blocks the volunteer and does not say which row failed; the server's 409 'swap day is closed' and 404 errors need a fix, not a retry, so Retry should show only on network or 5xx failures, but showing the message inside the row holds either way."
+   },
+   "kind": "message",
+   "ids": [
+    "p9",
+    "p8"
+   ],
+   "locations": [
+    {
+     "surface": "s160",
+     "where": "u4 #desk-queue · public/desk.html:41",
+     "file": "public/desk.html:41"
+    },
+    {
+     "surface": "s60",
+     "where": "u1 #catalogue · public/index.html:61",
+     "file": "public/index.html:61"
+    }
+   ],
+   "also": [
+    {
+     "id": "p8",
+     "surface": "s60",
+     "because": "If /api/varieties fails, the Hedgerow catalogue shows the error text where the grid was but no way back except reloading the page; a Retry button in that card lets a member on a patchy allotment connection try again in place.",
+     "verify": "Block /api/varieties, load index.html: the card shows the cause and a Retry button; unblock and press Retry: the grid renders without a page reload."
+    }
+   ],
+   "build": "Map error classes to messages: validation goes to the field; a 4xx with a known fix names the fix; 5xx and network say \"Couldn't save your changes. Your text is still here.\" with Retry. Retries reuse an idempotency key. On submit, move focus to the error summary (GOV.UK). Write messages as what to do next, in the product's voice.",
+   "support": null
+  },
+  {
+   "pattern": "search.zero-results",
+   "verdict": "adopt",
+   "surface": "s7",
+   "form": "relax-filters",
+   "because": "In the Hedgerow catalogue, typing a crop while 'Packets available' or a Family is set ends in a bare 'No varieties match.' with no hint that a filter hid the seed; members looking for a variety for swap day need to see which filter to drop.",
+   "why_here": [
+    "s57.empty_state",
+    "s57.state_in_url",
+    "p.audience",
+    "p.purpose"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "4.1.3 the result-count line is already aria-live; buttons are real buttons",
+    "effort": "S",
+    "risk": "none; render() already knows q, fam and stock"
+   },
+   "depends_on": [],
+   "verify": "Set Family to Legumes, tick Packets available and search 'tomato': the empty card names the active family, the in-stock filter and the query, each with a button that clears it, plus Clear all; each click restores matches.",
+   "tier": "flow",
+   "grade": "R",
+   "motion": "none",
+   "asserted": false,
+   "id": "p5",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p5",
+    "any_product": "Names the catalogue's Family and Packets available filters hiding a searched seed; specific.",
+    "subtraction": "Could instead remove the in-stock checkbox, but members need it before swap day; naming the active filters is smaller.",
+    "cost": "Clear buttons are real buttons; the result count is already aria-live. Upkeep: one branch in render().",
+    "conflict": "Works with p6: clearing a filter also updates the URL.",
+    "native": "No native equivalent.",
+    "kit_trend": "No motion, not a trend.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "index.html renders only a bare 'No varieties match.' with no way to clear the search, family or in-stock filters, and the empty state is computed after the data loads, so it cannot show while the request is still running."
+   },
+   "kind": "search",
+   "ids": [
+    "p5"
+   ],
+   "locations": [
+    {
+     "surface": "s7",
+     "where": "u1 #q · public/index.html:34",
+     "file": "public/index.html:34"
+    }
+   ],
+   "build": "Keep the query in the field. Distinguish loading, zero and error states in code. Ask the backend for a spelling suggestion and for counts with each filter removed; show only suggestions that return results. Log zero-result queries; they feed search.typo-tolerance aliases.",
+   "support": null
+  },
+  {
+   "pattern": "nav.url-as-state",
+   "verdict": "adopt",
+   "surface": "s57",
+   "form": "replace-debounced",
+   "because": "Seed catalogue search, family, in-stock, sort and view live only in memory, so a member who leaves to check My request or signs in mid-browse comes back to the full A–Z grid and has to filter again; writing them to the query string with history.replaceState keeps them across reloads, Back and shared links.",
+   "why_here": [
+    "s57.state_in_url",
+    "p.traits",
+    "p.frequency"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "none",
+    "effort": "S",
+    "risk": "join.html's next= check accepts only bare file names, so the sign-in round trip would need next to carry the query too"
+   },
+   "depends_on": [],
+   "verify": "On index.html choose Brassicas, sort Sow soonest, type 'kale': the URL reads ?family=Brassicas&sort=sow&q=kale; reload and Back from request.html restore the same filtered grid.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p6",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p6",
+    "any_product": "Names the catalogue's five in-memory controls and the sign-in redirect that loses them; specific.",
+    "subtraction": "Removing controls would not help; the state needs a home.",
+    "cost": "No a11y criterion; upkeep is parsing the query on load. join.html's next= check must accept a query string or the sign-in round trip still drops it.",
+    "conflict": "None with p5.",
+    "native": "bfcache keeps form values on Back only; it does not cover reloads, the join redirect or shared links.",
+    "kit_trend": "No motion.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "Filters, sort and view live only in an in-memory state object, so the sign-in redirect (join.html?next=index.html), reloading or coming Back from request.html all lose them, and seed-name searches are not sensitive data."
+   },
+   "kind": "list",
+   "ids": [
+    "p6"
+   ],
+   "locations": [
+    {
+     "surface": "s57",
+     "where": "u1 #catalogue · public/index.html:61",
+     "file": "public/index.html:61"
+    }
+   ],
+   "build": "Read state from the query with the router's search-params API or a typed helper (Vercel names nuqs); parse with defaults and leave defaults out of the URL; validate and clamp every param; `pushState` for discrete changes, `replaceState` for continuous ones; tabs and pagination as `<a href>` so they open in new tabs.",
+   "support": null
+  },
+  {
+   "pattern": "load.degraded-partial",
+   "verdict": "adopt",
+   "surface": "s0",
+   "form": "region-error",
+   "because": "The seed request page loads varieties and collection slots in one Promise.all, so a failed /api/slots call replaces the member's own packet list with 'Couldn't load your request' even though their packets are safe in the browser; the packet list and the slot picker should fail separately, each with Retry.",
+   "why_here": [
+    "s96.error_retry",
+    "s96.error_generic",
+    "p.purpose"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "4.1.3 region error text in a role=status or alert line",
+    "effort": "S",
+    "risk": "Send request must stay disabled while no slot list is loaded"
+   },
+   "depends_on": [],
+   "at": "public/request.html:139",
+   "verify": "Block /api/slots in devtools and open request.html with packets in the basket: the packets render with steppers, the Collection area says the times couldn't load with a Retry button, and Retry fills the slots.",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p7",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p7",
+    "any_product": "Names request.html's single Promise.all over varieties and slots; specific.",
+    "subtraction": "None; the two fetches are both needed.",
+    "cost": "4.1.3 for the region message; Send request stays disabled without slots.",
+    "conflict": "Shares its Retry wording with p8 and p9; consistent, not conflicting.",
+    "native": "No.",
+    "kit_trend": "No motion.",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "request.html loads the catalogue and the slots together in one Promise.all, so a failed /api/slots replaces the whole basket with 'Couldn't load your request.', even though the packets are independent and come from local data plus the catalogue."
+   },
+   "kind": "product",
+   "ids": [
+    "p7"
+   ],
+   "locations": [
+    {
+     "surface": "s0",
+     "where": "product · public/request.html:139",
+     "file": "public/request.html:139"
+    }
+   ],
+   "build": "Fetch per region (`Promise.allSettled`, separate queries, or streamed Suspense boundaries) instead of one combined request. Wrap each independent panel in its own error boundary with a fallback that names what failed and offers Retry; data errors set per-query error state. Keep header and navigation outside every boundary. Use the app's own message component, not a toast.",
+   "support": null
+  }
+ ],
+ "off_catalogue": [],
+ "rejected": [
+  {
+   "id": "r1",
+   "pattern": "load.interaction-budget",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r2",
+   "pattern": "adaptive.foldables",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r3",
+   "pattern": "gesture.keyboard-avoidance",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r4",
+   "pattern": "surface.banding-avoidance",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r5",
+   "pattern": "type.proximity-grouping",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r6",
+   "pattern": "layout.container-queries",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r7",
+   "pattern": "layout.logical-properties",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r8",
+   "pattern": "feedback.button-to-progress",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r9",
+   "pattern": "feedback.sound-restraint",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r10",
+   "pattern": "motion.css-springs",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r11",
+   "pattern": "nav.directional-transitions",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r12",
+   "pattern": "nav.shared-element-expand",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r13",
+   "pattern": "nav.large-title-collapse",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r14",
+   "pattern": "overlay.interest-hovercard",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r15",
+   "pattern": "scroll.pull-to-reveal",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r16",
+   "pattern": "start.permission-priming",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r17",
+   "pattern": "form.save-status",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r18",
+   "pattern": "form.forgiving-formats",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r19",
+   "pattern": "load.long-job-survives",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r20",
+   "pattern": "nav.peek-split-view",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r21",
+   "pattern": "overlay.selection-toolbar",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r22",
+   "pattern": "status.conflict",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r23",
+   "pattern": "notif.granular",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r24",
+   "pattern": "notif.panel",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r25",
+   "pattern": "trust.all-in-price",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r26",
+   "pattern": "fl.card-swipe-stack",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r27",
+   "pattern": "fl.accordion-strips",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r28",
+   "pattern": "fl.avatar-fan",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r29",
+   "pattern": "motion.masked-reveal",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r30",
+   "pattern": "type.line-height-by-size",
+   "surface": "s13",
+   "reason": "cost-exceeds-gain",
+   "because": "Hedgerow's styles.css already steps leading by role: h1 36px/1.15, card h3 19px/1.25, body 16px/1.5, so there is nothing to change."
+  },
+  {
+   "id": "r31",
+   "pattern": "type.tracking-by-size",
+   "surface": "s13",
+   "reason": "cost-exceeds-gain",
+   "because": "The only large heading is a 36px Iowan Old Style h1 that reads fine in u1, and the caps eyebrows already carry +0.06em; tuning one heading per page buys little for the seed library."
+  },
+  {
+   "id": "r32",
+   "pattern": "type.three-text-levels",
+   "surface": "s147",
+   "reason": "cost-exceeds-gain",
+   "because": "Hedgerow already separates primary ink from --muted for crop lines, packet counts and request items (u1, u4); the screens have no third tier of metadata that a tertiary colour would serve."
+  },
+  {
+   "id": "r33",
+   "pattern": "type.text-box-trim",
+   "surface": "s3",
+   "reason": "cost-exceeds-gain",
+   "because": "Hedgerow's buttons use the system sans, whose labels already sit centred in the screenshots (Add to request, Collected, Send request); trimming would only move them a pixel."
+  },
+  {
+   "id": "r34",
+   "pattern": "layout.safe-areas",
+   "surface": "s0",
+   "reason": "no-surface",
+   "because": "Hedgerow pages do not set viewport-fit=cover and have no fixed or sticky bars, so the browser already keeps content off the notch."
+  },
+  {
+   "id": "r35",
+   "pattern": "surface.alpha-borders",
+   "surface": "s89",
+   "reason": "conflict",
+   "because": "The seed library sits on one cream paper surface, and the bordered surfaces found (family select, slot radios, variety select) are controls whose boundaries must keep a measured 3:1 border."
+  },
+  {
+   "id": "r36",
+   "pattern": "surface.image-edge-outline",
+   "surface": "s24",
+   "reason": "conflict",
+   "because": "Every Hedgerow seed photo is already framed by its card edge or sits on the dark gallery band, the case the pattern's Avoid exempts."
+  },
+  {
+   "id": "r37",
+   "pattern": "surface.overscroll-canvas-match",
+   "surface": "s0",
+   "reason": "cost-exceeds-gain",
+   "because": "Hedgerow has a dark header but no footer, so the mismatch shows only on rubber-band overscroll at the very top; the theme-color tag covers the more visible chrome edge."
+  },
+  {
+   "id": "r38",
+   "pattern": "form.field-sizing",
+   "surface": "s73",
+   "reason": "cost-exceeds-gain",
+   "because": "The packer note and 'How it grew' fields hold a line or two ('I'll send my neighbour to collect'); the fixed 84px box with vertical resize already fits."
+  },
+  {
+   "id": "r39",
+   "pattern": "form.customizable-select",
+   "surface": "s100",
+   "reason": "native-does-it",
+   "because": "Members log returns from the plot on phones (returns.html copy), so the variety and sort selects should keep the OS picker; leave-native."
+  },
+  {
+   "id": "r40",
+   "pattern": "motion.tokens",
+   "surface": "s0",
+   "reason": "cost-exceeds-gain",
+   "because": "The seed library has one transition in total (the card action fade, motion_count 1), which the hover proposal removes; a token file would be ceremony."
+  },
+  {
+   "id": "r41",
+   "pattern": "motion.reduced-motion-complete",
+   "surface": "s0",
+   "reason": "cost-exceeds-gain",
+   "because": "Hedgerow's only motion is a 150ms opacity fade on the card actions, which reduced motion already permits and which the hover proposal removes."
+  },
+  {
+   "id": "r42",
+   "pattern": "i18n.locale-format",
+   "surface": "s150",
+   "reason": "evidence-thin",
+   "because": "Hedgerow is one local library (lang en-GB, a shed at Ash Grove) and already formats its dates with toLocaleDateString('en-GB'); counts are small integers."
+  },
+  {
+   "id": "r43",
+   "pattern": "list.no-dead-zones",
+   "surface": "s57",
+   "reason": "conflict",
+   "because": "Hedgerow's lists are separate cards or rows with their own buttons (Add to request, Collected, steppers); no row is itself a click target, so the gaps are not dead zones."
+  },
+  {
+   "id": "r44",
+   "pattern": "nav.prerender-on-intent",
+   "surface": "s0",
+   "reason": "cost-exceeds-gain",
+   "because": "The seed library's pages are small static HTML files; the wait members see is the client-side /api/varieties and /api/desk fetch after load, and the four nav links are already one tap apart."
+  },
+  {
+   "id": "r45",
+   "pattern": "feedback.press-scale",
+   "surface": "s3",
+   "reason": "frequency",
+   "because": "Hedgerow's Add to request button repeats 31 times in the catalogue grid and the desk's Collected button is tapped for every member; both already darken on :active (styles.css .btn:active), the tint-only form, which is what the gate allows."
+  },
+  {
+   "id": "r46",
+   "pattern": "feedback.anti-flicker-guard",
+   "surface": "s59",
+   "reason": "conflict",
+   "because": "The seed catalogue, request and desk loads measured about 1.5 s (s59 load_ms), always over a second, so a show-delay would only add dead time before 'Loading the catalogue…'."
+  },
+  {
+   "id": "r47",
+   "pattern": "feedback.confirm-on-control",
+   "surface": "s97",
+   "reason": "conflict",
+   "because": "Hedgerow already confirms beside the button: 'Logged 35 g of … Thank you.' appears in a role=status notice right above Log return and the row is added to the ledger; Send request shows 'Request R-… sent' at the top of the same form."
+  },
+  {
+   "id": "r48",
+   "pattern": "feedback.shake-on-error",
+   "surface": "s178",
+   "reason": "cost-exceeds-gain",
+   "because": "A seed-library sign-in fails rarely and join.html already shows the server's text error in a role=alert line and moves focus to the failing field."
+  },
+  {
+   "id": "r49",
+   "pattern": "feedback.disabled-says-why",
+   "surface": "s4",
+   "reason": "conflict",
+   "because": "Hedgerow's disabled card button already names its reason in the label ('None left', 'In request (3)') with 'All lent out' in the meta line, and the disabled Send request sits under 'Nothing in your request yet. Browse the catalogue'."
+  },
+  {
+   "id": "r50",
+   "pattern": "feedback.selection-glide",
+   "surface": "s11",
+   "reason": "no-surface",
+   "because": "Hedgerow's nav switches whole pages (multi-page site), so there is no shared indicator to slide; the Grid/List pair is two buttons used once a visit."
+  },
+  {
+   "id": "r51",
+   "pattern": "list.swipe-actions",
+   "surface": "s91",
+   "reason": "cost-exceeds-gain",
+   "because": "A member's request holds a handful of packets, each with a visible stepper and Remove button; a swipe path adds nothing for a list this short."
+  },
+  {
+   "id": "r52",
+   "pattern": "list.empty-transition",
+   "surface": "s91",
+   "reason": "conflict",
+   "because": "The seed request empties when it is sent, and the 'Request R-… sent' notice is the result to read; animating the empty state in would compete with that confirmation."
+  },
+  {
+   "id": "r53",
+   "pattern": "list.partial-update",
+   "surface": "s57",
+   "reason": "conflict",
+   "because": "The catalogue filters 32 varieties client-side on every keystroke and swaps instantly; there is no pending period to dim."
+  },
+  {
+   "id": "r54",
+   "pattern": "load.skeleton-layout-true",
+   "surface": "s59",
+   "reason": "evidence-thin",
+   "because": "The catalogue load is a one-time 1.5 s wait on a page members visit a few times a season; the pattern's own evidence on skeletons over a plain 'Loading the catalogue…' line is split."
+  },
+  {
+   "id": "r55",
+   "pattern": "load.blur-up",
+   "surface": "s24",
+   "reason": "cost-exceeds-gain",
+   "because": "Hedgerow's seed photos already sit in reserved boxes filled with --wash, the dominant-colour form in all but per-image colour; generating previews for every variety buys little for a 32-card catalogue."
+  },
+  {
+   "id": "r56",
+   "pattern": "overlay.speed-dial",
+   "surface": "s3",
+   "reason": "no-surface",
+   "because": "Hedgerow has no floating create button; requesting seed is a per-card action."
+  },
+  {
+   "id": "r57",
+   "pattern": "overlay.search-expand",
+   "surface": "s7",
+   "reason": "conflict",
+   "because": "Searching varieties is a main task in the seed catalogue, which the pattern's Avoid keeps as an always-visible field, as it is now."
+  },
+  {
+   "id": "r58",
+   "pattern": "nav.cross-document-transitions",
+   "surface": "s0",
+   "reason": "cost-exceeds-gain",
+   "because": "Each Hedgerow page paints its header at once and then waits on an API fetch, so a crossfade would cover only the static shell, not the wait members actually see."
+  },
+  {
+   "id": "r59",
+   "pattern": "surface.press-elevation",
+   "surface": "s3",
+   "reason": "conflict",
+   "because": "Hedgerow is flat throughout (no shadows in the census) and its Add to request button repeats across the grid; a raised button would break the system."
+  },
+  {
+   "id": "r60",
+   "pattern": "layout.actions-on-tab",
+   "surface": "s0",
+   "reason": "no-surface",
+   "because": "No Hedgerow page is a single detail card with page-level actions; the desk's Close swap day sits in its header row."
+  },
+  {
+   "id": "r61",
+   "pattern": "form.validation-timing",
+   "surface": "s104",
+   "reason": "cost-exceeds-gain",
+   "because": "Hedgerow's return and join forms are three or four fields with one checkable rule each (a weight, an email); the server's message already lands beside the form and focus moves to the failing field."
+  },
+  {
+   "id": "r62",
+   "pattern": "form.draft-recovery-guard",
+   "surface": "s74",
+   "reason": "cost-exceeds-gain",
+   "because": "The part of a seed request worth losing, the packets, is already kept in localStorage (hsl.basket); only the optional packer note is unsaved."
+  },
+  {
+   "id": "r63",
+   "pattern": "form.paste-friendly",
+   "surface": "s175",
+   "reason": "no-surface",
+   "because": "Nothing in Hedgerow blocks paste, and the join and sign-in fields carry the right autocomplete values."
+  },
+  {
+   "id": "r64",
+   "pattern": "form.one-thing-per-page",
+   "surface": "s74",
+   "reason": "conflict",
+   "because": "The seed request needs the packets, the collection slot and the place counts seen together to choose; splitting it into pages would hide the request from the slot choice."
+  },
+  {
+   "id": "r65",
+   "pattern": "form.textarea-submit",
+   "surface": "s73",
+   "reason": "cost-exceeds-gain",
+   "because": "Hedgerow's notes fields are optional extras on touch-heavy forms whose submit button sits just below; a shortcut serves nobody here."
+  },
+  {
+   "id": "r66",
+   "pattern": "start.teaching-empty",
+   "surface": "s57",
+   "reason": "conflict",
+   "because": "The catalogue is empty only when search or filters match nothing; that case belongs to search.zero-results."
+  },
+  {
+   "id": "r67",
+   "pattern": "start.contextual-tips",
+   "surface": "s0",
+   "reason": "cost-exceeds-gain",
+   "because": "Hedgerow is a four-page site whose page ledes already explain the borrowing rules and swap day; tips would repeat them."
+  },
+  {
+   "id": "r68",
+   "pattern": "search.autocomplete",
+   "surface": "s7",
+   "reason": "conflict",
+   "because": "The seed catalogue is 32 varieties filtered in place on every keystroke; the Avoid's small-set case."
+  },
+  {
+   "id": "r69",
+   "pattern": "search.recents",
+   "surface": "s7",
+   "reason": "conflict",
+   "because": "Variety search filters the visible catalogue, so the list is already the memory, and members search a few times a season."
+  },
+  {
+   "id": "r70",
+   "pattern": "search.scope",
+   "surface": "s7",
+   "reason": "conflict",
+   "because": "Hedgerow searches one entity, seed varieties, and the label 'Search varieties' with placeholder 'Name, crop or note' already names the scope."
+  },
+  {
+   "id": "r71",
+   "pattern": "search.typo-tolerance",
+   "surface": "s7",
+   "reason": "evidence-thin",
+   "because": "No search logs exist for Hedgerow's 32 varieties, and names plus crop and note already match substrings; aliases would be guesses."
+  },
+  {
+   "id": "r72",
+   "pattern": "nav.back-restores",
+   "surface": "s0",
+   "reason": "conflict",
+   "because": "For the Hedgerow catalogue the restoring is done by the url-as-state proposal, which also covers reloads and the sign-in redirect; the static server sends no no-store on pages, so bfcache is not blocked."
+  },
+  {
+   "id": "r73",
+   "pattern": "nav.recents-pins",
+   "surface": "s0",
+   "reason": "conflict",
+   "because": "Hedgerow has four pages that all fit in the site bar; the Avoid's small-count and monthly-use cases."
+  },
+  {
+   "id": "r74",
+   "pattern": "nav.remember-last-choice",
+   "surface": "s0",
+   "reason": "evidence-thin",
+   "because": "Members visit the seed catalogue a few times a season, and the url-as-state proposal already carries sort and view through a visit; nothing shows that one sort is a lasting preference."
+  },
+  {
+   "id": "r75",
+   "pattern": "viz.comparison-context",
+   "surface": "s150",
+   "reason": "conflict",
+   "because": "The swap desk's 'waiting' and 'collected' are inventory counts for the day, the Avoid's case; their sum is the context."
+  },
+  {
+   "id": "r76",
+   "pattern": "load.wait-ladder",
+   "surface": "s59",
+   "reason": "cost-exceeds-gain",
+   "because": "Hedgerow's page loads sit around 1.5 s and already show a 'Loading the catalogue…' or 'Loading requests…' line in the region that is loading, which is the right rung for that wait."
+  },
+  {
+   "id": "r77",
+   "pattern": "load.optimistic",
+   "surface": "s162",
+   "reason": "conflict",
+   "because": "Marking a swap-desk request collected is seen by the member and by other volunteers and stamps a time, the Avoid's 'visible to another person' case; desk.html already shows 'Saving…' on the button and updates the row only after the server answers, which is the right choice here."
+  },
+  {
+   "id": "r78",
+   "pattern": "load.stale-while-revalidate",
+   "surface": "s59",
+   "reason": "conflict",
+   "because": "Hedgerow's catalogue shows packet counts that change as members request seed, the Avoid's stock-level case, and each page is opened once a visit."
+  },
+  {
+   "id": "r79",
+   "pattern": "status.offline-queue",
+   "surface": "s0",
+   "reason": "cost-exceeds-gain",
+   "because": "Hedgerow's writes are a few per member per season, and the return form already keeps its input and says 'Check your connection and try again' on a network failure; an outbox would cost a service worker for little."
+  },
+  {
+   "id": "r80",
+   "pattern": "status.presence",
+   "surface": "s0",
+   "reason": "conflict",
+   "because": "Hedgerow members never edit a shared object together; at most two volunteers share the desk list, where avatars would add nothing to the row statuses."
+  },
+  {
+   "id": "r81",
+   "pattern": "fl.mouse-spotlight",
+   "surface": "s90",
+   "reason": "conflict",
+   "because": "The 'Grows well alongside' panel is a light cream card on the seed request page, not a core-verb surface, and members reach it on phones; the Avoid's light-theme and touch cases. No Hedgerow core-verb moment (adding a packet, marking a request collected) calls for a flourish: both are quick, repeated taps."
+  },
+  {
+   "id": "r82",
+   "pattern": "fl.border-glow",
+   "surface": "s90",
+   "reason": "conflict",
+   "because": "Hedgerow is light-themed and already uses a green border for the selected collection slot; a glowing border on the companion panel would read as selection."
+  },
+  {
+   "id": "r83",
+   "pattern": "fl.card-flip",
+   "surface": "s90",
+   "reason": "conflict",
+   "because": "Companion suggestions on the seed request page are one-sided rows with an Add button; nothing has a back to flip to."
+  }
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "opportunities": [
+  {
+   "id": "start.deferred-signup",
+   "pattern": "start.deferred-signup",
+   "definition": "The core action works before an account exists, and sign-up is asked for at the moment there is something to save, share or buy.",
+   "screen": "/index.html",
+   "at": {
+    "sel": "#catalogue",
+    "file": "public/index.html"
+   }
+  },
+  {
+   "id": "layout.input-capability-queries",
+   "pattern": "layout.input-capability-queries",
+   "definition": "Hover effects sit inside `@media (hover: hover)`, pointer-dependent sizing keys off `(pointer: coarse)`, and anything revealed on hover also has a focus and tap path.",
+   "screen": "/index.html",
+   "at": {
+    "sel": "#catalogue .card-actions",
+    "file": "public/styles.css"
+   }
+  },
+  {
+   "id": "table.sticky-group-headers",
+   "pattern": "table.sticky-group-headers",
+   "definition": "In a grouped list or table, the current group's header stays pinned at the top while its rows scroll and is pushed off by the next group's header.",
+   "screen": "/desk.html",
+   "at": {
+    "sel": "#desk-queue .slot-head",
+    "file": "public/styles.css"
+   }
+  },
+  {
+   "id": "type.hierarchy-roles",
+   "pattern": "type.hierarchy-roles",
+   "definition": "Each text role on a screen (eyebrow, headline, body, action label) takes one size-and-weight pair from a small set, so type sets the reading order.",
+   "screen": "/returns.html",
+   "at": {
+    "sel": "#log-head",
+    "file": "public/styles.css"
+   }
+  },
+  {
+   "id": "nav.remember-last-choice",
+   "pattern": "nav.remember-last-choice",
+   "definition": "The sort, view mode, tab, page size or export format a person last chose becomes their default next time.",
+   "screen": "/index.html",
+   "at": {
+    "sel": "#sort",
+    "file": "public/index.html"
+   }
+  },
+  {
+   "id": "feedback.press-scale",
+   "pattern": "feedback.press-scale",
+   "definition": "A custom button shrinks slightly on pointer down and returns on release, so the press is acknowledged before any result arrives.",
+   "screen": "/desk.html",
+   "at": {
+    "sel": "#desk-queue .collect-btn",
+    "file": "public/styles.css"
+   }
+  },
+  {
+   "id": "layout.container-queries",
+   "pattern": "layout.container-queries",
+   "definition": "Components switch layout on the width of their own container with `@container`, not on the viewport.",
+   "screen": "/request.html",
+   "at": {
+    "sel": "#companions .packet",
+    "file": "public/styles.css"
+   }
+  },
+  {
+   "id": "load.blur-up",
+   "pattern": "load.blur-up",
+   "definition": "A tiny blurred preview of the image (or its dominant color) fills the reserved box until the full image loads and fades in over it.",
+   "screen": "/index.html",
+   "at": {
+    "sel": "#catalogue .photo",
+    "file": "public/index.html"
+   }
+  },
+  {
+   "id": "status.offline-queue",
+   "pattern": "status.offline-queue",
+   "definition": "When the connection drops, the app says so, keeps working where it can, queues the person's writes locally and syncs them when the connection returns.",
+   "screen": "/returns.html",
+   "at": {
+    "sel": "#return-form",
+    "file": "public/returns.html"
+   }
+  },
+  {
+   "id": "gesture.slide-to-confirm",
+   "pattern": "gesture.slide-to-confirm",
+   "definition": "A handle must be dragged to the end of a track to commit an action, snapping back if released early.",
+   "screen": "/desk.html",
+   "at": {
+    "sel": "#close-day",
+    "file": "public/desk.html"
+   }
+  }
+ ],
+ "decoys": [
+  {
+   "id": "kbd.layout-aware",
+   "pattern": "kbd.layout-aware",
+   "definition": "Shortcuts work on non-QWERTY layouts and are shown with the platform's symbols and the key the person's own layout uses.",
+   "screen": "/desk.html",
+   "at": {
+    "sel": "#desk-queue",
+    "file": "public/desk.html"
+   },
+   "why": "The swap desk runs on a shared touch tablet with no keyboard and has no shortcuts, so there is nothing to map to keyboard layouts or show with platform symbols."
+  },
+  {
+   "id": "form.autosave-vs-explicit",
+   "pattern": "form.autosave-vs-explicit",
+   "definition": "Imperative controls (switches, segmented controls, custom single-selects) save the moment they change, declarative ones (text, checkbox and radio groups, native selects) save on an explicit Save, and one form never mixes the two.",
+   "screen": "/request.html",
+   "at": {
+    "sel": "#pickup",
+    "file": "public/request.html"
+   },
+   "why": "The collection time and note are part of one request that volunteers act on, so saving each change as it happens would send or reserve a half-finished request; one explicit Send is right."
+  },
+  {
+   "id": "form.submit-stays-enabled",
+   "pattern": "form.submit-stays-enabled",
+   "definition": "The submit button is never disabled for an invalid or incomplete form; pressing it reveals the errors, and it disables only while the request is in flight.",
+   "screen": "/request.html",
+   "at": {
+    "sel": "#send-request",
+    "file": "public/request.html"
+   },
+   "why": "The button is disabled only when the request is empty, where there is no field to correct; the better change is to drop the button from the empty state and let its link to the catalogue lead, not to keep it pressable."
+  },
+  {
+   "id": "scroll.pull-to-reveal",
+   "pattern": "scroll.pull-to-reveal",
+   "definition": "A secondary control (search, filters) sits just above the content's initial scroll position, revealed by pulling down a little, with a visible button that does the same.",
+   "screen": "/index.html",
+   "at": {
+    "sel": "#filters",
+    "file": "public/index.html"
+   },
+   "why": "Search and family filters are how nearly every visitor finds a variety among the catalogue on a desktop-first page, so hiding them above the scroll position behind a pull would bury the most-used control."
+  },
+  {
+   "id": "start.contextual-tips",
+   "pattern": "start.contextual-tips",
+   "definition": "Help appears next to a feature when the user first reaches it and it becomes usable, one tip at a time, instead of a tutorial carousel on first launch.",
+   "screen": "/desk.html",
+   "at": {
+    "sel": "#desk-head",
+    "file": "public/desk.html"
+   },
+   "why": "Desk volunteers are briefed in person at each swap day and every row has one labelled button, so a tip would only cover the queue on a shared tablet that changes hands all morning."
+  },
+  {
+   "id": "surface.image-edge-outline",
+   "pattern": "surface.image-edge-outline",
+   "definition": "Images get an inset 1 px outline at about 10% black (white in dark mode), so light photos keep their edge on a light page.",
+   "screen": "/returns.html",
+   "at": {
+    "sel": "#gallery",
+    "file": "public/styles.css"
+   },
+   "why": "The members' photos sit on a dark green band, so their edges are already clear and a 10% black inset outline would be invisible."
+  }
+ ]
+}

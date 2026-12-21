@@ -1,0 +1,34 @@
+[
+ {
+  "where": "product · public/styles.css:95 public/styles.css:95",
+  "change": "Hover styles keyed to input, not width: At 900px and wider the seed catalogue hides 'Add to request', the library's core verb, until the card is hovered (styles.css:95-97 opacity 0, pointer-events none); a member on a tablet in landscape or a touch laptop sees no way to request seed, and keyboard focus lands on an invisible button."
+ },
+ {
+  "where": "/returns.html h1 · public/returns.html:26 public/returns.html:26",
+  "change": "Hierarchy by role: Hedgerow Seed Library already has type roles in .page-head; only the Return seed page (u3) breaks them, so its 'Log the seed you saved' headline is the same size as its own section heads and reads like a different site from the catalogue and request pages."
+ },
+ {
+  "where": "/index.html li:nth-of-type(1) > div:nth-of-type(2) > h3 · server.mjs:77 server.mjs:77",
+  "change": "Balanced headings, pretty paragraphs: Seed catalogue card names such as 'Calendula Indian Prince' and 'Cherokee Trail of Tears' wrap in 240px cards, and the seed library's lede paragraphs end on single words; one CSS rule evens them."
+ },
+ {
+  "where": "product · public/index.html:5 public/index.html:5",
+  "change": "Browser chrome matches the page: Hedgerow's site bar is dark green-black on every page while mobile browsers paint their bar white above it, and members open the catalogue and request page on phones in the garden."
+ },
+ {
+  "where": "/desk.html #desk-queue · public/desk.html:41 public/desk.html:41 | /index.html #catalogue · public/index.html:61 public/index.html:61",
+  "change": "Recoverable error message: Swap-desk volunteers mark requests collected one after another while members queue at the shed; a failed save today raises a browser alert() and resets the row, so the volunteer must remember which member it was and whether it saved."
+ },
+ {
+  "where": "/index.html #q · public/index.html:34 public/index.html:34",
+  "change": "Zero-result recovery: In the Hedgerow catalogue, typing a crop while 'Packets available' or a Family is set ends in a bare 'No varieties match.' with no hint that a filter hid the seed; members looking for a variety for swap day need to see which filter to drop."
+ },
+ {
+  "where": "/index.html #catalogue · public/index.html:61 public/index.html:61",
+  "change": "The URL holds the view state: Seed catalogue search, family, in-stock, sort and view live only in memory, so a member who leaves to check My request or signs in mid-browse comes back to the full A–Z grid and has to filter again; writing them to the query string with history.replaceState keeps them across reloads, Back and shared links."
+ },
+ {
+  "where": "product · public/request.html:139 public/request.html:139",
+  "change": "Degrade by region, not by page: The seed request page loads varieties and collection slots in one Promise.all, so a failed /api/slots call replaces the member's own packet list with 'Couldn't load your request' even though their packets are safe in the browser; the packet list and the slot picker should fail separately, each with Retry."
+ }
+]
