@@ -1,0 +1,110 @@
+[
+ {
+  "where": "/index.html #tasks · public/index.html:43 public/index.html:43",
+  "change": "No dead zones between rows and menu items: in tally's task list only the 13px checkbox toggles a task; clicking the task title does nothing, though ticking tasks done is the main daily action"
+ },
+ {
+  "where": "/index.html #keys · public/index.html:56 public/index.html:56",
+  "change": "Declarative open and close with commandfor: tally's Keyboard shortcuts dialog #keys has no opener: the Account menu item and the advertised ? key do nothing, so the list is unreachable"
+ },
+ {
+  "where": "/projects.html #sum-cost · public/projects.html:28 public/projects.html:28",
+  "change": "Dates, numbers and money formatted for the reader's locale: tally prints project cost as raw toFixed(2) with no currency or grouping (169315.95 total), which is hard to read for a money figure"
+ },
+ {
+  "where": "/index.html #hours · public/index.html:36 public/index.html:36",
+  "change": "Tabular figures where numbers change or align: tally's Open hours total changes every time a task is ticked and the per-row hours stack in a right-aligned column, so proportional figures jitter and misalign"
+ },
+ {
+  "where": "/projects.html table",
+  "change": "Tabular figures where numbers change or align: tally's Projects table lists 30 rows of hours and cost in right-aligned columns that should line up by decimal point"
+ },
+ {
+  "where": "product · public/app.css:27 public/app.css:27",
+  "change": "Reduced motion that keeps the feedback: tally animates the button press scale, the filter pill glide, the Account menu scale-in, row collapse and the Activity height with no prefers-reduced-motion rule anywhere in app.css"
+ },
+ {
+  "where": "product · public/projects.html:6 public/projects.html:6",
+  "change": "Browser chrome matches the page: tally's Tasks page sets light and dark theme-color, but Projects, Settings and Assistant declare only the light #fbfaf7, so in dark mode the browser bar turns light on three of tally's four pages"
+ },
+ {
+  "where": "/index.html #acct-menu · public/index.html:16 public/index.html:16",
+  "change": "CSS anchor positioning with flip fallbacks: tally's Account menu is a top-layer popover with position:absolute and margin 0 and no anchor, so it does not sit under the Account button that opens it"
+ },
+ {
+  "where": "/index.html h1 · public/index.html:29 public/index.html:29",
+  "change": "Hierarchy by role: tally's Tasks h1 is a full sentence that wraps to three lines on the mobile screenshot and pushes the filter tabs and list down on the screen people open daily"
+ },
+ {
+  "where": "/index.html details > div",
+  "change": "Contained inner scroll: tally's Activity feed scrolls inside a 180px box on the Tasks page; reaching its end chains into the page"
+ },
+ {
+  "where": "/index.html #new-task · public/index.html:37 public/index.html:37",
+  "change": "Pending state on click: tally's Add task button shows nothing while the POST runs (tasks.js:92-99 only clears aria-busy in finally), so a slow add looks ignored and invites a double add"
+ },
+ {
+  "where": "/index.html body · public/tasks.js:46 public/tasks.js:46 | /projects.html body · public/projects.html:35 public/projects.html:35",
+  "change": "Skeletons that match the content, handed off in place: tally's task list shows a 'Loading…' line for the 1.5s load and then jumps to four 52px rows; unused .skeleton .bar styles in app.css:45 show row placeholders were intended"
+ },
+ {
+  "where": "/index.html #keys · public/index.html:56 public/index.html:56",
+  "change": "Backdrop click closes read-only modals: tally's Keyboard shortcuts dialog is a read-only list with only a Close button; a backdrop click should close it too"
+ },
+ {
+  "where": "/index.html li:nth-of-type(1) > button",
+  "change": "Undo instead of confirm: tally deletes tasks behind a window.confirm although the server has a restore endpoint and tasks.js already has an unused offerUndo() bar; deleting a finished-with task should be one click with Undo"
+ },
+ {
+  "where": "/index.html main > div:nth-of-type(1) · public/index.html:30 public/index.html:30",
+  "change": "The URL holds the view state: tally's All/Open/Done tabs preventDefault and never push the ?filter= URL, so the existing popstate handler never fires, Back skips the filter, and 'Copy link to this view' copies the wrong view"
+ },
+ {
+  "where": "/index.html #error · public/index.html:42 public/index.html:42",
+  "change": "Recoverable error message: when tally's task list fails to load it says only 'Something went wrong.' with no retry, though tasks.js already listens for a data-act=retry click and Projects shows the right message"
+ },
+ {
+  "where": "/assistant.html #ask · public/assistant.html:21 public/assistant.html:21",
+  "change": "Stream with a Stop that keeps the partial answer: tally's assistant page wires a Stop handler to a stub object, so once a question is asked there is no way to stop the answer; Ask should turn into Stop while streaming and keep the partial text"
+ },
+ {
+  "where": "product · public/app.js:5 public/app.js:5",
+  "change": "Shortcut hints where the action lives: tally advertises ? for its shortcut list in the Account menu and the dialog, but app.js registers only N and /, so ? does nothing and the list is never seen"
+ },
+ {
+  "where": "product · public/app.js:6 public/app.js:6",
+  "change": "Single-key shortcuts can be turned off: tally binds bare N and / (and soon ?) on every page with no way to turn them off, which speech-input users trigger by accident"
+ },
+ {
+  "where": "/projects.html table",
+  "change": "Frozen header row and identifier column: tally's Projects table scrolls 30 rows inside a 420px box with the first column frozen but the header row not, so Hours and Cost lose their labels after ten rows"
+ },
+ {
+  "where": "/settings.html #account · public/settings.html:21 public/settings.html:21",
+  "change": "Validate on leave, clear on fix: tally's Settings code comment promises errors when a field is left, but settings.js only validates on submit; name and email errors should appear on blur and clear on the fixing keystroke"
+ },
+ {
+  "where": "/settings.html #code · public/settings.html:25 public/settings.html:25",
+  "change": "One-field one-time code: tally's 'Code from your authenticator app' field has maxlength=6 but no one-time-code autocomplete, numeric keyboard or pattern, so a pasted '123 456' is truncated and phones show a text keyboard"
+ },
+ {
+  "where": "/settings.html #email · public/settings.html:23 public/settings.html:23",
+  "change": "Correct autocomplete, type and inputmode: tally's Settings email field lacks autocomplete=email, so autofill does not offer the account email"
+ },
+ {
+  "where": "/assistant.html #ask · public/assistant.html:21 public/assistant.html:21",
+  "change": "Prompt suggestions and follow-ups: tally's assistant opens with one question prefilled in the input; three or four starters about this week's hours, open tasks and projects would show what it can answer"
+ },
+ {
+  "where": "product · public/projects.html:27 public/projects.html:27",
+  "change": "Export your data: tally holds the team's tasks and logged hours, and the Projects table of hours and cost has no way out except copying from the screen"
+ },
+ {
+  "where": "/index.html nav · public/assistant.html:13",
+  "change": "Below about 640px the 200px side nav becomes a horizontal row of links under the header (or a menu), and main takes the full width. tally's .layout keeps a fixed 200px sidebar at every width, so on the mobile screenshots the Settings fields are clipped at the right edge and the task list and Projects table get under half the screen"
+ },
+ {
+  "where": "/assistant.html #ask · public/assistant.html:21",
+  "change": "When the assistant stream fails or drops, the client closes the EventSource, keeps the partial answer, and says what happened with a Try again button. tally's assistant sets no onerror, so if /api/ask drops, EventSource reconnects and appends a second copy of the answer, and aria-busy never clears"
+ }
+]

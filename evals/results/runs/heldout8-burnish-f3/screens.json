@@ -1,0 +1,30 @@
+[
+ {
+  "id": "u1",
+  "url": "/index.html"
+ },
+ {
+  "id": "u2",
+  "url": "/setup.html"
+ },
+ {
+  "id": "u3",
+  "url": "/job.html"
+ },
+ {
+  "id": "u4",
+  "url": "/jobs.html"
+ },
+ {
+  "id": "u5",
+  "url": "/assistant.html"
+ },
+ {
+  "id": "u6",
+  "url": "/handbook.html"
+ },
+ {
+  "id": "u7",
+  "url": "/tag.html"
+ }
+]

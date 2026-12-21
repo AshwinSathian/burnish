@@ -1,0 +1,7 @@
+{
+ "case": "tally",
+ "arm": "baseline",
+ "n": "f3",
+ "model": "opus-5.5",
+ "tokens": 77555
+}

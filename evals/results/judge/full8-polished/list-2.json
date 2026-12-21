@@ -1,0 +1,6 @@
+[
+ {
+  "where": "/index.html #tasks · public/app.js:20",
+  "change": "Each tally task's hours figure can be set when adding (optional field) and changed in place on the row, so the Open hours total reflects real estimates. tally's headline number is Open hours, but tasks added in the app are fixed at 0 h in Inbox with no control to change the hours, so the total only moves for seeded tasks."
+ }
+]

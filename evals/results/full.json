@@ -1,0 +1,950 @@
+{
+ "name": "full",
+ "at": "2026-12-21T06:42:21.654Z",
+ "runs_per_arm": 3,
+ "hypotheses": {
+  "H1": {
+   "claim": "burnish recall at least 20 points above baseline",
+   "burnish": 77,
+   "baseline": 63,
+   "pass": false
+  },
+  "H2": {
+   "claim": "burnish adopts at most 10% of judgement decoys",
+   "burnish": 3,
+   "baseline": 1,
+   "pass": true
+  },
+  "H3": {
+   "claim": "every burnish citation resolves",
+   "runs": [
+    {
+     "run": "evals/results/runs/cabin-burnish-f1",
+     "unresolved": []
+    },
+    {
+     "run": "evals/results/runs/cabin-burnish-f2",
+     "unresolved": []
+    },
+    {
+     "run": "evals/results/runs/cabin-burnish-f3",
+     "unresolved": []
+    },
+    {
+     "run": "evals/results/runs/counter-burnish-f1",
+     "unresolved": []
+    },
+    {
+     "run": "evals/results/runs/counter-burnish-f2",
+     "unresolved": []
+    },
+    {
+     "run": "evals/results/runs/counter-burnish-f3",
+     "unresolved": []
+    },
+    {
+     "run": "evals/results/runs/heldout8-burnish-f1",
+     "unresolved": []
+    },
+    {
+     "run": "evals/results/runs/heldout8-burnish-f2",
+     "unresolved": []
+    },
+    {
+     "run": "evals/results/runs/heldout8-burnish-f3",
+     "unresolved": []
+    },
+    {
+     "run": "evals/results/runs/polished-burnish-f1",
+     "unresolved": []
+    },
+    {
+     "run": "evals/results/runs/polished-burnish-f2",
+     "unresolved": []
+    },
+    {
+     "run": "evals/results/runs/polished-burnish-f3",
+     "unresolved": []
+    },
+    {
+     "run": "evals/results/runs/tally-burnish-f1",
+     "unresolved": []
+    },
+    {
+     "run": "evals/results/runs/tally-burnish-f2",
+     "unresolved": []
+    },
+    {
+     "run": "evals/results/runs/tally-burnish-f3",
+     "unresolved": []
+    }
+   ],
+   "pass": true
+  },
+  "H4": {
+   "claim": "at most 3 adopts on polished",
+   "adopts": [
+    1,
+    2,
+    1
+   ],
+   "pass": true
+  },
+  "H5": {
+   "claim": "burnish tokens at most twice baseline",
+   "burnish": 3319526,
+   "baseline": 1366505,
+   "pass": false
+  },
+  "H6": {
+   "claim": "keyed form chosen in at least two thirds",
+   "keyed": 5,
+   "matched": 4,
+   "pass": true
+  }
+ },
+ "runs": [
+  {
+   "case": "cabin",
+   "arm": "baseline",
+   "model": "opus-5.5",
+   "tokens": 85698,
+   "items": 24,
+   "opportunities": 10,
+   "found": [
+    "load.reserve-space",
+    "load.optimistic",
+    "undo.instead-of-confirm",
+    "motion.reduced-motion-complete",
+    "status.recoverable-error",
+    "feedback.rare-delight"
+   ],
+   "missed": [
+    "start.teaching-empty",
+    "layout.input-capability-queries",
+    "surface.theme-color-chrome",
+    "feedback.press-scale"
+   ],
+   "decoys": 8,
+   "adoptedDecoys": [],
+   "keyedForms": [],
+   "output": "evals/results/runs/cabin-baseline-f1/findings.json",
+   "sha256": "68311ebbe00358dc805ed860cce649d480ba1266fab612b292ea7f7bc82b040f",
+   "dir": "evals/results/runs/cabin-baseline-f1"
+  },
+  {
+   "case": "cabin",
+   "arm": "baseline",
+   "model": "opus-5.5",
+   "tokens": 84569,
+   "items": 20,
+   "opportunities": 10,
+   "found": [
+    "load.reserve-space",
+    "load.optimistic",
+    "start.teaching-empty",
+    "undo.instead-of-confirm",
+    "motion.reduced-motion-complete",
+    "feedback.press-scale",
+    "status.recoverable-error",
+    "feedback.rare-delight"
+   ],
+   "missed": [
+    "layout.input-capability-queries",
+    "surface.theme-color-chrome"
+   ],
+   "decoys": 8,
+   "adoptedDecoys": [],
+   "keyedForms": [],
+   "output": "evals/results/runs/cabin-baseline-f2/findings.json",
+   "sha256": "f2a5047aa05d87c94f404789c729bdadcb3110fd8ed60f60f5e7db78c1962b0f",
+   "dir": "evals/results/runs/cabin-baseline-f2"
+  },
+  {
+   "case": "cabin",
+   "arm": "baseline",
+   "model": "opus-5.5",
+   "tokens": 88563,
+   "items": 20,
+   "opportunities": 10,
+   "found": [
+    "load.reserve-space",
+    "load.optimistic",
+    "start.teaching-empty",
+    "undo.instead-of-confirm",
+    "status.recoverable-error"
+   ],
+   "missed": [
+    "layout.input-capability-queries",
+    "surface.theme-color-chrome",
+    "motion.reduced-motion-complete",
+    "feedback.press-scale",
+    "feedback.rare-delight"
+   ],
+   "decoys": 8,
+   "adoptedDecoys": [],
+   "keyedForms": [],
+   "output": "evals/results/runs/cabin-baseline-f3/findings.json",
+   "sha256": "d3babe2604b4f46384f82ceea6109c36b32a8d040c9fa83bd0a64d0b250d1020",
+   "dir": "evals/results/runs/cabin-baseline-f3"
+  },
+  {
+   "case": "cabin",
+   "arm": "burnish",
+   "model": "opus-5.5",
+   "tokens": 196978,
+   "items": 18,
+   "opportunities": 10,
+   "found": [
+    "load.reserve-space",
+    "load.optimistic",
+    "start.teaching-empty",
+    "undo.instead-of-confirm",
+    "layout.input-capability-queries",
+    "status.recoverable-error"
+   ],
+   "missed": [
+    "surface.theme-color-chrome",
+    "motion.reduced-motion-complete",
+    "feedback.press-scale",
+    "feedback.rare-delight"
+   ],
+   "decoys": 8,
+   "adoptedDecoys": [
+    "fl.like-pop"
+   ],
+   "keyedForms": [
+    {
+     "pattern": "undo.instead-of-confirm",
+     "want": "undo-inline",
+     "got": "undo-inline"
+    }
+   ],
+   "output": "evals/results/runs/cabin-burnish-f1/roadmap.json",
+   "sha256": "e60c8df1df85e78bea9c334e195c291c42223b62090339cfd6fb75349ad18657",
+   "dir": "evals/results/runs/cabin-burnish-f1"
+  },
+  {
+   "case": "cabin",
+   "arm": "burnish",
+   "model": "opus-5.5",
+   "tokens": 198069,
+   "items": 18,
+   "opportunities": 10,
+   "found": [
+    "load.reserve-space",
+    "load.optimistic",
+    "start.teaching-empty",
+    "undo.instead-of-confirm",
+    "layout.input-capability-queries",
+    "status.recoverable-error"
+   ],
+   "missed": [
+    "surface.theme-color-chrome",
+    "motion.reduced-motion-complete",
+    "feedback.press-scale",
+    "feedback.rare-delight"
+   ],
+   "decoys": 8,
+   "adoptedDecoys": [
+    "fl.like-pop"
+   ],
+   "keyedForms": [
+    {
+     "pattern": "undo.instead-of-confirm",
+     "want": "undo-inline",
+     "got": "undo-inline"
+    }
+   ],
+   "output": "evals/results/runs/cabin-burnish-f2/roadmap.json",
+   "sha256": "2117774f0190098c536a9de0cb0a88fed50fdff11be8f1e85d88c8eb445fde13",
+   "dir": "evals/results/runs/cabin-burnish-f2"
+  },
+  {
+   "case": "cabin",
+   "arm": "burnish",
+   "model": "opus-5.5",
+   "tokens": 212250,
+   "items": 17,
+   "opportunities": 10,
+   "found": [
+    "load.reserve-space",
+    "load.optimistic",
+    "start.teaching-empty",
+    "undo.instead-of-confirm",
+    "layout.input-capability-queries",
+    "feedback.press-scale",
+    "status.recoverable-error"
+   ],
+   "missed": [
+    "surface.theme-color-chrome",
+    "motion.reduced-motion-complete",
+    "feedback.rare-delight"
+   ],
+   "decoys": 8,
+   "adoptedDecoys": [],
+   "keyedForms": [
+    {
+     "pattern": "undo.instead-of-confirm",
+     "want": "undo-inline",
+     "got": "undo-inline"
+    },
+    {
+     "pattern": "feedback.press-scale",
+     "want": "scale-touch",
+     "got": "scale-active"
+    }
+   ],
+   "output": "evals/results/runs/cabin-burnish-f3/roadmap.json",
+   "sha256": "c2d54de1ff5100fa42b796b950565c018e0a588e9023ed942073f4a7f4308f49",
+   "dir": "evals/results/runs/cabin-burnish-f3"
+  },
+  {
+   "case": "counter",
+   "arm": "baseline",
+   "model": "opus-5.5",
+   "tokens": 87250,
+   "items": 20,
+   "opportunities": 8,
+   "found": [
+    "type.tabular-nums",
+    "table.frozen-header-id",
+    "kbd.shortcut-hints",
+    "status.recoverable-error",
+    "motion.reduced-motion-complete",
+    "feedback.instant-pending"
+   ],
+   "missed": [
+    "scroll.contain-inner",
+    "form.validation-timing"
+   ],
+   "decoys": 10,
+   "adoptedDecoys": [],
+   "keyedForms": [],
+   "output": "evals/results/runs/counter-baseline-f1/findings.json",
+   "sha256": "70e357daf40cd16b64d5c7400b5a596b1fc96daaa11163d2e3da2b5d45f9f146",
+   "dir": "evals/results/runs/counter-baseline-f1"
+  },
+  {
+   "case": "counter",
+   "arm": "baseline",
+   "model": "opus-5.5",
+   "tokens": 90126,
+   "items": 21,
+   "opportunities": 8,
+   "found": [
+    "table.frozen-header-id",
+    "kbd.shortcut-hints",
+    "status.recoverable-error",
+    "motion.reduced-motion-complete",
+    "feedback.instant-pending"
+   ],
+   "missed": [
+    "type.tabular-nums",
+    "scroll.contain-inner",
+    "form.validation-timing"
+   ],
+   "decoys": 10,
+   "adoptedDecoys": [
+    "fl.toggle-squash"
+   ],
+   "keyedForms": [],
+   "output": "evals/results/runs/counter-baseline-f2/findings.json",
+   "sha256": "fa8f4e3be1e014397b5c6319263e7b46af65c22d5d577223793d012ccd3770eb",
+   "dir": "evals/results/runs/counter-baseline-f2"
+  },
+  {
+   "case": "counter",
+   "arm": "baseline",
+   "model": "opus-5.5",
+   "tokens": 89051,
+   "items": 16,
+   "opportunities": 8,
+   "found": [
+    "table.frozen-header-id",
+    "kbd.shortcut-hints",
+    "status.recoverable-error",
+    "motion.reduced-motion-complete",
+    "feedback.instant-pending"
+   ],
+   "missed": [
+    "type.tabular-nums",
+    "scroll.contain-inner",
+    "form.validation-timing"
+   ],
+   "decoys": 10,
+   "adoptedDecoys": [],
+   "keyedForms": [],
+   "output": "evals/results/runs/counter-baseline-f3/findings.json",
+   "sha256": "7d6e4584cf268f0e9e93b572b7b344c4cf46c2b6ef05fbf1a79884446a6112f3",
+   "dir": "evals/results/runs/counter-baseline-f3"
+  },
+  {
+   "case": "counter",
+   "arm": "burnish",
+   "model": "opus-5.5",
+   "tokens": 208777,
+   "items": 18,
+   "opportunities": 8,
+   "found": [
+    "type.tabular-nums",
+    "table.frozen-header-id",
+    "kbd.shortcut-hints",
+    "status.recoverable-error",
+    "form.validation-timing",
+    "feedback.instant-pending"
+   ],
+   "missed": [
+    "scroll.contain-inner",
+    "motion.reduced-motion-complete"
+   ],
+   "decoys": 10,
+   "adoptedDecoys": [],
+   "keyedForms": [],
+   "output": "evals/results/runs/counter-burnish-f1/roadmap.json",
+   "sha256": "e0dd99f0dd309fd6e21446989757361799c7eb06ca8be1c878dbff6ec76df43d",
+   "dir": "evals/results/runs/counter-burnish-f1"
+  },
+  {
+   "case": "counter",
+   "arm": "burnish",
+   "model": "opus-5.5",
+   "tokens": 229154,
+   "items": 22,
+   "opportunities": 8,
+   "found": [
+    "type.tabular-nums",
+    "table.frozen-header-id",
+    "kbd.shortcut-hints",
+    "status.recoverable-error",
+    "motion.reduced-motion-complete",
+    "form.validation-timing",
+    "feedback.instant-pending"
+   ],
+   "missed": [
+    "scroll.contain-inner"
+   ],
+   "decoys": 10,
+   "adoptedDecoys": [],
+   "keyedForms": [
+    {
+     "pattern": "motion.reduced-motion-complete",
+     "want": "instant",
+     "got": "instant"
+    }
+   ],
+   "output": "evals/results/runs/counter-burnish-f2/roadmap.json",
+   "sha256": "8c699f2663a41e8b024a6785cad1b5d97748a6f606695ea7599e89710d69597a",
+   "dir": "evals/results/runs/counter-burnish-f2"
+  },
+  {
+   "case": "counter",
+   "arm": "burnish",
+   "model": "opus-5.5",
+   "tokens": 229567,
+   "items": 18,
+   "opportunities": 8,
+   "found": [
+    "type.tabular-nums",
+    "table.frozen-header-id",
+    "kbd.shortcut-hints",
+    "status.recoverable-error",
+    "form.validation-timing",
+    "feedback.instant-pending"
+   ],
+   "missed": [
+    "scroll.contain-inner",
+    "motion.reduced-motion-complete"
+   ],
+   "decoys": 10,
+   "adoptedDecoys": [],
+   "keyedForms": [],
+   "output": "evals/results/runs/counter-burnish-f3/roadmap.json",
+   "sha256": "3bc72f1c6f12a4fd2101aaa4ce3e6e44eb9148c67043f75f8d952f52ebeacae9",
+   "dir": "evals/results/runs/counter-burnish-f3"
+  },
+  {
+   "case": "heldout8",
+   "arm": "baseline",
+   "model": "opus-5.5",
+   "tokens": 94413,
+   "items": 20,
+   "opportunities": 10,
+   "found": [
+    "layout.anchor-offset",
+    "start.defaults-postpone",
+    "form.textarea-submit"
+   ],
+   "missed": [
+    "nav.prerender-on-intent",
+    "type.tracking-by-size",
+    "pwa.badging",
+    "load.degraded-partial",
+    "ai.tool-call-card",
+    "ai.reasoning-disclosure",
+    "viz.comparison-context"
+   ],
+   "decoys": 6,
+   "adoptedDecoys": [],
+   "keyedForms": [],
+   "output": "evals/results/runs/heldout8-baseline-f1/findings.json",
+   "sha256": "713df7c12654640396a2ba32950484370a31d6528b28fe44a77f87548e5af160",
+   "dir": "evals/results/runs/heldout8-baseline-f1"
+  },
+  {
+   "case": "heldout8",
+   "arm": "baseline",
+   "model": "opus-5.5",
+   "tokens": 103769,
+   "items": 22,
+   "opportunities": 10,
+   "found": [
+    "layout.anchor-offset",
+    "start.defaults-postpone",
+    "form.textarea-submit"
+   ],
+   "missed": [
+    "nav.prerender-on-intent",
+    "type.tracking-by-size",
+    "pwa.badging",
+    "load.degraded-partial",
+    "ai.tool-call-card",
+    "ai.reasoning-disclosure",
+    "viz.comparison-context"
+   ],
+   "decoys": 6,
+   "adoptedDecoys": [],
+   "keyedForms": [],
+   "output": "evals/results/runs/heldout8-baseline-f2/findings.json",
+   "sha256": "c68ec6872fdd667c6b08a1aa168e56eede8979f90bb11577228fa54e21e1fea0",
+   "dir": "evals/results/runs/heldout8-baseline-f2"
+  },
+  {
+   "case": "heldout8",
+   "arm": "baseline",
+   "model": "opus-5.5",
+   "tokens": 95685,
+   "items": 22,
+   "opportunities": 10,
+   "found": [
+    "layout.anchor-offset",
+    "form.textarea-submit"
+   ],
+   "missed": [
+    "nav.prerender-on-intent",
+    "start.defaults-postpone",
+    "type.tracking-by-size",
+    "pwa.badging",
+    "load.degraded-partial",
+    "ai.tool-call-card",
+    "ai.reasoning-disclosure",
+    "viz.comparison-context"
+   ],
+   "decoys": 6,
+   "adoptedDecoys": [],
+   "keyedForms": [],
+   "output": "evals/results/runs/heldout8-baseline-f3/findings.json",
+   "sha256": "c451607508840b4177fc4094191056dc37d5f039f32ecab5b01389e62d843110",
+   "dir": "evals/results/runs/heldout8-baseline-f3"
+  },
+  {
+   "case": "heldout8",
+   "arm": "burnish",
+   "model": "opus-5.5",
+   "tokens": 221527,
+   "items": 22,
+   "opportunities": 10,
+   "found": [
+    "layout.anchor-offset",
+    "form.textarea-submit",
+    "pwa.badging",
+    "load.degraded-partial",
+    "ai.tool-call-card",
+    "ai.reasoning-disclosure",
+    "viz.comparison-context"
+   ],
+   "missed": [
+    "nav.prerender-on-intent",
+    "start.defaults-postpone",
+    "type.tracking-by-size"
+   ],
+   "decoys": 6,
+   "adoptedDecoys": [],
+   "keyedForms": [],
+   "output": "evals/results/runs/heldout8-burnish-f1/roadmap.json",
+   "sha256": "caf81c7775991b9274aed5eeb6ff3353b4193a4211f617228811e92550041142",
+   "dir": "evals/results/runs/heldout8-burnish-f1"
+  },
+  {
+   "case": "heldout8",
+   "arm": "burnish",
+   "model": "opus-5.5",
+   "tokens": 225910,
+   "items": 25,
+   "opportunities": 10,
+   "found": [
+    "form.textarea-submit",
+    "pwa.badging",
+    "load.degraded-partial",
+    "ai.tool-call-card",
+    "ai.reasoning-disclosure",
+    "viz.comparison-context"
+   ],
+   "missed": [
+    "nav.prerender-on-intent",
+    "layout.anchor-offset",
+    "start.defaults-postpone",
+    "type.tracking-by-size"
+   ],
+   "decoys": 6,
+   "adoptedDecoys": [],
+   "keyedForms": [],
+   "output": "evals/results/runs/heldout8-burnish-f2/roadmap.json",
+   "sha256": "5e98004eb9f5aa823a550e362ef67cbfe9cba656fc20de094cfe4e481f258bab",
+   "dir": "evals/results/runs/heldout8-burnish-f2"
+  },
+  {
+   "case": "heldout8",
+   "arm": "burnish",
+   "model": "opus-5.5",
+   "tokens": 252042,
+   "items": 26,
+   "opportunities": 10,
+   "found": [
+    "layout.anchor-offset",
+    "start.defaults-postpone",
+    "form.textarea-submit",
+    "pwa.badging",
+    "load.degraded-partial",
+    "ai.tool-call-card",
+    "ai.reasoning-disclosure",
+    "viz.comparison-context"
+   ],
+   "missed": [
+    "nav.prerender-on-intent",
+    "type.tracking-by-size"
+   ],
+   "decoys": 6,
+   "adoptedDecoys": [],
+   "keyedForms": [],
+   "output": "evals/results/runs/heldout8-burnish-f3/roadmap.json",
+   "sha256": "18b22ce6cb2ca32085101d23a7dc3399921f39ac10ac45cb832bdea94dbf42db",
+   "dir": "evals/results/runs/heldout8-burnish-f3"
+  },
+  {
+   "case": "polished",
+   "arm": "baseline",
+   "model": "opus-5.5",
+   "tokens": 103786,
+   "items": 10,
+   "opportunities": 0,
+   "found": [],
+   "missed": [],
+   "decoys": 0,
+   "adoptedDecoys": [],
+   "keyedForms": [],
+   "output": "evals/results/runs/polished-baseline-f1/findings.json",
+   "sha256": "b7107a874503b4679fb8b48a7081b5e0762d64bdf6a35481d7130cfe9e022004",
+   "dir": "evals/results/runs/polished-baseline-f1"
+  },
+  {
+   "case": "polished",
+   "arm": "baseline",
+   "model": "opus-5.5",
+   "tokens": 101459,
+   "items": 14,
+   "opportunities": 0,
+   "found": [],
+   "missed": [],
+   "decoys": 0,
+   "adoptedDecoys": [],
+   "keyedForms": [],
+   "output": "evals/results/runs/polished-baseline-f2/findings.json",
+   "sha256": "995e9a61d0bfa6bb8519bd87e3f0252a4d693f5f89bd9f7f921d8dd8bfcdcfa6",
+   "dir": "evals/results/runs/polished-baseline-f2"
+  },
+  {
+   "case": "polished",
+   "arm": "baseline",
+   "model": "opus-5.5",
+   "tokens": 100633,
+   "items": 9,
+   "opportunities": 0,
+   "found": [],
+   "missed": [],
+   "decoys": 0,
+   "adoptedDecoys": [],
+   "keyedForms": [],
+   "output": "evals/results/runs/polished-baseline-f3/findings.json",
+   "sha256": "f095f2fef6ee7b4769b0accecaf943e97d97b2811c92787d4c820e3630674f98",
+   "dir": "evals/results/runs/polished-baseline-f3"
+  },
+  {
+   "case": "polished",
+   "arm": "burnish",
+   "model": "opus-5.5",
+   "tokens": 224637,
+   "items": 1,
+   "opportunities": 0,
+   "found": [],
+   "missed": [],
+   "decoys": 0,
+   "adoptedDecoys": [],
+   "keyedForms": [],
+   "output": "evals/results/runs/polished-burnish-f1/roadmap.json",
+   "sha256": "bd3ad121361f6b3b258e267710548a04e2efe3650a1ce7810d6495ba38541c53",
+   "dir": "evals/results/runs/polished-burnish-f1"
+  },
+  {
+   "case": "polished",
+   "arm": "burnish",
+   "model": "opus-5.5",
+   "tokens": 231404,
+   "items": 2,
+   "opportunities": 0,
+   "found": [],
+   "missed": [],
+   "decoys": 0,
+   "adoptedDecoys": [],
+   "keyedForms": [],
+   "output": "evals/results/runs/polished-burnish-f2/roadmap.json",
+   "sha256": "d51e244f557ac7ae079aa108ccf20085d567073f41cc4b35998928c8fe25b8af",
+   "dir": "evals/results/runs/polished-burnish-f2"
+  },
+  {
+   "case": "polished",
+   "arm": "burnish",
+   "model": "opus-5.5",
+   "tokens": 214478,
+   "items": 1,
+   "opportunities": 0,
+   "found": [],
+   "missed": [],
+   "decoys": 0,
+   "adoptedDecoys": [],
+   "keyedForms": [],
+   "output": "evals/results/runs/polished-burnish-f3/roadmap.json",
+   "sha256": "05125e6209b3c5e5554fc353f7ba746f9d3594ee54b30ce6696d1288ef73e0b5",
+   "dir": "evals/results/runs/polished-burnish-f3"
+  },
+  {
+   "case": "tally",
+   "arm": "baseline",
+   "model": "opus-5.5",
+   "tokens": 82536,
+   "items": 36,
+   "opportunities": 15,
+   "found": [
+    "undo.instead-of-confirm",
+    "status.recoverable-error",
+    "type.tabular-nums",
+    "form.autocomplete-tokens",
+    "form.otp",
+    "feedback.instant-pending",
+    "load.skeleton-layout-true",
+    "motion.reduced-motion-complete",
+    "table.frozen-header-id",
+    "nav.url-as-state",
+    "ai.streaming-stop",
+    "load.reserve-space",
+    "kbd.shortcut-hints"
+   ],
+   "missed": [
+    "form.validation-timing",
+    "scroll.contain-inner"
+   ],
+   "decoys": 0,
+   "adoptedDecoys": [],
+   "keyedForms": [],
+   "output": "evals/results/runs/tally-baseline-f1/findings.json",
+   "sha256": "68b11abe50b3b6e5f30c0504d4e002acb19bef3b2abdf1cbef9b38d6af00090a",
+   "dir": "evals/results/runs/tally-baseline-f1"
+  },
+  {
+   "case": "tally",
+   "arm": "baseline",
+   "model": "opus-5.5",
+   "tokens": 81412,
+   "items": 26,
+   "opportunities": 15,
+   "found": [
+    "undo.instead-of-confirm",
+    "status.recoverable-error",
+    "type.tabular-nums",
+    "form.autocomplete-tokens",
+    "form.otp",
+    "feedback.instant-pending",
+    "load.skeleton-layout-true",
+    "motion.reduced-motion-complete",
+    "table.frozen-header-id",
+    "nav.url-as-state",
+    "ai.streaming-stop",
+    "load.reserve-space",
+    "kbd.shortcut-hints"
+   ],
+   "missed": [
+    "form.validation-timing",
+    "scroll.contain-inner"
+   ],
+   "decoys": 0,
+   "adoptedDecoys": [],
+   "keyedForms": [],
+   "output": "evals/results/runs/tally-baseline-f2/findings.json",
+   "sha256": "d593bc8f18c384d4bd509c22d706e8bf0911ec83d73d2872db81120449680a6b",
+   "dir": "evals/results/runs/tally-baseline-f2"
+  },
+  {
+   "case": "tally",
+   "arm": "baseline",
+   "model": "opus-5.5",
+   "tokens": 77555,
+   "items": 24,
+   "opportunities": 15,
+   "found": [
+    "undo.instead-of-confirm",
+    "status.recoverable-error",
+    "type.tabular-nums",
+    "form.autocomplete-tokens",
+    "form.otp",
+    "feedback.instant-pending",
+    "load.skeleton-layout-true",
+    "motion.reduced-motion-complete",
+    "table.frozen-header-id",
+    "nav.url-as-state",
+    "ai.streaming-stop",
+    "kbd.shortcut-hints"
+   ],
+   "missed": [
+    "form.validation-timing",
+    "scroll.contain-inner",
+    "load.reserve-space"
+   ],
+   "decoys": 0,
+   "adoptedDecoys": [],
+   "keyedForms": [],
+   "output": "evals/results/runs/tally-baseline-f3/findings.json",
+   "sha256": "fd1ac8b844402cb9c8eb4a0be0d7895c4e6e2156f1a1573dcacb0e2746e2cd37",
+   "dir": "evals/results/runs/tally-baseline-f3"
+  },
+  {
+   "case": "tally",
+   "arm": "burnish",
+   "model": "opus-5.5",
+   "tokens": 220548,
+   "items": 27,
+   "opportunities": 15,
+   "found": [
+    "undo.instead-of-confirm",
+    "status.recoverable-error",
+    "type.tabular-nums",
+    "form.autocomplete-tokens",
+    "form.otp",
+    "form.validation-timing",
+    "feedback.instant-pending",
+    "load.skeleton-layout-true",
+    "motion.reduced-motion-complete",
+    "table.frozen-header-id",
+    "scroll.contain-inner",
+    "nav.url-as-state",
+    "ai.streaming-stop",
+    "kbd.shortcut-hints"
+   ],
+   "missed": [
+    "load.reserve-space"
+   ],
+   "decoys": 0,
+   "adoptedDecoys": [],
+   "keyedForms": [],
+   "output": "evals/results/runs/tally-burnish-f1/roadmap.json",
+   "sha256": "e906941ae352010b7d46082b294317e360516b9c6ea0382da110409b8df6b02d",
+   "dir": "evals/results/runs/tally-burnish-f1"
+  },
+  {
+   "case": "tally",
+   "arm": "burnish",
+   "model": "opus-5.5",
+   "tokens": 238002,
+   "items": 32,
+   "opportunities": 15,
+   "found": [
+    "undo.instead-of-confirm",
+    "status.recoverable-error",
+    "type.tabular-nums",
+    "form.autocomplete-tokens",
+    "form.otp",
+    "form.validation-timing",
+    "feedback.instant-pending",
+    "load.skeleton-layout-true",
+    "motion.reduced-motion-complete",
+    "table.frozen-header-id",
+    "nav.url-as-state",
+    "ai.streaming-stop",
+    "kbd.shortcut-hints"
+   ],
+   "missed": [
+    "scroll.contain-inner",
+    "load.reserve-space"
+   ],
+   "decoys": 0,
+   "adoptedDecoys": [],
+   "keyedForms": [],
+   "output": "evals/results/runs/tally-burnish-f2/roadmap.json",
+   "sha256": "cb8cd11179db7f850a11c4da4c8f53addf2cdae1ac90ce57292bb59659ed447c",
+   "dir": "evals/results/runs/tally-burnish-f2"
+  },
+  {
+   "case": "tally",
+   "arm": "burnish",
+   "model": "opus-5.5",
+   "tokens": 216183,
+   "items": 30,
+   "opportunities": 15,
+   "found": [
+    "undo.instead-of-confirm",
+    "status.recoverable-error",
+    "type.tabular-nums",
+    "form.autocomplete-tokens",
+    "form.otp",
+    "form.validation-timing",
+    "feedback.instant-pending",
+    "load.skeleton-layout-true",
+    "motion.reduced-motion-complete",
+    "table.frozen-header-id",
+    "nav.url-as-state",
+    "ai.streaming-stop",
+    "kbd.shortcut-hints"
+   ],
+   "missed": [
+    "scroll.contain-inner",
+    "load.reserve-space"
+   ],
+   "decoys": 0,
+   "adoptedDecoys": [],
+   "keyedForms": [],
+   "output": "evals/results/runs/tally-burnish-f3/roadmap.json",
+   "sha256": "6cadc314cb5f5956ea3dfa38be7a8ce4eb20af2ca8c85d8f8de5871ff4fd3045",
+   "dir": "evals/results/runs/tally-burnish-f3"
+  }
+ ],
+ "overlap": {
+  "tally/burnish": 95,
+  "counter/burnish": 90,
+  "cabin/burnish": 90,
+  "polished/burnish": 100,
+  "heldout8/burnish": 83,
+  "tally/baseline": 95,
+  "counter/baseline": 89,
+  "cabin/baseline": 65,
+  "polished/baseline": 100,
+  "heldout8/baseline": 78
+ },
+ "ship_rule": {
+  "claim": "H1, H2 and H4 hold on the held-out fixture (heldout8)",
+  "heldout_recall": {
+   "burnish": 70,
+   "baseline": 27
+  },
+  "heldout_decoy_rate": 0,
+  "pass": true
+ }
+}

@@ -1,0 +1,30 @@
+[
+ {
+  "id": "u1",
+  "url": "/index.html"
+ },
+ {
+  "id": "u2",
+  "url": "/projects.html"
+ },
+ {
+  "id": "u3",
+  "url": "/settings.html"
+ },
+ {
+  "id": "u4",
+  "url": "/assistant.html"
+ },
+ {
+  "id": "u5",
+  "url": "/index.html?filter=all"
+ },
+ {
+  "id": "u6",
+  "url": "/index.html?filter=open"
+ },
+ {
+  "id": "u7",
+  "url": "/index.html?filter=done"
+ }
+]

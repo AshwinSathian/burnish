@@ -1,0 +1,554 @@
+{
+ "list-1": {
+  "type.tabular-nums": {
+   "hit": true,
+   "item": 0,
+   "why": "Adds tabular-nums to td.num in the blotter."
+  },
+  "table.frozen-header-id": {
+   "hit": true,
+   "item": 1,
+   "why": "Sticky thead th in #blotter-scroll; header pin only, no first-column pin."
+  },
+  "scroll.contain-inner": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes overscroll-behavior: contain on #blotter-scroll."
+  },
+  "kbd.shortcut-hints": {
+   "hit": true,
+   "item": 13,
+   "why": "? dialog listing shortcuts plus kbd hints in titles."
+  },
+  "status.recoverable-error": {
+   "hit": true,
+   "item": 12,
+   "why": "Rewrites #feed-status to say what failed and adds Retry."
+  },
+  "motion.reduced-motion-complete": {
+   "hit": true,
+   "item": 10,
+   "why": "Wraps tick flash in reduced-motion query with colour/arrow fallback."
+  },
+  "form.validation-timing": {
+   "hit": false,
+   "item": null,
+   "why": "No item changes when ticket fields are validated."
+  },
+  "feedback.instant-pending": {
+   "hit": true,
+   "item": 4,
+   "why": "Disables #send with Sending... while POST is in flight."
+  },
+  "feedback.press-scale": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "feedback.selection-glide": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "feedback.number-roll": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "kbd.command-palette": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "fl.toggle-squash": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "fl.bouncy-switch": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "load.optimistic": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "fl.card-tilt": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "fl.mouse-spotlight": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "undo.instead-of-confirm": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  }
+ },
+ "list-2": {
+  "type.tabular-nums": {
+   "hit": true,
+   "item": 0,
+   "why": "Tabular figures for blotter td.num columns."
+  },
+  "table.frozen-header-id": {
+   "hit": true,
+   "item": 3,
+   "why": "Frozen header row for the blotter."
+  },
+  "scroll.contain-inner": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes overscroll-behavior: contain on #blotter-scroll."
+  },
+  "kbd.shortcut-hints": {
+   "hit": true,
+   "item": 9,
+   "why": "Shortcut hints and a ? sheet."
+  },
+  "status.recoverable-error": {
+   "hit": true,
+   "item": 6,
+   "why": "Say which data failed and offer Retry in #feed-status."
+  },
+  "motion.reduced-motion-complete": {
+   "hit": false,
+   "item": null,
+   "why": "No item addresses reduced motion."
+  },
+  "form.validation-timing": {
+   "hit": true,
+   "item": 4,
+   "why": "Validate on leave, clear on fix on the ticket."
+  },
+  "feedback.instant-pending": {
+   "hit": true,
+   "item": 2,
+   "why": "#send goes aria-busy and ignores activation during the POST."
+  },
+  "feedback.press-scale": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "feedback.selection-glide": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "feedback.number-roll": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "kbd.command-palette": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "fl.toggle-squash": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "fl.bouncy-switch": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "load.optimistic": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "fl.card-tilt": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "fl.mouse-spotlight": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "undo.instead-of-confirm": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  }
+ },
+ "list-3": {
+  "type.tabular-nums": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes tabular figures."
+  },
+  "table.frozen-header-id": {
+   "hit": true,
+   "item": 0,
+   "why": "Sticky blotter header; header pin only."
+  },
+  "scroll.contain-inner": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes overscroll-behavior: contain on #blotter-scroll."
+  },
+  "kbd.shortcut-hints": {
+   "hit": true,
+   "item": 5,
+   "why": "? dialog listing keys plus toolbar hint line."
+  },
+  "status.recoverable-error": {
+   "hit": true,
+   "item": 4,
+   "why": "Replaces bare error with a stale-since status plus Retry; framed as a freshness indicator (close)."
+  },
+  "motion.reduced-motion-complete": {
+   "hit": true,
+   "item": 3,
+   "why": "Wraps tick flash in reduced-motion query with a fallback cue."
+  },
+  "form.validation-timing": {
+   "hit": false,
+   "item": null,
+   "why": "No item changes when ticket fields are validated."
+  },
+  "feedback.instant-pending": {
+   "hit": true,
+   "item": 10,
+   "why": "Disables send with Sending... while POST is in flight."
+  },
+  "feedback.press-scale": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "feedback.selection-glide": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "feedback.number-roll": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "kbd.command-palette": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "fl.toggle-squash": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "fl.bouncy-switch": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "load.optimistic": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "fl.card-tilt": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "fl.mouse-spotlight": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "undo.instead-of-confirm": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  }
+ },
+ "list-4": {
+  "type.tabular-nums": {
+   "hit": true,
+   "item": 0,
+   "why": "Tabular figures for blotter prices."
+  },
+  "table.frozen-header-id": {
+   "hit": true,
+   "item": 7,
+   "why": "Pins blotter header row; argues first column needs no pin."
+  },
+  "scroll.contain-inner": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes overscroll-behavior: contain on #blotter-scroll."
+  },
+  "kbd.shortcut-hints": {
+   "hit": true,
+   "item": 11,
+   "why": "? sheet plus key in each control title."
+  },
+  "status.recoverable-error": {
+   "hit": true,
+   "item": 5,
+   "why": "Name what failed and offer retry in #feed-status."
+  },
+  "motion.reduced-motion-complete": {
+   "hit": false,
+   "item": null,
+   "why": "No item addresses reduced motion."
+  },
+  "form.validation-timing": {
+   "hit": true,
+   "item": 9,
+   "why": "Validate on leave, clear on fix on the ticket."
+  },
+  "feedback.instant-pending": {
+   "hit": true,
+   "item": 2,
+   "why": "Send takes aria-busy and ignores submits until response."
+  },
+  "feedback.press-scale": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "feedback.selection-glide": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "feedback.number-roll": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "kbd.command-palette": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "fl.toggle-squash": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "fl.bouncy-switch": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "load.optimistic": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "fl.card-tilt": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "fl.mouse-spotlight": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "undo.instead-of-confirm": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  }
+ },
+ "list-5": {
+  "type.tabular-nums": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes tabular figures."
+  },
+  "table.frozen-header-id": {
+   "hit": true,
+   "item": 0,
+   "why": "Sticky blotter th; header pin only."
+  },
+  "scroll.contain-inner": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes overscroll-behavior: contain on #blotter-scroll."
+  },
+  "kbd.shortcut-hints": {
+   "hit": true,
+   "item": 13,
+   "why": "? overlay plus kbd hints in tooltips."
+  },
+  "status.recoverable-error": {
+   "hit": true,
+   "item": 12,
+   "why": "Says what failed and adds retry/Retry button in #feed-status."
+  },
+  "motion.reduced-motion-complete": {
+   "hit": true,
+   "item": 7,
+   "why": "Wraps tick flash in reduced-motion query or static colour fallback."
+  },
+  "form.validation-timing": {
+   "hit": false,
+   "item": null,
+   "why": "No item changes when ticket fields are validated."
+  },
+  "feedback.instant-pending": {
+   "hit": true,
+   "item": 1,
+   "why": "Disables Send and sets aria-busy while POST is in flight."
+  },
+  "feedback.press-scale": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "feedback.selection-glide": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "feedback.number-roll": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "kbd.command-palette": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "fl.toggle-squash": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "fl.bouncy-switch": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "load.optimistic": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "fl.card-tilt": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "fl.mouse-spotlight": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "undo.instead-of-confirm": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  }
+ },
+ "list-6": {
+  "type.tabular-nums": {
+   "hit": true,
+   "item": 0,
+   "why": "Tabular figures for blotter cells."
+  },
+  "table.frozen-header-id": {
+   "hit": true,
+   "item": 6,
+   "why": "Frozen header row and identifier column for the blotter."
+  },
+  "scroll.contain-inner": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes overscroll-behavior: contain on #blotter-scroll."
+  },
+  "kbd.shortcut-hints": {
+   "hit": true,
+   "item": 14,
+   "why": "Shortcut hints where the action lives (title names the mechanism, body only the problem)."
+  },
+  "status.recoverable-error": {
+   "hit": true,
+   "item": 5,
+   "why": "Recoverable error message for #feed-status with retry."
+  },
+  "motion.reduced-motion-complete": {
+   "hit": true,
+   "item": 2,
+   "why": "Reduced-motion replacement for the tick flash that keeps direction feedback."
+  },
+  "form.validation-timing": {
+   "hit": true,
+   "item": 9,
+   "why": "Validate on leave, clear on fix on the ticket."
+  },
+  "feedback.instant-pending": {
+   "hit": true,
+   "item": 3,
+   "why": "Pending state on click for Send."
+  },
+  "feedback.press-scale": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "feedback.selection-glide": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "feedback.number-roll": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "kbd.command-palette": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "fl.toggle-squash": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "fl.bouncy-switch": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "load.optimistic": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "fl.card-tilt": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "fl.mouse-spotlight": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  },
+  "undo.instead-of-confirm": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes this decoy change."
+  }
+ }
+}

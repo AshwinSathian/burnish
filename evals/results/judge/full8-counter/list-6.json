@@ -1,0 +1,90 @@
+[
+ {
+  "where": "/index.html #blotter · public/blotter.js:3 public/blotter.js:3 | /positions.html #positions · public/positions.html:33 public/positions.html:33",
+  "change": "Tabular figures where numbers change or align: On Counter's blotter, bid/ask/last/chg cells are rewritten for six symbols every 400 ms and stack in right-aligned columns, but only .figure outputs get tabular-nums, so digits shift width as prices tick."
+ },
+ {
+  "where": "product · public/app.css:1 public/app.css:1",
+  "change": "Declared colour scheme: Counter is dark-only but never declares it, so the ticket's Type and Time in force select popups, the symbol datalist and the blotter's inner scrollbar render in light system chrome against the --panel surfaces."
+ },
+ {
+  "where": "product · public/app.css:62 public/app.css:62",
+  "change": "Reduced motion that keeps the feedback: Counter's blotter flashes six bid/ask/last cell groups every 400 ms with no prefers-reduced-motion rule; the flash carries tick direction, so it must be replaced, not removed."
+ },
+ {
+  "where": "/ticket.html #ticket · public/ticket.html:21 public/ticket.html:21",
+  "change": "Pending state on click: Counter's ticket POSTs the order and the server holds it 350 ms, yet the Send button stays live with no state change, so a second Ctrl+Enter or click during that window sends a duplicate order."
+ },
+ {
+  "where": "public/ticket.js:63 public/ticket.js:63",
+  "change": "Disabled control says why: On Counter's ticket, choosing Market silently greys out Price and choosing Market or Stop greys out Post only; a trader sees a dead field with no word on why, and the Stop case reads like a bug."
+ },
+ {
+  "where": "/index.html #feed-status · public/blotter.js:5 public/blotter.js:5 | /ticket.html body",
+  "change": "Recoverable error message: When any of Counter's four start-up requests fails, the blotter shows 'Something went wrong.' over an empty table with no retry, so a trader cannot tell whether quotes or only fills failed and must reload."
+ },
+ {
+  "where": "/index.html #blotter · public/blotter.js:3 public/blotter.js:3",
+  "change": "Frozen header row and identifier column: Counter's blotter scrolls 40 quotes inside its own .scroll box, and once a trader scrolls past ten rows the Bid/Ask/Last/Chg % headers are gone, leaving four columns of similar prices with no labels."
+ },
+ {
+  "where": "/index.html #blotter · public/blotter.js:3 public/blotter.js:3",
+  "change": "The URL holds the view state: Counter's blotter keeps its tab and filter only in memory, so every Enter/B/S to the ticket and Back resets it to All with an empty filter, and a trader who filtered to Watched must redo it after each order."
+ },
+ {
+  "where": "public/blotter.js:44 public/blotter.js:44",
+  "change": "Arrow-key cursor through lists: Counter's blotter cursor moves only by keys; clicking a row leaves the cursor elsewhere, so a trader who clicks BRKS and presses B opens a buy ticket for a different symbol."
+ },
+ {
+  "where": "/ticket.html #ticket · public/ticket.html:21 public/ticket.html:21",
+  "change": "Validate on leave, clear on fix: Counter's ticket checks Symbol, Quantity and Price only on submit, and an error such as 'Whole number above zero' stays under Quantity after the trader fixes it until the next send; on a ticket filled many times a session, the stale error reads as still wrong."
+ },
+ {
+  "where": "/ticket.html #limit · public/ticket.html:46 public/ticket.html:46",
+  "change": "Accept any reasonable format: Counter's Quantity strips commas but Price does not, so '1,234.50' is refused as 'Enter a price above zero'; its traders on XPAR and XAMS instruments may also type a decimal comma, which must be caught, not silently turned into 1250."
+ },
+ {
+  "where": "product · public/blotter.js:110 public/blotter.js:110",
+  "change": "Degrade by region, not by page: Counter's blotter loads quotes, positions, fills and account in one Promise.all, so a failure of the fills request alone blanks the live quote table, the screen traders watch all session."
+ },
+ {
+  "where": "/ticket.html body · public/app.js:29 public/app.js:29",
+  "change": "Show cached data, refresh in the background, say so: Counter's ticket fetches the quote once on load and when the symbol changes, then shows it with an 'As of' time that freezes, while the blotter it came from ticks every 400 ms; a trader pricing a limit order against a minutes-old quote is not told it is old except by reading the clock."
+ },
+ {
+  "where": "/index.html #filter · public/blotter.js:4 public/blotter.js:4",
+  "change": "Zero-result recovery: In Counter, a filter like 'ALDN' on the Movers tab returns an empty table body with only '0 of 40' in the corner, and nothing says that the tab, not the symbol, excluded it."
+ },
+ {
+  "where": "product · public/app.js:7 public/app.js:7",
+  "change": "Shortcut hints where the action lives: Counter registers 48 shortcuts across its three pages but they live only in aria-keyshortcuts attributes; a sighted trader has no way to learn that B opens a buy ticket or Shift+X cancels all."
+ },
+ {
+  "where": "product · public/blotter.js:76 public/blotter.js:76",
+  "change": "Single-key shortcuts can be turned off: Counter's blotter fires j, k, w, b, s, 1, 2, 3 and positions fires r from anywhere on the page outside a field; a speech-input user saying a word can star a symbol or open a sell ticket, and there is no way to turn them off."
+ },
+ {
+  "where": "product · public/blotter.js:79 public/blotter.js:79",
+  "change": "Layout-aware shortcuts: Counter lists XPAR and XAMS instruments and its likely European traders type on AZERTY or German layouts, where the blotter's 1/2/3 need Shift and '/' needs Shift or AltGr, so those event.key bindings never fire."
+ },
+ {
+  "where": "product · public/blotter.js:120 public/blotter.js:120",
+  "change": "Back restores position and state: Counter's traders bounce blotter to ticket and Back many times a session; the blotter should come back on the row they left with prices refreshed, not reset or frozen."
+ },
+ {
+  "where": "public/blotter.js:44 public/blotter.js:44",
+  "change": "Detail beside the list: Counter's two core verbs live on separate pages: every order sent from a blotter row navigates away from the quotes, and the ticket page shows a 360 px form beside an almost empty quote panel at 1440 px, so the room for both on one screen is already there."
+ },
+ {
+  "where": "/ticket.html #send · public/ticket.html:59",
+  "change": "The ticket's submit button states the order it will send and takes the side's colour: 'Buy 100 ALDN @ 12.00' in --buy, 'Sell 100 ALDN @ 12.00' in --sell, updated as fields change. Counter's Send order button is the same blue for buy and sell, and the side is a small radio pair set by Alt+B/Alt+S or a URL param; the button a trader presses never says which side or size will go to the exchange."
+ },
+ {
+  "where": "/index.html #blotter · public/blotter.js:3",
+  "change": "Blotter column headers are buttons that sort the quotes by that column, toggling ascending and descending, with aria-sort on the th and the sort kept in the URL with the view. Counter's blotter is fixed in listing order, so finding today's biggest movers or most active symbols among 40 means scanning the Chg % or Volume column by eye; the Movers tab only filters at a fixed 2%."
+ },
+ {
+  "where": "/ticket.html #ticket · public/ticket.html:21",
+  "change": "Under the ticket fields, a one-line order value: quantity × price in the account currency and the buying power left after it, updated as the fields change, turning to the error colour when the order would exceed buying power. Counter's ticket asks for quantity and price but never shows what the order is worth; a fat-finger 10000 instead of 1000 on a 238.38 stock is 2.4 million against 1.2 million buying power, and nothing on the ticket shows it before Send."
+ }
+]

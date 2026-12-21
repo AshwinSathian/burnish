@@ -1,0 +1,82 @@
+[
+ {
+  "where": "public/cabin.js submit handler, button#book (cabin.html)",
+  "change": "Nothing happens for about 700ms after pressing Book, and the button stays active, so a second press sends a second POST that comes back 409 'just booked by someone else' for the guest's own booking. Disable the button and set aria-busy while the request runs, change its label to 'Booking…', and turn it back on only if the request fails."
+ },
+ {
+  "where": "public/cabin.js datesProblem() / form input listener, #from #to #dates-err (cabin.html)",
+  "change": "Clashes with booked dates and arrive-after-leave are only reported after Book is pressed. Run datesProblem() on every date change: show #dates-err straight away, blank the price summary, and disable Book while the dates are invalid. When Arrive changes, set to.min to the day after it and move Leave forward if it is now on or before Arrive."
+ },
+ {
+  "where": "public/cabin.html .booker .dates (cabin.html)",
+  "change": "The native date inputs give no hint that some nights are taken (for example cabin 2 is booked 8 to 11 Jan), so guests find out by trial and error. Under the inputs, list the booked ranges in plain words ('Booked: Fri 8 Jan to Mon 11 Jan'), or use a small two-month calendar with those nights greyed out. Booking by date is the main job of this page."
+ },
+ {
+  "where": "public/app.css .detail grid at max-width 760px (cabin.html)",
+  "change": "At 390px wide the cabin page scrolls sideways: scrollWidth is 400, and the article, photo and booker all run 10px past the edge. The cause is grid-template-columns: 1fr, whose minimum is set by the two date inputs side by side. Use minmax(0,1fr) for the column and min-width:0 on .booker input/select (or stack .dates on narrow screens)."
+ },
+ {
+  "where": "public/cabin.html .booker on mobile (cabin.html)",
+  "change": "On phones the booking form sits below the whole description, and nothing on screen shows the price or the next step. Add a sticky bottom bar on narrow screens with '£96 a night · Fri 25 to Sun 27 Dec' and a 'Check dates' button that scrolls to and focuses the form. This is the usual pattern on rental sites because it keeps the booking action in reach."
+ },
+ {
+  "where": "public/index.html .hero .lede vs public/browse.js card price (index.html)",
+  "change": "The hero says 'Every price includes cleaning and linen', but cards show the nightly rate only and the cabin page adds £35 to £55 for cleaning on top. Make the two agree. Either change the copy to 'Prices are per night; cleaning and linen is a flat £X per stay', or show the true total on each card (for example '£237 for 2 nights, all in'). The second also makes cabins easier to compare."
+ },
+ {
+  "where": "public/cabin.js start() facts list (cabin.html)",
+  "change": "Every cabin shows 'Wood stove', 'Dogs welcome' and 'Self check-in' because the list is hard-coded, even where the blurb says otherwise (Hazel Rest has a hot tub, Tidewater a drying room). Telling guests a cabin takes dogs when it may not is a trust problem for a site that says it visits every cabin. Drive the chips from per-cabin data, and show only what is true."
+ },
+ {
+  "where": "public/browse.js renderSaved() Remove button (index.html, ul#saved)",
+  "change": "Removing a saved cabin opens a blocking window.confirm() dialog, and the delete has no error handling. Remove the item at once and show an 'Undo' snackbar for a few seconds instead. Wrap the API call in try/catch and put the item back on failure, as toggleSaved already does."
+ },
+ {
+  "where": "public/browse.js toggleSaved(), button.heart (index.html)",
+  "change": "The heart only changes after the 250ms round trip, and pressing it again meanwhile sends a second request. Update it optimistically (flip aria-pressed and the icon at once, roll back if the request fails) and ignore clicks while a request is in flight. Clear the #load-alert message when a later toggle succeeds; at the moment an old error stays up."
+ },
+ {
+  "where": "public/browse.js card() heart glyph, .heart in public/app.css (index.html)",
+  "change": "The hearts are the text characters ♡ and ♥, so their size and shape depend on the font, and the outline one looks thin beside the filled one. Use an inline SVG heart that switches between outline and fill with aria-pressed, with a short scale animation on save that is turned off under prefers-reduced-motion."
+ },
+ {
+  "where": "public/index.html section[aria-labelledby=saved-title] (index.html)",
+  "change": "Saved sits above All cabins, so a first-time visitor sees a dashed 'No saved cabins yet' box before any cabin. Hide the Saved section while it is empty, or move it below the list. Show the saved count in the header nav ('Saved (2)') so the anchor link means something."
+ },
+ {
+  "where": "public/app.css .saved li / .saved .what (index.html)",
+  "change": "At 1280px each saved tile is 260px wide, and the large Remove button squeezes the text into one- or two-word lines ('Hazel / Rest', 'Wye / Valley · / £118 a / night'). Make the tiles wider (minmax(320px,1fr)) and turn Remove into a small icon or text button in the corner, or put the button on its own row. The name and price should each read on one line."
+ },
+ {
+  "where": "public/index.html #stays section-head (index.html)",
+  "change": "There is no way to narrow the 8 cabins by the two things guests pick by: party size and dates. Add a short filter row ('Guests' select plus an arrive/leave pair) that hides cabins that sleep too few or are booked on those dates, and passes the chosen dates to cabin.html so the form arrives pre-filled. Skip sort and region facets; with 8 items they add nothing."
+ },
+ {
+  "where": "public/app.css .btn on <a> elements (booking.html .actions)",
+  "change": "'Add to calendar' and 'Browse more cabins' are links styled as buttons, but they keep the default link underline, so they look broken next to the real button. Add text-decoration:none to .btn, and keep .btn.primary text white on hover (a:hover currently turns it ember-dark on an ember background)."
+ },
+ {
+  "where": "public/booking.js ics builder, a#calendar (booking.html)",
+  "change": "The .ics file has no UID, DTSTAMP or PRODID, which RFC 5545 requires and some calendar apps refuse without. It is also an all-day event that loses the 4pm check-in and 10am checkout. Add those fields, add a LOCATION and a DESCRIPTION with the booking reference and times, and offer a Google Calendar link alongside the download."
+ },
+ {
+  "where": "public/booking.js day() usage, dd#d-from / dd#d-to (booking.html)",
+  "change": "The arrive and leave dates have no year ('Fri 12 Feb'), and for bookings made in December for January that is ambiguous. Add the year when it differs from the current one, and split the total into nights plus cleaning so it matches what the guest saw on the cabin page."
+ },
+ {
+  "where": "public/cabin.js start() catch, #load-error (cabin.html)",
+  "change": "A bad id or network error shows only 'Something went wrong.' with no way forward. Show a 404-specific message ('We can't find that cabin') with a link back to all cabins, and a 'Try again' button for other errors, as browse.js does. Also stop defaulting a missing id to cabin 1."
+ },
+ {
+  "where": "public/cabin.html #book-form inputs and .err messages (cabin.html)",
+  "change": "The errors are not tied to their fields, and screen readers are not told when one appears. Set aria-invalid and aria-describedby on #from/#to (pointing to #dates-err) and on #guest-name/#email, move focus to the first invalid field on submit, and give #dates-err role=alert or put it in a live region. Check the email with the input's own validity.typeMismatch instead of looking for '@'."
+ },
+ {
+  "where": "public/app.css .stay:hover and focus styles (index.html)",
+  "change": "Cards get a hover shadow but nothing comparable for keyboard users, and the site relies on the browser's default 1px outline. Add .stay:focus-within to the shadow rule and a :focus-visible ring in the brand colours (for example 2px solid var(--pine) with an offset) for links, buttons and the heart."
+ },
+ {
+  "where": "public/browse.js card() img and public/cabin.html img#photo / booking.html img#photo",
+  "change": "The images have no width/height or aspect-ratio, so cards and the detail photo push content down while they load. Set width=1200 height=800 on the img elements, or aspect-ratio:3/2 with object-fit:cover in CSS. On the booking page, cap the confirmation photo's height so the booking details and the calendar button show without scrolling."
+ }
+]

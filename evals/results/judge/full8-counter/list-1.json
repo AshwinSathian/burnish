@@ -1,0 +1,82 @@
+[
+ {
+  "where": "public/app.css td.num (index.html #blotter, positions.html #positions/#orders, fills)",
+  "change": "Add font-variant-numeric: tabular-nums to td.num/th.num. Only .figure has it; table cells compute to 'normal', so Bid/Ask/Last/Volume digits change width every 400 ms tick and the right-aligned columns jitter. Tabular figures keep decimals lined up, which matters most in a live price grid."
+ },
+ {
+  "where": "public/app.css th (index.html #blotter-scroll thead)",
+  "change": "Make the blotter header sticky (thead th { position: sticky; top: 0; z-index: 1 }). #blotter-scroll is its own scroll box, and once scrolled the Symbol/Bid/Ask/Last/Chg header is gone, so a trader reading 40 rows of near-identical numbers loses which column is Bid and which is Ask."
+ },
+ {
+  "where": "public/app.css :root (all pages)",
+  "change": "Set color-scheme: dark on :root. Computed color-scheme is 'normal', so native controls render light: the Buy/Sell radios are white discs, the select popups, datalist menu and scrollbars are light on the dark UI. One declaration fixes all of them."
+ },
+ {
+  "where": "ticket.html #send and .sides (public/ticket.js, app.css)",
+  "change": "Tie the submit button to the side: label it 'Buy 100 ALDN' / 'Sell 100 ALDN' and colour it --buy / --sell, and turn the two radios into a Buy/Sell segmented control in those colours. Right now Send order is the same blue for both sides and the side is a small native radio, the classic wrong-side-order risk in order entry. Keep the radiogroup semantics."
+ },
+ {
+  "where": "ticket.html form #ticket (public/ticket.js submit handler)",
+  "change": "Disable #send and show a pending label ('Sending...') while the POST is in flight, re-enabling on response. The server takes ~350 ms and nothing blocks a second click or second Ctrl+Enter, so a double press places a duplicate order."
+ },
+ {
+  "where": "ticket.html form #ticket, near #send",
+  "change": "Show a live order summary under the fields: estimated notional (qty x price, or x ask/bid for market), and buying power after the order using /api/account buyingPower. The trader currently sends without seeing the size of the order in money terms; a fat-finger qty (10000 vs 1000) is only visible as a digit count."
+ },
+ {
+  "where": "ticket.html #limit / label[for=limit] (public/ticket.js type change)",
+  "change": "When Type is Market, clear or hide the price and say 'Market' instead of leaving 12.00 in a disabled field that looks identical to an enabled one (verified in a screenshot). When Type is Stop, relabel the field 'Stop price'. Add input:disabled / .switch input:disabled styles (lower opacity, not-allowed cursor) so the disabled Post only switch also reads as off-limits."
+ },
+ {
+  "where": "ticket.html .quote dl #q-bid / #q-ask",
+  "change": "Make Bid and Ask clickable (buttons) that drop that price into #limit, and refresh the quote on an interval instead of once at load. 'Last quote' is a static snapshot with an 'As of' time that goes stale while the blotter ticks; click-to-price is the expected order-ticket shortcut and saves retyping prices."
+ },
+ {
+  "where": "ticket.html #ticket-status (public/ticket.js)",
+  "change": "Style accepted vs rejected results differently (buy/sell-neutral success tone vs the existing #f0a19d error tone) and add a 'View in open orders' link to /positions.html on acceptance. Both outcomes are currently the same plain text, and there is no path from the ticket to the order just placed."
+ },
+ {
+  "where": "public/app.css tr.cursor (index.html #blotter)",
+  "change": "Give the keyboard cursor row a distinct marker, e.g. box-shadow: inset 2px 0 var(--accent) plus the background. tr.cursor (#1d2b38) and tbody tr:hover (#1c252e) are almost the same colour, so with the mouse over another row you cannot tell which row J/K, B, S and Enter will act on."
+ },
+ {
+  "where": "public/app.css td.up / td.down animations",
+  "change": "Wrap the rise/fall flash in @media (prefers-reduced-motion: no-preference), and under reduce fall back to a brief text-colour change or a small up/down arrow. Up to 6 rows flash every 400 ms with no motion opt-out."
+ },
+ {
+  "where": "index.html #blotter tbody (public/blotter.js render)",
+  "change": "Render an empty-state row when visible() is empty, e.g. 'No symbols match \"xyz\"' with a Clear filter action, or 'No watched symbols. Press W on a row to watch it.' on the Watched tab. Now the table just goes blank with '0 of 40' in the toolbar."
+ },
+ {
+  "where": "index.html #feed-status (public/blotter.js start catch)",
+  "change": "Replace 'Something went wrong.' with what failed and what to do: 'Quotes could not load. Prices shown are not live.' plus a Retry button that calls start() again. A trader needs to know the feed is dead, not just that an error happened."
+ },
+ {
+  "where": "all pages, header .bar (public/app.js)",
+  "change": "Make the many keyboard shortcuts discoverable: a '?' key that opens a <dialog> listing them (J/K, Enter, B, S, W, /, 1-3, Alt+1-3, R, Shift+X, Ctrl+Enter, Alt+B/S, Esc), and kbd hints in title attributes on the tabs, buttons and filter. The shortcuts are only declared in aria-keyshortcuts, which sighted users never see."
+ },
+ {
+  "where": "index.html #blotter thead th, positions.html #positions thead th",
+  "change": "Make column headers sortable (button inside th, aria-sort on the active column). Sorting the blotter by Chg % or Volume and positions by Unrealised is the main way traders scan these tables; today order is fixed to the server order."
+ },
+ {
+  "where": "public/app.js signed()",
+  "change": "Normalise -0 before formatting: positions.html shows WSTN Unrealised as '-0.00' in green (verified). Use Math.round(n * 10**d) === 0 ? 0 : n, and treat 0 as neutral (no pos/neg class) in the callers."
+ },
+ {
+  "where": "positions.html #positions Qty / Market value",
+  "change": "Mark short positions explicitly (a 'Short' tag or the --sell colour on the qty) instead of relying on a leading minus on -550 / -1,150. In a column of right-aligned numbers the minus is easy to miss, and long vs short changes what every other column means."
+ },
+ {
+  "where": "positions.html #orders td button.btn (public/app.css)",
+  "change": "Make the per-row Cancel a compact row action that fits --row (e.g. padding 0 8px; line-height 20px) and style it as danger-outline like Cancel all. The full .btn makes order rows ~27 px tall against 24 px elsewhere (visible in the screenshot) and gives a destructive action the neutral style."
+ },
+ {
+  "where": "positions.html .tiles and ticket.html main.ticket (public/app.css)",
+  "change": "Let the fixed grids reflow: .tiles { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) }, .ticket collapses to one column under ~760px, and wrap #positions/#orders in the existing .scroll-style overflow container. At 390 px wide positions.html scrolls horizontally (scrollWidth 534)."
+ },
+ {
+  "where": "positions.html #positions / .tiles (public/positions.js)",
+  "change": "Keep marks live like the blotter (poll /api/positions or share the tick) and drop the manual Refresh to a secondary action, with 'Marked hh:mm:ss' updating. Positions and Unrealised P&L are a snapshot while the header Day P&L on the blotter moves every 400 ms, so the two pages disagree."
+ }
+]

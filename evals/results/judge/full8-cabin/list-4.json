@@ -1,0 +1,70 @@
+[
+ {
+  "where": "/index.html article:nth-of-type(1) > img",
+  "change": "Reserve space for media before it loads: Firwood's cabin photos are all 1200×800 SVGs loaded lazily in the grid and set by script on the cabin page, with no width or height, so the card text and the booking column jump as each photo arrives"
+ },
+ {
+  "where": "product · public/app.css:50 public/app.css:50",
+  "change": "Hover styles keyed to input, not width: Firwood's cabin cards raise a shadow on :hover and most of its guests browse on phones, where a tap leaves the card stuck in its hover shadow; the six hover rules are ungated"
+ },
+ {
+  "where": "public/cabin.js:17 summary() rewrites #sum-stay, #sum-total and the Book label on every date input public/cabin.js:17 summary() rewrites #sum-stay, #sum-total and the Book label on every date input",
+  "change": "Tabular figures where numbers change or align: Firwood's booking summary rewrites the stay, total and the 'Book 2 nights · £319' label on every date change, and right-aligned prices in .sum dd jitter in width as digits change"
+ },
+ {
+  "where": "/index.html h1 · public/index.html:6 public/index.html:6",
+  "change": "Balanced headings, pretty paragraphs: Firwood's hero h1 'Cabins within three hours of home' and long cabin names such as 'Lowmoor Shepherd's Hut' wrap at phone widths, and balance keeps those serif headings from ending on one word"
+ },
+ {
+  "where": "product · public/index.html:30 public/index.html:30",
+  "change": "Prerender the next page on intent: Firwood is a three-page multi-page site whose main next click is from the cabin grid to a cabin page; prefetching cabin.html on hover or press means the booking page arrives ready"
+ },
+ {
+  "where": "public/app.css:67 .booker (box-shadow 0 10px 30px) and public/app.css:50 .stay:hover public/app.css:67 .booker (box-shadow 0 10px 30px) and public/app.css:50 .stay:hover",
+  "change": "Layered, tinted shadows: Firwood's booking panel and hovered cabin cards use one large grey shadow (0 10px 30px); a contact layer plus an ambient layer tinted from --ink ties the panel to the page"
+ },
+ {
+  "where": "/cabin.html?id=1 #book-form · public/cabin.html:27 public/cabin.html:27",
+  "change": "Pending state on click: Firwood's booking POST takes about 700ms and the Book button stays live and unchanged, so a guest can tap it twice and see nothing happen; switching it to 'Booking…' with aria-busy in the submit handler shows the stay is being made"
+ },
+ {
+  "where": "/cabin.html?id=1 #book · public/cabin.html:27 public/cabin.html:27",
+  "change": "Press scale: Firwood's Book button is the one press that commits a stay, and today its only pressed cue is the hover colour, which touch users never see; a 0.97 scale on :active acknowledges the tap before the 700ms booking request returns"
+ },
+ {
+  "where": "product · public/browse.js:16 public/browse.js:16",
+  "change": "Show the total price from the first price: Firwood's home page says 'Every price includes cleaning and linen', yet each card shows only the nightly rate (Fernhollow '£142 a night') and the mandatory £35 to £55 cleaning fee appears only in the booking panel; the cards and the panel headline should lead with the all-in total for the default two-night weekend, with the nightly rate and cleaning below it"
+ },
+ {
+  "where": "/cabin.html?id=1 #book-form · public/cabin.html:27 public/cabin.html:27",
+  "change": "Validate on leave, clear on fix: Firwood's booking form only checks dates on submit, so a guest who picks nights that clash with an existing stay (Fernhollow is taken 15 to 18 January) finds out after filling name and email; checking the dates when either date changes, and clearing the message once fixed, puts the clash next to the date inputs at the moment they choose"
+ },
+ {
+  "where": "/index.html article:nth-of-type(1) > button",
+  "change": "Optimistic update with visible rollback: Saving a cabin is one of Firwood's two core verbs, and the heart waits 250ms for PUT/DELETE before it fills; flipping it on tap and reverting with the existing 'couldn't update your saved cabins' alert makes shortlisting feel immediate"
+ },
+ {
+  "where": "/index.html li:nth-of-type(1) > button",
+  "change": "Undo instead of confirm: Firwood asks 'Remove Fernhollow from your saved cabins?' in a window.confirm for an action that one heart tap reverses; removing at once with an Undo in the card's slot drops a dialog people learn to click through"
+ },
+ {
+  "where": "/cabin.html?id=1 #load-error · public/booking.html:18 public/booking.html:18",
+  "change": "Recoverable error message: When a Firwood cabin page fails to load it shows only 'Something went wrong.' with no way back, while the home page already says what failed and offers Try again; the cabin page should do the same"
+ },
+ {
+  "where": "/cabin.html?id=1 #book-form · public/cabin.html:27 public/cabin.html:27",
+  "change": "Focus the first error on submit: Firwood's booking form on phones runs past one screen, and a refused Book leaves focus on the button while the dates error sits above the fold; moving focus to the first bad field (Arrive, Your name or Email) shows what to fix"
+ },
+ {
+  "where": "product · public/browse.js:64 public/browse.js:64",
+  "change": "Degrade by region, not by page: Firwood's home page loads the cabin grid and the Saved strip in one Promise.all, so if only /api/saved fails the guest sees no cabins at all; loading them separately lets the grid render and the Saved strip show its own retry"
+ },
+ {
+  "where": "/index.html #saved · public/booking.html:14 public/booking.html:14",
+  "change": "Teaching empty state: Firwood's empty Saved strip says only 'No saved cabins yet.' without saying how to fill it; 'Tap ♡ on a cabin to keep it here' teaches the heart that fills it"
+ },
+ {
+  "where": "/cabin.html?id=1 #book-form · public/cabin.html:27",
+  "change": "The booking form shows the nights already taken for this cabin beside the date inputs, so guests choose free dates instead of learning of a clash from an error Firwood's cabin.js already fetches the booked ranges and only uses them to refuse a submit; on Fernhollow a guest picking mid-January finds out after typing name and email. Listing the taken nights under Arrive and Leave lets them pick free dates first"
+ }
+]

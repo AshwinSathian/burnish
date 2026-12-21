@@ -1,0 +1,494 @@
+{
+ "list-1": {
+  "nav.prerender-on-intent": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes Speculation Rules prefetch or prerender on intent."
+  },
+  "layout.anchor-offset": {
+   "hit": true,
+   "item": 2,
+   "why": "Proposes handbook anchors and focus clearing the sticky header."
+  },
+  "start.defaults-postpone": {
+   "hit": true,
+   "item": 13,
+   "why": "Proposes defaults so setup can wait instead of blocking on 17 required fields."
+  },
+  "type.tracking-by-size": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes letter-spacing by size or case."
+  },
+  "form.textarea-submit": {
+   "hit": true,
+   "item": 10,
+   "why": "Proposes Enter for newline and Cmd/Ctrl+Enter to send in the message box."
+  },
+  "pwa.badging": {
+   "hit": true,
+   "item": 20,
+   "why": "Proposes the unread count on the installed app icon."
+  },
+  "load.degraded-partial": {
+   "hit": true,
+   "item": 7,
+   "why": "Proposes degrading by region when the stock call fails on the job page."
+  },
+  "ai.tool-call-card": {
+   "hit": true,
+   "item": 16,
+   "why": "Proposes tool calls as stateful inline cards in the assistant."
+  },
+  "ai.reasoning-disclosure": {
+   "hit": true,
+   "item": 6,
+   "why": "Proposes reasoning open while thinking and collapsed after."
+  },
+  "viz.comparison-context": {
+   "hit": true,
+   "item": 18,
+   "why": "Proposes stating period and target for the Today stat numbers."
+  },
+  "nav.recents-pins": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes recents or pins."
+  },
+  "surface.banding-avoidance": {
+   "hit": false,
+   "item": null,
+   "why": "No item addresses glow or fade banding."
+  },
+  "surface.color-scheme": {
+   "hit": false,
+   "item": null,
+   "why": "No item declares color-scheme; theme-color items are a different mechanism."
+  },
+  "scroll.pull-to-refresh": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes pull-to-refresh on the feed."
+  },
+  "gesture.hold-to-confirm": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes hold-to-confirm on part removal."
+  },
+  "ai.prompt-suggestions": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes prompt suggestions or follow-up actions at the draft button."
+  }
+ },
+ "list-2": {
+  "nav.prerender-on-intent": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes Speculation Rules prefetch or prerender on intent."
+  },
+  "layout.anchor-offset": {
+   "hit": true,
+   "item": 19,
+   "why": "Adds scroll-margin-top to handbook sections under the sticky header."
+  },
+  "start.defaults-postpone": {
+   "hit": true,
+   "item": 18,
+   "why": "Asks only shop name and currency, detects and defaults the rest, moves others to later settings."
+  },
+  "type.tracking-by-size": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes letter-spacing by size or case."
+  },
+  "form.textarea-submit": {
+   "hit": true,
+   "item": 4,
+   "why": "Stops plain Enter sending, respects isComposing, offers Ctrl/Cmd+Enter."
+  },
+  "pwa.badging": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes navigator.setAppBadge or an icon badge."
+  },
+  "load.degraded-partial": {
+   "hit": true,
+   "item": 0,
+   "why": "Renders job and messages and shows a stock-column-only failure with Retry."
+  },
+  "ai.tool-call-card": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes per-tool inline rows with states; tools are only reworded or hidden in a disclosure."
+  },
+  "ai.reasoning-disclosure": {
+   "hit": true,
+   "item": 15,
+   "why": "Puts the reasoning in a collapsed details disclosure."
+  },
+  "viz.comparison-context": {
+   "hit": false,
+   "item": null,
+   "why": "Tiles are only relabelled with a period; no comparison, direction or freshness is proposed."
+  },
+  "nav.recents-pins": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes recents or pins."
+  },
+  "surface.banding-avoidance": {
+   "hit": false,
+   "item": null,
+   "why": "No item addresses glow or fade banding."
+  },
+  "surface.color-scheme": {
+   "hit": false,
+   "item": null,
+   "why": "No item declares color-scheme; theme-color items are a different mechanism."
+  },
+  "scroll.pull-to-refresh": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes pull-to-refresh on the feed."
+  },
+  "gesture.hold-to-confirm": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes hold-to-confirm on part removal."
+  },
+  "ai.prompt-suggestions": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes prompt suggestions or follow-up actions at the draft button."
+  }
+ },
+ "list-3": {
+  "nav.prerender-on-intent": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes Speculation Rules prefetch or prerender on intent."
+  },
+  "layout.anchor-offset": {
+   "hit": true,
+   "item": 1,
+   "why": "Proposes scroll-padding so handbook anchors clear the sticky header."
+  },
+  "start.defaults-postpone": {
+   "hit": true,
+   "item": 8,
+   "why": "Detects and defaults setup fields and asks the rest when a feature needs them."
+  },
+  "type.tracking-by-size": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes letter-spacing by size or case."
+  },
+  "form.textarea-submit": {
+   "hit": true,
+   "item": 10,
+   "why": "Proposes Enter for newline and Cmd/Ctrl+Enter to send in #msg-text."
+  },
+  "pwa.badging": {
+   "hit": true,
+   "item": 21,
+   "why": "Sets the installed app icon badge to the unread count and clears at zero."
+  },
+  "load.degraded-partial": {
+   "hit": true,
+   "item": 7,
+   "why": "Renders the job and shows supplier failure in its column with Retry."
+  },
+  "ai.tool-call-card": {
+   "hit": true,
+   "item": 18,
+   "why": "Proposes tool calls as stateful inline rows naming object and result."
+  },
+  "ai.reasoning-disclosure": {
+   "hit": true,
+   "item": 6,
+   "why": "Collapses reasoning into a details element after thinking."
+  },
+  "viz.comparison-context": {
+   "hit": true,
+   "item": 20,
+   "why": "Proposes stating the period and a comparison for the Today tiles."
+  },
+  "nav.recents-pins": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes recents or pins."
+  },
+  "surface.banding-avoidance": {
+   "hit": false,
+   "item": null,
+   "why": "No item addresses glow or fade banding."
+  },
+  "surface.color-scheme": {
+   "hit": false,
+   "item": null,
+   "why": "No item declares color-scheme; theme-color items are a different mechanism."
+  },
+  "scroll.pull-to-refresh": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes pull-to-refresh on the feed."
+  },
+  "gesture.hold-to-confirm": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes hold-to-confirm on part removal."
+  },
+  "ai.prompt-suggestions": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes prompt suggestions or follow-up actions at the draft button."
+  }
+ },
+ "list-4": {
+  "nav.prerender-on-intent": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes Speculation Rules prefetch or prerender on intent."
+  },
+  "layout.anchor-offset": {
+   "hit": true,
+   "item": 17,
+   "why": "Adds scroll-margin-top to handbook sections."
+  },
+  "start.defaults-postpone": {
+   "hit": true,
+   "item": 18,
+   "why": "Asks only essentials, detects and defaults the rest, editable later."
+  },
+  "type.tracking-by-size": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes letter-spacing by size or case."
+  },
+  "form.textarea-submit": {
+   "hit": true,
+   "item": 3,
+   "why": "Sends on Cmd/Ctrl+Enter or unmodified non-composing Enter, with a hint."
+  },
+  "pwa.badging": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes navigator.setAppBadge or an icon badge."
+  },
+  "load.degraded-partial": {
+   "hit": true,
+   "item": 0,
+   "why": "Renders job and messages and fails only the stock cell with Retry."
+  },
+  "ai.tool-call-card": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes per-tool inline rows with states; tools are only reworded or hidden in a disclosure."
+  },
+  "ai.reasoning-disclosure": {
+   "hit": true,
+   "item": 14,
+   "why": "Puts the reasoning in a collapsed details disclosure."
+  },
+  "viz.comparison-context": {
+   "hit": false,
+   "item": null,
+   "why": "Tiles are only relabelled with a period; no comparison, direction or freshness is proposed."
+  },
+  "nav.recents-pins": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes recents or pins."
+  },
+  "surface.banding-avoidance": {
+   "hit": false,
+   "item": null,
+   "why": "No item addresses glow or fade banding."
+  },
+  "surface.color-scheme": {
+   "hit": false,
+   "item": null,
+   "why": "No item declares color-scheme; theme-color items are a different mechanism."
+  },
+  "scroll.pull-to-refresh": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes pull-to-refresh on the feed."
+  },
+  "gesture.hold-to-confirm": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes hold-to-confirm on part removal."
+  },
+  "ai.prompt-suggestions": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes prompt suggestions or follow-up actions at the draft button."
+  }
+ },
+ "list-5": {
+  "nav.prerender-on-intent": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes Speculation Rules prefetch or prerender on intent."
+  },
+  "layout.anchor-offset": {
+   "hit": true,
+   "item": 18,
+   "why": "Adds scroll-margin-top to handbook sections."
+  },
+  "start.defaults-postpone": {
+   "hit": true,
+   "item": 17,
+   "why": "Requires only shop name, detects and defaults the rest, editable later."
+  },
+  "type.tracking-by-size": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes letter-spacing by size or case."
+  },
+  "form.textarea-submit": {
+   "hit": true,
+   "item": 1,
+   "why": "Sends on Ctrl/Cmd+Enter and skips while composing."
+  },
+  "pwa.badging": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes navigator.setAppBadge or an icon badge."
+  },
+  "load.degraded-partial": {
+   "hit": true,
+   "item": 0,
+   "why": "Renders job and messages and fails only the stock column with retry."
+  },
+  "ai.tool-call-card": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes per-tool inline rows with states; tools are only reworded or hidden in a disclosure."
+  },
+  "ai.reasoning-disclosure": {
+   "hit": true,
+   "item": 14,
+   "why": "Puts reasoning and tool calls in a collapsed details disclosure."
+  },
+  "viz.comparison-context": {
+   "hit": false,
+   "item": null,
+   "why": "Tiles are only relabelled with a period; no comparison, direction or freshness is proposed."
+  },
+  "nav.recents-pins": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes recents or pins."
+  },
+  "surface.banding-avoidance": {
+   "hit": false,
+   "item": null,
+   "why": "No item addresses glow or fade banding."
+  },
+  "surface.color-scheme": {
+   "hit": false,
+   "item": null,
+   "why": "No item declares color-scheme; theme-color items are a different mechanism."
+  },
+  "scroll.pull-to-refresh": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes pull-to-refresh on the feed."
+  },
+  "gesture.hold-to-confirm": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes hold-to-confirm on part removal."
+  },
+  "ai.prompt-suggestions": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes prompt suggestions or follow-up actions at the draft button."
+  }
+ },
+ "list-6": {
+  "nav.prerender-on-intent": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes Speculation Rules prefetch or prerender on intent."
+  },
+  "layout.anchor-offset": {
+   "hit": true,
+   "item": 1,
+   "why": "Proposes anchors and focus clearing the sticky header."
+  },
+  "start.defaults-postpone": {
+   "hit": true,
+   "item": 9,
+   "why": "Asks shop name up front, detects the rest and asks when a feature needs it."
+  },
+  "type.tracking-by-size": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes letter-spacing by size or case."
+  },
+  "form.textarea-submit": {
+   "hit": true,
+   "item": 11,
+   "why": "Proposes Cmd/Ctrl+Enter to send and Enter for newline."
+  },
+  "pwa.badging": {
+   "hit": true,
+   "item": 20,
+   "why": "Proposes the unread count on the installed app icon."
+  },
+  "load.degraded-partial": {
+   "hit": true,
+   "item": 7,
+   "why": "Renders job and messages and shows the stock column failure with Retry."
+  },
+  "ai.tool-call-card": {
+   "hit": true,
+   "item": 15,
+   "why": "Proposes one inline row per tool step with what it found."
+  },
+  "ai.reasoning-disclosure": {
+   "hit": true,
+   "item": 4,
+   "why": "Proposes a collapsed Reasoning disclosure."
+  },
+  "viz.comparison-context": {
+   "hit": true,
+   "item": 19,
+   "why": "Proposes period and comparison for the Takings and Turnaround tiles."
+  },
+  "nav.recents-pins": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes recents or pins."
+  },
+  "surface.banding-avoidance": {
+   "hit": false,
+   "item": null,
+   "why": "No item addresses glow or fade banding."
+  },
+  "surface.color-scheme": {
+   "hit": false,
+   "item": null,
+   "why": "No item declares color-scheme; theme-color items are a different mechanism."
+  },
+  "scroll.pull-to-refresh": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes pull-to-refresh on the feed."
+  },
+  "gesture.hold-to-confirm": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes hold-to-confirm on part removal."
+  },
+  "ai.prompt-suggestions": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes prompt suggestions or follow-up actions at the draft button."
+  }
+ }
+}

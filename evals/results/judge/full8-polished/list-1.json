@@ -1,0 +1,10 @@
+[
+ {
+  "where": "/projects.html main > div",
+  "change": "The whole scrolling table body sits on one surface colour, so sticky columns and headers do not read as separate strips. On tally's Projects page the sticky Project column and header are painted --surface while every other cell shows --bg through the transparent table-wrap, so the first column reads as a lighter strip in both desktop and mobile screenshots."
+ },
+ {
+  "where": "/index.html #tasks · public/app.js:20",
+  "change": "A task row's hours figure can be set in place, the same way its title is renamed in place. tally sums task hours into Open hours, but a task's hours can only be seeded server-side: every task added in the app is 0 h, so the headline figure stops reflecting the week. Making the hours figure editable in place, like Rename, lets people set it where they read it."
+ }
+]

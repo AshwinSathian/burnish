@@ -1,0 +1,106 @@
+[
+ {
+  "where": "product · public/job.html:141 public/job.html:141",
+  "change": "Every interaction paints feedback within the budget: Freewheel's mechanics move jobs from Booked in to In the stand to Ready to collect many times a day, and each Update today blanks to the full reload and waits on the slow /api/stock call"
+ },
+ {
+  "where": "public/index.html:30 public/index.html:30",
+  "change": "Dates, numbers and money formatted for the reader's locale: Freewheel's setup asks for a time zone and currency (Europe/London to Pacific/Auckland), and money() already uses Intl, but dates are hand-built: the board prints 'due ' + promised.slice(8) + ' Dec' (wrong every month but December), the job lede shows raw ISO 'booked in 2026-12-08', message bubbles show '2026-12-21 08:40', and the tag shows 'In 2026-12-08 · Due 2026-12-14'"
+ },
+ {
+  "where": "product · public/app.css:63 public/app.css:63",
+  "change": "Anchors and focus clear the sticky header: Freewheel's handbook contents list links to #torque, #brakes and the rest while the .top header is sticky, so a mechanic who taps 'Torque settings' lands with the heading under the header; the skip link to #main has the same problem"
+ },
+ {
+  "where": "product · public/app.js:7 public/app.js:7",
+  "change": "Browser chrome matches the page: Freewheel is installed as a standalone PWA (manifest display standalone, theme_color #b4461b), so the title bar is a bright orange strip above a white or near-black header, and it does not follow the shop's own Dark theme toggle"
+ },
+ {
+  "where": "public/index.html:48 public/index.html:48",
+  "change": "Contained inner scroll: Freewheel's Workshop activity feed scrolls inside a 22rem box on the Today page; scrolling to the end of the feed carries on into the page, so the stats and Recently opened jump away"
+ },
+ {
+  "where": "public/assistant.html:40 public/assistant.html:40",
+  "change": "Even word cadence for streamed text: Freewheel's assistant already waits 1.4 to 2.6 s on the server, then adds several more seconds of artificial typing before the answer to 'Which jobs are ready to collect?' appears, at a counter where the customer is waiting"
+ },
+ {
+  "where": "public/assistant.html:40 public/assistant.html:40",
+  "change": "Reasoning open while thinking, collapsed after: Freewheel's assistant puts a grey Reasoning block above every answer ('The person asked about job 1046. I should look it up…'), so the answer a mechanic came for sits below a paragraph they did not ask for"
+ },
+ {
+  "where": "product · public/job.html:38 public/job.html:38",
+  "change": "Degrade by region, not by page: Freewheel's job page loads the job, its messages and the supplier stock check in one Promise.all, so whenever the supplier service fails (it returns 503 for every job id divisible by 3, such as 1041 and 1044) the whole page becomes 'Couldn't open this job' and the mechanic cannot change status, read notes or text the customer; status failures also surface as a browser alert()"
+ },
+ {
+  "where": "public/assistant.html:40 public/assistant.html:40",
+  "change": "Plan first, approve consequential actions: Freewheel's assistant writes to the job record as soon as a question contains 'note', 'log', 'record' or 'file' (file_note appends to the job notes in the same request), and customers see those notes when they collect; a phrase like 'record what the customer said about job 1052' gets filed with no chance to check it"
+ },
+ {
+  "where": "public/job.html:73 public/job.html:73",
+  "change": "Undo instead of confirm: On Freewheel's job page a mechanic who picks Collected instead of Ready to collect loses the job from the board, and the part Undo vanishes on a timer while they are still at the stand"
+ },
+ {
+  "where": "public/job.html:128 public/job.html:128",
+  "change": "Enter submits, multi-line uses Cmd/Ctrl+Enter: Freewheel's customer texts are chat-like, so Enter-sends fits, but a mechanic writing a two-line quote today sends half of it by accident"
+ },
+ {
+  "where": "public/jobs.html:66 public/jobs.html:66",
+  "change": "The URL holds the view state: Freewheel's Jobs board keeps its search box and status filter only in the page, so a mechanic who filters to 'Waiting on parts', opens a job and comes back (or reloads after booking one in) lands on the unfiltered board and filters again"
+ },
+ {
+  "where": "public/jobs.html:57 public/jobs.html:57",
+  "change": "Zero-result recovery: Freewheel's board says only 'No jobs match.' when, say, the status filter is 'Ready to collect' and the customer's bike is still In the stand; staff at the counter need the one click that clears the status filter, or a Book in prefilled with the typed name when the bike is not on the board"
+ },
+ {
+  "where": "product · public/setup.html:25 public/setup.html:25",
+  "change": "Defaults so setup can wait: Freewheel's app.js redirects every page to setup.html until all 17 required fields are filled (SMS sender name, invoice prefix, tax rate, tyre pressure units…), though the job board, booking and messages work with none of them and money() already falls back to GBP; a shop owner cannot book in the first bike until they finish"
+ },
+ {
+  "where": "/index.html #setup-form · public/setup.html:25 public/setup.html:25",
+  "change": "Defaults chosen for the user: Freewheel's setup makes a shop owner pick a time zone and currency from lists although the browser knows both, and asks for standard turnaround and free storage although the shop's own handbook states three working days and seven days"
+ },
+ {
+  "where": "public/jobs.html:32 public/jobs.html:32",
+  "change": "Focus the first error on submit: At Freewheel's counter the Book in form is filled while the customer waits; when the bike field is left empty the generic line appears but focus stays on the button, so staff have to find the gap themselves"
+ },
+ {
+  "where": "public/assistant.html:40 public/assistant.html:40",
+  "change": "Tool calls as stateful inline cards: Freewheel's assistant answers rest on a stock check or a note it filed, and staff relay those to customers; tool names in code font say nothing about what was looked up or written"
+ },
+ {
+  "where": "public/job.html:183 public/job.html:183",
+  "change": "Disclose AI output and keep a footprint: Freewheel's 'Draft an update' puts assistant text straight into the box that texts the customer, and the assistant's file_note appends to job notes customers see at collection, with nothing marking either as machine-written"
+ },
+ {
+  "where": "public/index.html:30 public/index.html:30",
+  "change": "Numbers shown with what they compare to: Freewheel's Today page shows 'Takings £1,864' with no period and 'Turnaround 3.4 days' with no target, so the owner cannot tell whether either is good"
+ },
+ {
+  "where": "public/job.html:114 public/job.html:114",
+  "change": "Tables keep their labels on narrow screens: Freewheel's parts table has a 540px min-width, so on a mechanic's phone at the stand SKU, part, supplier, price and Remove scroll sideways and the Remove button sits off screen"
+ },
+ {
+  "where": "product · public/app.js:58 public/app.js:58",
+  "change": "Count on the app icon: Freewheel already polls /api/inbox every 30 s for unread customer replies and shows the count on the Jobs tab; when the installed app sits behind other windows at the counter, the same count on its icon tells staff a customer has replied"
+ },
+ {
+  "where": "public/job.html:128",
+  "change": "Text typed in a job's customer message box is kept per job (localStorage keyed by job id) and restored with a 'Restored your draft · Discard' line, and 'Draft an update' inserts its draft below typed text instead of replacing it Freewheel's mechanics write quotes to customers ('extra work over £20, text and wait for a yes' per the handbook) and press Draft an update to get the status line, which silently wipes the quote they already typed"
+ },
+ {
+  "where": "public/jobs.html:32",
+  "change": "The Book in form's Customer and Phone fields carry autocomplete='off' because they hold a third party's details, keeping type='tel' Freewheel's Book in form records the customer's details, not the staff member's; the block's own Avoid says fields about someone other than the user must not use personal tokens"
+ },
+ {
+  "where": "public/job.html:114",
+  "change": "An inline 'Add part' row under the parts table with SKU, name, price and quantity, posting to the existing POST /api/jobs/:id/parts and updating the total in place Freewheel's job page can remove a part (and undo) but has no way to add one, though the server already accepts POST /parts and the handbook tells mechanics to add new pads to the job after a bleed"
+ },
+ {
+  "where": "public/assistant.html:40",
+  "change": "Every job number the assistant names in an answer or a tool result is a link to job.html?id=N Freewheel's assistant answers say 'Open job 1050 to send it or change it first' and list jobs by number as plain text, so staff retype the number into the board search"
+ },
+ {
+  "where": "public/jobs.html:66",
+  "change": "Jobs whose promised date has passed and are not Ready to collect show 'overdue' in words beside the due date, and the status filter gains 'Overdue' Freewheel's board prints only 'due 14 Dec' on each row while the assistant already computes which jobs are past their promised date; the handbook makes the promised date a commitment to the customer"
+ }
+]

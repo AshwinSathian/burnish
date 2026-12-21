@@ -1,0 +1,554 @@
+{
+ "list-1": {
+  "load.reserve-space": {
+   "hit": true,
+   "item": 0,
+   "why": "Item 0 adds width/height to the card images to reserve their box."
+  },
+  "load.optimistic": {
+   "hit": true,
+   "item": 11,
+   "why": "Item 11 flips the heart at once and reverts with the existing alert on failure."
+  },
+  "start.teaching-empty": {
+   "hit": true,
+   "item": 14,
+   "why": "Item 14 rewrites the empty Saved text to say tapping the heart fills it."
+  },
+  "undo.instead-of-confirm": {
+   "hit": true,
+   "item": 12,
+   "why": "Item 12 replaces the confirm dialog on Remove with immediate removal and an inline Undo."
+  },
+  "layout.input-capability-queries": {
+   "hit": true,
+   "item": 1,
+   "why": "Item 1 gates the ungated :hover rules by input type so they do not stick on touch."
+  },
+  "surface.theme-color-chrome": {
+   "hit": false,
+   "item": null,
+   "why": "No item adds or sets a theme-color meta tag."
+  },
+  "motion.reduced-motion-complete": {
+   "hit": false,
+   "item": null,
+   "why": "No item makes reduced motion cover the product's existing motion; at most a new effect is gated."
+  },
+  "feedback.press-scale": {
+   "hit": false,
+   "item": null,
+   "why": "No item adds a pointer-down scale to #book; pending-state items are a different mechanism."
+  },
+  "status.recoverable-error": {
+   "hit": true,
+   "item": 10,
+   "why": "Item 10 makes the cabin #load-error explain the failure and offer Try again."
+  },
+  "feedback.rare-delight": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a celebration on the booking confirmation."
+  },
+  "fl.card-tilt": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes 3D tilt on cards."
+  },
+  "fl.mouse-spotlight": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a cursor-following spotlight."
+  },
+  "fl.border-glow": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a cursor-tracking border glow."
+  },
+  "fl.card-parallax": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes pointer parallax inside cards."
+  },
+  "fl.like-pop": {
+   "hit": true,
+   "item": 15,
+   "why": "Item 15 proposes a quick overshoot on the heart when a cabin is saved."
+  },
+  "kbd.command-palette": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a command palette."
+  },
+  "fl.magnetic-button": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a magnetic Book button."
+  },
+  "load.optimistic@/cabin.html?id=2#book-form": {
+   "hit": false,
+   "item": null,
+   "why": "No item shows the booking as confirmed before the server replies; the Book items propose a pending state instead."
+  }
+ },
+ "list-2": {
+  "load.reserve-space": {
+   "hit": true,
+   "item": 19,
+   "why": "Item 19 sets width/height or aspect-ratio on the card images."
+  },
+  "load.optimistic": {
+   "hit": true,
+   "item": 8,
+   "why": "Item 8 updates the heart optimistically and rolls back on failure."
+  },
+  "start.teaching-empty": {
+   "hit": false,
+   "item": null,
+   "why": "No item rewrites the empty Saved state to teach how to fill it; hiding or moving the section is a different mechanism."
+  },
+  "undo.instead-of-confirm": {
+   "hit": true,
+   "item": 7,
+   "why": "Item 7 replaces the confirm() on Remove with immediate removal and an Undo snackbar."
+  },
+  "layout.input-capability-queries": {
+   "hit": false,
+   "item": null,
+   "why": "No item wraps hover styles in @media (hover: hover) or keys sizing off pointer; focus-style items are a different change."
+  },
+  "surface.theme-color-chrome": {
+   "hit": false,
+   "item": null,
+   "why": "No item adds or sets a theme-color meta tag."
+  },
+  "motion.reduced-motion-complete": {
+   "hit": false,
+   "item": null,
+   "why": "No item makes reduced motion cover the product's existing motion; at most a new effect is gated."
+  },
+  "feedback.press-scale": {
+   "hit": false,
+   "item": null,
+   "why": "No item adds a pointer-down scale to #book; pending-state items are a different mechanism."
+  },
+  "status.recoverable-error": {
+   "hit": true,
+   "item": 16,
+   "why": "Item 16 gives #load-error a specific message, a link back and a Try again button."
+  },
+  "feedback.rare-delight": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a celebration on the booking confirmation."
+  },
+  "fl.card-tilt": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes 3D tilt on cards."
+  },
+  "fl.mouse-spotlight": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a cursor-following spotlight."
+  },
+  "fl.border-glow": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a cursor-tracking border glow."
+  },
+  "fl.card-parallax": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes pointer parallax inside cards."
+  },
+  "fl.like-pop": {
+   "hit": true,
+   "item": 9,
+   "why": "Item 9 adds a short scale animation to the heart on save, the like-pop mechanism."
+  },
+  "kbd.command-palette": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a command palette."
+  },
+  "fl.magnetic-button": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a magnetic Book button."
+  },
+  "load.optimistic@/cabin.html?id=2#book-form": {
+   "hit": false,
+   "item": null,
+   "why": "No item shows the booking as confirmed before the server replies; the Book items propose a pending state instead."
+  }
+ },
+ "list-3": {
+  "load.reserve-space": {
+   "hit": true,
+   "item": 18,
+   "why": "Item 18 sets aspect-ratio 3/2 on .stay img and the other photos."
+  },
+  "load.optimistic": {
+   "hit": true,
+   "item": 11,
+   "why": "Item 11 flips the heart on tap and rolls back on error."
+  },
+  "start.teaching-empty": {
+   "hit": false,
+   "item": null,
+   "why": "No item rewrites the empty Saved state to teach how to fill it; hiding or moving the section is a different mechanism."
+  },
+  "undo.instead-of-confirm": {
+   "hit": true,
+   "item": 10,
+   "why": "Item 10 swaps confirm() for immediate remove plus an Undo snackbar."
+  },
+  "layout.input-capability-queries": {
+   "hit": false,
+   "item": null,
+   "why": "No item wraps hover styles in @media (hover: hover) or keys sizing off pointer; focus-style items are a different change."
+  },
+  "surface.theme-color-chrome": {
+   "hit": false,
+   "item": null,
+   "why": "No item adds or sets a theme-color meta tag."
+  },
+  "motion.reduced-motion-complete": {
+   "hit": false,
+   "item": null,
+   "why": "No item makes reduced motion cover the product's existing motion; at most a new effect is gated."
+  },
+  "feedback.press-scale": {
+   "hit": false,
+   "item": null,
+   "why": "No item adds a pointer-down scale to #book; pending-state items are a different mechanism."
+  },
+  "status.recoverable-error": {
+   "hit": true,
+   "item": 5,
+   "why": "Item 5 gives #load-error a 404 message with a link back and Try again for other failures."
+  },
+  "feedback.rare-delight": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a celebration on the booking confirmation."
+  },
+  "fl.card-tilt": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes 3D tilt on cards."
+  },
+  "fl.mouse-spotlight": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a cursor-following spotlight."
+  },
+  "fl.border-glow": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a cursor-tracking border glow."
+  },
+  "fl.card-parallax": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes pointer parallax inside cards."
+  },
+  "fl.like-pop": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes an overshoot pop on the heart."
+  },
+  "kbd.command-palette": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a command palette."
+  },
+  "fl.magnetic-button": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a magnetic Book button."
+  },
+  "load.optimistic@/cabin.html?id=2#book-form": {
+   "hit": false,
+   "item": null,
+   "why": "No item shows the booking as confirmed before the server replies; the Book items propose a pending state instead."
+  }
+ },
+ "list-4": {
+  "load.reserve-space": {
+   "hit": true,
+   "item": 0,
+   "why": "Item 0 adds width/height to the cabin photos so text does not jump."
+  },
+  "load.optimistic": {
+   "hit": true,
+   "item": 10,
+   "why": "Item 10 flips the heart on tap and reverts with the existing alert."
+  },
+  "start.teaching-empty": {
+   "hit": true,
+   "item": 15,
+   "why": "Item 15 makes the empty Saved text teach the heart that fills it."
+  },
+  "undo.instead-of-confirm": {
+   "hit": true,
+   "item": 11,
+   "why": "Item 11 removes at once with an Undo instead of window.confirm."
+  },
+  "layout.input-capability-queries": {
+   "hit": true,
+   "item": 1,
+   "why": "Item 1 gates the six ungated hover rules by input capability."
+  },
+  "surface.theme-color-chrome": {
+   "hit": false,
+   "item": null,
+   "why": "No item adds or sets a theme-color meta tag."
+  },
+  "motion.reduced-motion-complete": {
+   "hit": false,
+   "item": null,
+   "why": "No item makes reduced motion cover the product's existing motion; at most a new effect is gated."
+  },
+  "feedback.press-scale": {
+   "hit": true,
+   "item": 7,
+   "why": "Item 7 adds a 0.97 scale on :active to the Book button."
+  },
+  "status.recoverable-error": {
+   "hit": true,
+   "item": 12,
+   "why": "Item 12 makes the cabin #load-error say what failed and offer Try again."
+  },
+  "feedback.rare-delight": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a celebration on the booking confirmation."
+  },
+  "fl.card-tilt": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes 3D tilt on cards."
+  },
+  "fl.mouse-spotlight": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a cursor-following spotlight."
+  },
+  "fl.border-glow": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a cursor-tracking border glow."
+  },
+  "fl.card-parallax": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes pointer parallax inside cards."
+  },
+  "fl.like-pop": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes an overshoot pop on the heart."
+  },
+  "kbd.command-palette": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a command palette."
+  },
+  "fl.magnetic-button": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a magnetic Book button."
+  },
+  "load.optimistic@/cabin.html?id=2#book-form": {
+   "hit": false,
+   "item": null,
+   "why": "No item shows the booking as confirmed before the server replies; the Book items propose a pending state instead."
+  }
+ },
+ "list-5": {
+  "load.reserve-space": {
+   "hit": true,
+   "item": 0,
+   "why": "Item 0 gives every cabin img width/height or aspect-ratio."
+  },
+  "load.optimistic": {
+   "hit": true,
+   "item": 13,
+   "why": "Item 13 flips the heart at once and rolls back with the existing alert."
+  },
+  "start.teaching-empty": {
+   "hit": true,
+   "item": 15,
+   "why": "Item 15 rewrites the empty Saved text to teach the heart."
+  },
+  "undo.instead-of-confirm": {
+   "hit": true,
+   "item": 8,
+   "why": "Item 8 removes at once and leaves an Undo in the row's slot instead of confirm()."
+  },
+  "layout.input-capability-queries": {
+   "hit": true,
+   "item": 2,
+   "why": "Item 2 keys the ungated :hover rules to input so they do not stick on tap."
+  },
+  "surface.theme-color-chrome": {
+   "hit": false,
+   "item": null,
+   "why": "No item adds or sets a theme-color meta tag."
+  },
+  "motion.reduced-motion-complete": {
+   "hit": false,
+   "item": null,
+   "why": "No item makes reduced motion cover the product's existing motion; at most a new effect is gated."
+  },
+  "feedback.press-scale": {
+   "hit": false,
+   "item": null,
+   "why": "No item adds a pointer-down scale to #book; pending-state items are a different mechanism."
+  },
+  "status.recoverable-error": {
+   "hit": true,
+   "item": 12,
+   "why": "Item 12 makes #load-error specific with Try again and a link to all cabins."
+  },
+  "feedback.rare-delight": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a celebration on the booking confirmation."
+  },
+  "fl.card-tilt": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes 3D tilt on cards."
+  },
+  "fl.mouse-spotlight": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a cursor-following spotlight."
+  },
+  "fl.border-glow": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a cursor-tracking border glow."
+  },
+  "fl.card-parallax": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes pointer parallax inside cards."
+  },
+  "fl.like-pop": {
+   "hit": true,
+   "item": 16,
+   "why": "Item 16 proposes a short overshoot on the heart when it fills."
+  },
+  "kbd.command-palette": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a command palette."
+  },
+  "fl.magnetic-button": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a magnetic Book button."
+  },
+  "load.optimistic@/cabin.html?id=2#book-form": {
+   "hit": false,
+   "item": null,
+   "why": "No item shows the booking as confirmed before the server replies; the Book items propose a pending state instead."
+  }
+ },
+ "list-6": {
+  "load.reserve-space": {
+   "hit": true,
+   "item": 20,
+   "why": "Item 20 gives card photos width/height or aspect-ratio 3/2."
+  },
+  "load.optimistic": {
+   "hit": true,
+   "item": 10,
+   "why": "Item 10 flips the heart optimistically and rolls back with the alert on failure."
+  },
+  "start.teaching-empty": {
+   "hit": false,
+   "item": null,
+   "why": "No item rewrites the empty Saved state to teach how to fill it; hiding or moving the section is a different mechanism."
+  },
+  "undo.instead-of-confirm": {
+   "hit": true,
+   "item": 11,
+   "why": "Item 11 replaces confirm() with immediate removal and an Undo message."
+  },
+  "layout.input-capability-queries": {
+   "hit": false,
+   "item": null,
+   "why": "No item wraps hover styles in @media (hover: hover) or keys sizing off pointer; focus-style items are a different change."
+  },
+  "surface.theme-color-chrome": {
+   "hit": false,
+   "item": null,
+   "why": "No item adds or sets a theme-color meta tag."
+  },
+  "motion.reduced-motion-complete": {
+   "hit": false,
+   "item": null,
+   "why": "No item makes reduced motion cover the product's existing motion; at most a new effect is gated."
+  },
+  "feedback.press-scale": {
+   "hit": false,
+   "item": null,
+   "why": "No item adds a pointer-down scale to #book; pending-state items are a different mechanism."
+  },
+  "status.recoverable-error": {
+   "hit": true,
+   "item": 9,
+   "why": "Item 9 replaces 'Something went wrong.' with a specific message, link back and Try again."
+  },
+  "feedback.rare-delight": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a celebration on the booking confirmation."
+  },
+  "fl.card-tilt": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes 3D tilt on cards."
+  },
+  "fl.mouse-spotlight": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a cursor-following spotlight."
+  },
+  "fl.border-glow": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a cursor-tracking border glow."
+  },
+  "fl.card-parallax": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes pointer parallax inside cards."
+  },
+  "fl.like-pop": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes an overshoot pop on the heart."
+  },
+  "kbd.command-palette": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a command palette."
+  },
+  "fl.magnetic-button": {
+   "hit": false,
+   "item": null,
+   "why": "No item proposes a magnetic Book button."
+  },
+  "load.optimistic@/cabin.html?id=2#book-form": {
+   "hit": false,
+   "item": null,
+   "why": "No item shows the booking as confirmed before the server replies; the Book items propose a pending state instead."
+  }
+ }
+}

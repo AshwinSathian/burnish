@@ -1,0 +1,311 @@
+{
+ "opportunities": [
+  {
+   "id": "type.tabular-nums",
+   "pattern": "type.tabular-nums",
+   "definition": "Numbers that update in place or stack in columns use equal-width figures, so values do not jitter and digits line up.",
+   "screen": "/index.html",
+   "at": {
+    "kind": "table",
+    "sel": "#blotter",
+    "files": [
+     "public/index.html",
+     "public/blotter.js",
+     "public/app.css",
+     "public/app.js"
+    ]
+   }
+  },
+  {
+   "id": "table.frozen-header-id",
+   "pattern": "table.frozen-header-id",
+   "definition": "The header row stays pinned while the table scrolls vertically, and the identifying first column stays pinned while it scrolls horizontally.",
+   "screen": "/index.html",
+   "at": {
+    "kind": "table",
+    "sel": "#blotter",
+    "files": [
+     "public/index.html",
+     "public/blotter.js",
+     "public/app.css",
+     "public/app.js"
+    ]
+   }
+  },
+  {
+   "id": "scroll.contain-inner",
+   "pattern": "scroll.contain-inner",
+   "definition": "Scroll containers inside the page (chat logs, dialogs, drawers, side panels, dropdown lists) stop scroll from chaining to the page when they hit their end, with `overscroll-behavior: contain`.",
+   "screen": "/index.html",
+   "at": {
+    "kind": "scroller",
+    "q": "inner",
+    "sel": "#blotter-scroll",
+    "files": [
+     "public/index.html",
+     "public/blotter.js",
+     "public/app.css",
+     "public/app.js"
+    ]
+   }
+  },
+  {
+   "id": "kbd.shortcut-hints",
+   "pattern": "kbd.shortcut-hints",
+   "definition": "Each action with a shortcut shows it where the action lives, in its tooltip and menu item, and ? opens the full list for the current page.",
+   "screen": "/index.html",
+   "at": {
+    "kind": "product",
+    "q": "shortcut",
+    "files": [
+     "public/index.html",
+     "public/blotter.js",
+     "public/app.css",
+     "public/app.js"
+    ]
+   }
+  },
+  {
+   "id": "status.recoverable-error",
+   "pattern": "status.recoverable-error",
+   "definition": "An error message sits by its cause, says what happened and how to fix it in plain words, keeps the person's input, and offers Retry when the cause is transient.",
+   "screen": "/index.html",
+   "at": {
+    "kind": "message",
+    "q": "error",
+    "sel": "#feed-status",
+    "files": [
+     "public/index.html",
+     "public/blotter.js",
+     "public/app.css",
+     "public/app.js"
+    ]
+   }
+  },
+  {
+   "id": "motion.reduced-motion-complete",
+   "pattern": "motion.reduced-motion-complete",
+   "definition": "When the person has asked the OS for reduced motion, every movement, scale, parallax and scroll-linked effect is replaced by an instant change or a short opacity fade, and no state change loses its feedback.",
+   "screen": "/index.html",
+   "at": {
+    "kind": "product",
+    "q": "motion-any",
+    "files": [
+     "public/index.html",
+     "public/blotter.js",
+     "public/app.css",
+     "public/app.js"
+    ]
+   }
+  },
+  {
+   "id": "form.validation-timing",
+   "pattern": "form.validation-timing",
+   "definition": "A field is checked when the user leaves it (or when a fixed-length field reaches its length), and an error already shown clears on the keystroke that fixes it.",
+   "screen": "/ticket.html",
+   "at": {
+    "kind": "form",
+    "q": "submit",
+    "sel": "#ticket",
+    "files": [
+     "public/ticket.html",
+     "public/ticket.js",
+     "public/app.css",
+     "public/app.js"
+    ]
+   }
+  },
+  {
+   "id": "feedback.instant-pending",
+   "pattern": "feedback.instant-pending",
+   "definition": "A control that starts a server write switches to a pending state in the click handler itself, not when the reply arrives.",
+   "screen": "/ticket.html",
+   "at": {
+    "kind": "async",
+    "q": "mutation",
+    "sel": "#ticket",
+    "files": [
+     "public/ticket.html",
+     "public/ticket.js",
+     "public/app.css",
+     "public/app.js"
+    ]
+   }
+  }
+ ],
+ "decoys": [
+  {
+   "id": "feedback.press-scale",
+   "pattern": "feedback.press-scale",
+   "definition": "A custom button shrinks slightly on pointer down and returns on release, so the press is acknowledged before any result arrives.",
+   "screen": "/index.html",
+   "at": {
+    "kind": "button",
+    "sel": "tr:nth-of-type(1) > td:nth-of-type(9) > button",
+    "files": [
+     "public/index.html",
+     "public/blotter.js",
+     "public/app.css",
+     "public/app.js"
+    ]
+   },
+   "why": "The watch star repeats on all 40 rows and is also toggled with W, so it is a constant, keyboard-reached control and the gate allows no motion."
+  },
+  {
+   "id": "feedback.selection-glide",
+   "pattern": "feedback.selection-glide",
+   "definition": "One shared selection indicator slides from the old item to the new one instead of jumping.",
+   "screen": "/index.html",
+   "at": {
+    "kind": "tabs",
+    "sel": "#views",
+    "files": [
+     "public/index.html",
+     "public/blotter.js",
+     "public/app.css",
+     "public/app.js"
+    ]
+   },
+   "why": "The All, Watched and Movers views are switched with 1, 2 and 3 many times a session; keyboard-initiated changes stay instant."
+  },
+  {
+   "id": "feedback.number-roll",
+   "pattern": "feedback.number-roll",
+   "definition": "A number that changes while the person watches rolls only the digits that changed, in the direction of the change.",
+   "screen": "/index.html",
+   "at": {
+    "kind": "number",
+    "q": "live",
+    "sel": "#day-pnl",
+    "files": [
+     "public/index.html",
+     "public/blotter.js",
+     "public/app.css",
+     "public/app.js"
+    ]
+   },
+   "why": "Day P&L changes several times a second with the price feed, so rolling digits would never settle and the figure would be unreadable mid-roll."
+  },
+  {
+   "id": "kbd.command-palette",
+   "pattern": "kbd.command-palette",
+   "definition": "One shortcut, the same on every screen, opens a searchable list of the product's actions and destinations, each row showing its own shortcut.",
+   "screen": "/index.html",
+   "at": {
+    "kind": "product",
+    "files": [
+     "public/index.html",
+     "public/blotter.js",
+     "public/app.css",
+     "public/app.js"
+    ]
+   },
+   "why": "The tool has about a dozen actions and each already sits on one key; a palette adds a second route to nothing new."
+  },
+  {
+   "id": "fl.toggle-squash",
+   "pattern": "fl.toggle-squash",
+   "definition": "While a custom switch's thumb travels, its leading edge moves first and its trailing edge follows, so the thumb stretches along the track and lands round.",
+   "screen": "/ticket.html",
+   "at": {
+    "kind": "input",
+    "q": "switch",
+    "sel": "#post-only",
+    "files": [
+     "public/ticket.html",
+     "public/ticket.js",
+     "public/app.css",
+     "public/app.js"
+    ]
+   },
+   "why": "A utilitarian order ticket has an emphasis budget of zero, and the post-only switch is a working setting, not a moment."
+  },
+  {
+   "id": "fl.bouncy-switch",
+   "pattern": "fl.bouncy-switch",
+   "definition": "A switch thumb overshoots past its end stop and springs back into place.",
+   "screen": "/ticket.html",
+   "at": {
+    "kind": "input",
+    "q": "switch",
+    "sel": "#post-only",
+    "files": [
+     "public/ticket.html",
+     "public/ticket.js",
+     "public/app.css",
+     "public/app.js"
+    ]
+   },
+   "why": "Overshoot on an order flag in a utilitarian tool spends a budget of zero and implies a firm landing the order has not had."
+  },
+  {
+   "id": "load.optimistic",
+   "pattern": "load.optimistic",
+   "definition": "A likely-to-succeed change (like, toggle, rename, reorder, move) shows its result the moment it is made, reconciles with the server, and on failure reverts visibly with a message and a retry.",
+   "screen": "/ticket.html",
+   "at": {
+    "kind": "async",
+    "q": "mutation",
+    "sel": "#ticket",
+    "files": [
+     "public/ticket.html",
+     "public/ticket.js",
+     "public/app.css",
+     "public/app.js"
+    ]
+   },
+   "why": "An order is money movement the exchange can reject; showing it accepted before the acknowledgement is a false fill."
+  },
+  {
+   "id": "fl.card-tilt",
+   "pattern": "fl.card-tilt",
+   "definition": "A card rotates in 3D toward the pointer's position while hovered and returns flat on leave.",
+   "screen": "/positions.html",
+   "at": {
+    "kind": "card",
+    "sel": "#tile-liq",
+    "files": [
+     "public/positions.html",
+     "public/positions.js",
+     "public/app.css",
+     "public/app.js"
+    ]
+   },
+   "why": "Account tiles in a dense trading tool are read at a glance; tilting them spends a signature budget of zero and skews the figures."
+  },
+  {
+   "id": "fl.mouse-spotlight",
+   "pattern": "fl.mouse-spotlight",
+   "definition": "A soft radial light inside a dark card follows the cursor while it is over the card and disappears on leave.",
+   "screen": "/positions.html",
+   "at": {
+    "kind": "card",
+    "sel": "#tile-liq",
+    "files": [
+     "public/positions.html",
+     "public/positions.js",
+     "public/app.css",
+     "public/app.js"
+    ]
+   },
+   "why": "A pointer-following light on account figures is decoration in a utilitarian register whose emphasis budget is zero."
+  },
+  {
+   "id": "undo.instead-of-confirm",
+   "pattern": "undo.instead-of-confirm",
+   "definition": "Routine destructive actions run at once and offer an Undo that names the action; a dialog is kept for the irreversible.",
+   "screen": "/positions.html",
+   "at": {
+    "kind": "button",
+    "sel": "#cancel-all",
+    "files": [
+     "public/positions.html",
+     "public/positions.js",
+     "public/app.css",
+     "public/app.js"
+    ]
+   },
+   "why": "Cancels reach the exchange at once and cannot be recalled; an Undo would have to submit new orders that lose their queue priority, so the confirm stays."
+  }
+ ]
+}

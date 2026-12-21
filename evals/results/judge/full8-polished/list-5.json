@@ -1,0 +1,6 @@
+[
+ {
+  "where": "/index.html #hours · public/index.html:41",
+  "change": "Until the first task list (cached or fetched) is rendered, the Open hours figure shows a muted placeholder, not a number. tally's index.html ships '<strong id=\"hours\">0</strong>', so on a cold load Open hours reads 0 while the skeleton rows are still showing, then jumps to the real total; for a tool whose headline figure is hours left, a wrong 0 is worse than no number."
+ }
+]

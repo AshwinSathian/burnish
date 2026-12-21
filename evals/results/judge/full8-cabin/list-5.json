@@ -1,0 +1,74 @@
+[
+ {
+  "where": "/index.html article:nth-of-type(1) > img",
+  "change": "Reserve space for media before it loads: Every Firwood cabin photo (cards, saved thumbnails, the detail and booking photos) is an img with no width, height or aspect-ratio, so the card text and booker jump when the SVGs arrive."
+ },
+ {
+  "where": "public/cabin.js:22 public/cabin.js:22",
+  "change": "Tabular figures where numbers change or align: On Firwood's cabin page the stay, total and the 'Book 2 nights · £319' label recompute on every date change, and the right-aligned £ column shifts width as digits change."
+ },
+ {
+  "where": "product · public/app.css:48 public/app.css:48",
+  "change": "Hover styles keyed to input, not width: Firwood has six ungated :hover rules, including the cabin card shadow lift and nav pills; on a phone tap the lifted shadow sticks on the card the guest just left."
+ },
+ {
+  "where": "product · public/index.html:7 public/index.html:7",
+  "change": "Prerender the next page on intent: Firwood is a plain multi-page site whose next click from the cabin grid is almost always a cabin.html?id= page, a side-effect-free GET; a moderate speculation rule makes the detail page land ready."
+ },
+ {
+  "where": "/index.html h1 · public/index.html:6 public/index.html:6",
+  "change": "Balanced headings, pretty paragraphs: Firwood's long hero line 'Cabins within three hours of home' wraps unevenly at phone width and long cabin names like 'Lowmoor Shepherd's Hut' wrap on card titles; text-wrap: balance on h1-h3 evens them at no cost."
+ },
+ {
+  "where": "/cabin.html?id=1 #book-form · public/cabin.html:27 public/cabin.html:27",
+  "change": "Pending state on click: Firwood's Book button shows nothing for the 700ms booking POST and stays pressable, so a guest can tap twice and send two bookings; the label should become 'Booking…' with its width locked and further presses ignored until the request settles."
+ },
+ {
+  "where": "/index.html body · public/browse.js:63 public/browse.js:63",
+  "change": "Skeletons that match the content, handed off in place: Firwood's 'All cabins' grid and Saved row stay blank until both API calls return (measured about 1.5s), so the page opens as a heading over white space; card-shaped blocks in --mist at the real card size let the guest see the layout at once."
+ },
+ {
+  "where": "product · public/browse.js:16 public/browse.js:16",
+  "change": "Show the total price from the first price: Firwood's hero promises 'Every price includes cleaning and linen', yet every card and the booker's headline show the bare nightly rate (Fernhollow £142) and a mandatory £35-55 cleaning fee appears only in the booker's summary; for a UK lodging site the CMA guidance requires the total in the invitation to purchase, and the page contradicts its own claim."
+ },
+ {
+  "where": "/index.html li:nth-of-type(1) > button",
+  "change": "Undo instead of confirm: Firwood's saved-list Remove opens a window.confirm() for an action the guest can reverse with one tap on the heart; removing at once and leaving 'Removed Hazel Rest. Undo' in the row's slot guards the same mistake without a modal."
+ },
+ {
+  "where": "/cabin.html?id=1 #book-form · public/cabin.html:27 public/cabin.html:27",
+  "change": "Validate on leave, clear on fix: Firwood's booker checks the dates against already-booked nights only when Book is pressed, after the guest has typed name and email; the clash ('Someone is staying Fri 15 Jan to Mon 18 Jan') is known the moment the dates change, because cabin.js already holds the booked list."
+ },
+ {
+  "where": "/cabin.html?id=1 #book-err · public/cabin.html:43 public/cabin.html:43",
+  "change": "Recoverable error message: Firwood's 409 message ('Those dates were just booked by someone else. Pick other dates and try again.') sits under Book and the page's booked list is stale, so the next pick can clash again; refreshing the list and naming the taken nights at the dates fixes the loop."
+ },
+ {
+  "where": "/cabin.html?id=1 #book-form · public/cabin.html:27 public/cabin.html:27",
+  "change": "Focus the first error on submit: When a Firwood booking is refused for missing dates, name or email, cabin.js only writes text into #dates-err or #book-err, which on a phone sits below the fold under the Book button; focusing the first problem field takes the guest to it and reads the message."
+ },
+ {
+  "where": "/cabin.html?id=1 #load-error · public/booking.html:18 public/booking.html:18",
+  "change": "Recoverable error message: When a Firwood cabin page fails to load, cabin.js prints only 'Something went wrong.' with no retry and no way back, even for an unknown id; it should say the cabin could not be loaded, tell a 404 apart ('We can't find that cabin'), and offer Try again and a link to all cabins, as browse.js already does."
+ },
+ {
+  "where": "/index.html article:nth-of-type(1) > button",
+  "change": "Optimistic update with visible rollback: Saving a cabin is one of Firwood's two core verbs, and the heart waits about 250ms for PUT /api/saved before it fills; flipping it at once and rolling back with the existing 'We couldn't update your saved cabins' alert on failure makes the save feel immediate, and the server almost never refuses it."
+ },
+ {
+  "where": "product · public/browse.js:63 public/browse.js:63",
+  "change": "Degrade by region, not by page: Firwood's index loads /api/cabins and /api/saved in one Promise.all, so a failed saved-list call hides all eight cabins behind 'We couldn't load the cabins'; loading them separately lets the grid render and the Saved row show its own short error with Retry."
+ },
+ {
+  "where": "/index.html #saved · public/booking.html:14 public/booking.html:14",
+  "change": "Teaching empty state: Firwood's empty Saved row says only 'No saved cabins yet.' while the way to fill it is the heart on each cabin photo; 'Tap the heart on a cabin to keep it here' teaches that in place."
+ },
+ {
+  "where": "/index.html article:nth-of-type(1) > button",
+  "change": "Like pop with haptic: Saving a cabin is one of Firwood's two core verbs and the heart on each cabin photo is its only control; a single short overshoot when the heart fills (not on unsave) marks the save on a warm, illustrated browse page, and Firwood's one signature belongs here rather than on the Book button, where the guest is handing over money."
+ },
+ {
+  "where": "/cabin.html?id=1 #book-form · public/cabin.html:27",
+  "change": "The booker lists the cabin's already-taken nights next to the date fields and keeps Leave's minimum one day after Arrive, so guests pick free dates first time. Firwood's cabin.js already fetches /api/cabins/{id}/booked but shows it only as an error after a clash; Fernhollow is taken 15-18 Jan and nothing on the page says so, and Leave can be set before Arrive."
+ }
+]

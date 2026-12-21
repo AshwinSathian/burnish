@@ -1,0 +1,42 @@
+[
+ {
+  "where": "public/app.css `.starters` (assistant.html #starters)",
+  "change": "`.starters { display: flex }` overrides the `hidden` attribute, so the suggested questions stay on screen after a question is asked (the script sets starters.hidden = true). Add `.starters[hidden] { display: none; }`, or a global `[hidden] { display: none !important; }` so every scripted hide works the same way."
+ },
+ {
+  "where": "public/app.css `.table-wrap` / `td` (projects.html)",
+  "change": "Only the sticky first column and the header/footer have a surface background; the other cells are transparent over --bg, so in light mode the Project column reads as a white stripe beside tinted Owner/Hours/Cost columns. Give `.table-wrap` `background: var(--surface)` so the table is one surface, like the task list."
+ },
+ {
+  "where": "public/app.css `.table-wrap { max-height: 420px }` (projects.html)",
+  "change": "A fixed 420px inner scroller shows 9 of 30 projects and leaves the lower half of a desktop viewport empty, forcing scroll-inside-scroll. Size it to the viewport, e.g. `max-height: calc(100dvh - 10rem)`, so the sticky header and total row still work but the table uses the space it has."
+ },
+ {
+  "where": "public/app.css `.list li` at max-width 640px (index.html #tasks)",
+  "change": "At 390px each row keeps Rename, hours and Delete inline, so titles wrap to three lines in a ~110px column. On narrow screens put hours on the second grid row beside the project, and move Rename and Delete into one row menu (popover, as the Account menu already does) or reveal them on swipe, so the title gets the width."
+ },
+ {
+  "where": "index.html `#new-task` form / tasks.js add()",
+  "change": "New tasks are always created as 0 h in Inbox, and nothing in the UI sets hours or project afterwards, yet 'Open hours' is the page's headline number and Projects is about hours logged. Let the add field accept an estimate and project (e.g. parse '2h' and '#Billing' in the title, shown as chips before submit) or add an hours field to the row, so the hours total reflects real work."
+ },
+ {
+  "where": "projects.html `thead th button`",
+  "change": "Only the active column shows an arrow, so nothing tells users Owner, Hours and Cost are sortable. Show a faint up-down indicator on inactive sortable headers on hover and focus-visible."
+ },
+ {
+  "where": "assistant.html `#answer` / `#asked`",
+  "change": "Each new question wipes the previous question and answer. Keep earlier Q&A pairs as a stacked thread above the input (newest last) so users can compare answers about the same week without re-asking."
+ },
+ {
+  "where": "settings.html `#account` form",
+  "change": "Nothing warns when leaving with unsaved edits, and the nav links are prefetched so navigation is instant. Track a dirty flag and use a beforeunload prompt, or show an 'Unsaved changes' note beside Save, so profile edits aren't lost silently."
+ },
+ {
+  "where": "public/app.css inputs, buttons and links (all pages)",
+  "change": "Focus rings are the browser default blue (visible on the Assistant input and the filter tabs), off the green accent used everywhere else. Add a `:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }` rule so the keyboard path, which this app clearly cares about, looks designed in both themes."
+ },
+ {
+  "where": "public/manifest.webmanifest and page <head>",
+  "change": "The app offers 'Install app' but ships only an SVG icon. Add 192 and 512 PNG icons, a maskable icon, and an apple-touch-icon so the installed app gets a proper home-screen and splash icon on Android and iOS."
+ }
+]

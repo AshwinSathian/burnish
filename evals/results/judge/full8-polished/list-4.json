@@ -1,0 +1,58 @@
+[
+ {
+  "where": "public/app.css `.starters` (assistant.html #starters)",
+  "change": "The suggested-question chips never hide after a question is asked: assistant.html sets #starters.hidden = true, but `.starters { display: flex }` overrides the UA [hidden] rule (verified: hidden=true, computed display=flex). Add a global `[hidden] { display: none !important; }` (it would also replace the one-off `.menu [hidden]` rule). Or, if keeping them is intended, drop the `hidden = true` line and turn them into follow-up suggestions under the answer."
+ },
+ {
+  "where": "assistant.html #asked / #answer",
+  "change": "Each new question wipes the previous question and answer, so you can't compare 'how many hours left' with 'which tasks are open'. Append each question/answer pair to a list (newest last, input stays docked below), keep 'Stop' and the error per answer, and move focus to the new answer's heading when it finishes. A short Q&A thread is the expected pattern for an assistant pane and makes follow-ups possible."
+ },
+ {
+  "where": "public/tasks.js row() / index.html #tasks li",
+  "change": "Every row shows a full bordered 'Delete' button plus a 'Rename' text button, so the destructive action is the heaviest thing on the row and on mobile (390px) titles wrap to three lines to make room. Make the title itself the rename target (click or Enter on the title, or F2, opens the existing inline editor), and move Delete into a quiet icon button or a per-row overflow menu shown on hover/focus-within. Undo and Recently deleted already cover mistakes, so Delete doesn't need this much prominence."
+ },
+ {
+  "where": "public/app.css `.list li > .num` (index.html task rows)",
+  "change": "The hours value floats right after a variable-width 'Rename' button, so hours don't line up across rows ('3.5 h', '1.25 h', '30 min' sit at different x positions). Give the hours a fixed-width, right-aligned slot (e.g. `min-width: 4.5ch; text-align: end`) placed before the actions, so the column scans like the Projects table."
+ },
+ {
+  "where": "index.html #new-task / tasks.js add()",
+  "change": "New tasks always get project 'Inbox' and 0 h, and the hours and project of an existing task can't be edited. The page's headline number, 'Open hours', is therefore only fed by seed data. Add an optional estimate and project to quick-add, either as small inline fields or by parsing tokens in the title ('Call venue 30m #Offsite'), and make the hours value in a row editable the same way rename is."
+ },
+ {
+  "where": "projects.html .table-wrap / app.css `.table-wrap { max-height: 420px }`",
+  "change": "The 30-row table scrolls inside a fixed 420px box: on desktop half the window stays empty under it, and on mobile it nests one scroll area inside the page. Let the page scroll instead: remove max-height/overflow, stick thead at `top: <header height>` under the sticky .top bar and keep tfoot sticky at `bottom: 0`, so totals stay visible. Keep overflow-x only for narrow widths."
+ },
+ {
+  "where": "public/app.css `td` (projects.html table body)",
+  "change": "Only the sticky first column gets `background: var(--surface)`; the other body cells are transparent and show the page's beige --bg, so each row reads as a white block next to a beige band (visible in light and dark). Give all tbody cells `background: var(--surface)` (or set it on the table) so the table is one surface."
+ },
+ {
+  "where": "projects.html thead th button",
+  "change": "Only the active sort column shows an arrow, so nothing tells you Owner, Hours or Cost are sortable. Show a muted neutral indicator (↕) on unsorted sortable headers, or reveal it on hover/focus-visible, and give the header buttons a hover background like the other buttons."
+ },
+ {
+  "where": "projects.html (header #search and table)",
+  "change": "On Projects the only search box says 'Search tasks' and jumps to the Tasks page, and the 30 projects can't be narrowed. Add a filter field and an Owner filter above the table (with the footer totals updating to the filtered rows), or make the header search scope to the current page and change its placeholder to match."
+ },
+ {
+  "where": "public/app.css `.side a[aria-current=\"page\"]` and `.tabs .pill`",
+  "change": "Both selected states are white (#fff) on #fbfaf7, about 1.04:1, so the current page and the active All/Open/Done filter are hard to see. The filter tab has no weight change at all, only the faint pill shadow. Use a visible indicator: a tinted accent background or a 3px accent inline-start bar for the sidebar, and font-weight 600 plus a --line border on the pill for the segmented control (WCAG 1.4.11 needs 3:1 for state indicators)."
+ },
+ {
+  "where": "all pages: header #acct-menu [role=menu]",
+  "change": "The Account popover uses role=menu/menuitem, but arrow keys do nothing (verified: ArrowDown leaves focus on the Account button). Screen readers announce a menu and users expect arrow navigation. Either remove role=menu/menuitem and aria-haspopup=menu so it's a plain popover of a link and buttons that Tab reaches, or add roving focus (arrows, Home/End, focus the first item on open)."
+ },
+ {
+  "where": "all pages: start of <body>",
+  "change": "No skip link: keyboard users Tab through search, Account and four nav links on every page before reaching the content (first Tab lands on #search). Add a 'Skip to content' link targeting <main id=\"main\">, visually hidden until focused."
+ },
+ {
+  "where": "index.html #copy-link",
+  "change": "'Copy link to this view' sits under the list after a blank status gap, far from the filter and search it copies. Move it into the filter row as a small secondary button next to All/Open/Done, and on touch devices use navigator.share() where available, falling back to the clipboard."
+ },
+ {
+  "where": "settings.html #account / settings.js",
+  "change": "Nothing marks unsaved edits, and leaving the page drops them silently. Track a dirty state: enable or highlight 'Save changes' only after a change, and add a beforeunload guard while dirty. A form this short could instead save each field on change, showing the existing 'Saved' state per field."
+ }
+]

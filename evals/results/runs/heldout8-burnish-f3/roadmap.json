@@ -1,0 +1,2145 @@
+{
+ "generated": "2026-12-21T06:39:24.050Z",
+ "profile": {
+  "purpose": "Counter and workshop tool for Freewheel Cycle Works, a bicycle repair shop: book bikes in, move jobs through the board, price parts, text customers, look up the handbook",
+  "audience": "Shop staff and mechanics at the counter and the stand, many times a day, on a desktop at the counter and phones/tablets in the workshop",
+  "frequency": "daily",
+  "register": "utilitarian",
+  "platforms": [
+   "web"
+  ],
+  "input": [
+   "pointer",
+   "touch"
+  ],
+  "traits": [
+   "mutations",
+   "multi-locale",
+   "pwa",
+   "records",
+   "long-content"
+  ],
+  "core_verbs": [
+   {
+    "verb": "book a bike in",
+    "surface": "s179"
+   },
+   {
+    "verb": "move a job along and update the customer",
+    "surface": "s182"
+   }
+  ],
+  "motion_character": null,
+  "declined": []
+ },
+ "house_rules": [
+  {
+   "topic": "motion",
+   "rule": "Freewheel stays still: no entrance, press or list motion on the board, job page or assistant; remove artificial pacing where it exists (the assistant's typing replay).",
+   "from": [
+    "p7",
+    "r44",
+    "r48",
+    "r49",
+    "r51",
+    "r56"
+   ]
+  },
+  {
+   "topic": "feedback and messages",
+   "rule": "Errors appear inline beside the thing that failed with a Retry, never as alert(); Undo stays until the next action, never on a timer.",
+   "from": [
+    "p26",
+    "p19",
+    "r46"
+   ]
+  },
+  {
+   "topic": "forms",
+   "rule": "Ask only what the next task needs, prefill what the browser or the handbook already knows, keep typed text when anything else writes into a field, and never autofill a customer's fields with the staff member's own details.",
+   "from": [
+    "p17",
+    "p12",
+    "p10",
+    "p11",
+    "p9",
+    "p13"
+   ]
+  },
+  {
+   "topic": "lists and data",
+   "rule": "Dates go through one Intl formatter in the shop's time zone; a number or date that is a commitment (promised date, turnaround) shows what it is measured against.",
+   "from": [
+    "p5",
+    "p24",
+    "p23",
+    "p14"
+   ]
+  },
+  {
+   "topic": "navigation and state",
+   "rule": "The board's filters live in the URL; job numbers anywhere in the app are links to the job.",
+   "from": [
+    "p25",
+    "p16",
+    "r43"
+   ]
+  },
+  {
+   "topic": "loading",
+   "rule": "A slow or failing secondary source (supplier stock) never blocks the job page; actions update their own region instead of reloading the page.",
+   "from": [
+    "p26",
+    "p6",
+    "r59"
+   ]
+  },
+  {
+   "topic": "keyboard",
+   "rule": "Enter sends a customer text, Shift+Enter adds a line, and nothing sends while an IME is composing.",
+   "from": [
+    "p13"
+   ]
+  },
+  {
+   "topic": "emphasis",
+   "rule": "The answer or the job comes first; supporting detail (assistant reasoning, tool output) sits collapsed below it, and anything the assistant wrote is labelled as such.",
+   "from": [
+    "p8",
+    "p20",
+    "p22",
+    "p21"
+   ]
+  }
+ ],
+ "summary": "Freewheel Cycle Works is a utilitarian counter-and-workshop tool, and its biggest problems are flow, not finish. The job page fails whole whenever the supplier stock check fails (every third job), and every status change reloads through that 1.6 s call; splitting stock into its own region and updating status in place come first. The assistant files notes on jobs without asking, and its drafts and notes are unlabelled; gate file_note behind approval and label assistant text. The job page cannot add a part at all, Collected has no Undo, dates are hand-built (the board says 'Dec' every month), and setup demands 17 fields before the first bike can be booked. Motion and signature flourishes were rejected throughout; the crawler only saw setup.html, so all non-setup surfaces were asserted from source and none was measured in a browser.",
+ "rows": [
+  {
+   "pattern": "load.interaction-budget",
+   "verdict": "adapt",
+   "surface": "s0",
+   "at": "public/job.html:141",
+   "form": "next-frame-ack",
+   "adapted": "On the job page, Update changes the status pill and the select in place as soon as the POST returns (it has no artificial delay) instead of calling load(), which re-fetches the job, messages and the 1.6 s supplier stock call before anything repaints",
+   "because": "Freewheel's mechanics move jobs from Booked in to In the stand to Ready to collect many times a day, and each Update today blanks to the full reload and waits on the slow /api/stock call",
+   "why_here": [
+    "p.frequency",
+    "p.audience"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "4.1.3: announce the new status in a status region",
+    "effort": "S",
+    "risk": "the pill and the feed must still agree with the server; keep the server's returned status"
+   },
+   "depends_on": [],
+   "verify": "Change status on job 1046; the pill shows the new status within 200 ms of the response and no request to /api/stock is made",
+   "tier": "foundation",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p6",
+   "step": "foundation",
+   "redteam": {
+    "proposal": "p6",
+    "any_product": "Names the Update button reloading through the 1.6 s stock call",
+    "subtraction": "Yes, and this is it: remove the load() call after a status POST",
+    "cost": "4.1.3 announce new status",
+    "conflict": "complements p26 on the same page; no conflict",
+    "native": "no",
+    "kit_trend": "no motion",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "The status-save handler calls load(), which re-runs Promise.all over the job, messages and /api/stock (a 1600 ms wait on the server), so the pill only changes after the slowest call and the whole main is re-rendered."
+   },
+   "kind": "product",
+   "ids": [
+    "p6"
+   ],
+   "locations": [
+    {
+     "surface": "s0",
+     "where": "product · public/job.html:141",
+     "file": "public/job.html:141"
+    }
+   ],
+   "build": "Measure INP in the field with the `web-vitals` library and attribute slow interactions. Update the UI first, then `await` a yield before heavy work; in React wrap non-urgent updates in `startTransition` and debounce derived filtering, not the input's own value. Prefetch on intent (hover or pointerdown) for likely next routes. Budget: visual acknowledgement within 100 ms (Nielsen's 0.1 s limit) and full interaction 200 ms or less at p75 (INP good); 500 ms is the poor line.",
+   "support": null
+  },
+  {
+   "pattern": "i18n.locale-format",
+   "verdict": "adopt",
+   "surface": "s188",
+   "form": "intl-formatters",
+   "because": "Freewheel's setup asks for a time zone and currency (Europe/London to Pacific/Auckland), and money() already uses Intl, but dates are hand-built: the board prints 'due ' + promised.slice(8) + ' Dec' (wrong every month but December), the job lede shows raw ISO 'booked in 2026-12-08', message bubbles show '2026-12-21 08:40', and the tag shows 'In 2026-12-08 · Due 2026-12-14'",
+   "why_here": [
+    "p.traits",
+    "p.audience"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "3.1.1 already met (lang=en)",
+    "effort": "S",
+    "risk": "promised dates are date-only strings; parse as local dates, not UTC, or they shift a day west of Greenwich"
+   },
+   "depends_on": [],
+   "verify": "With settings.timeZone set, jobs.html, job.html and tag.html show '14 Dec' style dates from one shared Intl.DateTimeFormat; a job promised 2027-01-03 shows Jan, not Dec",
+   "tier": "foundation",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p5",
+   "step": "foundation",
+   "redteam": {
+    "proposal": "p5",
+    "any_product": "Names the hard-coded 'Dec' slice and raw ISO dates on board, job, messages and tag",
+    "subtraction": "The fix is partly subtractive: delete the string slicing",
+    "cost": "none",
+    "conflict": "p24 depends on it for date comparison",
+    "native": "Intl is the platform API being used",
+    "kit_trend": "no motion",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "jobs.html builds dates as `due ${promised.slice(8)} Dec` with a hard-coded month, so a January promise would show 'Dec', and job.html and tag.html print raw ISO dates, while the settings.timeZone collected at setup is never used."
+   },
+   "kind": "number",
+   "ids": [
+    "p5"
+   ],
+   "locations": [
+    {
+     "surface": "s188",
+     "where": "public/index.html:30",
+     "file": "public/index.html:30"
+    }
+   ],
+   "build": "Grep for `toFixed(`, `toLocaleString()` with no locale, `'en-US'` literals, manual `${m}/${d}/${y}` and `moment().format('MM/DD`; replace with formatters keyed on one locale value (the user's setting, else `navigator.languages[0]`). Currency comes from the record, not the locale (a euro price stays in euros for a US reader). Use `style: \"unit\"` for units and `signDisplay: \"exceptZero\"` for deltas. Combine with `font-variant-numeric: tabular-nums` in tables.",
+   "support": null
+  },
+  {
+   "pattern": "layout.anchor-offset",
+   "verdict": "adopt",
+   "surface": "s0",
+   "at": "public/app.css:63",
+   "form": "scroll-padding",
+   "because": "Freewheel's handbook contents list links to #torque, #brakes and the rest while the .top header is sticky, so a mechanic who taps 'Torque settings' lands with the heading under the header; the skip link to #main has the same problem",
+   "why_here": [
+    "s0.anchor_offset",
+    "s24.sticky"
+   ],
+   "values_from": [
+    "--line"
+   ],
+   "cost": {
+    "a11y": "2.4.11 improves",
+    "effort": "S",
+    "risk": "header wraps to two rows under 720px, so the offset must cover the taller header"
+   },
+   "depends_on": [],
+   "verify": "Open handbook.html#torque at 1440 and 390 wide; the Torque settings h2 sits fully below the sticky header",
+   "tier": "foundation",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p2",
+   "step": "foundation",
+   "redteam": {
+    "proposal": "p2",
+    "any_product": "Names the handbook's sticky header and its #torque/#brakes contents links",
+    "subtraction": "No: the header must stay sticky for the nav",
+    "cost": "2.4.11 improves; header height changes under 720px, so measure or use a generous value",
+    "conflict": "none",
+    "native": "no, browsers do not offset for sticky headers",
+    "kit_trend": "no motion",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "app.css makes .top sticky with no scroll-padding or scroll-margin anywhere, and handbook.html has a TOC of #booking-in, #torque etc. links plus a skip link, so targets land under the header; the header height changes below 720px (nav wraps), so the offset should be measured, not a fixed px value."
+   },
+   "kind": "product",
+   "ids": [
+    "p2"
+   ],
+   "locations": [
+    {
+     "surface": "s0",
+     "where": "product · public/app.css:63",
+     "file": "public/app.css:63"
+    }
+   ],
+   "build": "Breathing room above the target from 0 to 20 px (C43's example uses 20 px). Also cover sticky footers and cookie bars with `scroll-padding-bottom`.",
+   "support": null
+  },
+  {
+   "pattern": "surface.theme-color-chrome",
+   "verdict": "adapt",
+   "surface": "s0",
+   "at": "public/app.js:7",
+   "form": "toggle-sync",
+   "adapted": "Freewheel's meta theme-color is the orange accent #b4461b on every page, while the header is --surface (white, or #202326 in dark); set theme-color to the header surface per theme and have applyTheme() rewrite it when the Dark theme button flips",
+   "because": "Freewheel is installed as a standalone PWA (manifest display standalone, theme_color #b4461b), so the title bar is a bright orange strip above a white or near-black header, and it does not follow the shop's own Dark theme toggle",
+   "why_here": [
+    "s0.theme_color",
+    "s0.dark_theme"
+   ],
+   "values_from": [
+    "--surface"
+   ],
+   "cost": {
+    "a11y": "none",
+    "effort": "S",
+    "risk": "iOS 26 Safari reportedly ignores theme-color"
+   },
+   "depends_on": [],
+   "verify": "Toggle Dark theme on index.html; document.querySelector('meta[name=theme-color]').content equals the computed .top background in both themes",
+   "tier": "foundation",
+   "grade": "C",
+   "motion": "none",
+   "asserted": false,
+   "id": "p3",
+   "step": "foundation",
+   "redteam": {
+    "proposal": "p3",
+    "any_product": "Names Freewheel's orange theme_color against a white/dark header and its own Dark theme toggle",
+    "subtraction": "Removing the meta tag would leave browser default chrome; setting it to --surface is equally small",
+    "cost": "none; ignored by Firefox and reportedly iOS 26 Safari",
+    "conflict": "none",
+    "native": "no",
+    "kit_trend": "no motion",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "Every page hard-codes <meta name=theme-color content=#b4461b> while .top is var(--surface) (#fff or #202326), and applyTheme() only rewrites color-scheme, which is the 'one static colour on a product with a dark theme' case the Avoid names as wrong."
+   },
+   "kind": "product",
+   "ids": [
+    "p3"
+   ],
+   "locations": [
+    {
+     "surface": "s0",
+     "where": "product · public/app.js:7",
+     "file": "public/app.js:7"
+    }
+   ],
+   "build": "Match the web manifest's `theme_color`, since the meta tag overrides it (Ben Frain). Use the header's colour token, not a literal.",
+   "support": "meta theme-color limited (Chrome Android 92, Safari 15; no Firefox), checked 2026-12-20 on webstatus.dev; fallback: the browser's default chrome, and on iOS 26 Safari the body background colour."
+  },
+  {
+   "pattern": "scroll.contain-inner",
+   "verdict": "adopt",
+   "surface": "s190",
+   "form": "contain",
+   "because": "Freewheel's Workshop activity feed scrolls inside a 22rem box on the Today page; scrolling to the end of the feed carries on into the page, so the stats and Recently opened jump away",
+   "why_here": [
+    "p.input",
+    "p.platforms"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "2.1.1: feed needs tabindex=0 to be keyboard-scrollable",
+    "effort": "S",
+    "risk": "none"
+   },
+   "depends_on": [],
+   "verify": "Computed overscroll-behavior on #feed is contain; wheel past the feed's end does not scroll the page",
+   "tier": "foundation",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p4",
+   "step": "foundation",
+   "redteam": {
+    "proposal": "p4",
+    "any_product": "Names the 22rem Workshop activity feed on Today",
+    "subtraction": "Removing the max-height would make Today very long as the feed grows every 20 s",
+    "cost": "feed needs tabindex=0 for keyboard scrolling",
+    "conflict": "none",
+    "native": "no, chaining is the default",
+    "kit_trend": "no motion",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "#feed (index.html:48) is a max-height:22rem overflow-y:auto live log beside other panels with no overscroll-behavior, which is the chat-log-style inner scroller the Fit describes, not a code block in a long reading page."
+   },
+   "kind": "scroller",
+   "ids": [
+    "p4"
+   ],
+   "locations": [
+    {
+     "surface": "s190",
+     "where": "public/index.html:48",
+     "file": "public/index.html:48"
+    }
+   ],
+   "build": "`.dialog-body, .drawer-content, .chat-log, [role=listbox] { overscroll-behavior: contain }`. For a modal whose body should not scroll at all, an element with `overflow: hidden` counts as always at its boundary, so `contain` there blocks chaining (MDN). Do not reach for `body { overflow: hidden }` scroll locks where `contain` on the dialog suffices; those shift the layout when the scrollbar disappears.",
+   "support": "limited per webstatus (Chrome 144, Firefox 150, no Safari entry) and MDN, checked 2026-12-20 on webstatus.dev; the basic `contain` value has shipped far longer and the limited status likely reflects a newer sub-feature in the group (research/02 marks this unresolved); fallback: none needed, browsers without it simply chain."
+  },
+  {
+   "pattern": "ai.smooth-stream",
+   "verdict": "adapt",
+   "surface": "s193",
+   "form": "as-arrives",
+   "adapted": "Freewheel's assistant receives the whole reasoning, steps and answer in one JSON response, then replays the reasoning three words every 40 ms and each tool line 250 ms apart before showing the answer; render the response at once",
+   "because": "Freewheel's assistant already waits 1.4 to 2.6 s on the server, then adds several more seconds of artificial typing before the answer to 'Which jobs are ready to collect?' appears, at a counter where the customer is waiting",
+   "why_here": [
+    "p.audience"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "2.3.3 improves: removes text movement",
+    "effort": "S",
+    "risk": "none"
+   },
+   "depends_on": [],
+   "verify": "Ask 'Which jobs are ready to collect?'; the answer is in the DOM in the same frame as the response arrives, no setTimeout loop in ask()",
+   "tier": "feel",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p7",
+   "step": "feel",
+   "redteam": {
+    "proposal": "p7",
+    "any_product": "Names Freewheel's 40 ms per three words reasoning replay",
+    "subtraction": "This is a removal: delete the replay loop and the 250 ms tool waits",
+    "cost": "2.3.3 improves",
+    "conflict": "p8 decides where the reasoning sits; compatible",
+    "native": "no",
+    "kit_trend": "removes motion",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "assistant.html receives the full JSON and then fakes streaming with `await wait(40)` per three words and `await wait(250)` per tool line, which adds wait for nothing, as the Avoid warns."
+   },
+   "kind": "ai",
+   "ids": [
+    "p7"
+   ],
+   "locations": [
+    {
+     "surface": "s193",
+     "where": "public/assistant.html:40",
+     "file": "public/assistant.html:40"
+    }
+   ],
+   "build": "With the AI SDK, `smoothStream({ chunking: 'word' })`, delay between 10 ms (SDK default) and `null` (off); for CJK, Thai and Vietnamese pass `new Intl.Segmenter(locale, { granularity: 'word' })`. Without it, buffer incoming text and release on `requestAnimationFrame`, appending to a text node rather than re-rendering the message (Smashing: rebuilding \"destroys and rebuilds the DOM\" each update).",
+   "support": null
+  },
+  {
+   "pattern": "ai.reasoning-disclosure",
+   "verdict": "adopt",
+   "surface": "s193",
+   "form": "label-only",
+   "because": "Freewheel's assistant puts a grey Reasoning block above every answer ('The person asked about job 1046. I should look it up…'), so the answer a mechanic came for sits below a paragraph they did not ask for",
+   "why_here": [
+    "p.audience",
+    "p.frequency"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "4.1.2 aria-expanded via native details/summary",
+    "effort": "S",
+    "risk": "none"
+   },
+   "depends_on": [
+    "ai.smooth-stream"
+   ],
+   "verify": "Each answer box shows the answer first and a closed <details> 'Reasoning' that opens on click",
+   "tier": "feel",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p8",
+   "step": "feel",
+   "redteam": {
+    "proposal": "p8",
+    "any_product": "Names the grey Reasoning block sitting above every assistant answer",
+    "subtraction": "Removing reasoning entirely is possible, but it explains stock and late-date conclusions staff relay; collapsing keeps it",
+    "cost": "native details/summary gives aria-expanded",
+    "conflict": "none",
+    "native": "details/summary is native",
+    "kit_trend": "no motion (label-only)",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "Each answer box renders the reasoning as an always-open block above the tools and answer, so staff scroll past it to reach the answer; there is no disclosure and no streaming phase that would justify keeping it open."
+   },
+   "kind": "ai",
+   "ids": [
+    "p8"
+   ],
+   "locations": [
+    {
+     "surface": "s193",
+     "where": "public/assistant.html:40",
+     "file": "public/assistant.html:40"
+    }
+   ],
+   "build": "`<details>`/`<summary>` or the app's collapsible. Auto-close delay from 0 (instant) to 500 ms (Nuxt UI default). Duration measured from first reasoning token to first answer token, shown in seconds. If the user toggled during streaming, do not auto-close. Animate height only under `prefers-reduced-motion: no-preference`, using the app's disclosure motion if it has one.",
+   "support": null
+  },
+  {
+   "pattern": "load.degraded-partial",
+   "verdict": "adopt",
+   "surface": "s0",
+   "at": "public/job.html:38",
+   "form": "region-error",
+   "because": "Freewheel's job page loads the job, its messages and the supplier stock check in one Promise.all, so whenever the supplier service fails (it returns 503 for every job id divisible by 3, such as 1041 and 1044) the whole page becomes 'Couldn't open this job' and the mechanic cannot change status, read notes or text the customer; status failures also surface as a browser alert()",
+   "why_here": [
+    "p.purpose",
+    "p.audience"
+   ],
+   "values_from": [
+    "--bad",
+    "--muted"
+   ],
+   "cost": {
+    "a11y": "4.1.3 one polite status for the stock region; replaces alert() with inline text",
+    "effort": "S",
+    "risk": "the total must say when supplier data is missing rather than hide it"
+   },
+   "depends_on": [],
+   "verify": "Open job.html?id=1041: the job, notes, parts and messages render, the Supplier column reads 'Stock check unavailable · Retry', and Retry refetches only /api/stock",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p26",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p26",
+    "any_product": "Names the Promise.all with /api/stock that 503s for every third job id",
+    "subtraction": "Yes: removing stock from the Promise.all is the core of it",
+    "cost": "4.1.3 polite status for the stock region",
+    "conflict": "complements p6",
+    "native": "no",
+    "kit_trend": "no motion",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "job.html loads the job, messages and stock in one Promise.all, and /api/stock returns 503 for ids divisible by 3 (1041 is one), so the whole page becomes 'Couldn't open this job' though the total doesn't depend on stock."
+   },
+   "kind": "product",
+   "ids": [
+    "p26"
+   ],
+   "locations": [
+    {
+     "surface": "s0",
+     "where": "product · public/job.html:38",
+     "file": "public/job.html:38"
+    }
+   ],
+   "build": "Fetch per region (`Promise.allSettled`, separate queries, or streamed Suspense boundaries) instead of one combined request. Wrap each independent panel in its own error boundary with a fallback that names what failed and offers Retry; data errors set per-query error state. Keep header and navigation outside every boundary. Use the app's own message component, not a toast.",
+   "support": null
+  },
+  {
+   "pattern": "ai.plan-approve",
+   "verdict": "adopt",
+   "surface": "s193",
+   "form": "approve-per-action",
+   "because": "Freewheel's assistant writes to the job record as soon as a question contains 'note', 'log', 'record' or 'file' (file_note appends to the job notes in the same request), and customers see those notes when they collect; a phrase like 'record what the customer said about job 1052' gets filed with no chance to check it",
+   "why_here": [
+    "p.traits",
+    "p.audience"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "2.2.1 no timeout, 2.4.3 focus to the approval card",
+    "effort": "M",
+    "risk": "server must split file_note into propose and confirm"
+   },
+   "depends_on": [],
+   "verify": "Ask 'note on 1052: rear hub has play'; the answer shows the note and job with Add note / Don't add, and GET /api/jobs/1052 has no new note until Add note is pressed",
+   "tier": "flow",
+   "grade": "C",
+   "motion": "none",
+   "asserted": false,
+   "id": "p21",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p21",
+    "any_product": "Names file_note writing to job notes on keyword match",
+    "subtraction": "No",
+    "cost": "2.2.1 no timeout; focus to the card",
+    "conflict": "p22 labels the filed note; compatible",
+    "native": "no",
+    "kit_trend": "no motion",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "server.mjs runs file_note and writes target.notes inside assistant() before the reply, matching on a loose /note|file|log|record/ regex, so a question like 'what's the note on 1052?' files the note 'on 1052?', and job.html has no UI to edit or delete a note."
+   },
+   "kind": "ai",
+   "ids": [
+    "p21"
+   ],
+   "locations": [
+    {
+     "surface": "s193",
+     "where": "public/assistant.html:40",
+     "file": "public/assistant.html:40"
+    }
+   ],
+   "build": "Classify every tool as read, reversible write or irreversible/external; gate only the last, and the second when it touches many records. The approval card states the exact target and effect from the tool's arguments, not the model's description of them. After approval, execution that departs from the plan stops and asks again.",
+   "support": null
+  },
+  {
+   "pattern": "undo.instead-of-confirm",
+   "verdict": "adapt",
+   "surface": "s183",
+   "form": "undo-message",
+   "adapted": "Freewheel's job page already offers Undo after removing a part, but the toast hides after 6 s; keep it until the next action or dismiss, and give the same Undo to a status change, especially 'Collected', which drops the job off the board with no route back from the UI",
+   "because": "On Freewheel's job page a mechanic who picks Collected instead of Ready to collect loses the job from the board, and the part Undo vanishes on a timer while they are still at the stand",
+   "why_here": [
+    "p.traits",
+    "p.frequency"
+   ],
+   "values_from": [
+    "--text",
+    "--bg"
+   ],
+   "cost": {
+    "a11y": "2.2.1 fixed (no timeout), 4.1.3 role=status already on #toast",
+    "effort": "S",
+    "risk": "status Undo posts the previous status back; the activity feed logs both"
+   },
+   "depends_on": [],
+   "verify": "Remove a part, wait 10 s: Undo still shows. Move job 1046 to Collected: an Undo appears and restores 'In the stand'",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p19",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p19",
+    "any_product": "Names the 6 s Undo toast and the Collected status that drops a job",
+    "subtraction": "Removing the timeout is the subtractive half",
+    "cost": "2.2.1 fixed",
+    "conflict": "none",
+    "native": "no",
+    "kit_trend": "no motion",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "showUndo hides the toast after 6000 ms, and status changes, including Collected (which drops the job from /api/jobs), have no Undo; one adapted claim is overstated, because the job is still reachable from Recently opened or its URL and its select can move it back."
+   },
+   "kind": "button",
+   "ids": [
+    "p19"
+   ],
+   "locations": [
+    {
+     "surface": "s183",
+     "where": "public/job.html:73",
+     "file": "public/job.html:73"
+    }
+   ],
+   "build": "Remove the item from the UI at once, then either mark `deleted_at` or hold the request until the Undo window closes (flush it on page hide). Undo restores at the same index and scrolls it into view (Apple: \"Show the results of an undo\"). The message names the object. Keep Undo reachable after the message goes, through Cmd/Ctrl+Z or the Trash (undo.soft-delete).",
+   "support": null
+  },
+  {
+   "pattern": "form.textarea-submit",
+   "verdict": "adapt",
+   "surface": "s186",
+   "form": "enter-sends",
+   "adapted": "Freewheel's message box sends on every Enter with no way to add a line; keep Enter to send but let Shift+Enter insert a newline, skip sending while e.isComposing, and show 'Enter to send, Shift+Enter for a new line' under the box",
+   "because": "Freewheel's customer texts are chat-like, so Enter-sends fits, but a mechanic writing a two-line quote today sends half of it by accident",
+   "why_here": [
+    "p.input",
+    "p.core_verbs"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "3.2.2 hint makes the submit predictable",
+    "effort": "S",
+    "risk": "none"
+   },
+   "depends_on": [],
+   "verify": "On job 1046 type a line, press Shift+Enter, type another, press Enter; one two-line message is sent",
+   "tier": "flow",
+   "grade": "C",
+   "motion": "none",
+   "asserted": false,
+   "id": "p13",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p13",
+    "any_product": "Names the job message box that sends on every Enter",
+    "subtraction": "No",
+    "cost": "3.2.2 hint makes it predictable",
+    "conflict": "none",
+    "native": "no; native textarea Enter adds a newline but the app overrides it",
+    "kit_trend": "no motion",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "job.html's keydown handler does preventDefault and requestSubmit on every Enter, with no Shift check, no isComposing check and no hint, so a multi-line text can't be written; the adaptation keeps Enter-to-send as the Avoid asks for a messaging box."
+   },
+   "kind": "input",
+   "ids": [
+    "p13"
+   ],
+   "locations": [
+    {
+     "surface": "s186",
+     "where": "public/job.html:128",
+     "file": "public/job.html:128"
+    }
+   ],
+   "build": "On `keydown` in the textarea: if `event.isComposing` (or keyCode 229) return; if Enter with `metaKey` or `ctrlKey`, call `form.requestSubmit()` so validation and the submit handler run; show the shortcut in the button's tooltip or hint text using the platform's modifier.",
+   "support": null
+  },
+  {
+   "pattern": "nav.url-as-state",
+   "verdict": "adopt",
+   "surface": "s180",
+   "form": "replace-debounced",
+   "because": "Freewheel's Jobs board keeps its search box and status filter only in the page, so a mechanic who filters to 'Waiting on parts', opens a job and comes back (or reloads after booking one in) lands on the unfiltered board and filters again",
+   "why_here": [
+    "p.frequency",
+    "p.traits"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "2.4.2 title can name the filter",
+    "effort": "S",
+    "risk": "customer names in the query string stay in the counter browser's history; acceptable on a shop machine, and nothing leaves the origin"
+   },
+   "depends_on": [],
+   "verify": "Filter to 'Waiting on parts', search 'trek', open a job, press Back: jobs.html?status=Waiting+on+parts&q=trek shows the same filtered list",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p25",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p25",
+    "any_product": "Names the Jobs board filter lost on Back and reload",
+    "subtraction": "No",
+    "cost": "2.4.2",
+    "conflict": "none",
+    "native": "no",
+    "kit_trend": "no motion",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "jobs.html keeps search and status in memory only, so Back from a job resets the board; the personal-data Avoid adds little here because q already goes to the shop's own server in /api/jobs?q= and there are no third-party referrers."
+   },
+   "kind": "list",
+   "ids": [
+    "p25"
+   ],
+   "locations": [
+    {
+     "surface": "s180",
+     "where": "public/jobs.html:66",
+     "file": "public/jobs.html:66"
+    }
+   ],
+   "build": "Read state from the query with the router's search-params API or a typed helper (Vercel names nuqs); parse with defaults and leave defaults out of the URL; validate and clamp every param; `pushState` for discrete changes, `replaceState` for continuous ones; tabs and pagination as `<a href>` so they open in new tabs.",
+   "support": null
+  },
+  {
+   "pattern": "search.zero-results",
+   "verdict": "adopt",
+   "surface": "s181",
+   "form": "relax-filters",
+   "because": "Freewheel's board says only 'No jobs match.' when, say, the status filter is 'Ready to collect' and the customer's bike is still In the stand; staff at the counter need the one click that clears the status filter, or a Book in prefilled with the typed name when the bike is not on the board",
+   "why_here": [
+    "p.purpose",
+    "p.audience"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "4.1.3 announce '0 jobs' as status",
+    "effort": "S",
+    "risk": "none"
+   },
+   "depends_on": [],
+   "verify": "Pick 'Ready to collect' and search 'Nadia'; the empty row names both filters with Clear status and Clear search, and 'Book in Nadia' prefills the Customer field",
+   "tier": "flow",
+   "grade": "R",
+   "motion": "none",
+   "asserted": false,
+   "id": "p18",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p18",
+    "any_product": "Names 'No jobs match.' on the board with search plus status filter",
+    "subtraction": "No",
+    "cost": "4.1.3 count as status",
+    "conflict": "none",
+    "native": "no",
+    "kit_trend": "no motion",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "An empty board shows only 'No jobs match.' and offers no way to clear the status or search filter or to book the searched name in."
+   },
+   "kind": "search",
+   "ids": [
+    "p18"
+   ],
+   "locations": [
+    {
+     "surface": "s181",
+     "where": "public/jobs.html:57",
+     "file": "public/jobs.html:57"
+    }
+   ],
+   "build": "Keep the query in the field. Distinguish loading, zero and error states in code. Ask the backend for a spelling suggestion and for counts with each filter removed; show only suggestions that return results. Log zero-result queries; they feed search.typo-tolerance aliases.",
+   "support": null
+  },
+  {
+   "pattern": "start.defaults-postpone",
+   "verdict": "adopt",
+   "surface": "s0",
+   "at": "public/setup.html:25",
+   "form": "default-and-skip",
+   "because": "Freewheel's app.js redirects every page to setup.html until all 17 required fields are filled (SMS sender name, invoice prefix, tax rate, tyre pressure units…), though the job board, booking and messages work with none of them and money() already falls back to GBP; a shop owner cannot book in the first bike until they finish",
+   "why_here": [
+    "p.audience",
+    "p.purpose"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "none",
+    "effort": "S",
+    "risk": "a settings screen must exist for the postponed fields; until then they stay on setup as optional"
+   },
+   "depends_on": [
+    "form.smart-defaults"
+   ],
+   "verify": "Clear localStorage, open index.html: setup asks only Shop name (others optional and prefilled); after saving, Today loads and a bike can be booked in",
+   "tier": "flow",
+   "grade": "R",
+   "motion": "none",
+   "asserted": false,
+   "id": "p17",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p17",
+    "any_product": "Names the redirect to setup.html until 17 fields are filled",
+    "subtraction": "Yes, this is the subtraction: drop required from all but shop name",
+    "cost": "none",
+    "conflict": "see p12",
+    "native": "no",
+    "kit_trend": "no motion",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "app.js redirects every page to setup.html until settings exist, and setup demands 17 fields (SMS sender, invoice prefix, pressure units and so on) when the server only requires shopName and money() already falls back to GBP."
+   },
+   "kind": "product",
+   "ids": [
+    "p17"
+   ],
+   "locations": [
+    {
+     "surface": "s0",
+     "where": "product · public/setup.html:25",
+     "file": "public/setup.html:25"
+    }
+   ],
+   "build": "List every required input before first value. For each, choose delete, detect (`Intl.DateTimeFormat().resolvedOptions().timeZone`, `navigator.languages`, `prefers-color-scheme`), default (most common value from the product's own data), or defer. Show detected values where they matter so a wrong guess is easy to correct.",
+   "support": null
+  },
+  {
+   "pattern": "form.smart-defaults",
+   "verdict": "adopt",
+   "surface": "s23",
+   "form": "context-default",
+   "because": "Freewheel's setup makes a shop owner pick a time zone and currency from lists although the browser knows both, and asks for standard turnaround and free storage although the shop's own handbook states three working days and seven days",
+   "why_here": [
+    "p.purpose",
+    "p.frequency"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "3.3.2 labels stay visible",
+    "effort": "S",
+    "risk": "a browser locale outside the listed options must leave the select on 'Choose'"
+   },
+   "depends_on": [],
+   "verify": "Open setup.html in a browser set to Europe/London; Time zone shows Europe/London, Currency GBP, turnaround 3, free storage 7",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p12",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p12",
+    "any_product": "Names setup's time zone/currency and the handbook's 3-day and 7-day values",
+    "subtraction": "p17 removes most of these questions; p12 supplies the values p17 needs",
+    "cost": "3.3.2 labels stay",
+    "conflict": "catalogue lists a conflict with start.defaults-postpone; here they are one change: detect and default, then make optional",
+    "native": "no",
+    "kit_trend": "no motion",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "setup.html leaves every field blank, though time zone can be read from Intl, currency follows from it, and the handbook states the defaults outright ('three working days' for a full service, 'free to store for seven days')."
+   },
+   "kind": "form",
+   "ids": [
+    "p12"
+   ],
+   "locations": [
+    {
+     "surface": "s23",
+     "where": "u1 #setup-form · public/setup.html:25",
+     "file": "public/setup.html:25"
+    }
+   ],
+   "build": "Set `defaultValue` from locale (`Intl` and the Accept-Language header), the account record or a per-user last-used store; never default a checkbox that gives consent or adds cost; make every default visible and editable, not hidden in a collapsed section.",
+   "support": null
+  },
+  {
+   "pattern": "form.focus-first-error",
+   "verdict": "adapt",
+   "surface": "s179",
+   "form": "focus-field",
+   "adapted": "Freewheel's Book in form is novalidate and on a missing field only writes 'Customer, bike and work are required.' under the row; focus the first empty one of customer, bike, work and point aria-describedby at the message",
+   "because": "At Freewheel's counter the Book in form is filled while the customer waits; when the bike field is left empty the generic line appears but focus stays on the button, so staff have to find the gap themselves",
+   "why_here": [
+    "p.input",
+    "p.audience"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "3.3.1, 2.4.3 improve",
+    "effort": "S",
+    "risk": "none"
+   },
+   "depends_on": [],
+   "verify": "Submit Book in with only Customer filled; focus lands in Bike and a screen reader reads the message",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p9",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p9",
+    "any_product": "Names the novalidate Book in form and its single generic error line",
+    "subtraction": "No",
+    "cost": "3.3.1, 2.4.3 improve",
+    "conflict": "none",
+    "native": "the form opts out of native validation with novalidate; removing novalidate would also work and is acceptable as the build",
+    "kit_trend": "no motion",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "The listed form.focus-first-error comes from setup.html's reportValidity(); the novalidate Book in form in jobs.html only sets #new-job-error text and returns, leaving focus on the button with no aria-describedby on the fields."
+   },
+   "kind": "form",
+   "ids": [
+    "p9"
+   ],
+   "locations": [
+    {
+     "surface": "s179",
+     "where": "public/jobs.html:32",
+     "file": "public/jobs.html:32"
+    }
+   ],
+   "build": "On failed submit, collect invalid fields in DOM order and call `.focus()` on the first (or on the summary with `tabindex=\"-1\"`); rely on `scroll-margin-top` from the app's sticky-header height so the field is not hidden (layout.anchor-offset). For server round trips, render the summary and set `document.title = \"Error: \" + title`.",
+   "support": null
+  },
+  {
+   "pattern": "ai.tool-call-card",
+   "verdict": "adapt",
+   "surface": "s193",
+   "form": "one-line",
+   "adapted": "Freewheel's assistant prints 'Called lookup_job', 'Called check_stock', 'Called file_note'; say the act and result in shop words instead ('Looked up job 1046 · Trek FX 3, In the stand', 'Checked stock · Cassette 11-32 out, 5 working days', 'Filed a note on job 1052'), each expandable to the raw result",
+   "because": "Freewheel's assistant answers rest on a stock check or a note it filed, and staff relay those to customers; tool names in code font say nothing about what was looked up or written",
+   "why_here": [
+    "p.audience",
+    "p.purpose"
+   ],
+   "values_from": [
+    "--muted",
+    "--sunk"
+   ],
+   "cost": {
+    "a11y": "4.1.2 details/summary for expand; state in words",
+    "effort": "S",
+    "risk": "none"
+   },
+   "depends_on": [],
+   "verify": "Ask 'Check stock for job 1046'; the step line names the part and its stock state, and expands to the result",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p20",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p20",
+    "any_product": "Names 'Called lookup_job' lines in Freewheel's assistant",
+    "subtraction": "Removing tool lines would hide that a note was filed; rewording is smaller",
+    "cost": "state in words; details for expand",
+    "conflict": "p21 adds an approval card for file_note; compatible",
+    "native": "no",
+    "kit_trend": "no motion",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "Tool lines print `Called ${s.tool}` (lookup_job, check_stock, file_note), which is internal jargon, and the result payload in r.steps is never shown."
+   },
+   "kind": "ai",
+   "ids": [
+    "p20"
+   ],
+   "locations": [
+    {
+     "surface": "s193",
+     "where": "public/assistant.html:40",
+     "file": "public/assistant.html:40"
+    }
+   ],
+   "build": "Render from the message's tool parts and their state. Collapsed by default except error and approval states. Format parameters as readable key-value rows for non-developers, JSON for developer tools. Redact known secret fields server-side.",
+   "support": null
+  },
+  {
+   "pattern": "ai.disclosure",
+   "verdict": "adopt",
+   "surface": "s187",
+   "form": "action-badge",
+   "because": "Freewheel's 'Draft an update' puts assistant text straight into the box that texts the customer, and the assistant's file_note appends to job notes customers see at collection, with nothing marking either as machine-written",
+   "why_here": [
+    "p.audience",
+    "p.traits"
+   ],
+   "values_from": [
+    "--muted"
+   ],
+   "cost": {
+    "a11y": "1.1.1 label in text",
+    "effort": "S",
+    "risk": "none"
+   },
+   "depends_on": [],
+   "verify": "Press Draft an update on job 1050: a 'Drafted by the assistant, check before sending' line shows under the box until the text is edited; a note filed by the assistant shows '(assistant)' in Notes",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p22",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p22",
+    "any_product": "Names assistant text going into the customer SMS box and job notes",
+    "subtraction": "No",
+    "cost": "label in text",
+    "conflict": "see p21",
+    "native": "no",
+    "kit_trend": "no motion",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "Draft an update puts assistant text straight into the customer message box unlabelled, and assistant-filed notes are appended to job.notes with no attribution, so AI output mixes with staff work and can't be traced."
+   },
+   "kind": "ai",
+   "ids": [
+    "p22"
+   ],
+   "locations": [
+    {
+     "surface": "s187",
+     "where": "public/job.html:183",
+     "file": "public/job.html:183"
+    }
+   ],
+   "build": "Store an `origin` on each content edit (human, ai, ai-assisted) with the invoking user; render labels from it in the document and in history. Exports carry the origin in metadata. Labels use the app's existing badge component.",
+   "support": null
+  },
+  {
+   "pattern": "viz.comparison-context",
+   "verdict": "adapt",
+   "surface": "s188",
+   "form": "vs-target",
+   "adapted": "Freewheel's Today tiles: rename 'Takings' to 'Takings this week' (the server field is takingsWeek), and show turnaround against the handbook's three-working-day standard ('3.4 days · standard 3'); leave Bikes in and Ready to collect as plain counts, which are inventories",
+   "because": "Freewheel's Today page shows 'Takings £1,864' with no period and 'Turnaround 3.4 days' with no target, so the owner cannot tell whether either is good",
+   "why_here": [
+    "p.purpose",
+    "p.audience"
+   ],
+   "values_from": [
+    "--muted",
+    "--warn"
+   ],
+   "cost": {
+    "a11y": "1.4.1 over-target in words, not colour",
+    "effort": "S",
+    "risk": "standard should come from settings.turnaround once set"
+   },
+   "depends_on": [],
+   "verify": "Today shows 'Takings this week' and turnaround with 'standard 3 days'",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p23",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p23",
+    "any_product": "Names Takings without a period and Turnaround without the 3-day standard",
+    "subtraction": "Renaming the label is the whole of the takings fix",
+    "cost": "1.4.1 words not colour",
+    "conflict": "none",
+    "native": "no",
+    "kit_trend": "no motion",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "The tile says 'Takings' with no period although the value is db.takingsWeek, and turnaround shows a bare '3.4 days'; the handbook's three-day figure is stated for a full service, not all work, so pick the comparison wording with care."
+   },
+   "kind": "number",
+   "ids": [
+    "p23"
+   ],
+   "locations": [
+    {
+     "surface": "s188",
+     "where": "public/index.html:30",
+     "file": "public/index.html:30"
+    }
+   ],
+   "build": "Give each metric a definition with `{period, comparison: previous|target|benchmark, polarity: higher-is-better|lower-is-better, refreshedAt}`. Format the delta with `Intl.NumberFormat` and `signDisplay: \"exceptZero\"` so the sign is always explicit; use tabular figures for the value. Colour by polarity, not by sign. Hide the delta when the comparison window has no data rather than showing ∞ or 0%.",
+   "support": null
+  },
+  {
+   "pattern": "table.mobile-labels",
+   "verdict": "adopt",
+   "surface": "s185",
+   "form": "stacked-labelled",
+   "because": "Freewheel's parts table has a 540px min-width, so on a mechanic's phone at the stand SKU, part, supplier, price and Remove scroll sideways and the Remove button sits off screen",
+   "why_here": [
+    "p.platforms",
+    "p.input"
+   ],
+   "values_from": [
+    "--line",
+    "--muted"
+   ],
+   "cost": {
+    "a11y": "1.3.1 keep table semantics, 1.4.10 improves",
+    "effort": "S",
+    "risk": "tfoot labour and total rows must stack too"
+   },
+   "depends_on": [],
+   "verify": "At 390px wide on job 1046 every part shows its labels and Remove without horizontal scroll",
+   "tier": "flow",
+   "grade": "C",
+   "motion": "none",
+   "asserted": false,
+   "id": "p14",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p14",
+    "any_product": "Names the 540px min-width parts table on a phone at the stand",
+    "subtraction": "Dropping SKU on narrow screens (choose-columns) is a smaller fallback",
+    "cost": "1.3.1 keep table semantics",
+    "conflict": "p15 adds a row to the same table; build the add row responsive too",
+    "native": "no",
+    "kit_trend": "no motion",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "The parts table is forced to min-width:540px inside .table-wrap with overflow-x:auto and no visible scroll cue, so at 390px the Price and Remove columns sit off screen; it has only 5 columns."
+   },
+   "kind": "table",
+   "ids": [
+    "p14"
+   ],
+   "locations": [
+    {
+     "surface": "s185",
+     "where": "public/job.html:114",
+     "file": "public/job.html:114"
+    }
+   ],
+   "build": "Use `@container` on the table wrapper rather than a viewport `@media`, so the table adapts inside sidebars too (loupe modern-web-components). Adrian Roselli's tests: since October 2023 Chromium, Gecko and WebKit keep table semantics when `display` changes, except `display: contents`; on older targets add `role=\"table\"`, `row`, `cell`, `columnheader` explicitly. Keep the `data-label` values in the same translation source as the `<th>` text so the two cannot drift.",
+   "support": null
+  },
+  {
+   "pattern": "pwa.badging",
+   "verdict": "adopt",
+   "surface": "s0",
+   "at": "public/app.js:58",
+   "form": "count",
+   "because": "Freewheel already polls /api/inbox every 30 s for unread customer replies and shows the count on the Jobs tab; when the installed app sits behind other windows at the counter, the same count on its icon tells staff a customer has replied",
+   "why_here": [
+    "p.traits",
+    "p.frequency"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "1.4.1 in-app count already in text",
+    "effort": "S",
+    "risk": "not on Android; count must clear when it hits 0"
+   },
+   "depends_on": [],
+   "verify": "In the installed app with job 1041 unread, the icon shows 5; open job 1041 and after the next poll the icon shows 4",
+   "tier": "flow",
+   "grade": "V",
+   "motion": "none",
+   "asserted": false,
+   "id": "p27",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p27",
+    "any_product": "Names Freewheel's /api/inbox poll and the Jobs tab count",
+    "subtraction": "No",
+    "cost": "in-app count already in text",
+    "conflict": "none",
+    "native": "no",
+    "kit_trend": "no motion",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "The app is an installable standalone PWA with an /api/inbox unread count that falls to zero when jobs are opened and is already polled every 30 s for #nav-unread, yet navigator.setAppBadge is never called."
+   },
+   "kind": "product",
+   "ids": [
+    "p27"
+   ],
+   "locations": [
+    {
+     "surface": "s0",
+     "where": "product · public/app.js:58",
+     "file": "public/app.js:58"
+    }
+   ],
+   "build": "Feature-detect `'setAppBadge' in navigator`; on load and whenever the unread count changes call `navigator.setAppBadge(n)` or `navigator.clearAppBadge()` at zero; in the service worker update it from push handlers that also show the notification; derive `n` from the same source as the in-app count.",
+   "support": "limited (Chrome 81 and Edge 81 on desktop, Safari 17, Safari iOS 16.4 for Home Screen web apps; not Firefox, not Android), checked 2026-12-20 on webstatus.dev; fallback: the in-app unread count and the page title count."
+  }
+ ],
+ "off_catalogue": [
+  {
+   "pattern": "off-catalogue",
+   "verdict": "adopt",
+   "surface": "s186",
+   "form": "local-draft",
+   "because": "Freewheel's mechanics write quotes to customers ('extra work over £20, text and wait for a yes' per the handbook) and press Draft an update to get the status line, which silently wipes the quote they already typed",
+   "why_here": [
+    "p.frequency",
+    "p.audience"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "4.1.3 announce the restore line",
+    "effort": "S",
+    "risk": "stale drafts; clear on send"
+   },
+   "depends_on": [],
+   "verify": "Type 'Pads are worn, £14 extra?' on job 1046, press Draft an update: both texts are in the box. Reload: the draft comes back with a Discard link. Send clears it",
+   "name": "Keep the customer message draft",
+   "is": "Text typed in a job's customer message box is kept per job (localStorage keyed by job id) and restored with a 'Restored your draft · Discard' line, and 'Draft an update' inserts its draft below typed text instead of replacing it",
+   "avoid": "A beforeunload prompt on every exit; drafts that outlive the send (clear on send)",
+   "motion": "none",
+   "tier": "flow",
+   "grade": "J",
+   "asserted": false,
+   "id": "p10",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p10",
+    "any_product": "Names Draft an update overwriting a typed quote on the job message box",
+    "subtraction": "Partly: the overwrite fix alone is a one-line change; the per-job store is the extra",
+    "cost": "announce the restore line",
+    "conflict": "p13 and p22 touch the same box; all compatible",
+    "native": "no",
+    "kit_trend": "no motion",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "Nothing saves the #msg-text value: a reload loses it, Draft an update overwrites whatever was typed (text.value = draft), and a status Update re-renders main through load() and wipes the textarea."
+   }
+  },
+  {
+   "pattern": "off-catalogue",
+   "verdict": "adopt",
+   "surface": "s179",
+   "form": "tokens-off",
+   "because": "Freewheel's Book in form records the customer's details, not the staff member's; the block's own Avoid says fields about someone other than the user must not use personal tokens",
+   "why_here": [
+    "p.platforms",
+    "p.audience"
+   ],
+   "values_from": [],
+   "cost": {
+    "a11y": "1.3.5 not applicable to third-party fields",
+    "effort": "S",
+    "risk": "none"
+   },
+   "depends_on": [],
+   "verify": "Focus Customer on jobs.html in Chrome with autofill data saved; no personal autofill suggestion appears",
+   "name": "No personal autofill on customer fields",
+   "is": "The Book in form's Customer and Phone fields carry autocomplete='off' because they hold a third party's details, keeping type='tel'",
+   "avoid": "Removing type='tel' or the phone keyboard; changing the setup form, whose name and phone are the user's own",
+   "motion": "none",
+   "tier": "flow",
+   "grade": "J",
+   "asserted": false,
+   "id": "p11",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p11",
+    "any_product": "Names the customer fields on Freewheel's Book in form",
+    "subtraction": "It is a removal of wrong tokens",
+    "cost": "none",
+    "conflict": "none",
+    "native": "no",
+    "kit_trend": "no motion",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "The Book in form's Customer and Phone fields use autocomplete=\"name\" and \"tel\", so the browser offers the counter staff's own saved name and number for a customer's details."
+   }
+  },
+  {
+   "pattern": "off-catalogue",
+   "verdict": "adopt",
+   "surface": "s185",
+   "name": "Add a part on the job",
+   "is": "An inline 'Add part' row under the parts table with SKU, name, price and quantity, posting to the existing POST /api/jobs/:id/parts and updating the total in place",
+   "avoid": "Turning it into a full parts catalogue or stock manager; the supplier check stays a read-only column",
+   "form": "inline-row",
+   "motion": "none",
+   "because": "Freewheel's job page can remove a part (and undo) but has no way to add one, though the server already accepts POST /parts and the handbook tells mechanics to add new pads to the job after a bleed",
+   "why_here": [
+    "p.purpose",
+    "p.audience"
+   ],
+   "values_from": [
+    "--line",
+    "--surface"
+   ],
+   "cost": {
+    "a11y": "labelled inputs, 3.3.1 errors inline",
+    "effort": "M",
+    "risk": "new parts need a stock check; show 'not checked' until reload"
+   },
+   "depends_on": [],
+   "verify": "On job 1046 add 'BP-RES Brake pads, resin £14'; the row appears, the total rises by £14, and a reload keeps it",
+   "tier": "flow",
+   "grade": "J",
+   "asserted": false,
+   "id": "p15",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p15",
+    "any_product": "Names Freewheel's missing add-part path and the existing POST /parts",
+    "subtraction": "No",
+    "cost": "labelled inputs, inline errors",
+    "conflict": "shares the table with p14",
+    "native": "no",
+    "kit_trend": "no motion",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "The product is described as pricing parts and the server has POST /api/jobs/:id/parts, but job.html has no way to add a part (the only POST to it is the Undo after a remove)."
+   }
+  },
+  {
+   "pattern": "off-catalogue",
+   "verdict": "adopt",
+   "surface": "s193",
+   "name": "Job numbers in assistant answers link to the job",
+   "is": "Every job number the assistant names in an answer or a tool result is a link to job.html?id=N",
+   "avoid": "Linking numbers that are not job ids (prices, SKUs, dates); match only the 10xx job range the server uses",
+   "form": "inline-links",
+   "motion": "none",
+   "because": "Freewheel's assistant answers say 'Open job 1050 to send it or change it first' and list jobs by number as plain text, so staff retype the number into the board search",
+   "why_here": [
+    "p.audience",
+    "p.core_verbs"
+   ],
+   "values_from": [
+    "--accent"
+   ],
+   "cost": {
+    "a11y": "2.4.4 link text is the job number plus customer",
+    "effort": "S",
+    "risk": "answers are rendered as textContent today; build links from tool results, not by injecting HTML"
+   },
+   "depends_on": [],
+   "verify": "Ask 'Which jobs are ready to collect?'; each listed job number is a link that opens that job",
+   "tier": "flow",
+   "grade": "J",
+   "asserted": false,
+   "id": "p16",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p16",
+    "any_product": "Names assistant answers that say 'Open job 1050' as plain text",
+    "subtraction": "No",
+    "cost": "2.4.4 link text",
+    "conflict": "p20 changes the same answer box; compatible",
+    "native": "no",
+    "kit_trend": "no motion",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "Answers go in through `.answer.textContent = r.answer`, so the job numbers listed by search_jobs ('• 1043 Ben…') are plain text with no link to job.html?id=."
+   }
+  },
+  {
+   "pattern": "off-catalogue",
+   "verdict": "adopt",
+   "surface": "s180",
+   "name": "Overdue jobs flagged on the board",
+   "is": "Jobs whose promised date has passed and are not Ready to collect show 'overdue' in words beside the due date, and the status filter gains 'Overdue'",
+   "avoid": "Colour alone; flagging Ready to collect jobs, which are waiting on the customer, not the shop",
+   "form": "inline-flag",
+   "motion": "none",
+   "because": "Freewheel's board prints only 'due 14 Dec' on each row while the assistant already computes which jobs are past their promised date; the handbook makes the promised date a commitment to the customer",
+   "why_here": [
+    "p.purpose",
+    "p.audience"
+   ],
+   "values_from": [
+    "--bad"
+   ],
+   "cost": {
+    "a11y": "1.4.1 text label",
+    "effort": "S",
+    "risk": "compare dates in the shop's time zone"
+   },
+   "depends_on": [
+    "i18n.locale-format"
+   ],
+   "verify": "On 21 Dec, a job promised 18 Dec and In the stand shows 'overdue' on the board",
+   "tier": "flow",
+   "grade": "J",
+   "asserted": false,
+   "id": "p24",
+   "step": "flow",
+   "redteam": {
+    "proposal": "p24",
+    "any_product": "Names Freewheel's board 'due 14 Dec' and the promised-date commitment in the handbook",
+    "subtraction": "No",
+    "cost": "1.4.1 text label",
+    "conflict": "depends on p5",
+    "native": "no",
+    "kit_trend": "no motion",
+    "outcome": "keep"
+   },
+   "refute": {
+    "verdict": "stands",
+    "because": "The board shows 'due 18 Dec' with nothing marking a past date, while seed jobs are promised from 14 Dec and the assistant itself flags jobs whose promised date is before 2026-12-21."
+   }
+  }
+ ],
+ "rejected": [
+  {
+   "id": "r1",
+   "pattern": "adaptive.foldables",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r2",
+   "pattern": "surface.hue-consistent-neutrals",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r3",
+   "pattern": "surface.banding-avoidance",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r4",
+   "pattern": "type.proximity-grouping",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r5",
+   "pattern": "layout.container-queries",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r6",
+   "pattern": "layout.logical-properties",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r7",
+   "pattern": "feedback.button-to-progress",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r8",
+   "pattern": "feedback.icon-swap-crossfade",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r9",
+   "pattern": "feedback.sound-restraint",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r10",
+   "pattern": "motion.css-springs",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r11",
+   "pattern": "nav.directional-transitions",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r12",
+   "pattern": "nav.shared-element-expand",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r13",
+   "pattern": "nav.large-title-collapse",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r14",
+   "pattern": "overlay.interest-hovercard",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r15",
+   "pattern": "start.permission-priming",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r16",
+   "pattern": "form.save-status",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r17",
+   "pattern": "form.forgiving-formats",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r18",
+   "pattern": "table.differences-only",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r19",
+   "pattern": "load.long-job-survives",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r20",
+   "pattern": "nav.remember-last-choice",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r21",
+   "pattern": "overlay.side-panel-over-modal",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r22",
+   "pattern": "overlay.selection-toolbar",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r23",
+   "pattern": "notif.granular",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r24",
+   "pattern": "notif.panel",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r25",
+   "pattern": "trust.all-in-price",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r26",
+   "pattern": "motion.masked-reveal",
+   "reason": "no-surface",
+   "because": "Screened out: the qualifier it needs does not hold on any surface here."
+  },
+  {
+   "id": "r27",
+   "pattern": "type.hierarchy-roles",
+   "surface": "s25",
+   "reason": "evidence-thin",
+   "because": "Freewheel's screens already run h1 2rem, h2 1.375rem, body 1rem and an uppercase .label; the setup and job screens read in order, nothing competes"
+  },
+  {
+   "id": "r28",
+   "pattern": "type.line-height-by-size",
+   "surface": "s25",
+   "reason": "evidence-thin",
+   "because": "Freewheel's app.css already sets h1 1.2, h2 1.3 and body 1.5, which is the stepped form"
+  },
+  {
+   "id": "r29",
+   "pattern": "type.tracking-by-size",
+   "surface": "s25",
+   "reason": "cost-exceeds-gain",
+   "because": "Freewheel uses the system UI stack, whose display cuts already tighten at 2rem; tuning tracking adds nothing a mechanic at the counter would notice"
+  },
+  {
+   "id": "r30",
+   "pattern": "type.three-text-levels",
+   "surface": "s26",
+   "reason": "evidence-thin",
+   "because": "Freewheel already has --text and --muted, used for job sub-lines, feed times and ledes; a third level has no metadata that needs it"
+  },
+  {
+   "id": "r31",
+   "pattern": "type.balance-pretty",
+   "surface": "s25",
+   "reason": "cost-exceeds-gain",
+   "because": "Freewheel's headings are one line ('Jobs on the board', 'Job 1046: Trek FX 3'); the handbook prose already caps at 68ch, so a lone last word is the only gain"
+  },
+  {
+   "id": "r32",
+   "pattern": "type.text-box-trim",
+   "surface": "s2",
+   "reason": "evidence-thin",
+   "because": "Freewheel's buttons and pills use the system face and sit centred in the screenshots; nothing reads low or high"
+  },
+  {
+   "id": "r33",
+   "pattern": "type.stable-weight",
+   "surface": "s192",
+   "reason": "cost-exceeds-gain",
+   "because": "Freewheel's nav bolds the current page only on page load (aria-current, one multi-page document per screen), so no sibling shifts while anyone is looking"
+  },
+  {
+   "id": "r34",
+   "pattern": "layout.optical-alignment",
+   "surface": "s27",
+   "reason": "no-surface",
+   "because": "Freewheel's only icon is the brand mark beside the shop name; there are no icon buttons to align"
+  },
+  {
+   "id": "r35",
+   "pattern": "layout.input-capability-queries",
+   "surface": "s0",
+   "reason": "cost-exceeds-gain",
+   "because": "Freewheel's four hover rules only tint nav links, buttons and job rows with --sunk; on a workshop tablet a sticky tint after a tap is cosmetic and nothing is revealed on hover"
+  },
+  {
+   "id": "r36",
+   "pattern": "layout.safe-areas",
+   "surface": "s0",
+   "reason": "no-surface",
+   "because": "Freewheel's viewport meta has no viewport-fit=cover and no fixed bottom bar except the job toast, so the insets are 0"
+  },
+  {
+   "id": "r37",
+   "pattern": "surface.alpha-borders",
+   "surface": "s28",
+   "reason": "evidence-thin",
+   "because": "Freewheel draws panels on one surface colour per theme with --line tuned for each; there are no tinted sections where an opaque border looks pasted on"
+  },
+  {
+   "id": "r38",
+   "pattern": "surface.overscroll-canvas-match",
+   "surface": "s0",
+   "reason": "cost-exceeds-gain",
+   "because": "Freewheel's header is --surface on a --bg page; the two are near-identical off-whites (or greys in dark), so the bounce band barely differs"
+  },
+  {
+   "id": "r39",
+   "pattern": "form.field-sizing",
+   "surface": "s8",
+   "reason": "evidence-thin",
+   "because": "Freewheel's address box is filled once at setup and the customer text box already has three rows for SMS-length texts; growth would push Send down on the job page for little gain"
+  },
+  {
+   "id": "r40",
+   "pattern": "form.customizable-select",
+   "surface": "s9",
+   "reason": "cost-exceeds-gain",
+   "because": "Freewheel's selects (work type, status, time zone) are plain text options used on workshop phones too, where base-select loses the OS picker"
+  },
+  {
+   "id": "r41",
+   "pattern": "gesture.keyboard-avoidance",
+   "surface": "s186",
+   "reason": "native-does-it",
+   "because": "Freewheel's message box is in normal flow with Send directly beneath and no fixed bar; the browser scrolls the focused textarea into view on phones"
+  },
+  {
+   "id": "r42",
+   "pattern": "list.no-dead-zones",
+   "surface": "s180",
+   "reason": "evidence-thin",
+   "because": "Freewheel's job rows are full-width links with 0.75rem padding separated only by a border, so hit areas already touch"
+  },
+  {
+   "id": "r43",
+   "pattern": "nav.prerender-on-intent",
+   "surface": "s0",
+   "reason": "conflict",
+   "because": "Freewheel's job page calls GET /api/jobs/:id on load, which clears the job's unread flag server-side, so a speculative prerender on hover would mark customer replies read without anyone seeing them"
+  },
+  {
+   "id": "r44",
+   "pattern": "feedback.press-scale",
+   "surface": "s2",
+   "reason": "cost-exceeds-gain",
+   "because": "Freewheel's buttons already tint to --sunk on hover and disable while their request runs; a scale on Book in or Update adds motion to a counter tool without telling the mechanic anything new"
+  },
+  {
+   "id": "r45",
+   "pattern": "feedback.anti-flicker-guard",
+   "surface": "s177",
+   "reason": "evidence-thin",
+   "because": "Freewheel's bike tag page fetches one job and shows an ellipsis in the number slot; the load is under half a second and nothing blinks"
+  },
+  {
+   "id": "r46",
+   "pattern": "feedback.confirm-on-control",
+   "surface": "s2",
+   "reason": "evidence-thin",
+   "because": "Freewheel's Finish setup navigates to Today on success, so the next screen is the confirmation"
+  },
+  {
+   "id": "r47",
+   "pattern": "feedback.selection-glide",
+   "surface": "s194",
+   "reason": "no-surface",
+   "because": "Freewheel's handbook contents list has no selection indicator at all; it is a plain list of anchor links"
+  },
+  {
+   "id": "r48",
+   "pattern": "feedback.number-roll",
+   "surface": "s188",
+   "reason": "cost-exceeds-gain",
+   "because": "Freewheel's Today stats are counts a mechanic glances at; rolling digits is decoration in a utilitarian counter tool"
+  },
+  {
+   "id": "r49",
+   "pattern": "list.remove-collapse-undo",
+   "surface": "s184",
+   "reason": "cost-exceeds-gain",
+   "because": "Freewheel's parts table holds one to three rows per job and already shows an Undo toast after Remove; a collapse animation on a three-row table adds motion with no row-shift problem to solve"
+  },
+  {
+   "id": "r50",
+   "pattern": "list.swipe-actions",
+   "surface": "s180",
+   "reason": "evidence-thin",
+   "because": "Freewheel's job rows have no dominant per-row action; a job is opened, not archived from the board"
+  },
+  {
+   "id": "r51",
+   "pattern": "list.empty-transition",
+   "surface": "s180",
+   "reason": "cost-exceeds-gain",
+   "because": "Freewheel's board empties only when a filter matches nothing, which is a zero-results state, not an achievement"
+  },
+  {
+   "id": "r52",
+   "pattern": "ai.stick-to-bottom",
+   "surface": "s193",
+   "reason": "evidence-thin",
+   "because": "Freewheel's assistant answers are a few lines and arrive in one piece; the scrollIntoView runs once per answer, not on a live stream"
+  },
+  {
+   "id": "r53",
+   "pattern": "scroll.pull-to-reveal",
+   "surface": "s181",
+   "reason": "conflict",
+   "because": "Freewheel's board search is how staff find a customer's bike at the counter; hiding it adds a step to a core task"
+  },
+  {
+   "id": "r54",
+   "pattern": "gesture.hold-to-confirm",
+   "surface": "s183",
+   "reason": "conflict",
+   "because": "Freewheel's part Remove is reversible and already has an Undo toast; a hold would add friction to a routine edit"
+  },
+  {
+   "id": "r55",
+   "pattern": "gesture.slide-to-confirm",
+   "surface": "s183",
+   "reason": "conflict",
+   "because": "Freewheel's part Remove is reversible with Undo; a slide guard is for the irreversible"
+  },
+  {
+   "id": "r56",
+   "pattern": "surface.press-elevation",
+   "surface": "s2",
+   "reason": "cost-exceeds-gain",
+   "because": "Freewheel's buttons are flat with a border and no shadow; adding elevation to sink would be a new visual language for no information"
+  },
+  {
+   "id": "r57",
+   "pattern": "surface.scroll-edge-shade",
+   "surface": "s24",
+   "reason": "evidence-thin",
+   "because": "Freewheel's sticky header already has a permanent 1px --line border, which separates it from content beneath"
+  },
+  {
+   "id": "r58",
+   "pattern": "surface.scrollability-hints",
+   "surface": "s190",
+   "reason": "evidence-thin",
+   "because": "Freewheel's activity feed uses the visible system scrollbar on desktop and rows cut off at the box edge already show there is more"
+  },
+  {
+   "id": "r59",
+   "pattern": "load.skeleton-layout-true",
+   "surface": "s177",
+   "reason": "evidence-thin",
+   "because": "Freewheel's job page waits 1.6 s only because it blocks on the supplier stock call; once that loads on its own (load.degraded-partial) the job and messages arrive in about 400 ms, under the 1 s skeleton floor"
+  },
+  {
+   "id": "r60",
+   "pattern": "overlay.search-expand",
+   "surface": "s181",
+   "reason": "conflict",
+   "because": "Freewheel's board search is a main task at the counter and should stay a visible field"
+  },
+  {
+   "id": "r61",
+   "pattern": "nav.cross-document-transitions",
+   "surface": "s0",
+   "reason": "cost-exceeds-gain",
+   "because": "Freewheel is a multi-page counter tool whose pages wait on API calls after load; a crossfade between Jobs and Job would animate a near-empty page and add motion to the most frequent navigation"
+  },
+  {
+   "id": "r62",
+   "pattern": "form.validation-timing",
+   "surface": "s23",
+   "reason": "cost-exceeds-gain",
+   "because": "Freewheel's setup form is filled once, almost every field is an empty required field on first pass (which the block leaves to submit), and start.defaults-postpone would cut it to a few fields"
+  },
+  {
+   "id": "r63",
+   "pattern": "form.draft-recovery-guard",
+   "surface": "s23",
+   "reason": "cost-exceeds-gain",
+   "because": "Freewheel's setup is a one-off form; a leave guard there protects little"
+  },
+  {
+   "id": "r64",
+   "pattern": "form.paste-friendly",
+   "surface": "s4",
+   "reason": "evidence-thin",
+   "because": "Freewheel's fields block no paste and take free text; nothing to clean up"
+  },
+  {
+   "id": "r65",
+   "pattern": "form.typeable-dates",
+   "surface": "s15",
+   "reason": "native-does-it",
+   "because": "Freewheel's only date-like inputs are opening and closing times, native type=time fields that accept typing"
+  },
+  {
+   "id": "r66",
+   "pattern": "form.address-lookup",
+   "surface": "s8",
+   "reason": "cost-exceeds-gain",
+   "because": "Freewheel's shop address is typed once at setup; a lookup service adds a dependency for one field"
+  },
+  {
+   "id": "r67",
+   "pattern": "form.name-fields",
+   "surface": "s5",
+   "reason": "evidence-thin",
+   "because": "Freewheel already uses one free-text name field for the staff name and for customers"
+  },
+  {
+   "id": "r68",
+   "pattern": "form.one-thing-per-page",
+   "surface": "s23",
+   "reason": "conflict",
+   "because": "Freewheel's setup should shrink (start.defaults-postpone), not be split across 17 pages"
+  },
+  {
+   "id": "r69",
+   "pattern": "form.textarea-submit",
+   "surface": "s8",
+   "reason": "evidence-thin",
+   "because": "Freewheel's setup address textarea does not submit on Enter; nothing to change"
+  },
+  {
+   "id": "r70",
+   "pattern": "table.saved-views",
+   "surface": "s185",
+   "reason": "no-surface",
+   "because": "Freewheel's parts table is a per-job list of one to three parts, not a browsable table"
+  },
+  {
+   "id": "r71",
+   "pattern": "table.frozen-header-id",
+   "surface": "s185",
+   "reason": "evidence-thin",
+   "because": "Freewheel's parts table has a handful of rows and never scrolls vertically"
+  },
+  {
+   "id": "r72",
+   "pattern": "table.columns-persisted",
+   "surface": "s185",
+   "reason": "no-surface",
+   "because": "Freewheel's parts table has five fixed columns nobody needs to rearrange"
+  },
+  {
+   "id": "r73",
+   "pattern": "table.inline-edit",
+   "surface": "s185",
+   "reason": "evidence-thin",
+   "because": "Freewheel's parts rows are fixed-price items with quantity 1 from the seed; the gap is adding a part at all, not editing one"
+  },
+  {
+   "id": "r74",
+   "pattern": "table.density-toggle",
+   "surface": "s185",
+   "reason": "no-surface",
+   "because": "Freewheel's parts table is a few rows; density makes no difference"
+  },
+  {
+   "id": "r75",
+   "pattern": "table.paging-model",
+   "surface": "s189",
+   "reason": "evidence-thin",
+   "because": "Freewheel's activity feed already returns the last 30 events and polls for new ones; nobody pages back through it"
+  },
+  {
+   "id": "r76",
+   "pattern": "start.teaching-empty",
+   "surface": "s191",
+   "reason": "evidence-thin",
+   "because": "Freewheel's Recently opened panel already says 'Jobs you open will show up here.', which is the pull-tip form"
+  },
+  {
+   "id": "r77",
+   "pattern": "start.teaching-empty",
+   "surface": "s180",
+   "reason": "conflict",
+   "because": "Freewheel's board is only empty when a search or status filter excludes everything, which is search.zero-results' case"
+  },
+  {
+   "id": "r78",
+   "pattern": "start.sample-data",
+   "surface": "s0",
+   "reason": "evidence-thin",
+   "because": "Freewheel is a shop's live job board; sample jobs would mix with real customers' bikes"
+  },
+  {
+   "id": "r79",
+   "pattern": "start.contextual-tips",
+   "surface": "s0",
+   "reason": "evidence-thin",
+   "because": "Freewheel has no tour to replace and its few screens are labelled in the shop's own words"
+  },
+  {
+   "id": "r80",
+   "pattern": "search.autocomplete",
+   "surface": "s181",
+   "reason": "cost-exceeds-gain",
+   "because": "Freewheel's board search already filters the list as you type over a few dozen jobs; the list is the suggestion"
+  },
+  {
+   "id": "r81",
+   "pattern": "search.recents",
+   "surface": "s181",
+   "reason": "evidence-thin",
+   "because": "Freewheel's searches are a different customer each time; Recently opened jobs on Today already cover going back"
+  },
+  {
+   "id": "r82",
+   "pattern": "search.scope",
+   "surface": "s181",
+   "reason": "evidence-thin",
+   "because": "Freewheel's board search has one scope (open jobs) and the placeholder says what it matches"
+  },
+  {
+   "id": "r83",
+   "pattern": "search.typo-tolerance",
+   "surface": "s181",
+   "reason": "conflict",
+   "because": "Freewheel's search matches customer names and job numbers, where silent correction would pick a different customer's bike"
+  },
+  {
+   "id": "r84",
+   "pattern": "undo.tiered-guard",
+   "surface": "s183",
+   "reason": "evidence-thin",
+   "because": "Freewheel has no catastrophic deletes; parts and statuses are reversible"
+  },
+  {
+   "id": "r85",
+   "pattern": "undo.soft-delete",
+   "surface": "s183",
+   "reason": "cost-exceeds-gain",
+   "because": "Freewheel's removed parts are a line on one job and come back with Undo; a trash view for parts is out of scale"
+  },
+  {
+   "id": "r86",
+   "pattern": "status.recoverable-error",
+   "surface": "s29",
+   "reason": "evidence-thin",
+   "because": "Freewheel's setup error sits by the button, keeps every field, and says to fill in every field; the real gaps (job page failing whole on a stock error, alert() on status) are carried by load.degraded-partial and load.interaction-budget"
+  },
+  {
+   "id": "r87",
+   "pattern": "status.offline-queue",
+   "surface": "s0",
+   "reason": "cost-exceeds-gain",
+   "because": "Freewheel's writes are status changes and messages on jobs that several staff share in real time; a queued 'Ready to collect' replayed later could contradict the counter, and the shop has a wired counter machine"
+  },
+  {
+   "id": "r88",
+   "pattern": "status.activity-history",
+   "surface": "s0",
+   "reason": "evidence-thin",
+   "because": "Freewheel has no user accounts, so a per-job timeline could not say who changed what; the Today activity feed already logs status moves by job"
+  },
+  {
+   "id": "r89",
+   "pattern": "ai.progress-trace",
+   "surface": "s193",
+   "reason": "evidence-thin",
+   "because": "Freewheel's assistant runs take 1.4 to 2.6 s with one to three tool calls, well under the 10 s the block needs"
+  },
+  {
+   "id": "r90",
+   "pattern": "i18n.language-switch",
+   "surface": "s0",
+   "reason": "evidence-thin",
+   "because": "Freewheel is one English-speaking shop's tool; the locale work it needs is dates and currency, not language"
+  },
+  {
+   "id": "r91",
+   "pattern": "nav.back-restores",
+   "surface": "s0",
+   "reason": "evidence-thin",
+   "because": "Freewheel's pages are plain multi-page documents with no unload listener or no-store header, so bfcache can already restore the board; once nav.url-as-state holds the filter, a reload restores it too"
+  },
+  {
+   "id": "r92",
+   "pattern": "nav.peek-split-view",
+   "surface": "s180",
+   "reason": "cost-exceeds-gain",
+   "because": "Freewheel's job page is a full workspace (status, notes, parts, messages, tag) used on phones at the stand as well as the counter; squeezing it beside the board would cramp both"
+  },
+  {
+   "id": "r93",
+   "pattern": "load.wait-ladder",
+   "surface": "s177",
+   "reason": "evidence-thin",
+   "because": "Freewheel's bike tag page waits well under a second for one job; its ellipsis placeholder is enough"
+  },
+  {
+   "id": "r94",
+   "pattern": "load.stale-while-revalidate",
+   "surface": "s177",
+   "reason": "evidence-thin",
+   "because": "Freewheel's tag page is opened once per booking to print; a cached copy would not save a visible wait"
+  },
+  {
+   "id": "r95",
+   "pattern": "pwa.install",
+   "surface": "s0",
+   "reason": "evidence-thin",
+   "because": "Freewheel is set up once per shop on a counter machine; the browser's own install control is enough for that one install"
+  },
+  {
+   "id": "r96",
+   "pattern": "pwa.share-target",
+   "surface": "s0",
+   "reason": "evidence-thin",
+   "because": "Freewheel has nothing people share into it from other apps"
+  },
+  {
+   "id": "r97",
+   "pattern": "kbd.command-palette",
+   "surface": "s0",
+   "reason": "cost-exceeds-gain",
+   "because": "Freewheel has four pages and the board search already finds a job by number or name"
+  },
+  {
+   "id": "r98",
+   "pattern": "overlay.message-routing",
+   "surface": "s29",
+   "reason": "cost-exceeds-gain",
+   "because": "Freewheel has one toast (Undo) and one alert(); fixing the alert inside load.degraded-partial is enough, a routing rule is overhead"
+  },
+  {
+   "id": "r99",
+   "pattern": "scroll.pull-to-refresh",
+   "surface": "s189",
+   "reason": "evidence-thin",
+   "because": "Freewheel's activity feed polls every 15 s and already has a Refresh button"
+  },
+  {
+   "id": "r100",
+   "pattern": "type.tabular-nums",
+   "surface": "s188",
+   "reason": "withdrawn",
+   "because": "Names Freewheel's Today tiles, but the claim that they refresh in place is wrong: index.html fetches /api/summary once on load and never again"
+  }
+ ]
+}

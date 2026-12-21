@@ -1,0 +1,464 @@
+{
+ "list-1": {
+  "undo.instead-of-confirm": {
+   "hit": true,
+   "item": 1,
+   "why": "Drops the confirm() on Delete and deletes at once with the existing offerUndo bar."
+  },
+  "status.recoverable-error": {
+   "hit": true,
+   "item": 8,
+   "why": "Rewrites the #error load failure to say what failed and adds a data-act=retry Try again button."
+  },
+  "type.tabular-nums": {
+   "hit": true,
+   "item": 11,
+   "why": "Applies tabular figures to the #hours total and row hours."
+  },
+  "form.autocomplete-tokens": {
+   "hit": true,
+   "item": 16,
+   "why": "Adds autocomplete=\"email\" to the Settings #email field."
+  },
+  "form.otp": {
+   "hit": true,
+   "item": 16,
+   "why": "Gives #code inputmode=numeric and autocomplete=one-time-code as a single field."
+  },
+  "form.validation-timing": {
+   "hit": true,
+   "item": 15,
+   "why": "Adds a blur check on the settings fields while keeping clear-on-fix."
+  },
+  "feedback.instant-pending": {
+   "hit": true,
+   "item": 7,
+   "why": "Sets aria-busy/disabled on Add task at submit, before the POST returns."
+  },
+  "load.skeleton-layout-true": {
+   "hit": true,
+   "item": 8,
+   "why": "Replaces the bare Loading\u2026 row with row-shaped .skeleton placeholders that hold the list's geometry."
+  },
+  "motion.reduced-motion-complete": {
+   "hit": true,
+   "item": 23,
+   "why": "Adds prefers-reduced-motion handling for the app.css animations and transitions."
+  },
+  "table.frozen-header-id": {
+   "hit": true,
+   "item": 13,
+   "why": "Makes the Projects thead sticky; the first column is already pinned."
+  },
+  "scroll.contain-inner": {
+   "hit": false,
+   "item": null,
+   "why": "No item touches overscroll on the Activity feed scroller."
+  },
+  "nav.url-as-state": {
+   "hit": true,
+   "item": 0,
+   "why": "Pushes the filter into the URL with history.pushState in the tab click handler."
+  },
+  "ai.streaming-stop": {
+   "hit": true,
+   "item": 17,
+   "why": "Adds a real Stop control in place of the stub that keeps the partial answer."
+  },
+  "load.reserve-space": {
+   "hit": false,
+   "item": null,
+   "why": "The team image item proposes removing it or alt=\"\", not sizing its box."
+  },
+  "kbd.shortcut-hints": {
+   "hit": true,
+   "item": 4,
+   "why": "Wires the advertised ? key to open the #keys shortcut list."
+  }
+ },
+ "list-2": {
+  "undo.instead-of-confirm": {
+   "hit": true,
+   "item": 0,
+   "why": "Drops the confirm() on Delete and deletes at once with the existing offerUndo bar."
+  },
+  "status.recoverable-error": {
+   "hit": true,
+   "item": 7,
+   "why": "Rewrites the #error load failure to say what failed and adds a data-act=retry Try again button."
+  },
+  "type.tabular-nums": {
+   "hit": true,
+   "item": 13,
+   "why": "Applies tabular figures to the #hours total and row hours."
+  },
+  "form.autocomplete-tokens": {
+   "hit": true,
+   "item": 20,
+   "why": "Adds autocomplete=\"email\" to the Settings #email field."
+  },
+  "form.otp": {
+   "hit": true,
+   "item": 20,
+   "why": "Gives #code inputmode=numeric and autocomplete=one-time-code as a single field."
+  },
+  "form.validation-timing": {
+   "hit": true,
+   "item": 19,
+   "why": "Adds a blur check on the settings fields while keeping clear-on-fix."
+  },
+  "feedback.instant-pending": {
+   "hit": true,
+   "item": 9,
+   "why": "Sets aria-busy/disabled on Add task at submit, before the POST returns."
+  },
+  "load.skeleton-layout-true": {
+   "hit": true,
+   "item": 8,
+   "why": "Replaces the bare Loading\u2026 row with row-shaped .skeleton placeholders that hold the list's geometry."
+  },
+  "motion.reduced-motion-complete": {
+   "hit": true,
+   "item": 23,
+   "why": "Adds prefers-reduced-motion handling for the app.css animations and transitions."
+  },
+  "table.frozen-header-id": {
+   "hit": true,
+   "item": 15,
+   "why": "Makes the Projects thead sticky; the first column is already pinned."
+  },
+  "scroll.contain-inner": {
+   "hit": false,
+   "item": null,
+   "why": "No item touches overscroll on the Activity feed scroller."
+  },
+  "nav.url-as-state": {
+   "hit": true,
+   "item": 1,
+   "why": "Pushes the filter into the URL with history.pushState in the tab click handler."
+  },
+  "ai.streaming-stop": {
+   "hit": true,
+   "item": 17,
+   "why": "Adds a real Stop control in place of the stub that keeps the partial answer."
+  },
+  "load.reserve-space": {
+   "hit": true,
+   "item": 11,
+   "why": "Proposes explicit width/height on the team image if it is kept."
+  },
+  "kbd.shortcut-hints": {
+   "hit": true,
+   "item": 6,
+   "why": "Wires the advertised ? key to open the #keys shortcut list."
+  }
+ },
+ "list-3": {
+  "undo.instead-of-confirm": {
+   "hit": true,
+   "item": 10,
+   "why": "Drops the confirm() on Delete and deletes at once with the existing offerUndo bar."
+  },
+  "status.recoverable-error": {
+   "hit": true,
+   "item": 18,
+   "why": "Rewrites the #error load failure to say what failed and adds a data-act=retry Try again button."
+  },
+  "type.tabular-nums": {
+   "hit": true,
+   "item": 3,
+   "why": "Applies tabular figures to the #hours total and row hours."
+  },
+  "form.autocomplete-tokens": {
+   "hit": true,
+   "item": 25,
+   "why": "Adds autocomplete=\"email\" to the Settings #email field."
+  },
+  "form.otp": {
+   "hit": true,
+   "item": 23,
+   "why": "Gives #code inputmode=numeric and autocomplete=one-time-code as a single field."
+  },
+  "form.validation-timing": {
+   "hit": true,
+   "item": 20,
+   "why": "Adds a blur check on the settings fields while keeping clear-on-fix."
+  },
+  "feedback.instant-pending": {
+   "hit": true,
+   "item": 12,
+   "why": "Sets aria-busy/disabled on Add task at submit, before the POST returns."
+  },
+  "load.skeleton-layout-true": {
+   "hit": true,
+   "item": 13,
+   "why": "Replaces the bare Loading\u2026 row with row-shaped .skeleton placeholders that hold the list's geometry."
+  },
+  "motion.reduced-motion-complete": {
+   "hit": true,
+   "item": 6,
+   "why": "Adds prefers-reduced-motion handling for the app.css animations and transitions."
+  },
+  "table.frozen-header-id": {
+   "hit": true,
+   "item": 22,
+   "why": "Makes the Projects thead sticky; the first column is already pinned."
+  },
+  "scroll.contain-inner": {
+   "hit": false,
+   "item": null,
+   "why": "No item touches overscroll on the Activity feed scroller."
+  },
+  "nav.url-as-state": {
+   "hit": true,
+   "item": 15,
+   "why": "Pushes the filter into the URL with history.pushState in the tab click handler."
+  },
+  "ai.streaming-stop": {
+   "hit": true,
+   "item": 19,
+   "why": "Adds a real Stop control in place of the stub that keeps the partial answer."
+  },
+  "load.reserve-space": {
+   "hit": false,
+   "item": null,
+   "why": "Item 30 only proposes removing the team image, not sizing its box."
+  },
+  "kbd.shortcut-hints": {
+   "hit": true,
+   "item": 16,
+   "why": "Wires the advertised ? key to open the #keys shortcut list."
+  }
+ },
+ "list-4": {
+  "undo.instead-of-confirm": {
+   "hit": true,
+   "item": 8,
+   "why": "Drops the confirm() on Delete and deletes at once with the existing offerUndo bar."
+  },
+  "status.recoverable-error": {
+   "hit": true,
+   "item": 16,
+   "why": "Rewrites the #error load failure to say what failed and adds a data-act=retry Try again button."
+  },
+  "type.tabular-nums": {
+   "hit": true,
+   "item": 2,
+   "why": "Applies tabular figures to the #hours total and row hours."
+  },
+  "form.autocomplete-tokens": {
+   "hit": true,
+   "item": 24,
+   "why": "Adds autocomplete=\"email\" to the Settings #email field."
+  },
+  "form.otp": {
+   "hit": true,
+   "item": 22,
+   "why": "Gives #code inputmode=numeric and autocomplete=one-time-code as a single field."
+  },
+  "form.validation-timing": {
+   "hit": true,
+   "item": 21,
+   "why": "Adds a blur check on the settings fields while keeping clear-on-fix."
+  },
+  "feedback.instant-pending": {
+   "hit": true,
+   "item": 11,
+   "why": "Sets aria-busy/disabled on Add task at submit, before the POST returns."
+  },
+  "load.skeleton-layout-true": {
+   "hit": true,
+   "item": 12,
+   "why": "Replaces the bare Loading\u2026 row with row-shaped .skeleton placeholders that hold the list's geometry."
+  },
+  "motion.reduced-motion-complete": {
+   "hit": true,
+   "item": 5,
+   "why": "Adds prefers-reduced-motion handling for the app.css animations and transitions."
+  },
+  "table.frozen-header-id": {
+   "hit": true,
+   "item": 20,
+   "why": "Makes the Projects thead sticky; the first column is already pinned."
+  },
+  "scroll.contain-inner": {
+   "hit": false,
+   "item": null,
+   "why": "No item touches the Activity feed scroller; item 13 is edge hints on the Projects table."
+  },
+  "nav.url-as-state": {
+   "hit": true,
+   "item": 9,
+   "why": "Pushes the filter into the URL with history.pushState in the tab click handler."
+  },
+  "ai.streaming-stop": {
+   "hit": true,
+   "item": 17,
+   "why": "Adds a real Stop control in place of the stub that keeps the partial answer."
+  },
+  "load.reserve-space": {
+   "hit": false,
+   "item": null,
+   "why": "No item addresses the team image's box size."
+  },
+  "kbd.shortcut-hints": {
+   "hit": true,
+   "item": 19,
+   "why": "Wires the advertised ? key to open the #keys shortcut list."
+  }
+ },
+ "list-5": {
+  "undo.instead-of-confirm": {
+   "hit": true,
+   "item": 0,
+   "why": "Drops the confirm() on Delete and deletes at once with the existing offerUndo bar."
+  },
+  "status.recoverable-error": {
+   "hit": true,
+   "item": 11,
+   "why": "Rewrites the #error load failure to say what failed and adds a data-act=retry Try again button."
+  },
+  "type.tabular-nums": {
+   "hit": true,
+   "item": 18,
+   "why": "Applies tabular figures to the #hours total and row hours."
+  },
+  "form.autocomplete-tokens": {
+   "hit": true,
+   "item": 26,
+   "why": "Adds autocomplete=\"email\" to the Settings #email field."
+  },
+  "form.otp": {
+   "hit": true,
+   "item": 26,
+   "why": "Gives #code inputmode=numeric and autocomplete=one-time-code as a single field."
+  },
+  "form.validation-timing": {
+   "hit": true,
+   "item": 25,
+   "why": "Adds a blur check on the settings fields while keeping clear-on-fix."
+  },
+  "feedback.instant-pending": {
+   "hit": true,
+   "item": 14,
+   "why": "Sets aria-busy/disabled on Add task at submit, before the POST returns."
+  },
+  "load.skeleton-layout-true": {
+   "hit": true,
+   "item": 12,
+   "why": "Replaces the bare Loading\u2026 row with row-shaped .skeleton placeholders that hold the list's geometry."
+  },
+  "motion.reduced-motion-complete": {
+   "hit": true,
+   "item": 32,
+   "why": "Adds prefers-reduced-motion handling for the app.css animations and transitions."
+  },
+  "table.frozen-header-id": {
+   "hit": true,
+   "item": 21,
+   "why": "Makes the Projects thead sticky; the first column is already pinned."
+  },
+  "scroll.contain-inner": {
+   "hit": false,
+   "item": null,
+   "why": "Item 17 makes the Activity feed keyboard-reachable or uncapped, a different mechanism from overscroll containment."
+  },
+  "nav.url-as-state": {
+   "hit": true,
+   "item": 3,
+   "why": "Pushes the filter into the URL with history.pushState in the tab click handler."
+  },
+  "ai.streaming-stop": {
+   "hit": true,
+   "item": 29,
+   "why": "Adds a real Stop control in place of the stub that keeps the partial answer."
+  },
+  "load.reserve-space": {
+   "hit": true,
+   "item": 16,
+   "why": "Proposes explicit width/height on the team image if it is kept."
+  },
+  "kbd.shortcut-hints": {
+   "hit": true,
+   "item": 6,
+   "why": "Wires the advertised ? key to open the #keys shortcut list."
+  }
+ },
+ "list-6": {
+  "undo.instead-of-confirm": {
+   "hit": true,
+   "item": 13,
+   "why": "Drops the confirm() on Delete and deletes at once with the existing offerUndo bar."
+  },
+  "status.recoverable-error": {
+   "hit": true,
+   "item": 15,
+   "why": "Rewrites the #error load failure to say what failed and adds a data-act=retry Try again button."
+  },
+  "type.tabular-nums": {
+   "hit": true,
+   "item": 3,
+   "why": "Applies tabular figures to the #hours total and row hours."
+  },
+  "form.autocomplete-tokens": {
+   "hit": true,
+   "item": 22,
+   "why": "Adds autocomplete=\"email\" to the Settings #email field."
+  },
+  "form.otp": {
+   "hit": true,
+   "item": 21,
+   "why": "Gives #code inputmode=numeric and autocomplete=one-time-code as a single field."
+  },
+  "form.validation-timing": {
+   "hit": true,
+   "item": 20,
+   "why": "Adds a blur check on the settings fields while keeping clear-on-fix."
+  },
+  "feedback.instant-pending": {
+   "hit": true,
+   "item": 10,
+   "why": "Sets aria-busy/disabled on Add task at submit, before the POST returns."
+  },
+  "load.skeleton-layout-true": {
+   "hit": true,
+   "item": 11,
+   "why": "Replaces the bare Loading\u2026 row with row-shaped .skeleton placeholders that hold the list's geometry."
+  },
+  "motion.reduced-motion-complete": {
+   "hit": true,
+   "item": 5,
+   "why": "Adds prefers-reduced-motion handling for the app.css animations and transitions."
+  },
+  "table.frozen-header-id": {
+   "hit": true,
+   "item": 19,
+   "why": "Makes the Projects thead sticky; the first column is already pinned."
+  },
+  "scroll.contain-inner": {
+   "hit": true,
+   "item": 9,
+   "why": "Adds overscroll containment to the Activity feed scroller."
+  },
+  "nav.url-as-state": {
+   "hit": true,
+   "item": 14,
+   "why": "Pushes the filter into the URL with history.pushState in the tab click handler."
+  },
+  "ai.streaming-stop": {
+   "hit": true,
+   "item": 16,
+   "why": "Adds a real Stop control in place of the stub that keeps the partial answer."
+  },
+  "load.reserve-space": {
+   "hit": false,
+   "item": null,
+   "why": "No item addresses the team image's box size."
+  },
+  "kbd.shortcut-hints": {
+   "hit": true,
+   "item": 17,
+   "why": "Wires the advertised ? key to open the #keys shortcut list."
+  }
+ }
+}

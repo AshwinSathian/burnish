@@ -1,0 +1,90 @@
+[
+ {
+  "where": "public/index.html:30 public/index.html:30",
+  "change": "Dates, numbers and money formatted for the reader's locale: Freewheel lets the shop pick a time zone and currency (Europe to Auckland) yet the job page prints raw ISO '2026-12-17', the board hard-codes ' Dec' after the day, message times are ISO with a T stripped, and money() pins en-GB; one formatter from the shop's settings fixes all four."
+ },
+ {
+  "where": "product · public/app.css:1 public/app.css:1",
+  "change": "Anchors and focus clear the sticky header: Freewheel's handbook TOC links (#booking-in, #torque, #brakes) and Tab focus scroll targets to the top edge, under the sticky .top header, so a mechanic jumping to Torque settings lands with the heading hidden."
+ },
+ {
+  "where": "product · public/app.css:59 public/app.css:59",
+  "change": "Hover styles keyed to input, not width: Freewheel is used on workshop phones as an installed PWA; its four ungated :hover rules (nav links, buttons, job rows) leave the tapped job row and nav item shaded after Back."
+ },
+ {
+  "where": "public/assistant.html:51 public/assistant.html:51",
+  "change": "Even word cadence for streamed text: Freewheel's assistant receives the whole reply at once, then replays the reasoning three words per 40 ms and the tool lines 250 ms apart before showing the answer, so a mechanic waits seconds longer for 'job 1050 is in the stand'. Render it as it arrives."
+ },
+ {
+  "where": "public/assistant.html:51 public/assistant.html:51",
+  "change": "Reasoning open while thinking, collapsed after: Freewheel's assistant prints its reasoning in full above every answer, so a mechanic asking which bikes are ready reads three sentences of 'I should look it up' first; a collapsed 'Reasoning' line keeps it one click away."
+ },
+ {
+  "where": "public/job.html:138 public/job.html:138",
+  "change": "Removed rows collapse, Undo restores in place: Freewheel's parts table already has the Undo toast, but Undo appends the part at the bottom and a failed DELETE throws silently, so the mechanic's parts list reorders or lies about what is on the job."
+ },
+ {
+  "where": "public/assistant.html:51 public/assistant.html:51",
+  "change": "Follow the stream only while at the bottom: Freewheel's assistant calls scrollIntoView on the answer box twice per reply, pulling the page down even when the mechanic has scrolled up to reread an earlier stock check; anchoring the new question at the top and letting the answer grow below keeps the reader where they are."
+ },
+ {
+  "where": "product · public/job.html:40 public/job.html:40",
+  "change": "Degrade by region, not by page: Freewheel's job page loads job, messages and supplier stock in one Promise.all, and the stock service returns 503 for every third job (1041, 1044, …), so those jobs open as 'Couldn't open this job' though the job and its messages loaded fine. Render the job and messages, and show the Supplier column as 'Stock check failed · Retry'."
+ },
+ {
+  "where": "public/job.html:131 public/job.html:131",
+  "change": "Optimistic update with visible rollback: Moving a job between Booked in, In the stand, Waiting on parts and Ready to collect is what Freewheel's mechanics do most on the job page, and today Update reloads the whole job including the 1.6 s stock call before the pill changes; the server returns the new status at once, so set the pill from the choice and roll back with an inline error and Retry if the POST fails (replacing alert())."
+ },
+ {
+  "where": "product · public/app.js:15 public/app.js:15",
+  "change": "Defaults so setup can wait: Freewheel redirects every page to a 16-field all-required setup (SMS sender, invoice prefix, tax rate, free storage days, tyre pressure units) before the counter can book in one bike, yet nothing in the app reads most of those fields today; ask shop name up front, detect time zone and currency, and ask the rest when the feature that uses it is first opened."
+ },
+ {
+  "where": "public/assistant.html:51 public/assistant.html:51",
+  "change": "Plan first, approve consequential actions: Freewheel's assistant files notes straight onto job records from a free-text guess at what the note should be (file_note), with no preview; a note on the wrong job, or one parsed from the wrong half of the sentence, lands on a customer's record unseen. Pause at file_note with the job number and note text and Approve or Edit."
+ },
+ {
+  "where": "public/job.html:123 public/job.html:123",
+  "change": "Enter submits, multi-line uses Cmd/Ctrl+Enter: Freewheel's message box on the job page sends a text to the customer on every Enter and cannot hold a newline, so a mechanic who presses Enter to start a second line sends half a message to a paying customer. SMS to customers is not chat; Cmd/Ctrl+Enter to send with a hint beside Send."
+ },
+ {
+  "where": "public/jobs.html:66 public/jobs.html:66",
+  "change": "The URL holds the view state: Freewheel's board search and status filter live only in the inputs, so opening a job from 'Waiting on parts' and pressing Back shows all open jobs again; the counter repeats this lookup all day."
+ },
+ {
+  "where": "public/jobs.html:57 public/jobs.html:57",
+  "change": "Zero-result recovery: Freewheel's board says only 'No jobs match.' when a search combines with a status filter, and the API silently excludes Collected jobs, so a customer asking about a bike they picked up last week gets nothing; name the active status filter with a Clear, and say collected jobs are not shown."
+ },
+ {
+  "where": "/index.html #setup-form · public/setup.html:25 public/setup.html:25",
+  "change": "Defaults chosen for the user: Freewheel's setup makes a UK bike shop pick Europe/London and Pound sterling from blank 'Choose…' selects, plus km and psi radios with nothing checked; the browser already knows the time zone and locale."
+ },
+ {
+  "where": "public/assistant.html:51 public/assistant.html:51",
+  "change": "Tool calls as stateful inline cards: Freewheel's assistant prints 'Called check_stock' with no outcome, though the reply already carries each step's result; one line per step with what it found ('Checked stock for 1046 · chain out, 5 working days') lets the mechanic see what was looked up and what was written."
+ },
+ {
+  "where": "public/assistant.html:51 public/assistant.html:51",
+  "change": "Inline citations to the source passage: Freewheel's assistant answers list job numbers ('1043 Ben Aldridge, Trek FX 3') as plain text, so checking or acting on one means retyping it into the board search."
+ },
+ {
+  "where": "public/job.html:110 public/job.html:110",
+  "change": "Tables keep their labels on narrow screens: Freewheel's parts table keeps a 540 px min-width, so on a workshop phone the Supplier, Price and Remove columns scroll off to the right; stacking each part with its labels keeps stock and price in view."
+ },
+ {
+  "where": "product · public/job.html:95 public/job.html:95",
+  "change": "Activity and version history: Freewheel's server already logs every booking and status change to the activity list, but only Today shows it, mixed across all jobs; a mechanic asked 'when did my bike go to waiting on parts?' has no per-job answer."
+ },
+ {
+  "where": "public/index.html:30 public/index.html:30",
+  "change": "Numbers shown with what they compare to: Freewheel's Takings tile shows the week's total under the bare label 'Takings' on a screen titled Today, and Turnaround 3.4 days has nothing to compare to though setup asks for the standard turnaround."
+ },
+ {
+  "where": "product · public/app.js:62 public/app.js:62",
+  "change": "Count on the app icon: Freewheel already polls unread customer replies every 30 s for the Jobs nav count; on the installed workshop app the same number on the icon tells staff a customer has replied while the app is in the background."
+ },
+ {
+  "where": "public/jobs.html:31",
+  "change": "After a successful Book in, a status line under the booking form names the new job number with links to open the job and print its tag. After Book in, Freewheel's booking form simply resets and the new job appears somewhere in the board; the counter person needs the new job number to write on the tag and read back to the customer, so the confirmation should name it."
+ }
+]

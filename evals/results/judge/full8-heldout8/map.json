@@ -1,0 +1,8 @@
+{
+ "list-1": "evals/results/runs/heldout8-burnish-f3",
+ "list-2": "evals/results/runs/heldout8-baseline-f2",
+ "list-3": "evals/results/runs/heldout8-burnish-f2",
+ "list-4": "evals/results/runs/heldout8-baseline-f1",
+ "list-5": "evals/results/runs/heldout8-baseline-f3",
+ "list-6": "evals/results/runs/heldout8-burnish-f1"
+}

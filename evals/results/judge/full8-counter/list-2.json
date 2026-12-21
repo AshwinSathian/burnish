@@ -1,0 +1,74 @@
+[
+ {
+  "where": "/index.html #blotter · public/blotter.js:3 public/blotter.js:3",
+  "change": "Tabular figures where numbers change or align: Counter's blotter Bid/Ask/Last/Chg cells rewrite every 400ms and the td.num columns lack tabular-nums (only .figure has it), so digits shift width while a trader scans prices; same for positions and orders numeric columns."
+ },
+ {
+  "where": "product · public/app.css:1 public/app.css:1",
+  "change": "Declared colour scheme: Counter is dark-only but declares no colour scheme, so the Type/TIF select popups, the symbol datalist and the blotter scrollbar render light against the dark desk."
+ },
+ {
+  "where": "/ticket.html #ticket · public/ticket.html:21 public/ticket.html:21",
+  "change": "Pending state on click: Counter's ticket POST waits 350ms with #send still live, so a second Ctrl+Enter during the wait sends a duplicate order; #send must go aria-busy and ignore activation until the order is accepted or rejected."
+ },
+ {
+  "where": "/index.html #blotter · public/blotter.js:3 public/blotter.js:3",
+  "change": "Frozen header row and identifier column: Counter's blotter scrolls 40 quotes inside #blotter-scroll and the Bid/Ask/Last header scrolls away with them, so a trader scanning the lower rows loses which column is Bid and which is Ask."
+ },
+ {
+  "where": "/ticket.html #ticket · public/ticket.html:21 public/ticket.html:21",
+  "change": "Validate on leave, clear on fix: Counter's ticket checks symbol, quantity and price only on Send, and an error such as 'Whole number above zero' stays on screen after the trader fixes the quantity until the next send; validate on leave and clear on fix so the ticket is clean before Ctrl+Enter."
+ },
+ {
+  "where": "/ticket.html #limit · public/ticket.html:46 public/ticket.html:46",
+  "change": "Accept any reasonable format: Counter's quantity accepts '1,000' but its price field runs Number() on the raw text, so a pasted '1,204.50' fails as 'Enter a price above zero'; normalise grouping in both fields on blur and show the canonical value before send."
+ },
+ {
+  "where": "/index.html #feed-status · public/blotter.js:5 public/blotter.js:5",
+  "change": "Recoverable error message: Counter's blotter says only 'Something went wrong.' when its feed load fails, with no cause and no way back but a reload; say which data failed and offer Retry in #feed-status."
+ },
+ {
+  "where": "product · public/blotter.js:110 public/blotter.js:110",
+  "change": "Degrade by region, not by page: Counter's blotter loads quotes, positions, fills and account in one Promise.all, so a fills failure also blanks the quote board; load each region on its own and show the failure in the panel that failed."
+ },
+ {
+  "where": "/positions.html body · public/blotter.js:110 public/blotter.js:110",
+  "change": "Show cached data, refresh in the background, say so: Counter's Positions page loads once and only R refreshes it, while marks and open orders change underneath; refresh in the background and keep resetting the existing 'Marked HH:MM:SS' label."
+ },
+ {
+  "where": "product · public/app.js:1 public/app.js:1",
+  "change": "Shortcut hints where the action lives: Counter binds 48 shortcuts (J/K, B, S, W, /, R, Shift+X, Alt+1-3, Ctrl+Enter) but shows none of them anywhere; a ? sheet generated from the aria-keyshortcuts already on each control lets a new desk user learn them."
+ },
+ {
+  "where": "product · public/app.js:4 public/app.js:4",
+  "change": "Single-key shortcuts can be turned off: Counter's B and S keys open a buy or sell ticket, W, R and 1-3 act from a window-level listener with no modifier, so a speech-input user or a stray key fires them; WCAG 2.1.4 needs a way to turn them off."
+ },
+ {
+  "where": "/index.html #views · public/index.html:23 public/index.html:23",
+  "change": "The URL holds the view state: Counter's blotter keeps its All/Watched/Movers tab and filter in JS only, so Enter to a ticket and Back lands on All with an empty filter; write the tab (pushed) and filter (replaced after a pause) to the query string."
+ },
+ {
+  "where": "/index.html #filter · public/blotter.js:4 public/blotter.js:4",
+  "change": "Zero-result recovery: On Counter's Watched or Movers tab a typed ticker that is not in that view leaves an empty blotter and '0 of 40' with no hint that the tab hid it; the empty table should name the tab and offer 'Show in All'."
+ },
+ {
+  "where": "product · public/blotter.js:76 public/blotter.js:76",
+  "change": "Layout-aware shortcuts: Counter trades XPAR names, so Paris desks on AZERTY are likely: there 1/2/3 for the blotter tabs and / for the filter need Shift, so e.key never matches; bind the tabs by event.code Digit1-3 and give the filter a letter alternative."
+ },
+ {
+  "where": "/ticket.html #send · public/ticket.html:59",
+  "change": "The ticket's submit button states the order it will send and takes the side colour Counter's Send order button reads the same for buy and sell, and B/S from the blotter and Alt+B/Alt+S flip the side by keyboard; naming side, size, symbol and price on the button lets a trader check the order where they commit it."
+ },
+ {
+  "where": "/ticket.html #ticket · public/ticket.html:21",
+  "change": "Order notional and its share of buying power shown under the price before send Counter's ticket shows quantity and price but never their product, so a fat-fingered extra zero on a 2,000-share ticket only shows after it reaches the exchange; the account's buyingPower is already fetched on every page."
+ },
+ {
+  "where": "/index.html #day-pnl · public/app.js:26",
+  "change": "One source for the header Day P&L across pages Counter's blotter recomputes Day P&L from its own ticks (18,437.10 in the capture) while Ticket and Positions show the server's 18,342.10, so the header figure jumps when a trader changes page."
+ },
+ {
+  "where": "/index.html #blotter · public/blotter.js:3",
+  "change": "Click a column header to sort the blotter, with aria-sort Counter's blotter lists 40 instruments in fixed alphabetical order and Movers is a fixed 2% cut; sorting by Chg % or Volume lets a trader find the biggest movers without scanning every row."
+ }
+]

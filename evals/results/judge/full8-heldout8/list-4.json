@@ -1,0 +1,82 @@
+[
+ {
+  "where": "public/job.html load() (Promise.all with /api/stock), job.html?id=1041",
+  "change": "Stop gating the whole job page on the supplier stock call. Render the job and messages as soon as they arrive, then fill the availability column on its own. Today every job whose id is a multiple of 3 (1041, 1044, ...) shows 'Couldn't open this job' because the stock service returns 503, and every other job waits 1.6 s for stock before anything appears. Show 'Checking…' in the cell while loading and 'Stock check failed · Retry' in the cell if it fails. Rename the column header from 'Supplier' to 'Availability' to match what it shows."
+ },
+ {
+  "where": "public/job.html #status-select + #status-save (Status panel)",
+  "change": "Replace the select plus Update button with a one-tap status stepper (segmented buttons in workflow order: Booked in, In the stand, Waiting on parts, Ready to collect, Collected). Update the pill in place instead of reloading the page, and show failures inline instead of with alert(). Moving a bike between stages is the most frequent counter action."
+ },
+ {
+  "where": "public/job.html status change to 'Ready to collect'",
+  "change": "When a job moves to Ready to collect, offer to send the ready text straight away, prefilled with the free-storage period from settings (freeStorage) and the daily charge. The handbook says to text as soon as the bike is ready and to mention storage charges in that text. Today it is a separate manual step that is easy to forget."
+ },
+ {
+  "where": "public/job.html #msg-text keydown handler",
+  "change": "Plain Enter currently always sends, so a multi-line text can't be written, and an Enter that confirms an IME composition sends a half-typed message. Send on Cmd/Ctrl+Enter, or on Enter only when shiftKey and e.isComposing are both false, and state the shortcut under the field."
+ },
+ {
+  "where": "public/job.html #draft-btn",
+  "change": "The draft takes 1.5–2.5 s and the only feedback is a disabled button. Change the label to 'Drafting…' while it runs. Don't overwrite text the mechanic has already typed: if the field isn't empty, insert the draft below or ask before replacing."
+ },
+ {
+  "where": "public/job.html #msg-form (Message textarea)",
+  "change": "These are customer SMS messages (setup asks for an 11-character SMS sender). Add a live character and segment counter (160/153 GSM, 70 for Unicode) so staff can see when a text will split into several billed parts."
+ },
+ {
+  "where": "public/job.html parts table (#parts-body)",
+  "change": "Add an 'Add part' row (SKU/name, price, qty) that posts to the existing POST /api/jobs/:id/parts. Right now parts can only be removed. Extra work found in the stand (the handbook's 'quote before you start' rule) can't be priced on the job. Also wrap the Remove DELETE in try/catch and show an error, because a failed delete currently throws silently."
+ },
+ {
+  "where": "public/jobs.html #job-list item '.sub' (due date)",
+  "change": "The due date is built as promised.slice(8) + ' Dec', which hardcodes the month and breaks in January. Format it with Intl.DateTimeFormat. Mark jobs that are past their promised date or due today with a badge and colour (the assistant already computes 'past the promised date'), so late bikes stand out on the board."
+ },
+ {
+  "where": "public/jobs.html #job-status select + #job-list",
+  "change": "Replace the status dropdown with filter chips that show a count per status (Booked in 6, In the stand 8, ...). The page is called 'Jobs on the board', and the counts let staff read the board's state without opening each filter."
+ },
+ {
+  "where": "public/jobs.html #job-search / #job-status",
+  "change": "Write the search text and status filter to the URL (history.replaceState with ?q=&status=) and read them back on load. Then going back from a job returns to the same filtered list, and the Today stat cards can deep-link into it."
+ },
+ {
+  "where": "public/jobs.html #new-job-form submit success",
+  "change": "After booking in, show a confirmation with the new job number and two actions, 'Print tag' (tag.html?id=) and 'Open job'. The handbook says to tag the bike while the customer is at the counter. Today the form just clears and the new number has to be found in the list."
+ },
+ {
+  "where": "public/jobs.html #new-job-form input[name=phone]",
+  "change": "The handbook says to take a phone number every time, because jobs without one get stuck in the rack. Make Phone required, or show a visible warning when it is left empty. On errors, set aria-invalid on the specific missing field and focus it instead of showing one generic sentence."
+ },
+ {
+  "where": "public/index.html .stats (#stat-takings, #stat-ready, #stat-in)",
+  "change": "'Takings' shows the weekly figure (server field takingsWeek) on a page titled 'Today', so either relabel it 'Takings this week' or show today's figure. Make the Ready to collect and Bikes in cards links to jobs.html filtered by that status, so a number on the dashboard leads straight to the jobs behind it."
+ },
+ {
+  "where": "public/index.html #feed items",
+  "change": "Turn the job numbers in activity lines ('Job 1043 marked ready to collect') into links to job.html?id=. Pause the 15 s poll while document.hidden is true and fetch once when the tab becomes visible again."
+ },
+ {
+  "where": "public/assistant.html ask() reasoning/tool animation",
+  "change": "The full response has already arrived, but the page then replays it word by word (40 ms per 3 words, plus 250 ms per tool), adding seconds of artificial delay. Show the answer first. Put the reasoning and tool steps in a collapsed <details> labelled 'How I worked this out', and describe tools in plain words ('Looked up job 1050', 'Checked supplier stock') instead of 'Called lookup_job'."
+ },
+ {
+  "where": "public/assistant.html .answer for draft_message and file_note results",
+  "change": "Turn results into actions. For a draft, add an 'Open job 1050 with this draft' button instead of telling the user to go and paste it. Notes are currently written to the job immediately, so show the note with an Undo button and a link to the job."
+ },
+ {
+  "where": "public/assistant.html #chat aria-live",
+  "change": "The whole chat is aria-live while the reasoning text is rewritten every 40 ms, so screen readers announce a stream of fragments. Set aria-busy=true on the answer box while it fills, or move the live region to a status element that announces only the final answer."
+ },
+ {
+  "where": "public/handbook.html section[id] (TOC anchor targets) / app.css",
+  "change": "Jumping from the contents (e.g. handbook.html#pricing) puts the section heading under the sticky header: measured heading top -0.05 px vs header bottom 63 px. Add section[id] { scroll-margin-top: 5rem }. Highlighting the current section in the sticky TOC would also help on this long page."
+ },
+ {
+  "where": "public/setup.html #setup-form and app.js setup redirect",
+  "change": "Every page redirects to a 17-field form, with every field required, before the first bike can be booked. Ask only for shop name, currency and time zone (default the time zone from Intl.DateTimeFormat().resolvedOptions().timeZone and the currency from the locale). Prefill sensible defaults for the rest (turnaround 3, free storage 7, matching the handbook) and let them be changed later in a settings page."
+ },
+ {
+  "where": "public/tag.html <style> print rules",
+  "change": "Add @page { size: 62mm auto; margin: 0 } so the 62 mm tag prints at label size on a label printer instead of on an A4 page. Drop the ' · ' separator when the phone is empty (today it prints 'Name · ')."
+ }
+]

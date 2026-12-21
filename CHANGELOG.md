@@ -2,6 +2,22 @@
 
 All notable changes to burnish. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.0.0 (2026-12-21)
+
+- A survey step opens the review. The reviewer first lists every change it would make from the source, the screenshots and the running app, and each catalogue block the survey names becomes a candidate even when retrieval missed it. The profile packet lists named blocks with no surface so the reviewer can add one. A named block that still has no surface is recorded as rejected, with that reason.
+- The refute pass is required: `review report` refuses until it has run. The refute packet carries each block's Is, Fit and Avoid lines, the product's purpose and what is already present. When at least 80% of matched patterns are present, a proposal stands only if it fixes a problem people meet in ordinary use of a core task, or a defect.
+- Reject reasons are checked. `register` is accepted only on signature blocks. `frequency` is refused while a moving form passes the gate on that surface. A red-team withdrawal names the question it failed in `fails`.
+- Detection reaches more of the catalogue. A test fails when a pattern names a qualifier that no fixture instance carries. New detectors read name and select inputs, menu buttons, nested cards, split one-character code boxes (hidden ones too), sticky bars below the site header, banners, AI surfaces named by their submit button or a generate verb, dark-only pages and authorship lines ("edited by", "run by"), which mark a product multi-user. Confirmed traits set their product qualifiers.
+- Report: a red-team summary that the refute pass made stale is marked, with what fell. A run whose only survivors are off catalogue offers them first and no longer says "Nothing to build". Product-wide rows name the file and line where the change goes.
+
+The 1.0 ship rule holds. On heldout8, the held-out case, burnish found 70% of planted opportunities against the plain agent's 27% by the pinned scorer, and 80% against 50% by a blind judge. Neither arm adopted a heldout8 decoy. On polished it kept 1, 2 and 1 items, within the limit of 3. Over the four keyed cases the margin is smaller (77% against 63% pinned, 79% against 65% judged), and it used 2.43 times the baseline's tokens. Details in `evals/results/2026-12-21-full-1.0.0.md`.
+
+Known limits:
+
+- A first-run setup gate can confine the crawl to one page. The reviewer then states the other surfaces from source, and they carry no measured facts.
+- An off-catalogue survey item that the reviewer never proposes is dropped without a verdict.
+- On cabin, `fl.like-pop`, a decoy, was adopted in two of three runs.
+
 ## 0.2.0 (2026-12-20)
 
 - Retrieval reaches more of the catalogue. 36 new qualifier detectors (each with a positive and a decoy fixture), and blocks whose qualifier no detector reads are screened in one-line packets before foundation, where the model says which apply and why.

@@ -1,0 +1,146 @@
+[
+ {
+  "where": "public/tasks.js remove() and offerUndo(), index.html #tasks [data-act=delete]",
+  "change": "Delete blocks on a native confirm() dialog, while offerUndo() is written but never called. Drop the confirm, delete right away, and call offerUndo(t) so the status line shows 'Deleted \"X\". Undo'. Deleting a task is cheap to reverse here, and a modal for every delete slows down list cleanup."
+ },
+ {
+  "where": "public/tasks.js list 'change' handler and remove(), index.html #tasks",
+  "change": "Checking a box or deleting a row calls render(), which rebuilds every <li>, so keyboard focus falls to <body> (checked in a browser: activeElement became BODY after Space on a checkbox). Update the changed row in place, or after render() move focus to the same row's checkbox, or to the next row after a delete."
+ },
+ {
+  "where": "public/tasks.js list 'change' handler, index.html ?filter=open",
+  "change": "In the Open view, ticking a task removes it from the list straight away, under the pointer, with nothing announced. Leave the row in place, struck through, for about a second (or until the filter changes), then animate it out with the existing .leaving transition and say('Marked done.') so the change is visible and announced."
+ },
+ {
+  "where": "public/tasks.js tab click handler, index.html .tabs [role=tab]",
+  "change": "Filter clicks call preventDefault() but never history.pushState, so the URL stays /index.html (checked: still unfiltered after clicking Open). That breaks the existing popstate handler and makes 'Copy link to this view' copy the wrong view. Call history.pushState({}, '', t.href) in the click handler."
+ },
+ {
+  "where": "index.html .tabs (role=tablist/tab on <a>)",
+  "change": "These are filter links, but they carry tab roles without aria-controls, a tabpanel or arrow-key handling, so screen readers announce tabs that do not behave like tabs. Remove the tab roles and mark the active link with aria-current=\"page\" (a segmented link group), and give the links a :focus-visible ring. The sliding .pill can stay."
+ },
+ {
+  "where": "index.html #search, public/tasks.js",
+  "change": "The 'Search tasks' box (reachable with the / shortcut) does nothing: typing 'venue' left every row showing. Filter rows by title on input inside render(), keep the term in the URL (?q=) beside filter, and give the empty state a 'No tasks match \"venue\"' message. Otherwise remove the box."
+ },
+ {
+  "where": "public/app.js SHORTCUTS, index.html #acct-menu 'Keyboard shortcuts' menuitem, dialog#keys",
+  "change": "The ? key and the 'Keyboard shortcuts' menu item both point to dialog#keys, but nothing opens it (checked: pressing ? left it closed). Add '?': () => document.querySelector('#keys')?.showModal() to SHORTCUTS and a click handler on the menu item. Hide the 'Profile' item until it does something, or link it to /settings.html."
+ },
+ {
+  "where": "public/app.css .menu, index.html #acct-menu",
+  "change": "The Account popover renders at the page's top-left corner (0,0), over the brand and the nav, not under the Account button at x≈1000 (measured). Anchor it with CSS anchor positioning: anchor-name: --acct on #menu-btn; on .menu set position-anchor: --acct; position-area: bottom span-left; inset: auto; margin-top: 4px. The transform-origin: top right already in place suits that position."
+ },
+ {
+  "where": "index.html #acct-menu role=menu",
+  "change": "role=menu promises arrow-key navigation and roving focus that the menu does not provide. Either add Up/Down/Home/End handling and focus the first item when it opens, or drop role=menu/menuitem and leave it as a plain popover of buttons, which already works with Tab."
+ },
+ {
+  "where": "public/app.css .layout (all pages)",
+  "change": "The two-column grid (200px sidebar + 1fr) has no breakpoint. At 375px wide the page is 560px wide and scrolls sideways, with the heading, task rows and Delete buttons cut off (screenshot checked). Below about 720px, switch to one column and show .side as a horizontal row of links (or a bottom bar), and let the #new-task form wrap."
+ },
+ {
+  "where": "public/app.css .side a[aria-current=page]",
+  "change": "The current page is marked by a #fff background on a #fbfaf7 page, almost the same color, so on Tasks you cannot tell where you are. Add a visible marker such as a 3px var(--accent) inline-start bar or a tinted background (color-mix(in oklab, var(--accent) 12%, var(--bg))) along with the bold weight."
+ },
+ {
+  "where": "public/tasks.js load() error branch, index.html #error",
+  "change": "A failed load shows only 'Something went wrong.' with no way out, although a [data-act=retry] handler already exists. Say what failed and that nothing was lost ('Couldn't load your tasks.') and add <button class=\"btn\" data-act=\"retry\">Try again</button>, matching the Projects page error."
+ },
+ {
+  "where": "index.html #tasks initial content, public/app.css .skeleton",
+  "change": "The list starts with a single 'Loading…' row, and the .skeleton shimmer CSS is never used (tasks.js only removes the class). Ship the list as class=\"list skeleton\" aria-busy=\"true\" with three placeholder rows (<li><span class=\"bar\"></span></li>) so the layout holds its height while loading. Otherwise delete the dead CSS. Show '—' rather than 0 in #hours until the data arrives."
+ },
+ {
+  "where": "index.html template#empty-tpl, public/tasks.js render()",
+  "change": "The empty state puts a <div> straight inside <ul> (invalid markup), and shows 'Nothing here yet. Tasks you add appear in this list.' even in the Done view or after a search. Wrap it in an <li>, and choose the text by context: 'No finished tasks this week' for Done, 'Everything's done' for Open, and the first-task prompt only when there are no tasks at all."
+ },
+ {
+  "where": "public/tasks.js #new-task submit",
+  "change": "The finally block clears aria-busy and resets the label, but nothing sets them first, so Add task gives no pending state and a double click adds two tasks. Set btn.disabled = true and aria-busy at the start (or add the row optimistically, as toggling already does), and put focus back in #new-title after a successful add so the next task can be typed straight away."
+ },
+ {
+  "where": "public/tasks.js #copy-link click",
+  "change": "If clipboard.writeText fails, the error is swallowed and the button still says 'Copied'. Show 'Copied' only on success, and on failure select the URL text or say \"Couldn't copy. The address bar has the link.\" Once pushState is fixed, this becomes a real share-this-view feature."
+ },
+ {
+  "where": "index.html img[src='/team.svg']",
+  "change": "A wide image of three coloured circles sits under the task list with the alt text 'The team at the spring offsite', which describes something that is not there, and it fills most of the first screen. Remove it from the Tasks page, since it has nothing to do with the work. If it stays, use alt=\"\" and set width and height."
+ },
+ {
+  "where": "index.html details.more .feed",
+  "change": "The Activity feed scrolls inside a 180px box that keyboard users cannot reach (no tabindex) and screen readers cannot name. Add tabindex=\"0\" role=\"region\" aria-label=\"Recent activity\", or drop the max-height and show the latest five entries with a 'Show all' link. Its items also need times ('2h ago'), or the feed cannot be read as a timeline."
+ },
+ {
+  "where": "public/app.css .num (tasks hours, #hours, projects table, totals)",
+  "change": "The .num class carries no styles, so hours and costs use proportional digits that shift as values change. Add .num { font-variant-numeric: tabular-nums; } so columns line up and the live #hours total stops jittering."
+ },
+ {
+  "where": "projects.html #rows, #sum-cost, #sum-hours",
+  "change": "Costs show as raw strings ('169315.95', '913.37') with no currency or digit grouping. Format them with Intl.NumberFormat(undefined, {style:'currency', currency}) and the hours with maximumFractionDigits: 1, so 169315.95 reads as $169,315.95."
+ },
+ {
+  "where": "projects.html table, #totals, header a[href='#totals']",
+  "change": "The totals sit below the scroll box under their own heading, with a 'Totals' jump link in the top bar. Move them into a <tfoot> row that stays visible (position: sticky; bottom: 0), add a <caption>, and remove the header link and the h2, so the sums line up under their columns."
+ },
+ {
+  "where": "public/app.css .table-wrap th",
+  "change": "The table scrolls inside a 420px box, but the header row scrolls out of view after 10 rows of 30. Add thead th { position: sticky; top: 0; background: var(--surface); z-index: 1 } (the top-left cell needs z-index 2). Also give the other cells the same background as the sticky first column: today column 1 is white and the rest are page-colored (visible in the screenshot)."
+ },
+ {
+  "where": "projects.html .table-wrap",
+  "change": "The scrolling table box cannot be reached by keyboard, so keyboard users cannot scroll it. Add tabindex=\"0\" role=\"region\" aria-label=\"Projects\". Better still, drop max-height and let the page scroll; the sticky header from the previous item keeps the columns labelled."
+ },
+ {
+  "where": "projects.html th (Project, Owner, Hours, Cost)",
+  "change": "With 30 projects and the question 'where are the hours going', the table should sort. Make the headers buttons that sort by that column, set aria-sort on the active th, and default to Hours, descending."
+ },
+ {
+  "where": "projects.html loading state",
+  "change": "The empty <tbody> and a Totals line reading '0 · 0' show until the fetch returns, which looks like real zero values. Render a few skeleton rows (reuse .skeleton .bar) and leave the totals blank until the data arrives."
+ },
+ {
+  "where": "public/settings.js",
+  "change": "The code comment says errors appear when a field is left, but there is no blur listener, so errors only show on submit. Add input.addEventListener('blur', () => { if (input.value) check(input); }) so a mistyped email is flagged on leaving the field, without flagging fields that were just tabbed through."
+ },
+ {
+  "where": "settings.html #email, #code",
+  "change": "Add autocomplete=\"email\" to #email. On #code add autocomplete=\"one-time-code\" inputmode=\"numeric\" pattern=\"[0-9]{6}\", so phones show the number pad and can fill the code from SMS or a password manager."
+ },
+ {
+  "where": "settings.html #code field",
+  "change": "An authenticator code field sits among the profile fields with no explanation. Is it required to save, and is it only for changing the email? Either ask for it only when a sensitive field (email) has changed, in a confirm step, or add hint text ('Needed only when you change your email'). As it stands, people will stop at it."
+ },
+ {
+  "where": "settings.html #save, public/settings.js",
+  "change": "Saving sets aria-busy but leaves the button active, so it can be clicked again and send a second PUT. Set disabled for the duration. The form also loads empty with no current values, so 'Save changes' would wipe the profile; fill it from the account (GET) before it is editable."
+ },
+ {
+  "where": "assistant.html #ask script (stop stub)",
+  "change": "Stop is a fake object ({hidden:true, addEventListener(){}}), so a running answer cannot be stopped, though end() already has the message 'Stopped. The answer so far is kept.' Add a real <button class=\"btn\" id=\"stop\" type=\"button\" hidden>Stop</button> next to Ask and use it in place of the stub."
+ },
+ {
+  "where": "assistant.html #ask submit handler",
+  "change": "Asking again while an answer streams opens a second EventSource without closing the first, and the two streams interleave (checked: 'are Three open. tasks The are invoice…'). Call es?.close() at the start of submit and disable Ask while streaming, or turn Ask into Stop. Also add es.onerror = () => end(\"Couldn't finish the answer.\") so EventSource does not reconnect on its own and replay the answer."
+ },
+ {
+  "where": "assistant.html #q",
+  "change": "The question box is pre-filled with 'Where did my hours go?' as its value, so you must delete it before typing, and the box is narrow. Make it a full-width input with a visible label or a placeholder, and show 2–3 suggested questions as chips under it ('Where did my hours go?', 'What's overdue?') that fill and submit it. Show a short hint in the empty .answer box instead of a bordered blank area."
+ },
+ {
+  "where": "public/app.css (global motion)",
+  "change": "The shimmer animation, pill slide, row collapse, menu scale and button press ignore prefers-reduced-motion. Add @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }, keeping the opacity fades if wanted."
+ },
+ {
+  "where": "projects.html, settings.html, assistant.html header.top and meta[name=theme-color]",
+  "change": "Only the Tasks page has search and the Account menu, so the header changes from page to page, and the other pages set a light theme-color even in dark mode. Use the same header (brand linking to /index.html, Account menu) on every page, and copy index.html's light/dark theme-color pair."
+ },
+ {
+  "where": "all pages, before header.top",
+  "change": "Keyboard users have to tab through the brand, search, the Account button and four nav links on every page before reaching the content. Add a skip link (<a class=\"skip\" href=\"#main\">Skip to content</a>, visible on focus) and id=\"main\" on <main>."
+ },
+ {
+  "where": "index.html h1, projects.html h1",
+  "change": "The headings are sentences ('Tasks for this week, across every project you follow') that wrap onto three lines on narrow screens. Shorten them to 'This week' and 'Projects', and put the scope in a muted subline if it is needed."
+ }
+]
