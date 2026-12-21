@@ -17,10 +17,10 @@ const ROOT = join(EVALS, "..");
 const TERMS = JSON.parse(readFileSync(join(EVALS, "terms.json"), "utf8"));
 // gate: the 0.1.0 early gate. gate1: the 1.0 gate on the second held-out case and the rebuilt control.
 // full: the 1.0 evaluation, three runs per arm (RESEARCH.md §9.3).
-export const MIN_RUNS = { gate: 1, "full-0.1.0": 1, gate1: 1, gate2: 1, gate3: 1, gate4: 1, full: 3, "full-0.2.0": 3 };
-export const GATE_CASES = { gate: ["tally", "counter"], gate1: ["heldout2", "polished"], gate2: ["heldout3", "polished"], gate3: ["heldout4", "polished"], gate4: ["heldout5", "polished"], full: ["tally", "counter", "cabin", "polished", "heldout5"], "full-0.1.0": ["tally", "counter", "cabin", "polished", "heldout"], "full-0.2.0": ["tally", "counter", "cabin", "polished", "heldout3"] };
+export const MIN_RUNS = { gate: 1, "full-0.1.0": 1, gate1: 1, gate2: 1, gate3: 1, gate4: 1, gate5: 1, full: 3, "full-0.2.0": 3 };
+export const GATE_CASES = { gate: ["tally", "counter"], gate1: ["heldout2", "polished"], gate2: ["heldout3", "polished"], gate3: ["heldout4", "polished"], gate4: ["heldout5", "polished"], gate5: ["heldout5", "polished"], full: ["tally", "counter", "cabin", "polished", "heldout5"], "full-0.1.0": ["tally", "counter", "cabin", "polished", "heldout"], "full-0.2.0": ["tally", "counter", "cabin", "polished", "heldout3"] };
 // the held-out case each results name is judged on
-const HELDOUT_OF = { gate1: "heldout2", gate2: "heldout3", gate3: "heldout4", gate4: "heldout5", full: "heldout5", "full-0.1.0": "heldout", "full-0.2.0": "heldout3" };
+const HELDOUT_OF = { gate1: "heldout2", gate2: "heldout3", gate3: "heldout4", gate4: "heldout5", gate5: "heldout5", full: "heldout5", "full-0.1.0": "heldout", "full-0.2.0": "heldout3" };
 const OUTPUT = { burnish: "roadmap.json", baseline: "findings.json" };
 const sha = (p) => createHash("sha256").update(readFileSync(p)).digest("hex");
 const read = (p) => JSON.parse(readFileSync(p, "utf8"));
