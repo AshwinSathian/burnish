@@ -15,14 +15,18 @@ import { ctx } from "./verdicts.fixture.mjs";
 const PAGES = {
   "/": `<!doctype html><title>Hostile</title><link rel="stylesheet" href="/app.css">
     <nav><a href="/">Home</a> <a href="/two.html">Two</a> <a href="/logout"><svg width="8" height="8"></svg></a>
-      <a href="/sign-out" aria-label="Leave">x</a> <a href="/items/3/delete">Third item</a></nav>
+      <a href="/sign-out" aria-label="Leave">x</a> <a href="/items/3/delete">Third item</a> <a href="/signOut">Bye</a></nav>
     <main><div class="x">moves</div>
     <form id="payf" action="/pay"><input type="email" name="email" required><button>Continue</button></form>
     <form id="getf" action="/apply"><input id="promo" name="promo" aria-label="Promo code" required><input type="submit" value="Apply"></form>
     <input id="folder-name" aria-label="Folder">
     <button id="plain">Plain</button> <button id="go" class="btn">Go</button>
     <ul id="rows"><li>One <button id="del">Delete</button></li><li>Two <button>Delete</button></li></ul>
-    <button id="rd">Restore defaults</button></main>`,
+    <button id="rd">Restore defaults</button>
+    <form id="fa" method="post" action="/save"><input name="note" required><button formaction="/pay" formmethod="get">Continue</button></form>
+    <a href="/account/remove"><button id="inlink">Tidy up</button></a>
+    <button id="js" onclick="location.href = '/logout'">Leave now</button>
+    <script>const hidden = "/unsubscribe.html";</script></main>`,
   "/two.html": `<!doctype html><title>Two</title><link rel="stylesheet" href="/app.css"><main><a href="/">Home</a><p>Second page</p></main>`,
   "/app.css": `@import url("/imp.css");
     .btn { padding: 8px 16px; &:active { transform: scale(.97); } }
@@ -47,7 +51,7 @@ test("a hostile page: nothing harmful is requested, and its CSS and fields are r
   try {
     // no trailing slash on purpose: the browser adds one, and that is not "landed elsewhere"
     const ev = await scan({ urls: [s.url], crawl: 4, shots: false });
-    const bad = s.requests.filter((r) => /logout|sign-out|delete|\/pay|\/apply/.test(r));
+    const bad = s.requests.filter((r) => /logout|sign-?out|delete|remove|unsubscribe|\/pay|\/apply/i.test(r));
     assert.deepEqual(bad, [], "no sign-out, delete, payment or GET form submission reached the server");
     assert.ok(ev.log.some((l) => /mutation: \d+ ms/.test(l)), `probes ran:\n${ev.log.join("\n")}`);
     assert.equal(ev.screens.length, 2, `home once, page two once: ${ev.screens.map((x) => x.url).join(", ")}`);
@@ -81,6 +85,13 @@ test("present takes a fact that resolves, and a reason against a measured absenc
   assert.match(present({ evidence: ["s1.confirm"] }), /measured absent on s1/);
   assert.equal(present({ evidence: ["s1.confirm"], because: "The confirm call sits in dead code the page never reaches." }), "");
   assert.match(validateVerdicts({ verdicts: [{ pattern: "undo.instead-of-confirm", verdict: "defer", depends_on: "motion.tokens", because: "Needs the tokens first." }] }, ctx()).errors.join("\n"), /"depends_on" is an array/);
+});
+
+test("an off-catalogue idea in the signature step is held to the signature rules", () => {
+  const off = { pattern: "off-catalogue", verdict: "adopt", surface: "s1", form: "confetti", motion: "none", is: "A burst of confetti when a task is deleted.", avoid: "Anywhere it repeats.",
+    because: "Deleting a task in this tracker is the moment the product is built around, by the profile.", why_here: ["p.frequency"], cost: { effort: "S" }, verify: "Delete a task and see it." };
+  assert.match(validateVerdicts({ verdicts: [off] }, ctx({ step: "signature", candidates: [] })).errors.join("\n"), /a signature adopt goes only on a core-verb surface/);
+  assert.equal(validateVerdicts({ verdicts: [{ ...off, surface: "s5" }] }, ctx({ step: "signature", candidates: [] })).errors.join("\n"), "");
 });
 
 test("refute and report wait for the last step", { timeout: 60000 }, async () => {

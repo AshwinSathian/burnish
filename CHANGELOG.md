@@ -2,6 +2,15 @@
 
 All notable changes to burnish. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.2.1 (2026-12-25)
+
+- The sign-out, payment and removal check now also sits at the network layer. In 1.2.0 it read the page (a control's label, a form's action, a link's text), which a `formaction` or `formmethod` attribute, a button inside a link, a script-driven `location` change or a camel-case path (`/signOut`) could get past. Every browser context now refuses a top-frame navigation to such an address, and one that carries the probe's form values, whatever started it. Only the address the scan was asked to open is exempt.
+- Pages the crawl takes from source file names pass the same check as linked pages.
+- An off-catalogue proposal sent in the signature step is held to the signature rules: a core-verb surface, and the emphasis budget.
+- `reinstated` is refused unless the block was ruled out by profile in that step. Before, a block of another tier left the "Ruled out by profile" list without ever getting a verdict.
+- Report: an off-catalogue row shows the surfaces the red team kept and, for a product-wide one, its file and line. A merged row is marked as resting on a reviewer-stated fact when any merged proposal does.
+- A `null` entry in `landscape`, `live` or `changed` is refused with a message, not a crash.
+
 ## 1.2.0 (2026-12-25)
 
 - 27 new pattern blocks, 245 in all. They come from a fourth owner recording of fifteen design reels (`research/01` section D), each tip checked against primary sources opened on 2026-12-25. Where no design system or standard states the tip, the block says so and is graded S. New families: file upload (drop zone signals, checks before sending, real progress that resumes, a preview, early start), layout shift (fallback font metrics, late banners that overlay or fill a saved slot, new items behind a pill), spacing and proportion (a spacing scale, button proportions, icon stroke weight, alignment to the edge that stays still), surfaces (one light source, continuous corners, perceptual gradient interpolation, blended product photos), type (fluid scale that still zooms, optical sizes, hanging punctuation, real quotes and dashes, sentence case), plus toast lifetime, easing by role, complete button states, streamed results and automatic retry with a countdown. Seven reel tips were left out as visual direction; the digest lists them.
