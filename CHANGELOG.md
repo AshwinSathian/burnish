@@ -2,6 +2,38 @@
 
 All notable changes to burnish. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.2.0 (2026-12-25)
+
+- 27 new pattern blocks, 245 in all. They come from a fourth owner recording of fifteen design reels (`research/01` section D), each tip checked against primary sources opened on 2026-12-25. Where no design system or standard states the tip, the block says so and is graded S. New families: file upload (drop zone signals, checks before sending, real progress that resumes, a preview, early start), layout shift (fallback font metrics, late banners that overlay or fill a saved slot, new items behind a pill), spacing and proportion (a spacing scale, button proportions, icon stroke weight, alignment to the edge that stays still), surfaces (one light source, continuous corners, perceptual gradient interpolation, blended product photos), type (fluid scale that still zooms, optical sizes, hanging punctuation, real quotes and dashes, sentence case), plus toast lifetime, easing by role, complete button states, streamed results and automatic retry with a countdown. Seven reel tips were left out as visual direction; the digest lists them.
+- Five new measured product facts. `shadow_light` reads whether offset drop shadows fall one way or several. `spacing_scale` and `spacing_off` read how much of the padding, margin and gap written in the stylesheets sits off a 4 px scale. `vh_units` reads a `100vh` height, on a rule some element on the page takes, with no `dvh` or `svh` value for the same selector (`lvh` counts as neither). `font_fallback` reads whether a loaded web font has a metric-matched fallback face. Three of the new blocks are P1 on these facts (`surface.one-light`, `layout.dynamic-viewport`, `type.fallback-metrics`), each with an operator and a decoy; 36 blocks are now P1. The spacing reading is evidence for a P2 block and never decides present or absent alone.
+- File inputs are a surface of their own (`input.file`), kept in the inventory when the native control is hidden behind a styled button, with whether they carry `accept` and sit in a drop zone.
+- Product facts that are not yes-or-no now merge across screens by the worst reading, so one page off the rule shows.
+
+Fixed, from an adversarial review of the engine (each has a test that fails on 1.1.0):
+
+- Probes could send a real request. A form with method GET that the page does not handle in script was submitted with the probe's values, and a submit control was clicked without the sign-out and payment check. Native GET submissions are now cancelled on probe pages, and every click goes through one check that reads the control's label, value, title, image alt text and its form's action.
+- The crawl followed a link whose address signs out or deletes when its text did not say so (an icon link to `/logout`). The address and the accessible name are now checked, and addresses with delete, remove, destroy, unsubscribe, deactivate or revoke are not followed.
+- A scan where no page loaded went on and reviewed nothing; it now fails with the reason. Pages that failed while others loaded are listed in the scan summary, the survey packet and the report's coverage.
+- A URL given without its trailing slash was reported as sent elsewhere and its home page was crawled twice.
+- Stylesheets brought in with `@import`, and adopted stylesheets, were not read, which could print a false "no prefers-reduced-motion" defect. When any stylesheet cannot be read, a missing reduced-motion rule is now unknown, not absent.
+- A nested `&:active` rule marked every button as having press feedback.
+- A "promo code" field read as a one-time code, and any field whose id or name ended in "name" read as personal data with no autocomplete token.
+- The destructive probe counted a Restore button or a dialog that was on screen before the click.
+- `present` was accepted with any string as evidence. It now takes a fact id that resolves, and a reason when the engine measured the pattern absent on that surface.
+- `depends_on` given as a string was accepted and then crashed the report. A red-team `narrow` could name any surface; each must now exist, be a kind the block applies to and pass the frequency gate.
+- `refute` and `report` ran before the last step was answered.
+- Loopback was tested by prefix, so `127.example.com` counted as local and would have been driven.
+- Code-only scans: a `text-size-adjust` reset read as a matched font fallback, an icon font read as a web font, one `100dvh` anywhere hid every `100vh`, and a file input past the sixth input in a repo was never seen.
+- A block heading typed with a hyphen in place of the middle dot dropped the block without an error.
+
+Not re-evaluated: every held-out case is spent, so this release is checked by the test suite, the mutation check and the corpus check only. The 1.0.0 evaluation describes the engine before 1.1.0 and 1.2.0.
+
+Known limits:
+
+- The spacing reading counts 6, 10 and 14 px as off the scale, and counts bundled vendor CSS with the product's own.
+- A drop zone bound in script leaves no mark the scan can read, so `file_drop` is recorded only when a class, attribute or inline handler shows it.
+- Styles inside shadow roots are not read.
+
 ## 1.1.0 (2026-12-21)
 
 - `review start` and `scan` take `--storage <state.json>`, a Playwright storage state applied to every browser context, so a first-run, setup or sign-in gate no longer confines the scan to one page. A page that lands somewhere other than where it was asked is recorded, the survey packet says so and suggests `--storage`, and the report's coverage names where each page landed.

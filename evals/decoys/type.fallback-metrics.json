@@ -1,0 +1,21 @@
+{
+  "pattern": "type.fallback-metrics",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "product"
+  },
+  "edits": [
+    {
+      "file": "public/app.css",
+      "find": "font-display: swap; }",
+      "replace": "font-display: optional; }"
+    },
+    {
+      "file": "public/app.css",
+      "find": "@font-face { font-family: \"Tally Sans Fallback\"; src: local(\"Arial\"); size-adjust: 104%; ascent-override: 92%; }\n",
+      "replace": ""
+    }
+  ],
+  "note": "No fallback face, but font-display: optional never swaps."
+}

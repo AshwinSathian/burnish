@@ -29,6 +29,7 @@ const CASES = [
   ["surface", "gradient", ["#surface-gradient"], ["#surface-raised"]],
   ["input", "password", ["#in-password"], ["#decoy-password"]],
   ["input", "date", ["#in-date"], ["#decoy-password"]],
+  ["input", "file", ["#in-file"], ["#decoy-file"]],
   ["input", "textarea", ["#in-textarea"], ["#decoy-password"]],
   ["input", "slider", ["#in-slider", "#in-aria-slider"], ["#in-date"]],
   ["input", "address", ["#in-address", "#in-postcode"], ["#decoy-address"]],
@@ -50,7 +51,7 @@ const CASES = [
   ["text", "caps-label", ["#text-caps"], ["#decoy-caps"]],
   ["number", "kpi", ["#num-kpi"], ["#decoy-kpi"]],
 ];
-const PRODUCT = ["viewport-mobile", "dynamic-background", "page-header", "route-mpa", "settings"];
+const PRODUCT = ["viewport-mobile", "dynamic-background", "page-header", "route-mpa", "settings", "shadows", "webfont", "spacing", "full-height"];
 
 test("each qualifier is found on its instance and not on its decoy", { timeout: 60000 }, async () => {
   const srv = await serve("kinds");

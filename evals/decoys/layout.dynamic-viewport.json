@@ -1,0 +1,16 @@
+{
+  "pattern": "layout.dynamic-viewport",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "product"
+  },
+  "edits": [
+    {
+      "file": "public/app.css",
+      "find": "min-height: calc(100dvh - 4rem);",
+      "replace": "min-height: calc(100vh - 4rem); min-height: calc(100dvh - 4rem);"
+    }
+  ],
+  "note": "A vh fallback followed by dvh is still dynamic."
+}

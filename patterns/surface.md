@@ -242,3 +242,78 @@ Build: Keep the scrollbar visible where the platform shows one; the hint adds to
 Verify: Scroll the region to each end: a hint shows only on the sides with more content, and none at the end reached.
 Sources: https://developer.chrome.com/docs/modern-web-guidance/guides/ui-atoms/scrollability-affordance-hints · research/02 M7.2 · loupe reels r1#9
 Verified: 2026-12-20
+
+### surface.squircle-corners · Continuous corners
+Tier: foundation · Grade: S · P2
+Surfaces: card, surface.elevated
+Platforms: web, ios
+Requires: register!=utilitarian
+Is: Large rounded surfaces use a continuous-curvature corner (a squircle) in place of a circular arc, so the edge has no visible point where the straight side meets the curve.
+Fit: Large cards, sheets, app-icon-like tiles and media with radii big enough to show the join, in a product that sits beside native Apple UI or whose brand shape is the squircle (research/01 D7). A CSS radius joins a line to an arc, so curvature jumps at the join; Apple's `continuous` style is "continuous curvature rounded rect corners". MDN: `corner-shape` "specifies the shape of a box's corners, within the area specified by its border-radius", with `squircle` equal to `superellipse(2)`.
+Avoid: Small radii (inputs, chips and buttons under about 12 px, our estimate), where the two shapes are within a pixel of each other. MDN and Apple document the shape; the advice to use it on large surfaces is the recording's. Pills and circles. A surface whose inner elements keep circular arcs: the nested curves stop being concentric (layout.concentric-radii). Treating it as identity: Firefox draws the plain arc, so the design has to stand without it. Utilitarian tools, where nobody is served by it. Faking it with an SVG mask or `clip-path` on many elements, which clips shadows and focus rings.
+Fit-facts: p.register, p.platforms, count_in_container
+Forms:
+- corner-shape [none]: `border-radius` plus `corner-shape: squircle` on the large-radius tokens only.
+- native-continuous [none]: SwiftUI `RoundedRectangle(cornerRadius:style: .continuous)`; system shapes already use it.
+- round [none]: the circular arc everywhere; the right call under about 12 px and in utilitarian registers.
+Costs: effort S · Firefox shows the arc
+Support: limited (Chrome and Edge 139, Safari 27.3 from 2026-12-14; no Firefox), checked 2026-12-25 on webstatus.dev (corner-shape); fallback: the `border-radius` arc
+Build: MDN: "If a border-radius is not applied to a container, or the border-radius resolves to 0, corner-shape will have no effect", so set it on the same token as the radius. A squircle looks tighter than an arc of the same radius, so raise the radius inside `@supports (corner-shape: squircle)` rather than for everyone. Apply to the outer shape and its nested children together.
+Verify: In Chrome or Safari the large cards show no kink where the side meets the corner, and in Firefox the same cards render with the plain radius and nothing clipped.
+Sources: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/corner-shape · https://api.webstatus.dev/v1/features/corner-shape · https://developer.apple.com/tutorials/data/documentation/swiftui/roundedcornerstyle/continuous.json · research/01 D7
+Verified: 2026-12-25
+
+### surface.perceptual-interpolation · Gradients and tints mixed in a perceptual space
+Tier: foundation · Grade: V · P2
+Surfaces: surface.gradient
+Platforms: web
+Is: Gradients and colour mixes name a perceptual interpolation space (`in oklab` or `in oklch`), so the middle keeps its vibrance and steps of equal lightness look equal.
+Fit: Gradients between two saturated hues that turn grey halfway, and tint or state scales built in HSL whose steps look uneven (research/01 D15#3, #4). Chrome calls the washed-out middle of an sRGB gradient the "dead zone" and lists for OKLab: "No hue shift like LAB. Perceptually consistent gradients."
+Avoid: A gradient that is itself the trend look (aurora, mesh, gradient text): remove it, do not smooth it. `in oklch` between distant hues: interpolation travels round the hue arc (MDN: it "defaults to shorter hue"), so the middle shows hues that are in neither stop, and Chrome notes OKLCH is "easy to go out of gamut"; use `in oklab`, or name the hue path. Gradients whose stops are already `oklch()`, `oklab()` or `color()` values, which MDN says interpolate in Oklab by default. Gradients between two near neutrals or two steps of one hue, where the spaces agree. Brand gradients supplied as fixed assets. Choosing a palette: this block fixes how existing colours are mixed, not which colours.
+Fit-facts: p.register, p.purpose
+Forms:
+- oklab-gradient [none]: `linear-gradient(in oklab, a, b)`: no grey middle and no hue detour; the default choice.
+- oklch-gradient [none]: `in oklch` with `shorter hue` or `longer hue` stated, when the path through the hues between is wanted.
+- oklch-steps [none]: tint, hover and state scales derived by stepping L at a fixed C and H, so equal steps look equal.
+Costs: a11y 1.4.3 (re-measure text over the new gradient: the middle is now more saturated) · effort S
+Build: Add the space to existing gradients; keep the stops. `color-mix(in oklab, …)` for hover and pressed tints. Check the result on a wide-gamut and an sRGB display. Pair with surface.banding-avoidance for long, low-contrast fades. Use the app's colour tokens for the stops.
+Verify: The midpoint of each gradient is not visibly greyer than its ends, and text placed over it still meets its contrast level.
+Sources: https://developer.chrome.com/docs/css-ui/access-colors-spaces · https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color-interpolation-method · https://api.webstatus.dev/v1/features/gradient-interpolation · research/01 D15#4
+Verified: 2026-12-25
+
+### surface.blend-product-photos · Product photos blended into tinted cards
+Tier: feel · Grade: S · P2
+Surfaces: image.product
+Platforms: web
+Is: A product photo shot on white is blended into a tinted card with `mix-blend-mode: multiply`, so its white background takes the card's colour and the box around the product disappears.
+Fit: Catalogues and listings that place supplier photos with white backgrounds on cream, grey or coloured cards, where each photo shows as a white rectangle (research/01 D15#10). MDN on multiply: "a white layer leads to no change", so white pixels show the card and the product stays.
+Avoid: Dark themes and dark cards: multiply only darkens, so the whole photo goes toward black. White or pale products, which vanish into the tint with their background. Photos with coloured or lifestyle backgrounds, and JPEGs whose background is off-white, which leave a faint rectangle. Saturated card colours, which tint the product itself and misstate its colour: a problem where people buy by colour. Images that already have transparency. It also "creates [a] stacking context" (MDN), which can change how overlays inside the card layer.
+Fit-facts: dark_theme, p.purpose
+Forms:
+- multiply [none]: `mix-blend-mode: multiply` on the image over a light tinted card, light theme only.
+- cutout [none]: transparent-background images from the image pipeline; the right fix when colour accuracy matters or a dark theme exists.
+Costs: effort S · a pale product loses its edge against the card
+Build: Scope to the light theme: `@media (prefers-color-scheme: light)` or the light theme selector. Keep the card tint near neutral and light. Leave the product page's main image unblended so its colour is true.
+Verify: On a tinted card the photo shows no white rectangle, no white or pale product is in the blended set, and the dark theme shows the unblended image.
+Sources: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/mix-blend-mode · https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/blend-mode · research/01 D15#10
+Verified: 2026-12-25
+
+### surface.one-light · One light source, one shadow per height
+Tier: foundation · Grade: C · P1
+Surfaces: product.shadows
+Platforms: web, android, desktop
+Is: Every drop shadow in the product falls in the same direction, and each height (card, menu, dialog) has one shadow token (of one or more layers) whose offset and blur grow together.
+Fit: Products where shadows were written per component, so a card is lit from one side, a menu from another and a dialog from below, and nothing looks like it shares a room (research/01 D1). Josh Comeau: "we should decide on a single light source for all elements on the page", and as elevation rises "the offset should increase, the blur radius should increase, and the shadow's opacity should decrease". Material 2: shadows "must be used consistently throughout your product", and "surfaces at higher elevations have larger shadows". How each shadow is built (layers, tint) is surface.layered-shadows; this block is the direction and the ladder.
+Avoid: Dark themes, where shadows barely show and height is carried by lighter fills (surface.dark-rim-light). Native Apple targets, which separate layers with materials. A bar pinned to the bottom edge casting upward, which is a convention, not a second sun. Centred glows, focus rings, inset edges and hairlines, which have no direction to fix. Adding shadows to make the ladder complete: Material 3 uses shadows "only when required", and a flat product is already consistent.
+Fit-facts: shadow_light, dark_theme, p.platforms
+Forms:
+- elevation-ladder [none]: three tokens, each one offset and one blur at twice the offset, light from straight above: for example `0 4px 8px`, `0 12px 24px`, `0 24px 48px` for card, menu and dialog (recording). These are the geometry only; colour and falling alpha come from surface.layered-shadows, since a bare `box-shadow` takes the text colour.
+- shared-ratio [none]: light from an angle, with one x:y ratio on every shadow (Josh Comeau).
+- layered [none]: each token built from several layers (surface.layered-shadows), all on the same axis.
+Costs: a11y 1.4.11 (a shadow is not the only edge of a control; forced-colours mode removes it) · effort S
+Present-when: shadow_light=one
+Absent-when: shadow_light=mixed
+Build: Name the tokens by height, not by component, and replace per-component `box-shadow` values with them. A surface that changes size keeps its shadow (Material 2: "its shadow should not change"); one that rises on hover or drag moves up one token. Use the app's own elevation tokens where they exist and correct the ones off the axis.
+Verify: Open a card, a menu and a dialog together: every shadow falls the same way, and the higher the surface, the further and softer its shadow.
+Sources: https://www.joshwcomeau.com/css/designing-shadows/ · https://m2.material.io/design/environment/light-shadows.html · https://m3.material.io/styles/elevation/overview · research/01 D1
+Verified: 2026-12-25

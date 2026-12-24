@@ -156,3 +156,21 @@ Build: Append-only events {actor, action, target, before, after, at}. Restore wr
 Verify: Edit a record twice as two users: the history lists both edits with actor, field, before and after values and time, and restoring the first version adds an entry rather than deleting the second.
 Sources: https://support.google.com/docs/answer/190843 · https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization · research/03 X69
 Verified: 2026-12-20
+
+### status.auto-retry-countdown · Reconnects on its own, and says when
+Tier: flow · Grade: S · P2
+Surfaces: message.error
+Platforms: web, ios, android, desktop
+Is: When a connection or a background request fails for a passing reason, the product retries by itself with growing gaps, shows when the next try is and a Retry now control, and clears the message when it succeeds.
+Fit: Live and long-lived surfaces (chat, feeds, dashboards, editors that sync) where a dropped connection today leaves a dead page or a permanent error that needs a reload (research/01 D11#9). web.dev: tell people the application's state and what they can still do during a network failure. Primer: do not conceal that something is wrong. For the timing, AWS: "The solution isn't to remove backoff. It's to add jitter"; Google Cloud retries 408, 429 and 5xx responses and network drops with exponential backoff and jitter.
+Avoid: Errors that a retry cannot fix (validation, permission, not found): retrying only loops. Requests that are not idempotent: Google warns that retrying them "can lead to race conditions and other conflicts"; send an idempotency key or do not auto-retry. A banner for every blip: a connection that returns within a few seconds needs no message. A countdown that ticks in a live region, announcing every second. Retrying for ever with no cap and no manual control. No design system we opened specifies the countdown itself; the evidence for showing the seconds is the recording.
+Fit-facts: error_retry, error_generic, toast_errors, p.frequency
+Forms:
+- countdown-banner [none]: "Connection lost. Retrying in 8 s" with Retry now, in a persistent region; replaced by a brief "Back online" and then removed.
+- quiet-retry [none]: retries with no message for the first few seconds, then the banner; for connections that often recover at once.
+- manual [none]: the error with a Retry button and no automatic attempts; for non-idempotent actions.
+Costs: a11y 4.1.3 (announce the loss and the recovery once each; the countdown is not announced), 2.2.1 (nothing is lost while waiting), 2.2.2 (Retry now or dismiss stops the ticking countdown) · effort M
+Build: Delays grow exponentially to a cap, each with random jitter (AWS found backoff without jitter "the clear loser"). Stop after a set number of tries and leave the manual control. Retry at once on the browser's `online` event and when the tab becomes visible. Keep what the person typed, and queue writes where status.offline-queue exists; its banner then carries the countdown, and the two are never shown together. The message follows status.recoverable-error: the connection is named as the cause.
+Verify: Cut the network on a live screen: within a few seconds a message shows the next retry time and Retry now; restore the network and the message clears and the data refreshes without a reload.
+Sources: https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/ · https://docs.cloud.google.com/storage/docs/retry-strategy · https://web.dev/articles/offline-ux-design-guidelines · https://primer.style/product/ui-patterns/degraded-experiences/ · research/01 D11#9
+Verified: 2026-12-25

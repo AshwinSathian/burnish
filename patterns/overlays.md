@@ -280,3 +280,21 @@ Build: Put `hidden="until-found"` on the panel element itself and borders or pad
 Verify: Press Ctrl or Cmd+F and search a phrase inside a closed panel: the browser finds it, the panel opens, and its trigger reports expanded.
 Sources: https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/search-hidden-content · https://api.webstatus.dev/v1/features?q=hidden-until-found · research/02 M2.7
 Verified: 2026-12-20
+
+### overlay.toast-lifetime · Toast life set by its text, repeats counted
+Tier: feel · Grade: V · P2
+Surfaces: message.toast
+Platforms: web, android, desktop
+Is: A toast stays for a time that grows with the length of its text, stops its timer while hovered or focused, and when the same message fires again it updates the one on screen with a count instead of adding another.
+Fit: Products with timed toasts of very different lengths under one fixed duration, or that fire the same toast repeatedly in a burst (research/01 D2#2, #4). Material: snackbars without actions "can auto-dismiss after 4–10 seconds", those with actions "should remain on the screen until the user takes an action", and an updated one "can immediately replace an outdated snackbar". Wix's library sets the default duration from the text, half a second per word with a 5 s floor; Canva defaults to 5 s with a 10 s maximum. Carbon: actionable notifications persist until dismissed.
+Avoid: Errors and anything with an action on a timer at all (Atlassian: "Never use auto dismiss flags for any critical warning or error messages"): route them through overlay.message-routing. A toast as the only place the information lives: WCAG 2.2.1 treats a disappearing message as acceptable only when the information is available elsewhere. On the web, Material warns auto-dismissing snackbars are "inaccessible for people with low vision or who require additional time" unless there is inline feedback too. Counting repeats of messages that differ in what they refer to ("Saved A", "Saved B").
+Fit-facts: toast_count, toast_errors, p.frequency
+Forms:
+- length-scaled [none]: half a second per word, never under 5 s (Wix) nor over 10 s (Canva, Material); actions and errors have no timer.
+- counted-repeat [none]: a toast with the same key updates in place and shows a count ("Saved ×3"), restarting its timer. No design system we opened documents this form; it rests on the recording.
+- replace [none]: a new toast replaces the old one (Material, Canva); for products that show one at a time.
+Costs: a11y 2.2.1, 4.1.3 (a status role; a burst of repeats is announced once, not per increment), 2.2.3 · effort S
+Build: Compute the duration from the rendered string, so translations get their own time. Pause on hover, on focus within and while the tab is hidden; resume with the remaining time, not a fresh timer. Key toasts by message and subject, and on a repeat update the count instead of mounting a new node; render the visible count outside the live region and re-announce the message once per burst, debounced. Keep a close control on every toast. Pair with notif.panel where missed toasts matter.
+Verify: A 3-word toast leaves visibly sooner than a 16-word one; hovering either stops it leaving; triggering the same action three times shows one toast with a count of 3.
+Sources: https://m3.material.io/components/snackbar/guidelines · https://wix.github.io/react-native-ui-lib/docs/components/incubator/Toast · https://www.canva.dev/docs/apps/design-guidelines/toasts/ · https://carbondesignsystem.com/components/notification/usage/ · https://atlassian.design/components/flag/usage · https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html · research/01 D2
+Verified: 2026-12-25

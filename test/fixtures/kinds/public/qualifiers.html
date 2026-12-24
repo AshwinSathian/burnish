@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Qualifiers</title>
 <style>
+@font-face{font-family:"Loan Sans";src:url("/fonts/loan-sans.woff2") format("woff2");font-display:swap}
 body{font:16px system-ui;margin:2rem;background:#fff}
 .fill{background:#1d4ed8;color:#fff;border:0;padding:6px 12px}
 .linkish{background:transparent;border:0;color:#1d4ed8;text-decoration:underline}
@@ -69,6 +70,8 @@ body{font:16px system-ui;margin:2rem;background:#fff}
 <!-- input -->
 <form id="form-fields">
   <label>Password <input id="in-password" type="password" autocomplete="current-password"></label>
+  <label>Scan of the card <input id="in-file" type="file" accept="image/*"></label>
+  <label>File name <input id="decoy-file" type="text"></label>
   <label>Return date <input id="in-date" type="date"></label>
   <label>Comment <textarea id="in-textarea"></textarea></label>
   <label>Volume <input id="in-slider" type="range"></label>

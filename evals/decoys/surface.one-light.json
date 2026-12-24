@@ -1,0 +1,16 @@
+{
+  "pattern": "surface.one-light",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "product"
+  },
+  "edits": [
+    {
+      "file": "public/app.css",
+      "find": "box-shadow: 0 8px 24px rgb(0 0 0 / 0.15);",
+      "replace": "box-shadow: 0 0 24px rgb(0 0 0 / 0.15), inset 0 -1px 0 rgb(0 0 0 / 0.2);"
+    }
+  ],
+  "note": "A centred glow and an inset edge carry no light direction."
+}

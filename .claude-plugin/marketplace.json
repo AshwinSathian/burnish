@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "burnish",
-      "description": "Finds the UI and UX upgrades that fit a product, judged one by one. Inventories an app's surfaces from pages and code, measures which of 218 catalogued patterns are present, and walks the model through checked verdicts (adopt, adapt, present, reject, defer) under a motion frequency gate and an emphasis budget. Writes house rules, a roadmap and the list of rejections with reasons. CLI, MCP server and skill.",
+      "description": "Finds the UI and UX upgrades that fit a product, judged one by one. Inventories an app's surfaces from pages and code, measures which of 245 catalogued patterns are present, and walks the model through checked verdicts (adopt, adapt, present, reject, defer) under a motion frequency gate and an emphasis budget. Writes house rules, a roadmap and the list of rejections with reasons. CLI, MCP server and skill.",
       "author": {
         "name": "Ashwin Sathian",
         "url": "https://ashwinsathian.com/"
@@ -30,7 +30,7 @@
       ],
       "homepage": "https://github.com/AshwinSathian/burnish#readme",
       "source": ".",
-      "version": "1.1.0"
+      "version": "1.2.0"
     }
   ]
 }

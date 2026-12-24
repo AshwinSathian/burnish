@@ -208,3 +208,21 @@ Build: Animate `clip-path: inset()` between two `inset()` values (MDN: clip-path
 Verify: The reveal runs once on the chosen arrival only, never on scroll, and under reduced motion the content fades or appears without the wipe.
 Sources: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clip-path · https://www.nngroup.com/articles/animation-duration/ · research/01 A (loupe reel digest r4#15) · loupe craft.md Interface details
 Verified: 2026-12-20
+
+### motion.easing-by-role · Easing chosen by what the element is doing
+Tier: foundation · Grade: V · P2
+Surfaces: product.motion-any
+Platforms: web, android, desktop
+Is: Each transition is given a role (it appears, it leaves, or it moves while staying on screen) and takes that role's curve, and its duration grows with the distance or size of the change, up to a cap.
+Fit: Products with one curve and one duration on everything, where menus feel late, closing feels slow and a long scroll or a large panel feels rushed (research/01 D13). Carbon: "Use `standard-easing` when an element is visible from the beginning to the end of a motion" and "`exit-easing` when removing elements from view", and "the larger the change in distance (traveled) or size (scaling) of the element, the longer the animation takes". Material: transitions that "exit, dismiss, or collapse an element use shorter durations", small areas short and large areas long. NN/g: appearing needs "a subtly longer duration" than disappearing.
+Avoid: Products with one or two transitions, where three curves are ceremony. Apple platforms and Material 3 Expressive, which use springs: Material says its easing and duration set "is no longer maintained" for components; use the platform's springs (motion.spring-families). An accelerate curve on something that only hides nearby and will return, such as a drawer: Material keeps the two-way curve so it reads as retrievable. Durations scaled without a cap: NN/g, "At 500ms, animations start to feel like a real drag". Frequent and keyboard-driven surfaces, which take no motion whatever the curve. Accelerating exits are contested: Carbon, Material and NN/g use them, while Emil Kowalski uses ease-out for exits too; pick one per product and hold it.
+Fit-facts: motion_tokens, motion_count, transition, p.register
+Forms:
+- role-map [none]: every existing transition is assigned to appears, leaves or stays, and takes the enter, exit or standard curve that motion.tokens defines; a resize or a move on screen eases both ways.
+- distance-steps [none]: two or three durations by how far or how large the change is (a tooltip, a panel, a full-screen move) instead of one number.
+- springs [none]: on platforms with spring tokens, one spatial and one effects spring take the place of the curves.
+Costs: a11y 2.3.3 (reduced motion removes the travel whatever the curve) · effort S
+Build: The curves themselves come from motion.tokens; this block is the mapping and the distance rule. Durations 100 to 500 ms (NN/g), exits about two thirds of entrances (motion.softer-exits). For scroll-to-top and similar, scale time with distance and cap it. Use the app's own tokens where they exist.
+Verify: Open and close a menu, a dialog and a side panel: each arrives decelerating, leaves faster than it came, and the larger surface takes longer than the smaller one.
+Sources: https://carbondesignsystem.com/elements/motion/overview/ · https://m3.material.io/styles/motion/easing-and-duration/applying-easing-duration · https://www.nngroup.com/articles/animation-duration/ · https://emilkowal.ski/ui/7-practical-animation-tips · research/01 D13
+Verified: 2026-12-25

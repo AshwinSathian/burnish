@@ -9,6 +9,8 @@
   :root { --bg: #151412; --surface: #1d1c19; --text: #ecebe6; --muted: #a8a59c; --line: rgb(255 255 255 / 0.12); --accent: #8cc5b3; --on-accent: #10201b; --danger: #f08a7c; }
 }
 * { box-sizing: border-box; }
+@font-face { font-family: "Tally Sans"; src: url("/fonts/tally-sans.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Tally Sans Fallback"; src: local("Arial"); size-adjust: 104%; ascent-override: 92%; }
 html { scroll-padding-top: 72px; background: var(--bg); }
 body { margin: 0; color: var(--text); background: var(--bg); }
 h1, h2 { text-wrap: balance; line-height: 1.15; margin: 0 0 0.5rem; }
@@ -17,9 +19,9 @@ a { color: var(--accent); }
 .top { position: sticky; top: 0; z-index: 5; display: flex; gap: 1rem; align-items: center; padding: 0.75rem 1.25rem; background: var(--bg);
   animation: edge linear both; animation-timeline: scroll(); animation-range: 0 48px; }
 @keyframes edge { from { box-shadow: none; } to { box-shadow: 0 1px 0 var(--line), 0 6px 12px -8px rgb(0 0 0 / 0.25); } }
-.top .brand { font-weight: 700; margin-right: auto; }
+.top .brand { font-family: "Tally Sans", "Tally Sans Fallback", system-ui, sans-serif; font-weight: 700; margin-right: auto; }
 
-.layout { display: grid; grid-template-columns: 200px 1fr; gap: 1.5rem; padding: 1.25rem; }
+.layout { display: grid; grid-template-columns: 200px 1fr; gap: 1.5rem; padding: 1.25rem; min-height: calc(100dvh - 4rem); }
 .side a { display: block; padding: 0.4rem 0.6rem; border-radius: 6px; text-decoration: none; color: var(--text); }
 .side a[aria-current="page"] { background: var(--surface); font-weight: 600; }
 

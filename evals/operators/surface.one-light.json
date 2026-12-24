@@ -1,0 +1,16 @@
+{
+  "pattern": "surface.one-light",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "product"
+  },
+  "edits": [
+    {
+      "file": "public/app.css",
+      "find": "box-shadow: 0 8px 24px rgb(0 0 0 / 0.15);",
+      "replace": "box-shadow: -8px -8px 24px rgb(0 0 0 / 0.15);"
+    }
+  ],
+  "note": "The menu is lit from the lower right while the tab pill is lit from above."
+}

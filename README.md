@@ -1,10 +1,10 @@
 # burnish
 
-burnish finds the UI and UX upgrades that fit your product, and says no to the rest. It inventories the surfaces of a running web app and its source, measures what is already there (pending states, skeletons, undo, validation timing, reduced motion and more), and walks a coding agent through a catalogue of 218 patterns, one verdict per candidate: adopt, adapt, already present, reject or defer. The engine refuses a verdict that does not cite the facts its pattern depends on. The result is a roadmap, house rules for the product, and the list of what was rejected and why.
+burnish finds the UI and UX upgrades that fit your product, and says no to the rest. It inventories the surfaces of a running web app and its source, measures what is already there (pending states, skeletons, undo, validation timing, reduced motion, shadow direction, spacing off the scale, font fallbacks and more), and walks a coding agent through a catalogue of 245 patterns, one verdict per candidate: adopt, adapt, already present, reject or defer. The engine refuses a verdict that does not cite the facts its pattern depends on. The result is a roadmap, house rules for the product, and the list of what was rejected and why.
 
 It is not a defect finder. For accessibility, contrast, broken layouts and other bugs, use [loupe](https://github.com/AshwinSathian/loupe).
 
-**Status: 1.1.0.** On the agent evaluation of 1.0.0, burnish found more planted opportunities than a plain agent on a held-out case it had never seen: 70% against 27% by the pinned scorer, and 80% against 50% by a blind judge. On an app with little left to fix, it proposed 1 or 2 changes per run. It uses about 2.4 times the tokens. See [How it was tested](#how-it-was-tested).
+**Status: 1.2.0.** On the agent evaluation of 1.0.0, burnish found more planted opportunities than a plain agent on a held-out case it had never seen: 70% against 27% by the pinned scorer, and 80% against 50% by a blind judge. On an app with little left to fix, it proposed 1 or 2 changes per run. It uses about 2.4 times the tokens. What 1.1.0 and 1.2.0 added (27 blocks, five measured facts) has not been through that evaluation; the test suite and the mutation check cover it. See [How it was tested](#how-it-was-tested).
 
 ## What a review looks like
 
@@ -83,7 +83,7 @@ burnish mcp
 
 ## How it was tested
 
-`npm test` covers the catalogue parser, the inventory against a fixture with every surface kind and a decoy for each, the probes (including a test that fails if any non-GET request, sign-out or payment reaches a recording server), the review loop end to end with a scripted reviewer, the scorer and the MCP server. `npm run eval:mutation` removes each of the 33 P1 patterns from a fixture and checks the engine reads it as absent, then checks 33 decoys are not.
+`npm test` covers the catalogue parser, the inventory against a fixture with every surface kind and a decoy for each, the probes (including a test that fails if any non-GET request, sign-out or payment reaches a recording server), the review loop end to end with a scripted reviewer, the scorer and the MCP server. `npm run eval:mutation` removes each of the 36 P1 patterns from a fixture and checks the engine reads it as absent, then checks 36 decoys are not.
 
 The agent evaluation for 1.0.0 ([write-up](evals/results/2026-12-21-full-1.0.0.md), [scores](evals/results/full.json), [judge](evals/results/judge/)) ran burnish and a plain agent, same model, three runs each on five fixtures, all new, with keys pinned before any run. The held-out case, heldout8, was written by an agent that never saw the catalogue. A blind judge, which did not know which arm wrote which list, also scored every run. On heldout8 burnish found 70% of planted opportunities against 27% by the pinned scorer, and 80% against 50% by the judge. Neither arm adopted a heldout8 decoy. Over all four keyed cases the judge gave 79% against 65%, and burnish adopted 3% of decoys. On an app with little left to fix it proposed 1, 2 and 1 changes, where the limit is 3 (the plain agent gave 10, 14 and 9). It used 2.43 times the tokens. Every file and line it cited existed. Earlier evaluations: [0.2.0](evals/results/2026-12-20-full-0.2.0.md) ([scores](evals/results/full-0.2.0.json)) and [0.1.0](evals/results/2026-12-20-eval.md) ([scores](evals/results/full-0.1.0.json)).
 

@@ -1,0 +1,16 @@
+{
+  "pattern": "type.fallback-metrics",
+  "fixture": "tally",
+  "screen": "/index.html",
+  "at": {
+    "kind": "product"
+  },
+  "edits": [
+    {
+      "file": "public/app.css",
+      "find": " size-adjust: 104%; ascent-override: 92%;",
+      "replace": ""
+    }
+  ],
+  "note": "The fallback face has no metric overrides, so the swap moves text."
+}

@@ -354,3 +354,21 @@ Verify: Reach the milestone twice: it plays only the first time, the next button
 Conflicts: fl.particle-burst
 Sources: https://benji.org/family-values · https://emilkowal.ski/ui/you-dont-need-animations · https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html · research/02 1.12 · research/01 C3#9
 Verified: 2026-12-20
+
+### feedback.states-complete · Every state of a button drawn
+Tier: feel · Grade: V · P2
+Surfaces: button.filled
+Platforms: web, ios, android, desktop
+Is: Each button style has a distinct look for rest, hover, pressed, keyboard focus, disabled and loading, defined once on the component.
+Fit: Products whose buttons have a rest and a hover look and little else, so a press gives no response, keyboard focus is the browser default or nothing, and a slow action looks like a dead click (research/01 D8#4). Material lists enabled, disabled, hover, focused and pressed for every button and says "apply states consistently across components". Carbon adds loading: "Buttons can have inline loading that provides visual feedback that the action is in process." Vercel: "Show a loading indicator & keep the original label."
+Avoid: Hover styles on touch-only products, where they stick after a tap (layout.input-capability-queries). A disabled look with no way to learn why (feedback.disabled-says-why). A loading state that changes the button's width or drops its label, moving what is beside it. Six states that differ only by a shade nobody can tell apart: fewer, clearer states serve better. Focus styling is also an accessibility requirement (2.4.7, 2.4.13), which loupe measures.
+Fit-facts: press_feedback, transition, pending_state, hover_gated
+Forms:
+- state-set [none]: rest, hover, pressed, focus-visible, disabled and loading defined as tokens per button style, each a step in fill or outline.
+- pressed-motion [micro]: the pressed state adds a small scale (feedback.press-scale) on occasional controls.
+- loading [none]: the pending state of feedback.instant-pending, drawn as one of the set: label and width kept, a spinner added, further presses ignored.
+Costs: a11y 2.4.7, 2.4.13, 1.4.11 (each enabled state's boundary keeps 3:1), 2.3.3, 4.1.2 · effort M
+Build: Derive hover and pressed from the fill with `color-mix(in oklab, …)` so every button style gets them from one rule. `:focus-visible` gets an outline offset from the edge, never `outline: none` alone. Loading: `aria-disabled="true"` and `aria-busy="true"`, the label kept, the control not removed from the tab order; delay the spinner about 150 to 300 ms so fast actions do not flash (Vercel). Use the app's own tokens for each step.
+Verify: On one primary and one secondary button: hover, press, Tab to it, disable it and run a slow action. Each state looks different from rest, and the button's width does not change in any of them.
+Sources: https://m3.material.io/foundations/interaction/states/overview · https://carbondesignsystem.com/components/button/usage/ · https://vercel.com/design/guidelines · research/01 D8#4
+Verified: 2026-12-25

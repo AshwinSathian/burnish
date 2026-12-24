@@ -69,10 +69,10 @@ test("Requires terms and surface matching", () => {
   assert.equal(matches("button.destructive", { kind: "button", qualifiers: [] }), false);
 });
 
-test("the shipped catalogue: 33 P1 blocks, lookup and brief find them", () => {
+test("the shipped catalogue: 36 P1 blocks, lookup and brief find them", () => {
   const { byId, errors } = loadCatalogue({ dirs: layerDirs().slice(0, 1) });
   assert.deepEqual(errors, []);
-  assert.equal([...byId.values()].filter((b) => b.p1).length, 33);
+  assert.equal([...byId.values()].filter((b) => b.p1).length, 36);
   assert.equal(lookup("undo.instead-of-confirm")[0].id, "undo.instead-of-confirm");
   assert.ok(brief("form").some((b) => b.id === "form.validation-timing"));
   for (const b of byId.values()) if (b.id.startsWith("fl.")) { assert.equal(b.tier, "signature", b.id); assert.ok(b.forms.some((f) => f.motion === "none"), `${b.id} has a [none] form`); }

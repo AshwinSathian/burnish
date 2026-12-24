@@ -383,3 +383,22 @@ Build: Use `@container` on the table wrapper rather than a viewport `@media`, so
 Verify: At a 320 px container width, read any value and see its column label next to it (or the frozen ID column with the next column cut off), and confirm a screen reader still announces row and column headers.
 Sources: https://www.nngroup.com/articles/mobile-tables/ · https://adrianroselli.com/2018/02/tables-css-display-properties-and-aria.html · loupe reel r6#20
 Verified: 2026-12-20
+
+### list.new-items-pill · New items wait behind a pill
+Tier: flow · Grade: V · P2
+Surfaces: list.feed
+Platforms: web, ios, android, desktop
+Is: Items that arrive while someone is reading a list are held off screen behind a small "3 new" control, and are inserted only when the person presses it or returns to the top.
+Fit: Feeds, inboxes, activity logs and live tables that prepend rows as they arrive, moving the row under the pointer or thumb (research/01 D3#5). web.dev lists the fix under avoiding new content without a user interaction: "Seamlessly load the content offscreen and overlay a notice to the user that it's available", or "have the user initiate the load of new content, so they are not surprised by the shift". A shift within 500 ms of a tap or click is expected and not counted; one from a background arrival is.
+Avoid: Lists read at the newest end with nothing to lose (a chat scrolled to the bottom, a log being tailed): follow the stream there and hold only when the person has scrolled away (ai.stick-to-bottom). Monitoring screens where a new row must be seen at once: insert it and keep the scroll position anchored instead. Lists that update rarely, where a pill is ceremony. A pill that covers the first row or the sticky header's controls.
+Fit-facts: count_in_container, p.frequency, p.traits
+Forms:
+- count-pill [micro]: a pill under the list header, "3 new posts"; pressing it inserts the items and scrolls to them.
+- top-only-insert [none]: new items are inserted only while the list is at the top, and held with a static notice otherwise; also the reduced-motion form.
+- anchored-insert [none]: items are inserted above at once while the browser's scroll anchoring holds the reading position; for monitoring views. Browsers do not anchor at scroll offset 0, so a reader at the very top still sees the insert.
+Costs: a11y 4.1.3 (the count is a polite status, announced once per change), 2.1.1 (the pill is a button in the tab order), 2.3.3 · effort M
+Support: `overflow-anchor` is Baseline newly available (Safari 27, 2026-09-14), checked 2026-12-25 on webstatus.dev; fallback: `top-only-insert`, or restore `scrollTop` by the inserted height in script
+Build: Buffer arrivals in state; render the pill from the buffer's length. On press, insert, move focus to the first new item and clear the buffer. Keep `overflow-anchor` at its default on the list. The pill is `position: sticky` under the header, entering with opacity and a few pixels of travel from the app's own motion tokens, with no motion under `prefers-reduced-motion`.
+Verify: Scroll into the list and trigger new items: nothing on screen moves and a count appears; press it and the new items are shown with focus on the first.
+Sources: https://web.dev/articles/optimize-cls · https://web.dev/articles/cls · https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll_anchoring · research/01 D3#5
+Verified: 2026-12-25

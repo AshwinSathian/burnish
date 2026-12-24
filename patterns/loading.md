@@ -188,3 +188,39 @@ Build: Fetch per region (`Promise.allSettled`, separate queries, or streamed Sus
 Verify: Block one panel's API route in DevTools and reload: the other panels render, the blocked panel shows its own message with a working Retry, and navigation still works.
 Sources: https://primer.style/product/ui-patterns/degraded-experiences/ · https://react.dev/reference/react/Component#catching-rendering-errors-with-an-error-boundary · research/03 X12
 Verified: 2026-12-20
+
+### load.streamed-results · Results appear as they are found
+Tier: flow · Grade: V · P2
+Surfaces: search, async.load
+Platforms: web, ios, android, desktop
+Is: A page or result set made of parts that arrive at different times shows each part when it is ready, in its final place, instead of holding everything until the slowest part is done.
+Fit: Searches across several sources, dashboards with one slow panel, and server-rendered pages with a slow query, which today show a spinner until all of it is ready (research/01 D11#6). web.dev: streaming server rendering sends HTML in chunks that the browser renders as received, which speeds up first paint. React streams each Suspense boundary's HTML and swaps out its fallback as that content arrives. Primer: show items as soon as they load rather than waiting for the whole collection.
+Avoid: Results whose order is the point (ranked search, sorted tables): rows that arrive late and jump above what the person is reading or about to click are worse than a wait; append, or hold until the order is known. Totals, counts and "no results" shown before the stream ends. Loads under about a second, where parts popping in read as flicker. Streaming with no reserved space, which turns one wait into several layout shifts (load.skeleton-layout-true).
+Fit-facts: skeleton, load_ms, p.purpose
+Forms:
+- by-region [none]: each region has its own placeholder and fills on its own; the shell and fast regions are usable at once.
+- append-only [none]: list results are added at the end as sources answer, with a quiet "Searching more sources…" line until done.
+- hold-and-reveal [none]: wait for the whole set; right for ranked or sorted results and for sub-second loads.
+Costs: a11y 4.1.3 (announce once when results are complete, not per item), 2.4.3 (focus is not moved by arriving content) · effort M
+Build: Put one boundary per independently slow region, not per component. Reserve each region's box. React batches reveals to at most one per 300 ms; do the same elsewhere so parts do not strobe. Set `aria-busy` on the container until the stream ends. State when the set is complete.
+Verify: With one data source slowed by three seconds, the rest of the page is usable within the first second, the slow region fills in place, and nothing already on screen moves.
+Sources: https://web.dev/articles/rendering-on-the-web · https://react.dev/reference/react/Suspense · https://primer.style/product/ui-patterns/loading/ · https://www.nngroup.com/articles/response-times-3-important-limits/ · research/01 D11#6
+Verified: 2026-12-25
+
+### load.late-content-overlay · Late arrivals overlay or fill a saved slot
+Tier: foundation · Grade: V · P2
+Surfaces: message.banner
+Platforms: web
+Is: Content that arrives after first paint (a promotion bar, a consent notice, an install prompt, a late form) either fills a box that was sized for it from the start or floats over the page, and never pushes the page down.
+Fit: Pages where a banner or notice is injected above the content a moment after load, so the thing about to be tapped moves (research/01 D3#3: aimed at Cancel, hit Delete). Media and embeds are load.reserve-space; this block is the notices and bars that arrive after the page. web.dev: "When placing late-loading content in the content flow, layout shifts can be avoided by reserving the space for them in the initial layout", and of banners, "reserve sufficient space in the viewport for it in advance".
+Avoid: An overlay that covers the page's main action, its first field or the bottom navigation, or that traps focus without being a real dialog. A reserved slot for something most visitors never see: it leaves a permanent gap; overlay that instead. Stacking several floating notices (consent, install, promotion, chat) until they cover the screen: queue them. A consent notice that must block by law is a dialog, not this pattern. Sliding the notice in with `top` or `margin`: animate the notice itself with `transform` (web.dev). Moving page content to make room, by any property, still moves what the person is about to tap.
+Fit-facts: p.platforms, p.traits, p.purpose
+Forms:
+- reserved-slot [none]: a `min-height` box in the initial HTML for a banner most visitors get; it keeps its space if the content never comes.
+- floating [none]: `position: fixed` at the bottom or a corner, over the page, with safe-area padding and a close control.
+- server-rendered [none]: the banner is in the first response, so there is nothing late to place.
+Costs: a11y 2.4.11 (the overlay does not hide the focused element), 2.4.3, 1.4.10 (it still fits at 320 px) · effort S
+Build: Decide per notice: seen by most (reserve), by few (float), known on the server (render it). Give floating notices `padding-bottom: env(safe-area-inset-bottom)` and add `scroll-padding-bottom` of their height so focused controls are not hidden. Enter with `transform` and opacity from the app's own tokens, or with no motion.
+Verify: Load the page throttled and watch the first three seconds: nothing already painted changes position when the notice appears, and the layout-shift score for the load stays under 0.1.
+Sources: https://web.dev/articles/optimize-cls · https://web.dev/articles/cls · research/01 D3#3
+Verified: 2026-12-25

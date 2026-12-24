@@ -46,14 +46,19 @@
 
   // ---- CSS census, from the CSSOM (same-origin sheets) ----
   const rules = [];
-  const walk = (list, media) => { for (const r of list) {
-    if (r.media && r.cssRules) walk(r.cssRules, [...media, r.conditionText || r.media.mediaText]);
-    else if (r.cssRules && !r.selectorText && r.type !== 7) walk(r.cssRules, [...media, r.conditionText || ""]);
-    if (r.selectorText) { rules.push({ sel: r.selectorText, style: r.style, text: r.cssText, media }); if (r.cssRules?.length) walk(r.cssRules, media); }
+  let crossOrigin = 0;
+  // parent: the selector a nested rule sits in, so `&:active` reads as the rule it is, not as "any element".
+  const walk = (list, media, parent) => { for (const r of list) {
+    if (r.styleSheet) { try { walk(r.styleSheet.cssRules, r.media?.mediaText ? [...media, r.media.mediaText] : media); } catch { crossOrigin++; } }
+    else if (r.media && r.cssRules) walk(r.cssRules, [...media, r.conditionText || r.media.mediaText], parent);
+    else if (r.cssRules && !r.selectorText && r.type !== 7) walk(r.cssRules, [...media, r.conditionText || ""], parent);
+    if (r.selectorText) {
+      const sel = !parent ? r.selectorText : r.selectorText.includes("&") ? r.selectorText.replaceAll("&", `:is(${parent})`) : `:is(${parent}) ${r.selectorText}`;
+      rules.push({ sel, style: r.style, text: r.cssText, media }); if (r.cssRules?.length) walk(r.cssRules, media, sel);
+    }
     if (r.type === 7) rules.push({ keyframes: r.name, media });
   } };
-  let crossOrigin = 0;
-  for (const s of document.styleSheets) { try { walk(s.cssRules, s.media?.mediaText ? [s.media.mediaText] : []); } catch { crossOrigin++; } }
+  for (const s of [...document.styleSheets, ...(document.adoptedStyleSheets || [])]) { try { walk(s.cssRules, s.media?.mediaText ? [s.media.mediaText] : []); } catch { crossOrigin++; } }
   const allText = rules.map((r) => `${r.media.join(" ")} ${r.text || ""}`).join("\n");
   const hover = rules.filter((r) => r.sel && /:hover/.test(r.sel));
   const gated = hover.filter((r) => r.media.some((m) => /\((any-)?hover:\s*hover\)|\(pointer:\s*fine\)/.test(m)));
@@ -73,6 +78,55 @@
   }
   // durations written in rules that no element currently shows (:active, :hover, pseudo-elements)
   for (const r of rules) if (r.style) for (const p of ["transition-duration", "animation-duration"]) { const v = r.style.getPropertyValue(p); if (v && !/var\(/.test(v)) for (const d of v.split(",")) { const x = ms(d); if (x > 0) bump(durations, `${Math.round(x)}ms`); } }
+  // One light: every offset drop shadow falls the same way. Insets, rings, hairlines and centred glows
+  // carry no direction, and a bar pinned to the bottom edge may cast upward by convention.
+  const lights = new Set(); let shadowed = 0;
+  for (const el of els) {
+    const s = cs(el); if (s.boxShadow === "none") continue;
+    shadowed++;
+    const pinnedLow = /fixed|sticky/.test(s.position) && parseFloat(s.bottom) <= 1;
+    // A full-height panel (a sidebar, a drawer) casts sideways onto the page beside it, by the same convention.
+    const sidePanel = el.getBoundingClientRect().height >= innerHeight * 0.6;
+    for (const layer of s.boxShadow.split(/,(?![^(]*\))/)) {
+      if (/\binset\b/.test(layer) || /rgba\([^)]*,\s*0\)|\/\s*0\)|transparent/.test(layer)) continue;
+      const [x = 0, y = 0, blur = 0] = (layer.replace(/[a-z-]+\([^)]*\)|#[0-9a-f]+/gi, "").match(/-?[\d.]+px/g) || []).map(parseFloat);
+      if (Math.max(Math.abs(x), Math.abs(y)) < 1 || (blur === 0 && Math.max(Math.abs(x), Math.abs(y)) <= 1) || (pinnedLow && y < 0) || (sidePanel && Math.abs(y) < 1)) continue;
+      lights.add(`${Math.abs(x) < 1 ? 0 : Math.sign(x)},${Math.abs(y) < 1 ? 0 : Math.sign(y)}`);
+    }
+  }
+  // Authored spacing: px and rem lengths written for padding, margin and gap. On the scale: a multiple of 4, or 2.
+  const rootPx = parseFloat(cs(document.documentElement).fontSize) || 16;
+  const SPACE = ["padding-top", "padding-right", "padding-bottom", "padding-left", "margin-top", "margin-right", "margin-bottom", "margin-left", "row-gap", "column-gap",
+    "padding-block-start", "padding-block-end", "padding-inline-start", "padding-inline-end", "margin-block-start", "margin-block-end", "margin-inline-start", "margin-inline-end"];
+  let spaceUses = 0, spaceOff = 0; const offValues = new Set();
+  // Full-height boxes: 100vh overflows under mobile browser chrome; dvh, svh and lvh track it. A selector
+  // that sets both (a fallback pair, or an @supports override) counts as dynamic.
+  const vhStatic = new Set(), vhDynamic = new Set();
+  for (const r of rules) {
+    if (!r.style) continue;
+    for (const p of SPACE) {
+      const v = r.style.getPropertyValue(p);
+      if (!v || /var\(|calc\(|clamp\(|min\(|max\(|%|auto|em\b(?<!rem)/.test(v)) continue;
+      for (const m of v.matchAll(/(-?[\d.]+)(px|rem)\b/g)) {
+        const px = Math.abs(parseFloat(m[1]) * (m[2] === "rem" ? rootPx : 1));
+        if (px < 2) continue;
+        spaceUses++;
+        if (Math.abs(px - 2) > 0.01 && Math.abs(px / 4 - Math.round(px / 4)) > 0.01) { spaceOff++; offValues.add(Math.round(px * 10) / 10); }
+      }
+    }
+    for (const p of ["height", "min-height", "max-height", "block-size", "min-block-size"]) {
+      const v = r.style.getPropertyValue(p);
+      if (!/(^|[^\w.])100[ds]?vh\b/.test(v)) continue;
+      let used = false; try { used = !!document.querySelector(r.sel); } catch { /* a selector the engine will not match */ }
+      if (!used) continue;
+      if (/(^|[^\w.])100vh\b/.test(v)) vhStatic.add(r.sel);
+      if (/(^|[^\w.])100[ds]vh\b/.test(v)) vhDynamic.add(r.sel);
+    }
+  }
+  for (const el of document.querySelectorAll('[style*="100vh"]')) if (/height:\s*100vh/.test(el.getAttribute("style"))) vhStatic.add(el);
+  // Web fonts: a face with metric overrides is a matched fallback; display: optional never swaps. Icon fonts do not shift text.
+  const faces = [...document.fonts].filter((f) => !/icon|awesome|symbol|glyph/i.test(f.family));
+  const adjusted = (f) => (f.sizeAdjust && f.sizeAdjust !== "100%") || (f.ascentOverride && f.ascentOverride !== "normal");
   const usesVar = rules.some((r) => r.style && /var\(--/.test(`${r.style.getPropertyValue("transition")}${r.style.getPropertyValue("transition-duration")}${r.style.getPropertyValue("animation")}${r.style.getPropertyValue("animation-duration")}`));
   const root = document.documentElement, rs = cs(root);
   const sticky = [...document.querySelectorAll("body *")].slice(0, MAX_EL).filter((el) => /sticky|fixed/.test(cs(el).position) && el.getBoundingClientRect().top <= 4 && el.getBoundingClientRect().width >= innerWidth * 0.6);
@@ -83,7 +137,8 @@
   const product = {
     hover_rules: hover.length,
     hover_gated: hover.length > 0 && gated.length === hover.length,
-    reduced_motion: /prefers-reduced-motion/.test(allText),
+    // With a stylesheet the page could not read, a missing rule is unknown, not absent.
+    reduced_motion: /prefers-reduced-motion/.test(allText) || (crossOrigin ? undefined : false),
     motion_count: durations.size,
     motion_tokens: motionTokens.length > 0 && usesVar,
     color_scheme: (rs.colorScheme && rs.colorScheme !== "normal") || !!document.querySelector('meta[name="color-scheme"]'),
@@ -94,6 +149,11 @@
     shortcuts: keyshortcuts,
     shortcut_help: kbdShown,
     toast_count: 0,
+    shadow_light: lights.size === 0 ? "none" : lights.size === 1 ? "one" : "mixed",
+    spacing_scale: spaceUses < 8 ? "none" : spaceOff / spaceUses <= 0.1 ? "on" : spaceOff / spaceUses >= 0.3 ? "off" : "mixed",
+    spacing_off: offValues.size,
+    vh_units: [...vhStatic].some((s) => !vhDynamic.has(s)) ? "static" : vhDynamic.size ? "dynamic" : "none",
+    font_fallback: !faces.length ? "none" : faces.some(adjusted) || faces.every((f) => f.display === "optional") ? "matched" : "unmatched",
   };
   const productQ = [];
   if (hover.length) productQ.push("hover-style");
@@ -102,6 +162,10 @@
   if (durations.size) productQ.push("motion-census", "motion-any");
   if (sticky.length && anchors.length) productQ.push("anchor");
   if (keyshortcuts) productQ.push("shortcut");
+  if (shadowed >= 2) productQ.push("shadows");
+  if (faces.length) productQ.push("webfont");
+  if (spaceUses >= 8) productQ.push("spacing");
+  if (vhStatic.size || vhDynamic.size) productQ.push("full-height");
   // A page that marks a finished goal (a booking confirmed, an order placed) is a milestone.
   if ([...document.querySelectorAll("h1, [role=status]")].some((h) => shown(h) && /\b(confirmed|you('|\u2019)re (all )?set|booked|order placed|all done|thank you)\b/i.test(h.innerText))) productQ.push("milestone");
   // viewport-mobile: a device-width viewport and a width media query that adapts the layout
@@ -125,6 +189,7 @@
     tokens: Object.keys(tokens).slice(0, 60), motion_tokens: motionTokens,
     rules: { reduced_motion: product.reduced_motion, color_scheme: product.color_scheme, view_transition: /@view-transition|view-transition-name/.test(allText), scroll_timeline: /animation-timeline|scroll-timeline|view-timeline/.test(allText), overscroll_behavior: /overscroll-behavior/.test(allText), starting_style: /@starting-style/.test(allText), keyframes: rules.filter((r) => r.keyframes).length },
     cross_origin_sheets: crossOrigin,
+    shadow_dirs: [...lights],
   };
 
   // ---- surface instances ----
@@ -172,13 +237,13 @@
   let links = 0;
   for (const el of document.querySelectorAll("a[href]")) if (!el.closest("nav, [role=navigation], [role=tablist]") && shown(el) && links++ < 12) add("link", el, [], { transition: transition(el) });
 
-  const PURPOSE = [[/e-?mail/i, "email"], [/(full|first|last|given|family)?\s*name\b/i, "name"], [/phone|tel\b|mobile/i, "tel"], [/password/i, "current-password"], [/address|street/i, "street-address"], [/postal|zip/i, "postal-code"], [/\b(one.?time|otp|verification|2fa|auth).*code|\bcode\b/i, "one-time-code"], [/card number|cc-?num/i, "cc-number"]];
+  const PURPOSE = [[/e-?mail/i, "email"], [/\b(full|first|last|given|family|your)[\s_-]*name\b|^name\b/i, "name"], [/phone|tel\b|mobile/i, "tel"], [/password/i, "current-password"], [/address|street/i, "street-address"], [/postal|zip/i, "postal-code"], [/^(?!.*(promo|coupon|discount|voucher|gift|referr|invit|post|zip|country|area|colou?r|product|sku|bar-?code|qr)).*(\b(one.?time|otp|verification|2fa|auth).*code|\bcode\b)/i, "one-time-code"], [/card number|cc-?num/i, "cc-number"]];
   const labelOf = (el) => flat([el.labels?.[0]?.innerText, el.getAttribute("aria-label"), el.name, el.id, el.placeholder, el.type].filter(Boolean).join(" "), 120);
   for (const el of document.querySelectorAll("input, select, textarea, [role=slider]")) {
     // Split code boxes (one character each) are one field to the reader: the first box stands for the group.
     // They are kept when hidden at load, since they usually sit in a step, tray or dialog not yet open.
     const boxes = el.maxLength === 1 && el.parentElement ? [...el.parentElement.querySelectorAll("input")].filter((x) => x.maxLength === 1) : [];
-    if (["hidden", "button", "submit", "reset", "image"].includes(el.type) || (!shown(el) && boxes.length < 4)) continue;
+    if (["hidden", "button", "submit", "reset", "image"].includes(el.type) || (!shown(el) && boxes.length < 4 && el.type !== "file")) continue;
     if (el.type === "search" || el.closest("[role=search]")) { add("search", el, [], {}); continue; }
     const label = labelOf(el), purpose = PURPOSE.find(([re]) => re.test(label));
     const q = [];
@@ -188,6 +253,8 @@
     const isCode = purpose?.[1] === "one-time-code" || /one-time-code/.test(ac) || boxes.length >= 4;
     if (isCode) q.push("code");
     if (el.type === "password") q.push("password");
+    // file: kept when hidden, since a styled button or drop zone usually stands in for the native control.
+    if (el.type === "file") q.push("file");
     if (["date", "datetime-local", "month", "time", "week"].includes(el.type)) q.push("date");
     if (el.tagName === "TEXTAREA") q.push("textarea");
     if (el.tagName === "SELECT") q.push("select");
@@ -197,6 +264,8 @@
     if (/street-address|address-line|postal-code/.test(ac) || (/address|post\s?code|\bzip\b/i.test(label) && !/e-?mail|web|url|ip\b/i.test(label) && el.type !== "email")) q.push("address");
     const facts = { autocomplete_missing: purpose && !["checkbox", "radio"].includes(el.type) && (!ac || ac === "on") && !(purpose[1] === "name" && /search|task|title|project/i.test(label)) ? 1 : 0 };
     if (isCode) facts.otp_ready = /one-time-code/.test(ac) && el.inputMode === "numeric";
+    if (el.type === "file") { facts.file_accept = el.hasAttribute("accept"); // A drop listener bound in script leaves no mark in the DOM, so only a positive reading is recorded.
+      if (el.closest("[ondrop], [data-dropzone], [class*=dropzone i], [class*=drop-zone i], [class*=droparea i], [class*=drop-area i]")) facts.file_drop = true; }
     add("input", el, q, facts);
   }
   for (const el of document.querySelectorAll("form")) {

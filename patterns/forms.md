@@ -375,3 +375,92 @@ Build: On `keydown` in the textarea: if `event.isComposing` (or keyCode 229) ret
 Verify: Type two lines with Enter, then press Cmd/Ctrl+Enter: the form submits once with both lines; type with a Japanese IME and press Enter to confirm a conversion: nothing is sent.
 Sources: https://vercel.com/design/guidelines · https://github.com/raunofreiberg/interfaces · https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/isComposing · research/02 M4.8
 Verified: 2026-12-20
+
+### upload.drop-zone-signals · A drop zone that answers, with other ways in
+Tier: flow · Grade: V · P2
+Surfaces: input.file
+Platforms: web, desktop
+Is: The upload area is visible before any drag, changes its border and text while a file is held over it, and takes the same file from a Browse button, from paste and from the keyboard.
+Fit: Any upload people reach by dragging from the desktop: attachments, imports, media (research/01 D14#1, #6). GOV.UK's improved component makes the drop zone bigger and visible at all times "to make it easier for users to drag and drop files". Carbon changes the zone's border colour and thickness on drag-over, and its drop zone "is also a button that responds to standard keyboard interaction". Polaris asks for a file upload button so people can select files the traditional way.
+Avoid: Drag as the only route: touch, keyboard, switch and speech users cannot drag from a desktop (GOV.UK notes Dragon users cannot even activate native file inputs, so test the button with speech too). A firm "wrong type" while the file is still held: names and sizes cannot be read until drop (MDN, `DataTransfer.files`), and the type the browser reports during the drag can be empty, so a hover-time warning is a hint and the verdict comes on drop. A whole-window drop target on a page with several upload fields. A paste handler that swallows text paste in nearby fields. Asking for a file at all when the service can do without it (GOV.UK).
+Fit-facts: file_drop, file_accept, p.input, p.core_verbs
+Forms:
+- zone-and-button [none]: a bordered, labelled area holding a real Browse button; the border and label change on `dragenter` and reset on `dragleave` and `drop`.
+- paste-too [none]: the same area takes files from the `paste` event's `clipboardData`, for screenshots.
+- button-only [none]: the native input with a clear label; right for touch-first products and single small files.
+Costs: a11y 2.1.1, 2.5.7 (a pointer path that is not a drag), 4.1.2 (the zone is a labelled button), 1.4.1 (the active state is not colour alone) · effort M
+Build: Keep the native `<input type="file">` in the DOM as the control the button opens, so the label, required state and form submission work without script. Count `dragenter` and `dragleave` (or test `relatedTarget`) so the highlight does not flicker over child elements. Accept drops on the zone only, and also cancel `dragover` and `drop` on the window, so a file dropped just outside the zone does not make the browser navigate to it and lose the form. On drop, assign the files to the input so the form submits them. Announce the accepted files in a status region. Use the app's own focus and border tokens for the active state.
+Verify: Hold a file over the zone: its border and text change and reset on leaving. Tab to it and press Enter: the file picker opens. Paste a screenshot: it is taken.
+Sources: https://design-system.service.gov.uk/components/file-upload/ · https://carbondesignsystem.com/components/file-uploader/usage/ · https://carbondesignsystem.com/components/file-uploader/accessibility/ · https://developer.mozilla.org/en-US/docs/Web/API/DataTransfer/files · https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html · research/01 D14#1
+Verified: 2026-12-25
+
+### upload.check-before-send · Check the file before it uploads
+Tier: flow · Grade: V · P2
+Surfaces: input.file
+Platforms: web, ios, android, desktop
+Is: The limits on type, size and count are stated beside the control and checked in the browser the moment a file is chosen, so a refused file is named with its reason before any bytes are sent.
+Fit: Uploads with a size or type limit, where today the refusal arrives from the server after the wait (research/01 D14#2: "Too big. Max 25 MB."). GOV.UK writes the messages: "The selected file must be smaller than [largest file size]", "The selected file must be a [list of file types]". Carbon puts size and format limits in the description, and Polaris asks for validation errors that explain size limits and accepted types.
+Avoid: Treating the browser check as the control: MDN says `accept` "doesn't validate the types of the selected files; it provides hints", and the requirement must be validated server-side. An `accept` list so narrow that it hides valid files (HEIC photos from a phone, a CSV saved as `.txt`). Clearing the other chosen files when one fails. A generic "Upload failed" for a cause the page could have named.
+Fit-facts: file_accept, error_generic, validates_on
+Forms:
+- stated-and-checked [none]: limits in the hint text, `accept` on the input, and a check of `File.size` and type on `change` and on drop, with the message by the control.
+- per-file [none]: in a multi-file list each refused file shows its own reason and the accepted ones continue.
+Costs: a11y 3.3.1, 3.3.3 (the message says how to fix it), 4.1.3 (errors are exposed to assistive technology, Carbon) · effort S
+Build: Read `file.size` and `file.type` (and the extension, since type can be empty) in the `change` and `drop` handlers. Message form: what is wrong, the limit, what to do ("Compress it, or pick a smaller file", as in the recording). Tie the message to the input with `aria-describedby`. Keep the server check and map its errors to the same messages.
+Verify: Choose a file over the limit: the reason and the limit appear by the control at once and no upload request is made. Choose a valid file with it: the valid one proceeds.
+Sources: https://design-system.service.gov.uk/components/file-upload/ · https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/accept · https://developer.mozilla.org/en-US/docs/Web/API/Blob/size · https://carbondesignsystem.com/components/file-uploader/usage/ · https://shopify.dev/docs/api/app-home/polaris-web-components/forms/dropzone · research/01 D14#2
+Verified: 2026-12-25
+
+### upload.progress-resume · Real upload progress that resumes
+Tier: flow · Grade: V · P2
+Surfaces: input.file
+Platforms: web, ios, android, desktop
+Requires: trait:mutations
+Is: A large upload shows a determinate bar with percent done and time left, and after a dropped connection continues from the bytes already received instead of starting again.
+Fit: Video, archives, imports and any upload that can run past about ten seconds or over a mobile connection (research/01 D14#3, #4). NN/g: percent-done indicators are for processes of ten seconds or more, with a time estimate. The tus protocol "describes how to resume an interrupted upload"; with S3 multipart "you only need to retry uploading the parts that are interrupted", and AWS calls multipart "a best practice" from 100 MB.
+Avoid: Small files that finish in a second or two, where a bar flashes and chunking adds requests. A percentage with nothing behind it: `fetch` gives no upload progress, so a bar on a fetch upload is invented (Jake Archibald: "If you want progress events today, the best way is to use XHR"). A time estimate from the first second's speed, which swings wildly. Resumable sessions left open for ever: unfinished S3 multipart uploads have "no expiry" and are billed until stopped. Retrying a non-idempotent single-shot upload automatically. Smoothing the reported percentage: load.progress-perception shapes how the bar looks, never the number.
+Fit-facts: load_ms, error_retry, p.core_verbs, p.platforms
+Forms:
+- determinate [none]: a progress bar fed by `XMLHttpRequest.upload` progress events, with percent and, after a few seconds, time left.
+- resumable [none]: chunked or offset-based upload (tus, S3 multipart, a provider's resumable session); a failure shows "Paused at 90%" with Retry, which sends only what is missing.
+- spinner [none]: an indeterminate indicator; only for uploads that end within a couple of seconds.
+Costs: a11y 4.1.3 (progress and failure announced, not every percent), 2.2.1 (a paused upload's session lasts over 20 hours, or the person is told when it expires), 4.1.2 (the bar is a `progress` element or a named `progressbar` with a value) · effort L · server support for sessions or parts, and cleanup of abandoned ones
+Build: Register `upload.onprogress` before `send()` (MDN: otherwise no events), and expect a CORS preflight cross-origin. Smooth the estimate over a window of several seconds. For resume, ask the server for the received offset (tus: a `HEAD` request) and continue from there. Expire unfinished sessions (tus servers may remove them; add an abort rule for multipart). Keep the file chosen across a failure. Use the app's own progress component.
+Verify: Start a large upload, cut the network at about half, restore it and press Retry: the bar continues from where it stopped and the request log shows only the remaining bytes sent.
+Sources: https://tus.io/protocols/resumable-upload · https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html · https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/upload · https://jakearchibald.com/2025/fetch-streams-not-for-progress/ · https://www.nngroup.com/articles/progress-indicators/ · https://datatracker.ietf.org/doc/draft-ietf-httpbis-resumable-upload/ · research/01 D14#3
+Verified: 2026-12-25
+
+### upload.preview-proof · A preview that proves it is the right file
+Tier: flow · Grade: S · P2
+Surfaces: input.file
+Platforms: web, ios, android, desktop
+Is: A chosen file is shown back as a thumbnail (or its name, type and size where no image exists) with Replace and Remove, before and after it uploads.
+Fit: Photos, avatars, documents and receipts, where a filename such as IMG_4032.jpg does not tell the person which file they picked (research/01 D14#5: "A thumbnail proves it's the right file"). Carbon gives an uploaded file a row of its own with states and a remove control; the recording adds the image itself.
+Avoid: Shared or public devices where the file is sensitive: GOV.UK says to "consider users on public devices before choosing to make the file available to preview or download". Large or many files, where decoding every image stalls the page: cap the preview count and size. Files with no visual form, where a generated icon pretends to be a preview: show name, type and size. A preview as the only confirmation that the upload succeeded: that is a status, shown separately.
+Fit-facts: file_accept, count_in_container, p.audience
+Forms:
+- thumbnail [none]: an image preview from an object URL, with the name, size, Replace and Remove beside it.
+- file-row [none]: name, type and size with Remove; for documents and for sensitive contexts.
+Costs: a11y 1.1.1 (the preview has the file name as its text alternative), 2.4.3 (focus moves to a sensible place after Remove) · effort S
+Build: `URL.createObjectURL(file)` for the image, revoked on removal or unload. Give the preview box a fixed aspect ratio so the form does not jump (load.reserve-space). Remove clears the input's value too. Hold the chosen `File` in state, not only in the input, so cancelling the picker opened by Replace cannot lose it whatever the browser does to the input. If the image fails to decode (a HEIC photo in a browser without support), fall back to the file row.
+Verify: Choose an image: its thumbnail, name and size appear with Replace and Remove; Remove returns the control to empty and the form submits without the file.
+Sources: https://carbondesignsystem.com/components/file-uploader/usage/ · https://design-system.service.gov.uk/components/file-upload/ · research/01 D14#5
+Verified: 2026-12-25
+
+### upload.start-early · Upload starts while the form is still being filled in
+Tier: flow · Grade: S · P2
+Surfaces: input.file
+Platforms: web, ios, android
+Requires: trait:mutations
+Is: A chosen file begins uploading at once, while the person writes the caption or fills the other fields, and the final submit only attaches what has already arrived.
+Fit: Compose flows where a heavy file is picked first and text follows: posts, listings, support tickets with attachments (research/01 D9#5). Mike Krieger on Instagram's upload: "most apps upload here we start uploading here", "send data/info as soon as part of it's ready to go; match up later", "worth it even if you throw out the data on cancel".
+Avoid: Flows where choosing a file is not consent to send it: private documents, anything the person may still crop, redact or deselect, and regulated data. Metered or slow connections with large files the person may yet discard. Forms with no server-side place for orphans: Krieger names the cost, "2 requests, 2 round-trips + latency need to match up", and abandoned uploads need cleanup. Hiding the upload: progress still shows, and submit waits visibly if it wins the race.
+Fit-facts: load_ms, pending_state, p.core_verbs, p.audience
+Forms:
+- background-on-select [none]: upload to a temporary object on selection, show progress on the preview, and send its id with the form.
+- on-submit [none]: upload with the form; the right form for sensitive files and small ones.
+Costs: a11y 4.1.3 (upload state announced) · effort L · temporary storage, expiry of orphans, and a privacy note where files are personal
+Build: Return an id for the temporary upload and submit that id with the form. Expire unclaimed uploads on the server within hours. If the person submits before the upload ends, keep the button in its pending state and finish both. Removing the file cancels the request and deletes the temporary object. Combine with upload.progress-resume for large files.
+Verify: Choose a large file and type in another field: the network log shows the upload running before submit, and submitting after it completes sends only a small request. Remove the file: the temporary object is deleted.
+Sources: https://speakerdeck.com/mikeyk/secrets-to-lightning-fast-mobile-design · research/01 D9#5
+Verified: 2026-12-25
