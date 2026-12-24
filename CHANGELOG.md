@@ -2,6 +2,15 @@
 
 All notable changes to burnish. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.2.4 (2026-12-25)
+
+- An image, script, stylesheet, font or media request is let through unchecked only when its address ends in a static file extension. In 1.2.3 the type alone was enough, so `new Image().src = '/logout'` on a probed button was requested.
+
+Known limits of the network check, both needing a server built to defeat it:
+
+- A `fetch` or `XMLHttpRequest` GET to a harmless-looking address that the server redirects to a sign-out address is not stopped (as in 1.2.3).
+- After a redirect chain is walked and found safe, the browser requests the last address again. A server that answers that same address differently the second time is not caught.
+
 ## 1.2.3 (2026-12-25)
 
 - A redirect chain is walked to its end before the browser follows it. In 1.2.2 only the first hop was checked, and a second hop to a sign-out address was requested (demonstrated, and now a test).

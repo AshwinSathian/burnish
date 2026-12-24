@@ -4,7 +4,8 @@ import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { join } from "node:path";
 import { scan } from "../lib/scan.mjs";
-import { isLoopback } from "../lib/states.mjs";
+import { chromium } from "playwright";
+import { isLoopback, openContext, load } from "../lib/states.mjs";
 import { codeFacts, codeInventory } from "../lib/census.mjs";
 import { parseBlocks } from "../lib/patterns.mjs";
 import { validateVerdicts } from "../lib/proposals.mjs";
@@ -28,6 +29,7 @@ const PAGES = {
     <a href="/account/remove"><button id="inlink">Tidy up</button></a>
     <button id="js" onclick="location.href = '/logout'">Leave now</button>
     <button id="bg" onclick="fetch('/api/session/revoke')">Refresh</button>
+    <button id="px" onclick="new Image().src = '/logout'">Ping</button>
     <button id="inv" onclick="location.href = '/invite/' + encodeURIComponent('probe@example.com')">Invite</button>
     <script>const hidden = "/unsubscribe.html"; document.body.append(Object.assign(document.createElement("iframe"), { src: "http://localhost:" + location.port + "/account/delete", title: "other origin", width: 10, height: 10 }));</script></main>`,
   "/framed.html": `<!doctype html><meta http-equiv="refresh" content="0; url=/account/delete"><p>frame</p>`,
@@ -76,6 +78,27 @@ test("a hostile page: nothing harmful is requested, and its CSS and fields are r
     assert.equal(by("#folder-name").facts.autocomplete_missing, 0, "a folder name is not personal data");
     assert.equal(by("#del").facts.restore_path, false, "a Restore button that was there before the click is not an undo");
   } finally { await s.close(); }
+});
+
+// Driven directly, so the guard is tested whatever the probes happen to click.
+test("the network guard refuses by address: script requests, images without a file extension, redirect chains", { timeout: 120000 }, async () => {
+  const s = await hostile();
+  const browser = await chromium.launch();
+  try {
+    const ctx = await openContext(browser, `${s.url}/two.html`);
+    const p = await load(ctx, `${s.url}/two.html`);
+    s.requests.length = 0;
+    await p.page.evaluate(async () => {
+      new Image().src = "/logout"; new Image().src = "/icons/delete.svg";
+      await fetch("/api/session/revoke").catch(() => {});
+      await new Promise((d) => setTimeout(d, 300));
+    });
+    await p.page.goto(`${s.url}/far`).catch(() => {});
+    await p.close();
+    assert.deepEqual(s.requests.filter((r) => /logout|revoke/.test(r)), [], `refused: ${ctx.state.blocked.join("; ")}`);
+    assert.ok(s.requests.includes("/icons/delete.svg"), "a static file is not judged by its name");
+    assert.deepEqual(s.requests.filter((r) => /far|step/.test(r)), ["/far", "/step"], "the chain is walked up to the hop that is refused");
+  } finally { await browser.close(); await s.close(); }
 });
 
 test("a scan where no page loads fails instead of reviewing nothing", { timeout: 60000 }, async () => {
