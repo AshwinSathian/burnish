@@ -2,6 +2,14 @@
 
 All notable changes to burnish. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.2.3 (2026-12-25)
+
+- A redirect chain is walked to its end before the browser follows it. In 1.2.2 only the first hop was checked, and a second hop to a sign-out address was requested (demonstrated, and now a test).
+- The check covers requests a script makes (`fetch('/api/session/revoke')`), not only navigations, and applies on every origin. Static files (images, styles, scripts, fonts, media) are let through by name.
+- A probe value built into a path by script (`/invite/<the probe's email>`) is recognised, not only one in a query.
+
+Known limit: a `fetch` or `XMLHttpRequest` GET to a harmless-looking address that the server redirects to a sign-out address is not stopped. Those responses are passed through unread so that streamed answers still stream.
+
 ## 1.2.2 (2026-12-25)
 
 - The network check added in 1.2.1 covers what it missed. A navigation is fetched one hop at a time, so a harmless-looking address that redirects to a sign-out, payment or removal address stops at the redirect. The check applies in every frame, not only the top one, and a navigation whose frame cannot be read is treated as the top frame. An address with a malformed escape is still read for the words around it. Every value a probe types into a field is recognised in a query, not only the email and text ones.

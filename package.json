@@ -1,6 +1,6 @@
 {
   "name": "burnish-ui",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "description": "UI upgrade audit for coding agents: finds where modern UI/UX patterns fit an app, judges each one for this product, and writes house rules, a roadmap and the list of what it rejected and why.",
   "keywords": ["ux", "ui", "design-review", "micro-interactions", "motion", "patterns", "playwright", "claude-code", "mcp", "mcp-server", "agent-skills"],
   "homepage": "https://github.com/AshwinSathian/burnish#readme",
