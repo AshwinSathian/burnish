@@ -4,7 +4,7 @@ burnish finds the UI and UX upgrades that fit your product, and says no to the r
 
 It is not a defect finder. For accessibility, contrast, broken layouts and other bugs, use [loupe](https://github.com/AshwinSathian/loupe).
 
-**Status: 1.2.1.** On the agent evaluation of 1.0.0, burnish found more planted opportunities than a plain agent on a held-out case it had never seen: 70% against 27% by the pinned scorer, and 80% against 50% by a blind judge. On an app with little left to fix, it proposed 1 or 2 changes per run. It uses about 2.4 times the tokens. What 1.1.0 and 1.2.0 added (27 blocks, five measured facts) has not been through that evaluation; the test suite and the mutation check cover it. See [How it was tested](#how-it-was-tested).
+**Status: 1.2.2.** On the agent evaluation of 1.0.0, burnish found more planted opportunities than a plain agent on a held-out case it had never seen: 70% against 27% by the pinned scorer, and 80% against 50% by a blind judge. On an app with little left to fix, it proposed 1 or 2 changes per run. It uses about 2.4 times the tokens. What 1.1.0 and 1.2.0 added (27 blocks, five measured facts) has not been through that evaluation; the test suite and the mutation check cover it. See [How it was tested](#how-it-was-tested).
 
 ## What a review looks like
 

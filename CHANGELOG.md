@@ -2,6 +2,11 @@
 
 All notable changes to burnish. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.2.2 (2026-12-25)
+
+- The network check added in 1.2.1 covers what it missed. A navigation is fetched one hop at a time, so a harmless-looking address that redirects to a sign-out, payment or removal address stops at the redirect. The check applies in every frame, not only the top one, and a navigation whose frame cannot be read is treated as the top frame. An address with a malformed escape is still read for the words around it. Every value a probe types into a field is recognised in a query, not only the email and text ones.
+- A navigation the scan refused is listed under "Held and aborted" even when the page it belonged to did not load.
+
 ## 1.2.1 (2026-12-25)
 
 - The sign-out, payment and removal check now also sits at the network layer. In 1.2.0 it read the page (a control's label, a form's action, a link's text), which a `formaction` or `formmethod` attribute, a button inside a link, a script-driven `location` change or a camel-case path (`/signOut`) could get past. Every browser context now refuses a top-frame navigation to such an address, and one that carries the probe's form values, whatever started it. Only the address the scan was asked to open is exempt.

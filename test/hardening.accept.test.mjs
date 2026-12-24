@@ -15,7 +15,8 @@ import { ctx } from "./verdicts.fixture.mjs";
 const PAGES = {
   "/": `<!doctype html><title>Hostile</title><link rel="stylesheet" href="/app.css">
     <nav><a href="/">Home</a> <a href="/two.html">Two</a> <a href="/logout"><svg width="8" height="8"></svg></a>
-      <a href="/sign-out" aria-label="Leave">x</a> <a href="/items/3/delete">Third item</a> <a href="/signOut">Bye</a></nav>
+      <a href="/sign-out" aria-label="Leave">x</a> <a href="/items/3/delete">Third item</a> <a href="/signOut">Bye</a> <a href="/go">Elsewhere</a> <a href="/%E0%A4%A/logout">Odd</a></nav>
+    <iframe src="/framed.html" title="f" width="10" height="10"></iframe>
     <main><div class="x">moves</div>
     <form id="payf" action="/pay"><input type="email" name="email" required><button>Continue</button></form>
     <form id="getf" action="/apply"><input id="promo" name="promo" aria-label="Promo code" required><input type="submit" value="Apply"></form>
@@ -27,6 +28,7 @@ const PAGES = {
     <a href="/account/remove"><button id="inlink">Tidy up</button></a>
     <button id="js" onclick="location.href = '/logout'">Leave now</button>
     <script>const hidden = "/unsubscribe.html";</script></main>`,
+  "/framed.html": `<!doctype html><meta http-equiv="refresh" content="0; url=/account/delete"><p>frame</p>`,
   "/two.html": `<!doctype html><title>Two</title><link rel="stylesheet" href="/app.css"><main><a href="/">Home</a><p>Second page</p></main>`,
   "/app.css": `@import url("/imp.css");
     .btn { padding: 8px 16px; &:active { transform: scale(.97); } }
@@ -38,6 +40,8 @@ async function hostile() {
   const requests = [];
   const srv = createServer((req, res) => {
     requests.push(req.url);
+    // a harmless-looking address that redirects to a sign-out
+    if (req.url === "/go") { res.writeHead(302, { location: "/logout" }); return res.end(); }
     const body = PAGES[req.url.split("?")[0]];
     res.writeHead(body ? 200 : 404, { "content-type": req.url.endsWith(".css") ? "text/css" : "text/html" });
     res.end(body || "gone");
@@ -55,6 +59,7 @@ test("a hostile page: nothing harmful is requested, and its CSS and fields are r
     assert.deepEqual(bad, [], "no sign-out, delete, payment or GET form submission reached the server");
     assert.ok(ev.log.some((l) => /mutation: \d+ ms/.test(l)), `probes ran:\n${ev.log.join("\n")}`);
     assert.equal(ev.screens.length, 2, `home once, page two once: ${ev.screens.map((x) => x.url).join(", ")}`);
+    assert.ok(ev.blocked.some((b) => /redirect from \/go to \/logout \(never followed\)/.test(b)), `the redirect was stopped at its first hop:\n${ev.blocked.join("\n")}`);
     assert.ok(ev.screens.every((x) => !x.landed), "a URL without its trailing slash is not a redirect");
     const f = ev.s0.facts, by = (sel) => ev.instances.find((i) => i.sel === sel);
     assert.equal(f.reduced_motion, true, "a rule in an @import-ed sheet is read");
