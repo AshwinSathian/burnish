@@ -2,6 +2,10 @@
 
 All notable changes to burnish. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.3.1 (2026-12-27)
+
+- A template look read on a scanned page is printed with its page path, element selector and note all inside the `<page-data>` fence, with `<`, `>` and backticks replaced. In 1.3.0 the path and the selector were printed outside the fence, so a page could put text of its own choosing (in an element id, for one) into the profile and redteam packets as if the engine had written it. The report keeps the fence too; 1.3.0 removed it there. The selector is clipped to 160 characters. Only scans of a page someone else controls were exposed. Found by an automated review of the 1.3.0 commit; a test now feeds a hostile id, path and note and checks nothing lands outside the fence.
+
 ## 1.3.0 (2026-12-27)
 
 From a fifth owner recording of eleven design reels (`research/01` section E, 91 items) and a sixth of one reel (section F, ten items). Every source was opened on 2026-12-27 and every quotation checked against the page.
