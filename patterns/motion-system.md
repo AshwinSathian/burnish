@@ -1,5 +1,5 @@
 # Motion system
-Contents: motion.tokens, motion.reduced-motion-complete, motion.interruptible, motion.softer-exits, motion.css-springs, motion.spring-families, motion.height-auto, motion.top-layer-enter-exit, motion.theme-switch, motion.stage-focus-dim, motion.masked-reveal
+Contents: motion.tokens, motion.reduced-motion-complete, motion.interruptible, motion.softer-exits, motion.css-springs, motion.spring-families, motion.height-auto, motion.top-layer-enter-exit, motion.theme-switch, motion.stage-focus-dim, motion.masked-reveal, motion.stagger-entrance
 
 ### motion.tokens · Few named motion tokens
 Tier: foundation · Grade: V · P1
@@ -226,3 +226,21 @@ Build: The curves themselves come from motion.tokens; this block is the mapping 
 Verify: Open and close a menu, a dialog and a side panel: each arrives decelerating, leaves faster than it came, and the larger surface takes longer than the smaller one.
 Sources: https://carbondesignsystem.com/elements/motion/overview/ · https://m3.material.io/styles/motion/easing-and-duration/applying-easing-duration · https://www.nngroup.com/articles/animation-duration/ · https://emilkowal.ski/ui/7-practical-animation-tips · research/01 D13
 Verified: 2026-12-25
+
+### motion.stagger-entrance · Items of a new view arrive in a short stagger
+Tier: feel · Grade: V · P2
+Surfaces: list, card
+Platforms: web, ios, android, desktop
+Is: When a view opens, its first screenful of items fades or rises in one after another a few milliseconds apart, instead of all at once.
+Fit: A view reached by a deliberate step (opening a board, a results page, a sheet) whose items would otherwise pop in as one block, where the order of arrival shows the reading order (research/01 E2#3). Material's rule is the only number found: "Do not wait for each item to fully animate before introducing the next item. Begin each item's staggered entrance no more than 20ms apart".
+Avoid: Lists that update, filter or are revisited many times a day: Apple, "generally avoid adding motion to UI interactions that occur frequently", and the frequency gate refuses it there. Long lists: at 20 ms an item, the twenty-fifth is still waiting when NN/g's 500 ms mark passes, where animations "start to feel like a real drag". Content the person came to read. Running it again when data refreshes or on Back. Used on every section as the page scrolls, it is the scroll-fade tell in rules/trends.json.
+Fit-facts: count_in_container, transition, reduced_motion, p.frequency
+Forms:
+- stagger-first-screen [micro]: opacity and a few pixels of travel on the first eight to ten items, 20 ms apart, the whole sequence done inside 300 ms; later items appear with no delay.
+- group-fade [none]: the container fades in once, or the items simply appear; what reduced motion and frequent surfaces get.
+Costs: a11y 2.3.3, 2.2.2 (it ends by itself, well under five seconds) · effort S · delays the last item's appearance
+Conflicts: load.skeleton-layout-true
+Build: Animate opacity and transform only, with `animation-delay: calc(var(--i) * 20ms)` capped at the tenth item, durations from the app's motion tokens. Items are in the DOM and focusable from the first frame. Under `prefers-reduced-motion: reduce`, no delay and no travel.
+Verify: Open the view: the last visible item is fully shown within 300 ms; with reduced motion on, everything shows at once; refreshing the data does not replay it.
+Sources: https://m1.material.io/motion/choreography.html · https://developer.apple.com/design/human-interface-guidelines/motion · https://www.nngroup.com/articles/animation-duration/ · https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html · research/01 E2#3
+Verified: 2026-12-27

@@ -70,14 +70,14 @@ Avoid: Submits that navigate away or close a dialog: the next screen is the conf
 Fit-facts: pending_state, transition, p.frequency
 Forms:
 - check-label [none]: the label becomes "Saved" with a check for about 2 s, inline size locked, then reverts; a status region says "Saved".
-- check-draw [micro]: the check draws itself (stroke) inside the button, then holds; the same status text.
+- check-draw [micro]: the ring closes, then the tick draws itself (stroke), then holds; the same status text.
 - spinner-then-check [micro]: the pending spinner (feedback.instant-pending) crossfades into the check on success (owner O13).
 Costs: a11y 4.1.3 (a `role="status"` region announces the outcome; the icon swap alone is silent), 2.3.3 (the draw is motion; reduced motion gets check-label) · effort S
 Conflicts: overlay.message-routing
-Build: Draw 100 ms (NN/g simple feedback) to 300 ms (Emil: UI animation under 300 ms); hold about 2 s (owner's copied-in-place value). The status region must exist in the DOM before its text changes. Keep the button focusable throughout and keep focus on it.
+Build: For the draw, set `pathLength="1"` on the ring and the tick so `stroke-dasharray: 1` and a `stroke-dashoffset` from 1 to 0 draw each whatever its real length (MDN: `stroke-dasharray` "will assume the start of the path being 0 and the end point the value defined in the pathLength attribute"); delay the tick by the ring's duration. The whole draw takes 100 ms (NN/g simple feedback) to 300 ms (Emil: UI animation under 300 ms); hold about 2 s (owner's copied-in-place value). The status region must exist in the DOM before its text changes. Keep the button focusable throughout and keep focus on it.
 Verify: Save a settings form: within a frame of the 2xx reply the button shows Saved with a check, a screen reader announces "Saved" once, and after about 2 s the button returns to its label with no width change.
-Sources: https://primer.style/accessibility/toasts/ · https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html · https://www.nngroup.com/articles/animation-duration/ · research/01 O13 · loupe reel r2#8 · loupe reel r4#11
-Verified: 2026-12-20
+Sources: https://primer.style/accessibility/toasts/ · https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html · https://www.nngroup.com/articles/animation-duration/ · https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/pathLength · research/01 O13 · research/01 F#8 · loupe reel r2#8 · loupe reel r4#11
+Verified: 2026-12-27
 
 ### feedback.copied-in-place · Copied in place
 Tier: feel · Grade: S · P1

@@ -1,6 +1,6 @@
 # Typography and layout
 
-Contents: type.hierarchy-roles, type.line-height-by-size, type.tracking-by-size, type.three-text-levels, type.proximity-grouping, type.balance-pretty, type.tabular-nums, type.text-box-trim, type.stable-weight, layout.optical-alignment, layout.concentric-radii, layout.anchor-offset, layout.actions-on-tab, layout.container-queries, layout.input-capability-queries, layout.safe-areas, layout.logical-properties
+Contents: type.hierarchy-roles, type.line-height-by-size, type.tracking-by-size, type.three-text-levels, type.proximity-grouping, type.balance-pretty, type.tabular-nums, type.text-box-trim, type.stable-weight, layout.optical-alignment, layout.concentric-radii, layout.anchor-offset, layout.actions-on-tab, layout.container-queries, layout.input-capability-queries, layout.safe-areas, layout.logical-properties, layout.primary-in-reach, layout.single-boundary, type.measure
 
 ### type.hierarchy-roles · Hierarchy by role
 Tier: foundation · Grade: C · P2
@@ -512,3 +512,54 @@ Build: One custom property for the row's inline padding; rows use `margin-inline
 Verify: Draw a vertical line down the left edge of the section title: it touches the left edge of every icon or label beneath it, with and without a row hovered.
 Sources: https://carbondesignsystem.com/components/button/usage/ · research/01 D12
 Verified: 2026-12-25
+
+### layout.primary-in-reach · The primary action large and near the hand
+Tier: foundation · Grade: V · P2
+Surfaces: button.submit, button.cta
+Platforms: web, ios, android
+Is: The view's main action is a large target placed where the hand or pointer already is: at the end of the form it submits, and on a phone in the lower part of the screen at full width.
+Fit: A small Save, Send or Pay in a top corner, far from the last field or from the thumb (research/01 E3#2, E10#1, E2#8). NN/g on Fitts's law: "the Submit button in a form should be placed next to the last form field". Material puts the main action in the lower corner on compact screens "since it's easy to reach". Apple: "Prefer buttons that span the width of the screen for primary actions".
+Avoid: A destructive action as the easiest target (Material: no FAB for "minor, overflow, unclear, or destructive actions"). Treating the bottom of a large window as near: Material moves the action up on expanded screens, and on desktop near means next to the content. A bar pinned to the bottom that covers the focused field (WCAG 2.4.11 names sticky footers) or sits under the keyboard (gesture.keyboard-avoidance). Reading the thumb-zone chart as a rule: its author calls it "The well-known, but incorrect thumb-sweep chart", found people hold phones three ways (one hand 49%, cradled 36%, two hands 15%) and "prefer to view and touch the center of the screen". The reel's 0.66 s and 0.28 s are computed from the formula.
+Fit-facts: count_in_container, sticky, p.platforms, p.input
+Forms:
+- end-of-form [none]: the submit button directly after the last field, aligned with the fields' leading edge.
+- bottom-full-width [none]: on narrow screens a full-width button at the foot of the content, pinned only when the content is longer than the screen.
+Costs: a11y 2.5.8, 2.4.11 (a pinned bar must not hide the focused control), 1.4.10 · effort S · a pinned bar takes screen height
+Build: Size from layout.button-proportions. Pin with `position: sticky` inside the form so it scrolls away with it, and pad for the home indicator (layout.safe-areas). Keep the action in the same place across the steps of one flow.
+Verify: On a phone-sized viewport the main action is at least 44 px tall and reachable without scrolling back up; with the keyboard open, the focused field and the action are both visible.
+Sources: https://www.nngroup.com/articles/fitts-law/ · https://m3.material.io/components/floating-action-button/guidelines · https://developer.apple.com/design/human-interface-guidelines/buttons · https://www.uxmatters.com/mt/archives/2017/03/design-for-fingers-touch-and-people-part-1.php · https://www.uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php · https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html · research/01 E1#3, E3#2, E10#1
+Verified: 2026-12-27
+
+### layout.single-boundary · One boundary per group, space before boxes
+Tier: foundation · Grade: C · P2
+Surfaces: surface.bordered, card
+Platforms: web, ios, android, desktop
+Is: Groups are made with space first; a border or card is drawn only around a group that needs one, and a bordered box does not sit inside another bordered box.
+Fit: Forms and settings where every field, every group and the page each have their own outline, so the eye meets three frames before any content (research/01 E5#1, E5#4, E4#14). NN/g: "When possible, using whitespace alone to create clear groupings reduces the visual complexity of a design" and "too many borders and colored boxes that exist purely for decoration add clutter to the interface". Refactoring UI: borders "aren't the only way, and using too many of them can make your design feel busy and cluttered"; it offers a shadow, a second background colour or more space.
+Avoid: A box that is the click target or the drag handle: its edge marks the hit area. Tables, where rules carry the row. Controls whose border is the control (an input's outline, WCAG 1.4.11). Layouts where the gaps cannot grow (NN/g keeps containers for when "adjusting the amount of whitespace between objects isn't possible"). Removing a `<fieldset>` along with its border: the grouping stays in the markup (W3C H71: "most important for related radio buttons and checkboxes"). No design system read states a rule against nested cards; this rests on the two sources above.
+Fit-facts: count_in_container, p.purpose, p.register
+Forms:
+- space-only [none]: inner boxes removed, groups set apart by a gap at least twice the gap inside them (type.proximity-grouping).
+- one-surface [none]: one card or border for the whole group, with a hairline divider or a tinted background for sub-groups that still need an edge.
+Costs: a11y 1.3.1 (headings, fieldsets and lists still state the groups), 1.4.11 · effort S
+Build: Start from the innermost box and remove outward until one boundary is left per group. Reset `fieldset` borders in CSS, not by replacing the element. Spacing from the app's scale (layout.spacing-scale).
+Verify: No bordered or filled container has a bordered or filled container as a direct child, except controls and click targets; each group is still announced by a heading or legend.
+Sources: https://www.nngroup.com/articles/common-region/ · https://medium.com/refactoring-ui/7-practical-tips-for-cheating-at-design-40c736799886 · https://www.w3.org/WAI/WCAG22/Techniques/html/H71 · research/01 E5#1, E5#4, E4#14, E1#9
+Verified: 2026-12-27
+
+### type.measure · Running text held to a readable line length
+Tier: foundation · Grade: V · P2
+Surfaces: text.running
+Platforms: web, ios, android, desktop
+Is: Blocks of running text are capped at about 45 to 75 characters a line by limiting the column's width, not by filling the screen.
+Fit: Articles, help pages, descriptions and long messages that run the full width of a wide screen (the reel shows 112 characters a line cut to 66, research/01 E9#4). Bringhurst: "Anything from 45 to 75 characters is widely regarded as a satisfactory length of line", with 66 the usual ideal. WCAG 1.4.8 (AAA): "Width is no more than 80 characters or glyphs (40 if CJK)". Baymard gives 50 to 75 and USWDS 45 to 90 with a target of 66.
+Avoid: Tables, code, forms and interface labels, which are not read as paragraphs. CJK text, where the cap is 40 and `ch` (the width of "0") is the wrong unit; use `ic`. Short passages and large display text, which USWDS lets fall outside the range. A column so narrow the eye turns back too often (Baymard). Treating `ch` as an exact count: it is an estimate that shifts with the font.
+Fit-facts: p.purpose, p.traits, p.platforms
+Forms:
+- capped-column [none]: `max-inline-size` of about 65ch to 70ch on the text container, left where the page's reading edge is.
+- capped-text-only [none]: the cap on paragraphs and lists alone, so media and tables in the same column keep the full width.
+Costs: a11y 1.4.8, 1.4.10 (the cap is a maximum, never a fixed width) · effort S
+Build: Set the cap on the text, in `ch` or `rem`, as a maximum. Check it at the app's body size with its real font and adjust until a full line counts 60 to 75 characters.
+Verify: At the widest viewport, count the characters in three full lines of body text: each is between 45 and 80; at 320 px wide the text still reflows without sideways scrolling.
+Sources: https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html · http://webtypography.net/2.1.2 · https://baymard.com/blog/line-length-readability · https://designsystem.digital.gov/components/typography/ · https://developer.mozilla.org/en-US/docs/Web/CSS/length · research/01 E9#4
+Verified: 2026-12-27

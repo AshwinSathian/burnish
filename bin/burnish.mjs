@@ -2,7 +2,8 @@
 // burnish CLI. Commands that need a browser import it lazily, so lookup, brief and corpus work without one.
 import { parseArgs } from "node:util";
 import { readFileSync } from "node:fs";
-import { lookup, brief, blockText } from "../lib/patterns.mjs";
+import { lookup, brief, blockText, LAWS, lawsNamed, lawText } from "../lib/patterns.mjs";
+import { TRENDS } from "../lib/redteam.mjs";
 import { corpusCheck, corpusAdd } from "../lib/corpus.mjs";
 
 const VERSION = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;
@@ -16,6 +17,8 @@ Usage:
   burnish review report <dir>
   burnish lookup <id or words>
   burnish brief <surface kinds or words>
+  burnish laws        the named laws, what each says and where it stops
+  burnish tells       looks that read as a template when nothing in the product asks for them
   burnish scan <url or repo> [--json] [--storage <state.json>]
   burnish corpus check [--files a,b] [--require-seed <index.md>] [--max-unverified <pct>] [--max-packet <n>] [--offline]
   burnish corpus add <file.md> [--project]
@@ -41,15 +44,19 @@ try {
   if (cmd === "lookup") {
     const q = [sub, ...rest].filter(Boolean).join(" ");
     if (!q) die("lookup needs an id or words");
-    const hits = lookup(q, { repo: process.cwd() });
-    if (!hits.length) die(`No pattern matches "${q}".`, 1);
-    out(hits.length === 1 ? blockText(hits[0]) : hits.map((b) => `${b.id} · ${b.name} (${b.tier}, ${b.grade})`).join("\n"));
+    const hits = lookup(q, { repo: process.cwd() }), laws = lawsNamed(q);
+    if (!hits.length && !laws.length) die(`No pattern or law matches "${q}".`, 1);
+    out([...laws.map(lawText), ...(hits.length === 1 ? [blockText(hits[0])] : hits.map((b) => `${b.id} · ${b.name} (${b.tier}, ${b.grade})`))].join(laws.length ? "\n\n" : "\n"));
+  } else if (cmd === "laws") {
+    out(LAWS.map(lawText).join("\n\n"));
+  } else if (cmd === "tells") {
+    out(TRENDS.map((t) => `- ${t.look}: ${t.why}`).join("\n"));
   } else if (cmd === "brief") {
     const q = [sub, ...rest].filter(Boolean).join(" ");
     if (!q) die("brief needs surface kinds or words");
     const hits = brief(q, { repo: process.cwd() });
     if (o.json) out(hits.map((b) => ({ id: b.id, name: b.name, tier: b.tier, grade: b.grade, is: b.fields.Is, avoid: b.fields.Avoid })));
-    else out(hits.length ? hits.map((b) => `${b.id} · ${b.name} [${b.tier}, ${b.grade}]\n  ${b.fields.Is}\n  Avoid: ${b.fields.Avoid}`).join("\n") : `No pattern for "${q}".`);
+    else out(hits.length ? hits.map((b) => `${b.id} · ${b.name} [${b.tier}, ${b.grade}]\n  ${b.fields.Is}\n  Avoid: ${b.fields.Avoid}`).join("\n") + `\n\nLooks to keep out unless something in this product asks for them (burnish tells prints why):\n${TRENDS.map((t) => `- ${t.look}`).join("\n")}` : `No pattern for "${q}".`);
   } else if (cmd === "corpus" && sub === "check") {
     const r = await corpusCheck({ files: o.files?.split(","), requireSeed: o["require-seed"], offline: o.offline || undefined,
       maxUnverified: o["max-unverified"] !== undefined ? Number(o["max-unverified"]) : undefined, maxPacket: o["max-packet"] && Number(o["max-packet"]) });

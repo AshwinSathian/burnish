@@ -15,6 +15,7 @@
     {"key": "disabled_until_valid", "on": "form", "type": "boolean", "how": "The submit control is disabled while required fields are empty"},
     {"key": "validates_on", "on": "form", "type": "enum:none,submit,blur,input", "how": "Probe: when an error first appears for an invalid field"},
     {"key": "autocomplete_missing", "on": "input", "type": "integer", "how": "Fields of a known purpose (email, name, tel, address, password, one-time code) with no autocomplete attribute"},
+    {"key": "label_shown", "on": "input", "type": "enum:visible,placeholder", "how": "visible when a label element or aria-labelledby target with text is on screen at readable size; placeholder when the only on-screen name is the placeholder. Not set for checkboxes, radios, files, sliders, split code boxes, or a field with neither"},
     {"key": "otp_ready", "on": "input.code", "type": "boolean", "how": "autocomplete=one-time-code and inputmode=numeric on a single field"},
     {"key": "state_in_url", "on": "any", "type": "boolean", "how": "Probe: the URL changed after the control; code: the control's state is read from location or a router"},
     {"key": "is_anchor", "on": "nav", "type": "boolean", "how": "Navigation items are <a href> elements"},

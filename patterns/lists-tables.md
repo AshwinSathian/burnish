@@ -1,5 +1,5 @@
 # Lists and tables
-Contents: list.remove-collapse-undo, list.reorder-live-slot, list.sort-rows-travel, list.no-dead-zones, list.swipe-actions, list.multi-select-bulk, list.keyboard-navigation, list.empty-transition, list.partial-update, list.drag-selection-stack, table.saved-views, table.frozen-header-id, table.columns-persisted, table.inline-edit, table.density-toggle, table.virtualise-findable, table.sticky-group-headers, table.paging-model, table.differences-only, table.mobile-labels
+Contents: list.remove-collapse-undo, list.reorder-live-slot, list.sort-rows-travel, list.no-dead-zones, list.swipe-actions, list.multi-select-bulk, list.keyboard-navigation, list.empty-transition, list.partial-update, list.drag-selection-stack, table.saved-views, table.frozen-header-id, table.columns-persisted, table.inline-edit, table.density-toggle, table.virtualise-findable, table.sticky-group-headers, table.paging-model, table.differences-only, table.mobile-labels, list.row-actions-visible
 
 ### list.remove-collapse-undo · Removed rows collapse, Undo restores in place
 Tier: feel · Grade: S · P1
@@ -31,14 +31,14 @@ Fit: Lists whose order is the user's data: priorities, playlists, steps, kanban 
 Avoid: Order the app imposes (sorted by date, by score): a drag handle there promises control that does not exist; offer sort instead. Lists longer than a screen or two, where dragging across auto-scroll is slower than a "Move to position" command. Touch lists where the row also scrolls the page and has swipe actions, unless the drag starts from a dedicated handle or a long press. Lists that sync live between users, where a sibling moving under the drag breaks the slot.
 Fit-facts: count_in_container, shortcut, transition, reduced_motion, p.input
 Forms:
-- live-slot [large]: the lifted item gains elevation and follows the pointer 1:1; siblings translate to open the gap while dragging; on drop the item settles into the slot. Pointer and touch.
+- live-slot [large]: the lifted item gains elevation (its shadow grows with the lift) and follows the pointer 1:1; siblings translate to open the gap while dragging; on drop the item settles into the slot. Pointer and touch.
 - move-buttons [none]: Move up and Move down (or a "Move to…" menu) on the focused row, named after the item. Required alongside every drag form (WCAG 2.5.7).
 - keyboard-grab [none]: Space or Enter picks up the focused row, arrow keys move it, Space drops, Escape cancels, each step announced ("Moved Groceries to position 3 of 8").
 Costs: a11y 2.5.7 (single-pointer alternative, AA), 2.1.1, 4.1.3 (announce position), 2.3.3 (sibling slide honours reduced motion), 2.5.8 (handle at least 24×24) · effort M to L · drag libraries add JS; pointer capture and text-selection suppression during drag
 Conflicts: list.swipe-actions, list.sort-rows-travel
 Build: Animate siblings with `transform: translateY()` only, never layout properties; settle on drop in 150 to 250 ms (the app's own tokens first). Drag image appears after about 3 points of movement (Apple HIG). During drag set `setPointerCapture`, `user-select: none`, and make the source row `inert` so a second touch cannot start another drag. Show a translucent drag image so destinations stay visible (Apple HIG). Commit the new order to the server optimistically and offer Undo for the move (Apple: "Prefer letting people undo a drag-and-drop operation"). Under reduced motion siblings jump to their new positions.
 Verify: Reorder a row with only the keyboard and with only taps on Move buttons; then drag one by pointer and confirm the gap opens before release and the screen reader hears the final position.
-Sources: https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html · https://developer.apple.com/tutorials/data/design/human-interface-guidelines/drag-and-drop.json · research/03 X19 · research/01 C2#11 · research/01 C5#7 · loupe reel r2#4 · loupe craft (drag to reorder)
+Sources: https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html · https://developer.apple.com/tutorials/data/design/human-interface-guidelines/drag-and-drop.json · research/03 X19 · research/01 C2#11 · research/01 C5#7 · research/01 F#4 · loupe reel r2#4 · loupe craft (drag to reorder)
 Verified: 2026-12-20
 
 ### list.sort-rows-travel · Rows travel to their new place on sort and keep state
@@ -402,3 +402,21 @@ Build: Buffer arrivals in state; render the pill from the buffer's length. On pr
 Verify: Scroll into the list and trigger new items: nothing on screen moves and a count appears; press it and the new items are shown with focus on the first.
 Sources: https://web.dev/articles/optimize-cls · https://web.dev/articles/cls · https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll_anchoring · research/01 D3#5
 Verified: 2026-12-25
+
+### list.row-actions-visible · Row actions that do not hide behind hover
+Tier: foundation · Grade: V · P2
+Surfaces: list, table
+Platforms: web, desktop
+Is: A row's main action is on screen at rest, the others sit behind a visible overflow button, and whatever hover reveals also shows on keyboard focus and on devices that cannot hover.
+Fit: Lists and tables whose Edit, Open or Delete appear only under the pointer, so a new user sees rows with nothing to do and a touch or keyboard user never sees them (research/01 E11). Carbon: "By default, the overflow menu icons are persistent on each row", because that "signals to the user actions can be taken on the table rows", and on touch devices the table persists them. Fluent: secondary actions "need to be in the DOM at all times, not only on hover or focus". NN/g: "Icon labels should be visible at all times, without any interaction from the user".
+Avoid: Dense tables worked all day with a pointer, where every row's buttons at full strength bury the data: there the systems allow reveal on hover and focus (Carbon's `overflowMenuOnHover`; Primer trailing actions that "may appear when an item is hovered, and can be keyboard focused individually"), as long as touch still shows them. Rows that are themselves the action (the whole row opens the item). Rows in bulk-selection mode, where Carbon disables per-row actions.
+Fit-facts: hover_gated, hover_rules, p.input, count_in_container
+Forms:
+- main-plus-overflow [none]: one labelled main action per row and a "more" button for the rest; with fewer than three extra actions, show them inline (Carbon).
+- quiet-until-near [none]: actions always present at reduced contrast that still passes 3:1, at full strength on row hover and focus-within.
+- reveal-with-fallback [none]: reveal on hover and `:focus-within`, and always shown under `@media (hover: none)`; for expert pointer tables only.
+Costs: a11y 2.1.1, 1.4.11, 2.5.8, 4.1.2 (a name on every icon button) · effort S · rows carry more ink
+Build: Never remove the controls from the DOM or the tab order to hide them; use opacity, and pair every `:hover` rule with `:focus-within`. Gate any hiding in `@media (hover: hover)` so the default, with no hover, shows the controls. Give an icon-only button a text label or, where the row is too tight, an accessible name and a tooltip.
+Verify: With the pointer away from the list, each row shows its main action; Tab reaches every row action in order; in a touch emulation every action is visible without a press.
+Sources: https://carbondesignsystem.com/components/data-table/usage/ · https://fluent2.microsoft.design/components/web/react/core/nav/usage · https://primer.style/product/components/action-list/guidelines/ · https://www.nngroup.com/articles/icon-usability/ · https://developer.mozilla.org/en-US/docs/Web/CSS/@media/hover · research/01 E11
+Verified: 2026-12-27

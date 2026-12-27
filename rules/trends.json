@@ -1,13 +1,29 @@
 {
-  "note": "Looks that read as tells when nothing in the product motivates them. The failure is unmotivated use, not the effect; swapping in the next tasteful default is the same failure. RESEARCH.md §4.6.",
+  "note": "Looks that read as tells when nothing in the product motivates them. The failure is unmotivated use, not the effect; swapping in the next tasteful default is the same failure. RESEARCH.md §4.6. Entries from arrow-buttons on come from the owner's fifth recording (research/01 E4, with E5 and E6). \"blocks\" lists the catalogue blocks that can produce the look: a live proposal for one is named in the redteam packet. scripts/inventory.js reads twenty of the looks on scanned pages (all but scramble, cream-serif-sage, spring-everything and squeezed-type) and reports each as a lead with the element that showed it.",
   "trends": [
-    { "id": "glass-content", "look": "Glass or frosted blur on the content layer", "why": "Platform glass belongs to the navigation layer; on content it costs contrast and reads as a template." },
-    { "id": "bento", "look": "Bento grid of uneven cards", "why": "A layout for marketing feature lists; on a working screen it ranks nothing." },
-    { "id": "aurora", "look": "Aurora, mesh or blurred-blob gradients", "why": "Decoration with no information; the 2024-26 default hero." },
-    { "id": "gradient-text", "look": "Gradient-filled headings or numbers", "why": "Lowers contrast at the edges and is the most common AI-template tell." },
-    { "id": "scramble", "look": "Scrambled or typewriter text reveals", "why": "Delays reading on every visit and fails screen readers unless handled." },
-    { "id": "cream-serif-sage", "look": "Cream background, editorial serif, sage or terracotta accent", "why": "The tasteful default that replaced purple gradients; same failure if the brand did not choose it." },
-    { "id": "glow", "look": "Glows, neon outlines, pulsing badges", "why": "Draws the eye to what is not the task." },
-    { "id": "spring-everything", "look": "Bouncy springs on every control", "why": "Motion as a kit applied everywhere; frequent controls should be quiet." }
+    {"id": "glass-content", "look": "Glass or frosted blur on the content layer", "why": "Platform glass belongs to the navigation layer; on content it costs contrast and reads as a template."},
+    {"id": "bento", "look": "Bento grid of uneven cards", "why": "A layout for marketing feature lists; on a working screen it ranks nothing."},
+    {"id": "aurora", "look": "Aurora, mesh or blurred-blob gradients", "why": "Decoration with no information; the 2024-26 default hero."},
+    {"id": "gradient-text", "look": "Gradient-filled headings or numbers", "why": "Lowers contrast at the edges and is the most common AI-template tell."},
+    {"id": "scramble", "look": "Scrambled or typewriter text reveals", "why": "Delays reading on every visit and fails screen readers unless handled.", "blocks": ["fl.text-decode"]},
+    {"id": "cream-serif-sage", "look": "Cream background, editorial serif, sage or terracotta accent", "why": "The tasteful default that replaced purple gradients; same failure if the brand did not choose it."},
+    {"id": "glow", "look": "Glows, neon outlines, pulsing badges", "why": "Draws the eye to what is not the task.", "blocks": ["fl.border-glow", "fl.mouse-spotlight"]},
+    {"id": "spring-everything", "look": "Bouncy springs on every control", "why": "Motion as a kit applied everywhere; frequent controls should be quiet.", "blocks": ["fl.bouncy-switch", "fl.toggle-squash", "motion.css-springs", "motion.spring-families"]},
+    {"id": "arrow-buttons", "look": "A trailing arrow on every button and link", "why": "An arrow says the control goes somewhere. On every control it says nothing, and on one that acts in place it is wrong."},
+    {"id": "one-italic-word", "look": "One word of the headline in italic or a serif", "why": "Emphasis placed by the template's slot, not by which word carries the meaning."},
+    {"id": "sparkles", "look": "Sparkle icons or emoji beside labels and headings", "why": "Marks nothing the reader can act on. Where it means a model wrote this, ai.disclosure says how to say so."},
+    {"id": "eyebrow-label", "look": "A tiny tracked label above every heading", "why": "A second heading that repeats the first. Keep one only where it names a category the reader filters by."},
+    {"id": "status-pill", "look": "A \"Now in beta\" or \"New\" pill above the headline", "why": "Puts the product's release schedule where the reader looks first."},
+    {"id": "three-cards", "look": "Three icons over three equal cards", "why": "Fits any product with three nouns; the count comes from the grid, not the content."},
+    {"id": "side-stripe", "look": "A coloured line down the left edge of a card or callout", "why": "Colour with no stated meaning. Where it carries a status it needs a word or an icon as well (WCAG 1.4.1)."},
+    {"id": "live-dot", "look": "A blinking dot or an \"All systems online\" chip", "why": "Claims a live reading. Wired to nothing it is false; wired to something it still moves without end (WCAG 2.2.2)."},
+    {"id": "step-numerals", "look": "01, 02, 03 numerals on content that has no order", "why": "Numbers promise a sequence. On unordered content they are decoration."},
+    {"id": "dot-separators", "look": "Headline or hero words strung together with middle dots", "why": "A list written as a line, so nothing in it can be scanned."},
+    {"id": "scroll-fade", "look": "Every section fades or slides in on scroll", "why": "Delays what the reader scrolled to see, on every visit. Entrance motion is for an arrival that means something.", "blocks": ["motion.masked-reveal", "motion.stagger-entrance"]},
+    {"id": "nested-cards", "look": "A card inside a card", "why": "Two boundaries around one group. layout.single-boundary gives the rule."},
+    {"id": "mono-accents", "look": "Monospace letters, brackets and version strings as decoration", "why": "Borrowed from developer tools to look technical. It fits where the content is code or data."},
+    {"id": "squeezed-type", "look": "Headline letters tracked tighter than the size calls for", "why": "Tightening is a correction for large sizes, with a range (type.tracking-by-size). Past it, letters collide.", "blocks": ["type.tracking-by-size"]},
+    {"id": "invented-stats", "look": "A row of round figures with no source (10,000+ users, 99.9%)", "why": "Numbers nobody measured. A figure goes on screen only when the product can say where it came from."},
+    {"id": "stock-copy", "look": "Two-word sentences and words such as seamless, effortless, powerful", "why": "Copy that fits any product. Say what this one does."}
   ]
 }

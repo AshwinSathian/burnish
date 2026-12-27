@@ -1,0 +1,17 @@
+{
+  "pattern": "form.label-above",
+  "fixture": "tally",
+  "screen": "/settings.html",
+  "at": {
+    "kind": "input",
+    "sel": "#email"
+  },
+  "edits": [
+    {
+      "file": "public/settings.html",
+      "find": "<label for=\"email\">Email</label><input id=\"email\" name=\"email\" type=\"email\"",
+      "replace": "<input id=\"email\" name=\"email\" placeholder=\"Email\" aria-label=\"Email\" type=\"email\""
+    }
+  ],
+  "note": "The email field's label is gone; a placeholder and an aria-label name it."
+}

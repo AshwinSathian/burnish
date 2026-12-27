@@ -2,7 +2,7 @@
 // house rules.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { kitCounts, conflicts, validateRedteam, TRENDS, TOPICS } from "../lib/redteam.mjs";
+import { kitCounts, conflicts, validateRedteam, trendHits, lawsIn, TRENDS, TOPICS } from "../lib/redteam.mjs";
 import { evidence, byId } from "./verdicts.fixture.mjs";
 
 const ledger = () => ({
@@ -22,6 +22,13 @@ test("kit counts and the trend list", () => {
   assert.equal(k.signature, 1);
   assert.equal(k.budget, 1);
   assert.ok(TRENDS.length >= 6 && TRENDS.every((t) => t.look && t.why));
+});
+
+test("a proposal for a block on the trend list is named, and the laws a proposal leans on are found", () => {
+  const led = { proposals: [{ id: "p1", pattern: "fl.border-glow" }, { id: "p2", pattern: "fl.border-glow", withdrawn: true }, { id: "p3", pattern: "form.label-above", because: "Per Miller's law, seven fields is the limit here." }] };
+  assert.deepEqual(trendHits(led).map((h) => [h.trend.id, h.proposals]), [["glow", ["p1"]]]);
+  assert.deepEqual(lawsIn(led.proposals[2]).map((l) => l.id).sort(), ["miller", "proximity"], "one from the block, one from the reasoning");
+  assert.deepEqual(lawsIn(led.proposals[0]), []);
 });
 
 test("conflicts are pairs on the same surface whose blocks name each other", () => {

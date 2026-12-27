@@ -1,5 +1,5 @@
 # Trust and settings
-Contents: notif.granular, notif.panel, trust.export, trust.cancel-easy, trust.all-in-price
+Contents: notif.granular, notif.panel, trust.export, trust.cancel-easy, trust.all-in-price, trust.price-at-choice
 
 ### notif.granular · Notification settings per event and channel
 Tier: flow · Grade: V · P2
@@ -92,3 +92,21 @@ Build: Compute mandatory fees in the pricing service, not in the last checkout c
 Verify: Compare the first price shown on a listing with the amount on the payment step for the same item and default options: they match, or the difference is a labelled optional extra or an estimate made exact by the address.
 Sources: https://www.gov.uk/government/publications/price-transparency-cma209/providing-clear-and-accurate-information-about-prices-summary · https://www.ftc.gov/business-guidance/resources/rule-unfair-or-deceptive-fees-frequently-asked-questions · https://baymard.com/lists/cart-abandonment-rate · research/03 X72
 Verified: 2026-12-20
+
+### trust.price-at-choice · An option's price beside the option
+Tier: flow · Grade: R · P2
+Surfaces: input.radio, input.select, input.checkbox
+Platforms: web, ios, android, desktop
+Requires: trait:subscription
+Is: Where a choice changes what the buyer pays (delivery speed, a plan, an add-on), each option shows its price or price difference beside its label, and options with no charge say so.
+Fit: Delivery, plan and add-on pickers where the cost of a choice first appears in the order summary (research/01 E5#3). Baymard: the delivery estimate "should appear prominently alongside the cost of each option", and 40% of US shoppers who abandoned gave "Extra costs too high (shipping, tax, fees)" as a reason, 12% that they could not see or work out the total up front. The UK CMA names "subsequently introducing additional mandatory charges" after a headline price as drip pricing. GOV.UK radios take a short hint per item, which is where the price goes.
+Avoid: A price that cannot be known yet (shipping before the address): say that a charge applies and when it will be shown, not a figure that later changes; Baymard found shoppers read a shown date "as a clear promise", and a price is the same. A paid option selected by default (GOV.UK: "Do not pre-select radio options"). Mandatory fees: those belong in the first price, which is trust.all-in-price.
+Fit-facts: count_in_container, p.traits, p.purpose
+Forms:
+- price-in-label [none]: the amount at the end of each option's row, "Included" or "Free" on the ones that cost nothing.
+- delta-from-selected [none]: each option shows the difference from the one now chosen ("+$3"), with the running total visible near the choice.
+Costs: a11y 1.3.1 (the price is part of the option's label or description), 3.2.2 (a total that updates must not move focus) · effort S · prices must come from the same source as the summary
+Build: Render the amount from the data the order total is computed from, never a copy. Put it inside the `<label>` or tie it with `aria-describedby`. Format with the reader's locale (i18n.locale-format).
+Verify: Change the option and compare: the amount beside it equals the change in the order total, and no charge appears in the summary that was not shown beside a choice or in the first price.
+Sources: https://baymard.com/research-articles/shipping-speed-vs-delivery-date · https://baymard.com/lists/cart-abandonment-rate · https://www.gov.uk/government/publications/unfair-commercial-practices-cma207/unfair-commercial-practices · https://design-system.service.gov.uk/components/radios/ · research/01 E5#3
+Verified: 2026-12-27

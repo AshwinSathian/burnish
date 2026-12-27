@@ -1,6 +1,6 @@
 # Flourish
 
-Contents: fl.toggle-squash, fl.bouncy-switch, fl.magnetic-button, fl.velocity-tilt, fl.liquid-fill, fl.like-pop, fl.particle-burst, fl.mouse-spotlight, fl.border-glow, fl.card-tilt, fl.card-parallax, fl.card-flip, fl.card-swipe-stack, fl.accordion-strips, fl.avatar-fan, fl.carousel-depth
+Contents: fl.toggle-squash, fl.bouncy-switch, fl.magnetic-button, fl.velocity-tilt, fl.liquid-fill, fl.like-pop, fl.particle-burst, fl.mouse-spotlight, fl.border-glow, fl.card-tilt, fl.card-parallax, fl.card-flip, fl.card-swipe-stack, fl.accordion-strips, fl.avatar-fan, fl.carousel-depth, fl.text-decode
 
 ### fl.toggle-squash · Toggle squash
 Tier: signature · Grade: S · P2
@@ -317,3 +317,22 @@ Build: `scroll-snap-type: x mandatory` and `scroll-snap-align: center`. Each ite
 Verify: Scroll the carousel: the centred item is sharp, the names of side items can still be read, prev/next work by keyboard, and with reduced motion items do not scale.
 Sources: loupe research/digests/24-practitioner-reels.md r2#9 · loupe references/augment/craft.md "Interface details" · research/02 COUNTER-EVIDENCE "Carousels" · https://www.nngroup.com/articles/auto-forwarding/ · https://developer.chrome.com/blog/carousels-with-css
 Verified: 2026-12-20
+
+### fl.text-decode · Text decode on a value just revealed
+Tier: signature · Grade: S · P2
+Surfaces: text.revealed
+Platforms: web, desktop
+Requires: register!=utilitarian
+Is: A short value the person asked to see resolves out of cycling characters into its final string, once, while the final string is in the document from the first frame.
+Fit: A short string that is being revealed or produced at the person's request: a generated key, a recovery code, a result just computed. Once per request. loupe's slop catalogue allows "a decode effect only when content really is being revealed (a code or a secret the person asked to see), with the final string exposed to assistive technology from the start". The owner's sixth recording shows the effect on a headline, which is the case the tells list names.
+Avoid: Static copy: headlines, labels, navigation, marketing lines. That text was never hidden, the scramble delays reading on every visit, and it is the `scramble` entry on the tells list. Anything longer than a few words. Text the person must read to act: errors, prices, instructions. Replays on scroll, hover or route change. A proportional face in a box sized by its content, where every cycle changes the line's width.
+Fit-facts: transition, reduced_motion, p.frequency
+Forms:
+- decode-once [micro]: characters cycle and lock in reading order, once, when the person triggers the reveal.
+- fade-in [micro]: the final string fades in with no cycling; the calmer form for balanced registers.
+- plain [none]: the value is simply there. Reduced motion, a repeat reveal, and every static string.
+Costs: a11y 2.2.2 (movement that starts by itself and runs past five seconds needs a pause control, so the decode starts on the person's action and ends), 2.3.3 (reduced motion gets the plain form), 1.3.1 (the final string is the text in the document) · effort S
+Build: Put the final string in the element as real text and draw the cycling characters in a sibling with `aria-hidden="true"`, which "removes that element and all of its children from the accessibility tree" (MDN); the real text is visually hidden until the cycle ends, then the sibling is removed. Size the box to the final string (a monospace face and an inline size in `ch`) so nothing around it moves; web.dev names the cost of a shift as people losing "their place while reading if the text moves suddenly". Copy and selection return the final string at every frame. Take the duration from the app's own short tokens. Run it from the reveal handler, never on mount or on intersection. Skip it under `prefers-reduced-motion: reduce`.
+Verify: Trigger the reveal with a screen reader running: the value is read once, as the final string, with no stray characters. Copy during the animation and paste: the final string. With reduced motion set the value appears with no cycling. The line's width is the same before, during and after.
+Sources: https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html · https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-hidden · https://web.dev/articles/cls · loupe references/slop-catalog.md (Motion, scrambled or decoding text) · research/01 F#3
+Verified: 2026-12-27

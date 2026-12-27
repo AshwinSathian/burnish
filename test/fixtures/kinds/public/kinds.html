@@ -61,6 +61,11 @@
       <label for="in-email">Email</label> <input id="in-email" name="email" type="email" autocomplete="email" required>
       <label for="in-code">Verification code</label> <input id="in-code" name="code" autocomplete="one-time-code" inputmode="numeric">
       <input type="hidden" id="decoy-input" name="token" value="x">
+      <!-- label_shown: a placeholder standing in for the label, then three fields that only look like it -->
+      <input id="in-ph" name="company" placeholder="Company" aria-label="Company">
+      <label for="in-sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">City</label> <input id="in-sr" name="city" placeholder="City">
+      <span style="position:relative;display:inline-block"><input id="in-float" name="role" placeholder=" "><label for="in-float" style="position:absolute;left:4px;top:-10px;font-size:11px">Role</label></span>
+      <span id="lbl-team">Team</span> <input id="in-by" name="team" placeholder="e.g. Platform" aria-labelledby="lbl-team">
       <label><input type="checkbox" role="switch" id="in-switch" name="news"> Newsletter</label>
       <button id="btn-signup" type="submit">Sign up</button>
     </form>

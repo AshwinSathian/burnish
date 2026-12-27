@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tells, look-alikes: each sits close to a template look and is not one</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 0; padding: 24px; background: #fff; color: #111; }
+  header { position: sticky; top: 0; backdrop-filter: blur(12px); background: rgba(255,255,255,.7); height: 64px; }
+  .hero { padding: 40px; background-image: linear-gradient(#f8fafc, #fff); }
+  .pill { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #eee; font-size: 13px; }
+  .btn { padding: 8px 16px; border: 1px solid #111; border-radius: 8px; background: #fff; }
+  .shadow { width: 200px; height: 60px; border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, .15); }
+  .ring { width: 200px; height: 40px; box-shadow: 0 0 0 3px rgb(37, 99, 235); }
+  .row { display: flex; gap: 16px; }
+  .feature { flex: 1; padding: 16px; }
+  blockquote { width: 400px; margin: 0; padding: 12px; border-left: 4px solid #7c3aed; }
+  @keyframes bounce { 50% { transform: translateY(-4px); } }
+  .typing span { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #888; animation: bounce 1s infinite; }
+  .still { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #16a34a; }
+  .stat { font-size: 40px; font-weight: 700; }
+  code, .tab { font-family: ui-monospace, Menlo, monospace; }
+  .card { width: 480px; padding: 16px; border: 1px solid #ccc; border-radius: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .cell { min-height: 80px; border: 1px solid #ccc; border-radius: 12px; }
+  .menu { width: 200px; height: 120px; opacity: 0; transition: opacity .2s; }
+  .spacer { height: 1400px; }
+</style>
+</head>
+<body>
+<!-- glass on a sticky header is chrome, not content -->
+<header id="d-glass">Product</header>
+<section class="hero" id="d-aurora">
+  <!-- a pill that names a state, not a launch -->
+  <div><span class="pill" id="d-pill">Draft</span></div>
+  <!-- emphasis in the heading's own face and style -->
+  <h1 id="d-h1">Invoices for <span>March</span></h1>
+  <p>One powerful export.</p>
+  <!-- one arrow among several buttons -->
+  <button class="btn" id="d-arrow">Next →</button>
+  <button class="btn">Save</button>
+  <button class="btn">Cancel</button>
+</section>
+
+<!-- one separator, and a label above a single heading -->
+<p style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin:0" id="d-eyebrow">Reports</p>
+<h2>March · April</h2>
+<h2 style="background-image:linear-gradient(#eee,#fff)" id="d-grad">A heading on a gradient band</h2>
+
+<div class="shadow" id="d-glow">Soft neutral shadow</div>
+<div class="ring" id="d-ring">Focus ring, no blur</div>
+
+<!-- three cards with no icons; four cards with icons -->
+<div class="row" id="d-three">
+  <div class="feature"><h3>Open</h3><p>12 invoices</p></div>
+  <div class="feature"><h3>Paid</h3><p>40 invoices</p></div>
+  <div class="feature"><h3>Late</h3><p>2 invoices</p></div>
+</div>
+<div class="row">
+  <div class="feature"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10"/></svg><h3>A</h3><p>a</p></div>
+  <div class="feature"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10"/></svg><h3>B</h3><p>b</p></div>
+  <div class="feature"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10"/></svg><h3>C</h3><p>c</p></div>
+  <div class="feature"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10"/></svg><h3>D</h3><p>d</p></div>
+</div>
+
+<blockquote id="d-stripe">A quotation, marked the way quotations are.</blockquote>
+<!-- a typing indicator and a dot that does not move -->
+<p class="typing" id="d-dot"><span></span><span></span><span></span></p>
+<p><span class="still"></span> Paid</p>
+
+<!-- numerals on steps that have an order -->
+<ol><li><span>01</span> Upload</li><li><span>02</span> Review</li><li><span>03</span> Send</li></ol>
+
+<!-- measured percentages, none with a plus -->
+<div><div class="stat" id="d-stat">45%</div><div>paid on time</div></div>
+<div><div class="stat">12%</div><div>late</div></div>
+<div><div class="stat">43%</div><div>open</div></div>
+
+<!-- monospace on code and on figures -->
+<p>Run <code>npm test</code>, then <code>npm run build</code> and <code>npm publish</code>.</p>
+<p><span class="tab">1,204</span> <span class="tab">88</span> <span class="tab">3.5</span></p>
+
+<!-- a card holding plain content -->
+<div class="card" id="d-nested"><p>One card, nothing nested.</p></div>
+
+<!-- an even grid -->
+<div class="grid" id="d-bento"><div class="cell">1</div><div class="cell">2</div><div class="cell">3</div><div class="cell">4</div></div>
+
+<div class="spacer"></div>
+<!-- one closed menu at opacity 0 -->
+<div class="menu" id="d-fade">Closed menu</div>
+</body>
+</html>

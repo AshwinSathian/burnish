@@ -69,10 +69,27 @@ test("Requires terms and surface matching", () => {
   assert.equal(matches("button.destructive", { kind: "button", qualifiers: [] }), false);
 });
 
-test("the shipped catalogue: 36 P1 blocks, lookup and brief find them", () => {
+test("laws and tells name blocks that exist, and a law is found by name", async () => {
+  const { LAWS, lawsOf, lawsNamed, lawText } = await import("../lib/patterns.mjs");
+  const { TRENDS } = await import("../lib/redteam.mjs");
+  const { byId } = loadCatalogue({ dirs: layerDirs().slice(0, 1) });
+  assert.equal(LAWS.length, 20);
+  for (const l of LAWS) {
+    for (const k of ["id", "name", "match", "origin", "says", "limit"]) assert.ok(l[k] && l[k].length > 3, `${l.id}.${k}`);
+    assert.match(l.url, /^https:\/\//, l.id);
+    assert.deepEqual(l.blocks.filter((b) => !byId.has(b)), [], `${l.id} names blocks that exist`);
+    assert.deepEqual(lawsNamed(l.name).map((x) => x.id).filter((x) => x === l.id), [l.id], `${l.name} is found by its own name`);
+  }
+  assert.deepEqual(TRENDS.flatMap((t) => (t.blocks || []).filter((b) => !byId.has(b))), [], "trend entries name blocks that exist");
+  assert.deepEqual(lawsOf("choice.few-then-more").map((l) => l.id), ["hick", "progressive-disclosure"]);
+  assert.deepEqual(lawsNamed("The save takes 400 ms and the upload is chunked; recent items sit in close proximity.").map((l) => l.id), [], "ordinary words are not law names");
+  assert.match(lawText(LAWS.find((l) => l.id === "miller")), /Limit: .*menu items to seven/);
+});
+
+test("the shipped catalogue: 37 P1 blocks, lookup and brief find them", () => {
   const { byId, errors } = loadCatalogue({ dirs: layerDirs().slice(0, 1) });
   assert.deepEqual(errors, []);
-  assert.equal([...byId.values()].filter((b) => b.p1).length, 36);
+  assert.equal([...byId.values()].filter((b) => b.p1).length, 37);
   assert.equal(lookup("undo.instead-of-confirm")[0].id, "undo.instead-of-confirm");
   assert.ok(brief("form").some((b) => b.id === "form.validation-timing"));
   for (const b of byId.values()) if (b.id.startsWith("fl.")) { assert.equal(b.tier, "signature", b.id); assert.ok(b.forms.some((f) => f.motion === "none"), `${b.id} has a [none] form`); }

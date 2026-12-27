@@ -262,7 +262,13 @@
     if (el.type === "range" || el.getAttribute("role") === "slider") q.push("slider");
     // "Email address" and "web address" are not postal addresses.
     if (/street-address|address-line|postal-code/.test(ac) || (/address|post\s?code|\bzip\b/i.test(label) && !/e-?mail|web|url|ip\b/i.test(label) && el.type !== "email")) q.push("address");
+    // label_shown: a label a sighted person can read while the field holds text. A label clipped to a
+    // pixel for screen readers is not one; a placeholder is gone at the first character.
+    const texty = !["checkbox", "radio", "file", "range", "color"].includes(el.type) && el.getAttribute("role") !== "slider" && boxes.length < 4;
+    const labelEls = [...(el.labels || []), ...(el.getAttribute("aria-labelledby") || "").split(/\s+/).filter(Boolean).map((id) => document.getElementById(id))].filter(Boolean);
+    const readable = (l) => { const r = l.getBoundingClientRect(), s = cs(l); return r.width > 2 && r.height > 2 && s.visibility !== "hidden" && s.display !== "none" && s.opacity !== "0" && flat(l.innerText).length > 0; };
     const facts = { autocomplete_missing: purpose && !["checkbox", "radio"].includes(el.type) && (!ac || ac === "on") && !(purpose[1] === "name" && /search|task|title|project/i.test(label)) ? 1 : 0 };
+    if (texty && (labelEls.some(readable) || el.placeholder)) facts.label_shown = labelEls.some(readable) ? "visible" : "placeholder";
     if (isCode) facts.otp_ready = /one-time-code/.test(ac) && el.inputMode === "numeric";
     if (el.type === "file") { facts.file_accept = el.hasAttribute("accept"); // A drop listener bound in script leaves no mark in the DOM, so only a positive reading is recorded.
       if (el.closest("[ondrop], [data-dropzone], [class*=dropzone i], [class*=drop-zone i], [class*=droparea i], [class*=drop-area i]")) facts.file_drop = true; }
@@ -467,5 +473,73 @@
     const gen = f.querySelector?.("textarea") && /\b(generate|regenerate|summari[sz]e|rewrite|rephrase|paraphrase)\b/i.test(`${submit} ${h1}`);
     if (gen || /\b(ask|assistant|prompt|chat|copilot|ai)\b/i.test(words)) { add("ai", el, /\b(ask|question|answer|chat|assistant|copilot)/i.test(words) ? ["answers"] : [], {}); break; }
   }
-  return { product, productQualifiers: productQ, census, instances: out, url: location.href, title: document.title, stickyHeader: !!sticky.length, hasAnchors: anchors.length };
+  // Template looks (ids of rules/trends.json) that can be read from the page. Each rule is narrow and
+  // reports one element per look: a lead for the reviewer to confirm on the screenshot, not a verdict.
+  // Not read here: scramble (timed), spring-everything (easing), cream-serif-sage and squeezed-type (judged by eye).
+  const tells = [], tell = (id, el, note) => { if (!tells.some((t) => t.id === id)) tells.push({ id, sel: selOf(el), note: flat(note, 80) }); };
+  const px = (v) => parseFloat(v) || 0;
+  const cardish = (el) => { const s = cs(el); return px(s.borderTopLeftRadius) >= 4 && (s.boxShadow !== "none" || (px(s.borderTopWidth) > 0 && !clear(s.borderTopColor))); };
+  // chroma: the spread between the colour's channels; greys and soft black shadows read near zero.
+  const chroma = (c) => { const v = (String(c).match(/[\d.]+/g) || []).slice(0, 3).map(Number); return v.length === 3 ? Math.max(...v) - Math.min(...v) : 0; };
+  const MONO = /mono|courier|consolas|menlo|monaco/i, bodyMono = MONO.test(cs(document.body).fontFamily.split(",")[0]);
+  const FIGURE = /^[$€£]?\d[\d,.]*\s?[kmb]?\+$|^\d{2,3}(\.\d+)?%$|^\d+x$/i;
+  const btns = [...document.querySelectorAll("button, [role=button], a[class*=btn i], a[class*=button i]")].filter(shown);
+  const arrowed = btns.filter((b) => /[→↗➔➜⟶›»]\s*$/.test(textOf(b)) || /arrow|chevron-right/i.test(b.lastElementChild?.getAttribute("class") || ""));
+  if (arrowed.length >= 3 && arrowed.length >= btns.length / 2) tell("arrow-buttons", arrowed[0], `${arrowed.length} of ${btns.length} buttons`);
+  const spark = [...document.querySelectorAll("[class*=sparkle i], [data-lucide*=sparkle i]")].find(shown) || els.find((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.nodeValue.includes("✨")));
+  if (spark) tell("sparkles", spark, textOf(spark));
+  const tellHeads = [...document.querySelectorAll("h1, h2, h3")].filter(shown);
+  let eyebrows = 0, firstEyebrow;
+  for (const h of tellHeads) {
+    const hs = cs(h), t = textOf(h);
+    const odd = [...h.querySelectorAll("em, i, span")].find((c) => { const c2 = cs(c), w = textOf(c).split(" ").filter(Boolean).length; return w >= 1 && w <= 2 && textOf(c).length < t.length && (c2.fontStyle !== hs.fontStyle || c2.fontFamily !== hs.fontFamily); });
+    if (odd) tell("one-italic-word", odd, t);
+    if ((t.match(/\s[·•]\s/g) || []).length >= 2) tell("dot-separators", h, t);
+    const prev = h.previousElementSibling;
+    if (!prev || !shown(prev) || /^H[1-6]$/.test(prev.tagName)) continue;
+    const ps = cs(prev), pt = textOf(prev);
+    if (pt && pt.length <= 40 && px(ps.fontSize) < px(hs.fontSize) && px(ps.letterSpacing) > 0 && (ps.textTransform === "uppercase" || (pt === pt.toUpperCase() && /[A-Z]{3}/.test(pt)))) { eyebrows++; firstEyebrow ||= prev; }
+    const pill = [prev, prev.firstElementChild].find((x) => { if (!x) return false; const xs = cs(x), xr = x.getBoundingClientRect(); return xr.height > 0 && xr.height <= 36 && px(xs.borderTopLeftRadius) >= xr.height / 2 - 1 && (!clear(xs.backgroundColor) || px(xs.borderTopWidth) > 0); });
+    if (h.tagName === "H1" && pill && pt.length <= 48 && /\b(new|beta|now|introducing|announcing|launch)/i.test(pt)) tell("status-pill", pill, pt);
+  }
+  if (eyebrows >= 2) tell("eyebrow-label", firstEyebrow, `above ${eyebrows} headings`);
+  const copy = [...document.querySelectorAll("h1, h2, h3, p")].filter((e) => shown(e) && /\b(seamless(ly)?|effortless(ly)?|powerful)\b/i.test(textOf(e)));
+  if (copy.length >= 2) tell("stock-copy", copy[0], textOf(copy[0]));
+  let faded = 0, firstFaded, monos = 0, firstMono;
+  const numerals = new Map(), figures = [];
+  for (const el of els) {
+    if (!shown(el)) continue;
+    const s = cs(el), r = el.getBoundingClientRect(), t = el.children.length ? "" : textOf(el);
+    const bf = s.backdropFilter || s.webkitBackdropFilter || "";
+    if (/blur\(/.test(bf) && r.width >= 120 && r.height >= 60 && !/fixed|sticky/.test(s.position) && !el.closest("header, nav, footer, dialog, [role=dialog], [popover]")) tell("glass-content", el, bf);
+    if (/gradient\(/.test(s.backgroundImage) && /text/.test(s.backgroundClip || s.webkitBackgroundClip || "") && textOf(el)) tell("gradient-text", el, textOf(el));
+    // aurora: a blob blurred by 40px or more, or two or more radial gradients layered on one element
+    if ((px((s.filter.match(/blur\(([\d.]+)px/) || [])[1]) >= 40 && r.width >= 100 && (!clear(s.backgroundColor) || /gradient\(/.test(s.backgroundImage))) || (s.backgroundImage.match(/radial-gradient\(/g) || []).length >= 2) tell("aurora", el, s.filter !== "none" ? s.filter : "layered radial gradients");
+    // glow: an outer shadow with no offset, 12px or more of blur and a colour that is not grey
+    for (const sh of s.boxShadow === "none" ? [] : s.boxShadow.split(/,(?![^(]*\))/)) {
+      const col = (sh.match(/rgba?\([^)]*\)/) || [""])[0], n = (sh.replace(col, "").match(/-?[\d.]+px/g) || []).map(px);
+      if (!/inset/.test(sh) && Math.abs(n[0]) <= 2 && Math.abs(n[1]) <= 2 && n[2] >= 12 && chroma(col) >= 60 && !clear(col)) tell("glow", el, sh.trim());
+    }
+    const bl = px(s.borderLeftWidth);
+    if (bl >= 3 && s.borderLeftStyle !== "none" && chroma(s.borderLeftColor) >= 40 && [s.borderTopWidth, s.borderRightWidth, s.borderBottomWidth].every((w) => px(w) < bl) && r.width >= 160 && !el.matches("blockquote, input, textarea, a, button, li, [role=tab]") && !el.closest("nav")) tell("side-stripe", el, textOf(el));
+    // live-dot: one small round filled element that animates forever; a row of them is a loading indicator
+    if (r.width >= 4 && r.width <= 14 && r.height <= 14 && px(s.borderTopLeftRadius) >= r.width / 2 - 0.5 && !clear(s.backgroundColor) && s.animationName !== "none" && s.animationIterationCount === "infinite"
+      && !el.closest("[role=status], [role=progressbar], [aria-busy=true]") && [...el.parentElement.children].filter((c) => c.className === el.className).length === 1) tell("live-dot", el, textOf(el.parentElement));
+    if (/^all systems (online|operational|normal)/i.test(t)) tell("live-dot", el, t);
+    if (/^0[1-9]\.?$/.test(t) && !el.closest("ol, table, [class*=step i], [aria-current=step]")) numerals.set(t.slice(0, 2), el);
+    if (FIGURE.test(t) && px(s.fontSize) >= bodyPx * 1.5) figures.push(el);
+    if (!bodyMono && t && t.length <= 40 && !NUM.test(t) && MONO.test(s.fontFamily.split(",")[0]) && !el.closest("pre, code, kbd, samp, input, textarea, [contenteditable], table")) { monos++; firstMono ||= el; }
+    if (r.top > innerHeight && px(s.opacity) <= 0.05 && r.width >= 100 && r.height >= 40 && (ms(s.transitionDuration) > 0 || s.animationName !== "none")) { faded++; firstFaded ||= el; }
+    const kids = [...el.children].filter(shown);
+    if (kids.length === 3 && kids.every((k) => k.className === kids[0].className && Math.abs(k.getBoundingClientRect().top - kids[0].getBoundingClientRect().top) <= 2 && k.querySelector("h2, h3, h4, strong") && k.querySelector("p")
+      && [...k.querySelectorAll("svg, img, [class*=icon i]")].some((i) => { const b = i.getBoundingClientRect(); return b.width >= 12 && b.width <= 64; }))) tell("three-cards", el, kids.map((k) => textOf(k.querySelector("h2, h3, h4, strong"))).join(", "));
+    // bento: a grid of four or more cards where at least one spans two tracks or more
+    if (/grid/.test(s.display) && kids.length >= 4 && kids.filter(cardish).length >= 4 && kids.some((k) => { const k2 = cs(k); return /span [2-9]/.test(`${k2.gridColumnStart} ${k2.gridColumnEnd} ${k2.gridRowStart} ${k2.gridRowEnd}`); })) tell("bento", el, `${kids.length} cards`);
+    if (el.matches("div, section, article, li") && r.width >= 120 && r.height >= 60 && cardish(el)) for (let n = el.parentElement; n && n !== document.body; n = n.parentElement) if (cardish(n) && !n.matches("dialog, [role=dialog]")) { tell("nested-cards", el, textOf(el)); break; }
+  }
+  if (["01", "02", "03"].every((k) => numerals.has(k))) tell("step-numerals", numerals.get("01"), "01, 02, 03");
+  if (figures.length >= 3 && figures.some((f) => /\+$/.test(textOf(f)))) tell("invented-stats", figures[0], figures.slice(0, 4).map(textOf).join(", "));
+  if (monos >= 3) tell("mono-accents", firstMono, `${monos} short strings outside code`);
+  if (faded >= 3) tell("scroll-fade", firstFaded, `${faded} blocks below the fold at opacity 0`);
+  return { product, productQualifiers: productQ, census, instances: out, tells, url: location.href, title: document.title, stickyHeader: !!sticky.length, hasAnchors: anchors.length };
 }

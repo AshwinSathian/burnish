@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tells: one instance of each template look the inventory reads</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 0; padding: 24px; background: #fff; color: #111; }
+  .hero { padding: 40px; background-image: radial-gradient(circle at 20% 20%, #c4b5fd, transparent 50%), radial-gradient(circle at 80% 30%, #7dd3fc, transparent 50%); }
+  .pill { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #eef; font-size: 13px; }
+  h1 em { font-family: Georgia, serif; font-style: italic; }
+  .eyebrow { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; margin: 0; }
+  .grad { background-image: linear-gradient(90deg, #7c3aed, #06b6d4); background-clip: text; -webkit-background-clip: text; color: transparent; }
+  .btn { padding: 8px 16px; border: 1px solid #111; border-radius: 8px; background: #fff; }
+  .glass { width: 320px; height: 120px; backdrop-filter: blur(12px); background: rgba(255,255,255,.4); }
+  .glowbox { width: 200px; height: 60px; border-radius: 8px; box-shadow: 0 0 24px rgb(124, 58, 237); }
+  .three { display: flex; gap: 16px; }
+  .feature { flex: 1; padding: 16px; }
+  .feature svg { width: 24px; height: 24px; }
+  .callout { width: 400px; padding: 12px; border-left: 4px solid #7c3aed; background: #f5f3ff; }
+  @keyframes pulse { 50% { opacity: .3; } }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #16a34a; animation: pulse 1.5s infinite; }
+  .num { font-size: 14px; color: #888; }
+  .stat { font-size: 40px; font-weight: 700; }
+  .mono { font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+  .outer { width: 480px; padding: 16px; border: 1px solid #ccc; border-radius: 16px; }
+  .inner { width: 300px; height: 80px; border: 1px solid #ccc; border-radius: 12px; }
+  .bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .cell { min-height: 80px; border: 1px solid #ccc; border-radius: 12px; }
+  .wide { grid-column: span 2; }
+  .reveal { width: 400px; height: 120px; opacity: 0; transition: opacity .6s, transform .6s; transform: translateY(24px); }
+  .spacer { height: 1400px; }
+</style>
+</head>
+<body>
+<section class="hero" id="t-aurora">
+  <div><span class="pill" id="t-pill">Now in beta</span></div>
+  <h1 id="t-h1">Ship work that feels <em id="t-italic">effortless</em></h1>
+  <p>A powerful workspace with seamless handoff.</p>
+  <button class="btn" id="t-arrow">Get started →</button>
+  <button class="btn">Read the docs →</button>
+  <button class="btn">See pricing →</button>
+</section>
+
+<p class="eyebrow" id="t-eyebrow">Features</p>
+<h2>Fast · Simple · Secure</h2>
+<p class="eyebrow">Pricing</p>
+<h2 id="t-grad"><span class="grad">One plan</span></h2>
+<p id="t-sparkle">✨ New this week</p>
+
+<div class="glass" id="t-glass">Frosted panel in the content</div>
+<div class="glowbox" id="t-glow">Glowing box</div>
+
+<div class="three" id="t-three">
+  <div class="feature"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg><h3>Quick</h3><p>It is quick.</p></div>
+  <div class="feature"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg><h3>Safe</h3><p>It is safe.</p></div>
+  <div class="feature"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg><h3>Open</h3><p>It is open.</p></div>
+</div>
+
+<div class="callout" id="t-stripe">A note with a coloured line down its left edge.</div>
+<p><span class="dot" id="t-dot"></span> Live</p>
+
+<div><span class="num" id="t-num">01</span> Design</div>
+<div><span class="num">02</span> Build</div>
+<div><span class="num">03</span> Launch</div>
+
+<div><div class="stat" id="t-stat">10,000+</div><div>users</div></div>
+<div><div class="stat">99.9%</div><div>uptime</div></div>
+<div><div class="stat">50x</div><div>faster</div></div>
+
+<p><span class="mono" id="t-mono">[ v2.4.1 ]</span> <span class="mono">// index</span> <span class="mono">sys.ready</span></p>
+
+<div class="outer"><div class="inner" id="t-nested">A card inside a card</div></div>
+
+<div class="bento" id="t-bento">
+  <div class="cell wide">One</div><div class="cell">Two</div><div class="cell">Three</div><div class="cell wide">Four</div>
+</div>
+
+<div class="spacer"></div>
+<div class="reveal" id="t-fade">First block</div>
+<div class="reveal">Second block</div>
+<div class="reveal">Third block</div>
+</body>
+</html>

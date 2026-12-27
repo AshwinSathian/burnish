@@ -1,5 +1,5 @@
 # Forms
-Contents: form.validation-timing, form.focus-first-error, form.submit-stays-enabled, form.autosave-vs-explicit, form.save-status, form.draft-recovery-guard, form.paste-friendly, form.forgiving-formats, form.typeable-dates, form.otp, form.passkey-autofill, form.autocomplete-tokens, form.address-lookup, form.name-fields, form.one-thing-per-page, form.no-redundant-entry, form.smart-defaults, form.field-sizing, form.customizable-select, form.textarea-submit
+Contents: form.validation-timing, form.focus-first-error, form.submit-stays-enabled, form.autosave-vs-explicit, form.save-status, form.draft-recovery-guard, form.paste-friendly, form.forgiving-formats, form.typeable-dates, form.otp, form.passkey-autofill, form.autocomplete-tokens, form.address-lookup, form.name-fields, form.one-thing-per-page, form.no-redundant-entry, form.smart-defaults, form.field-sizing, form.customizable-select, form.textarea-submit, form.label-above, form.grouped-digits
 
 ### form.validation-timing · Validate on leave, clear on fix
 Tier: flow · Grade: R · P1
@@ -464,3 +464,40 @@ Build: Return an id for the temporary upload and submit that id with the form. E
 Verify: Choose a large file and type in another field: the network log shows the upload running before submit, and submitting after it completes sends only a small request. Remove the file: the temporary object is deleted.
 Sources: https://speakerdeck.com/mikeyk/secrets-to-lightning-fast-mobile-design · research/01 D9#5
 Verified: 2026-12-25
+
+### form.label-above · A label that stays, above its field
+Tier: foundation · Grade: R · P1
+Surfaces: input
+Platforms: web, ios, android, desktop
+Is: Every text field has a visible label above it that stays while the field holds text; the placeholder is empty or an example, never the name of the field.
+Fit: Forms of three or more fields, and any form a person may have to correct. NN/g: "Disappearing placeholder text strains users' short-term memory" and "Without labels, users cannot check their work before submitting a form". Baymard's mobile checkout tests: "on validation errors the users often deleted their entire input just to see the label again". Two short filled fields side by side (house number and flat) cannot be told apart once the placeholders are gone (research/01 E6#2). GOV.UK: "align labels above the text input they refer to" and "Do not use placeholder text in place of a label, or for hints or examples".
+Avoid: A lone search box or a one- or two-field form whose purpose the page already states (Baymard allows inline labels at "1–2 fields"; NN/g says simple familiar forms strain memory less). Very long desktop data-entry forms, where NN/g allows labels beside the field. A floating label is not a failure of this block: NN/g says "floating labels do offer a better user experience than the label as a placeholder", but outside the field "is still the best way to go" when there is room. The reel's "17%" (E6) is Baymard's share of US shoppers who gave "Too long / complicated checkout process" as a reason to abandon; it is not a measurement of placeholder labels.
+Fit-facts: label_shown, count_in_container, p.platforms
+Forms:
+- label-above [none]: a `<label for>` on its own line above the field, with the label-to-field gap the smallest gap in the form (NN/g: avoid "labels … equidistant from multiple fields"; the reel shows 8 px to its field and 24 px to the next).
+- example-below [none]: the same label, with the example or format rule as hint text under it and tied by `aria-describedby`, in place of a placeholder.
+- floating-label [none]: where the design cannot give up the row, a real `<label>` that starts inside the empty field and stays visible above the text once the field has focus or a value.
+Costs: a11y 3.3.2, 1.4.3 (placeholder grey often fails contrast), 2.5.3 (the visible label is in the accessible name) · effort S · each field grows by one text line
+Present-when: label_shown=visible
+Absent-when: label_shown=placeholder
+Build: Add a `<label>` tied with `for`, move the placeholder's words into it, and keep `placeholder` only for an example that is not needed to fill the field. Do not keep an `aria-label` that says something different from the visible label. Space from the app's spacing tokens.
+Verify: Fill every field, then look at the form: each field's name is still on screen, and after a failed submit no field has to be cleared to learn what it was for.
+Sources: https://www.nngroup.com/articles/form-design-placeholders/ · https://baymard.com/blog/mobile-forms-avoid-inline-labels · https://design-system.service.gov.uk/components/text-input/ · https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html · https://baymard.com/lists/cart-abandonment-rate · research/01 E6, E10#5
+Verified: 2026-12-27
+
+### form.grouped-digits · Long numbers shown and typed in groups
+Tier: flow · Grade: R · P2
+Surfaces: input, number
+Platforms: web, ios, android, desktop
+Is: Card numbers, phone numbers, IBANs and reference codes are displayed in their conventional groups, and their fields take the value with or without the spaces.
+Fit: Any number of about eight or more characters that a person reads back, compares or types from another place. Working memory holds "3 to 5 meaningful items" (Cowan), so ten loose digits overflow it and three groups do not (research/01 E10#3). Baymard: "a large subgroup of users struggle with correctly typing their 15–16 digit credit card number", "spaces should not provoke validation errors or be stripped from the displayed input", and 15% of the sites it benchmarks do not format the spaces. NN/g: "Users should not have to type in formatting characters". GOV.UK payment card pattern: "Allow additional spaces, hyphens and dashes".
+Avoid: One fixed grouping for every value: card spacing "has to change based on the card type" (Baymard; 4-6-5 for a 15-digit card). Rewriting what the person typed into another form: GOV.UK Notify saw users confused by a phone number shown back with a country code added. A `maxlength` that counts the spaces and cuts the value short (GOV.UK). Numbers with no conventional grouping, and identifiers people only ever copy whole, where a copy button serves better than spaces. A mask that moves the caret or blocks paste; form.paste-friendly comes first.
+Fit-facts: p.purpose, p.traits, count_in_container
+Forms:
+- display-groups [none]: read-only numbers rendered in the convention for their type, with the spaces left out of what a copy takes.
+- accept-and-group [none]: the field accepts digits, spaces and hyphens, strips them before validation, and shows the groups as the person types or on leaving the field.
+Costs: a11y 1.3.5 (keep `autocomplete` and `inputmode`), 3.3.1 · effort S · formatting while typing needs caret handling
+Build: Strip separators on the server and the client before checking length. Group on blur first; group while typing only if the caret stays where the person put it after an edit in the middle. Use the convention of the data type (cards by issuer range, phones by country), not a guess.
+Verify: Paste a card number with spaces, one with hyphens and one with neither: all three are accepted and shown in the same groups, and editing a digit in the middle leaves the caret in place.
+Sources: https://baymard.com/blog/credit-card-field-auto-format-spaces · https://www.nngroup.com/articles/chunking/ · https://design-system.service.gov.uk/patterns/payment-card-details/ · https://pmc.ncbi.nlm.nih.gov/articles/PMC2864034/ · research/01 E10#3
+Verified: 2026-12-27
