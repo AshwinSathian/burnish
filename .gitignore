@@ -3,3 +3,7 @@ node_modules/
 .burnish-review/
 evals/results/runs/*.raw
 .scratch/
+
+# Personal Claude Code files
+.claude/settings.local.json
+CLAUDE.local.md
