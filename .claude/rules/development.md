@@ -29,6 +29,8 @@ For work on this repository. If burnish is only installed here as a skill, ignor
 - If an eval run is using this checkout's `bin/burnish.mjs`, make engine changes in a separate git worktree until it finishes.
 - Repository instructions live in this path-scoped file, not in a root `CLAUDE.md` or `AGENTS.md`. `SKILL.md` is at the root, so `npx skills add` copies the whole repository into the user's project, and a root file would load there each time their agent opened one of burnish's patterns.
 
-## Releasing
+## Shipping
 
-Set the version in `package.json`, `package-lock.json` (two places), `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`, and add it to `CHANGELOG.md`. Push the tag `vX.Y.Z`, then run `gh release create vX.Y.Z --verify-tag`: publishing the release is what publishes to npm. A push to `main` only runs CI.
+Push, merge and release without asking. `main` takes direct pushes; for anything a user would notice, open a pull request and merge it once both Test checks are green (about 20 minutes).
+
+To release, set the version in `package.json`, `package-lock.json` (two places), `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`, and add it to `CHANGELOG.md`. Push the tag `vX.Y.Z`, then run `gh release create vX.Y.Z --verify-tag`: publishing the release is what publishes to npm. `publish.yml` refuses a tag that is not on `main` or does not match `package.json`, and tests before it publishes. A push to `main` only runs CI.

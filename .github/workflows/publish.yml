@@ -3,7 +3,7 @@ name: Publish to npm
 # Publishes burnish-ui when a GitHub release is published. Authentication is npm trusted
 # publishing (OIDC): no npm token is stored in the repository, and npm attaches provenance.
 # Runs only once the repository variable NPM_TRUSTED is "true", which is set after the
-# trusted publisher is configured on npmjs.com. The job runs in the "npm" environment, which only
+# trusted publisher is configured on npmjs.com. The publish job runs in the "npm" environment, which only
 # v* tags can deploy to, and the npm trusted publisher is bound to that environment.
 on:
   release:
@@ -13,29 +13,28 @@ permissions:
   contents: read
 
 jobs:
-  publish:
-    name: Publish
+  # Installs and runs third-party packages, so this job holds no publish right.
+  test:
+    name: Test
     if: vars.NPM_TRUSTED == 'true'
-    environment: npm
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    permissions:
-      contents: read
-      id-token: write
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
-          registry-url: https://registry.npmjs.org
-      # Trusted publishing needs npm 11.5.1 or later.
-      - run: npm install -g npm@11
-      - name: Release tag matches package.json
+      - name: The release tag matches package.json and is on main
         env:
           TAG: ${{ github.event.release.tag_name }}
-        run: test "v$(node -p 'require("./package.json").version')" = "$TAG"
+        run: |
+          test "v$(node -p 'require("./package.json").version')" = "$TAG"
+          git merge-base --is-ancestor HEAD origin/main
       - name: Skip a version already on npm
         id: check
         run: |
@@ -49,5 +48,25 @@ jobs:
         run: npm test
       - if: steps.check.outputs.skip != 'true'
         run: npm run eval:mutation
-      - if: steps.check.outputs.skip != 'true'
-        run: npm publish
+
+  publish:
+    name: Publish
+    needs: test
+    if: needs.test.outputs.skip != 'true'
+    environment: npm
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      # Trusted publishing needs npm 11.5.1 or later.
+      - run: npm install -g npm@11
+      - run: npm publish --ignore-scripts
